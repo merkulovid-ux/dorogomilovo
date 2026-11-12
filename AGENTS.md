@@ -43,3 +43,6 @@ Apply `00_Admin/TEAM_RULES.md` and `00_Admin/AI_DEVELOPMENT_WORKFLOW.md`; read t
 
 ## AI consultants — user adopted 2026-11-13
 Apply `00_Admin/AI_CONSULTANTS.md` for Antigravity and OmniRoute, including small delegated text/code drafts, situation-based model choice, free-only checks, minimal sanitized context, verbatim replies and explicit decision mapping. Advisors do not replace evidence or acceptance.
+
+## Token economy and offline checks — user preference 2026-11-13
+Use targeted reads and bounded output; brief updates only on meaningful findings. Avoid repeated catalogue scans and cosmetic variants. Offline Blender verification uses --factory-startup --python-exit-code 1; opening a study for verification should not load user startup add-ons or start their services. Preserve source variants and run snapshot gates for material binary changes.
