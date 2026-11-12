@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-11-12",
   "wip_limit": 1,
-  "active_task": "H4-003",
+  "active_task": "H4-005",
   "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
   "tasks": [
     {
@@ -169,7 +169,7 @@
     {
       "id": "H4-003",
       "priority": "P0",
-      "status": "in_progress",
+      "status": "needs_review",
       "title": "Уточнить ритм окон и балконных групп",
       "input": "После H4-002",
       "done_when": "Положение и количество секций сверены по нескольким ракурсам; неподтверждённые элементы явно отмечены; есть сравнение до/после. Дворовые окна проверены отдельно: ширины, шаг, простенки, этажные исключения и привязка к подъездам подтверждены кадрами или явно оставлены гипотезами. Дворовые балконные окна и двери, пожарные лестницы и их связи с балконами выверены отдельно; скрытые части явно отмечены.",
@@ -503,7 +503,7 @@
     {
       "id": "H4-005",
       "priority": "P1",
-      "status": "todo",
+      "status": "in_progress",
       "title": "Уточнить шесть входов в подъезды и дворовой фасад",
       "input": "Пользователь подтвердил6; фото дверей/двора",
       "done_when": "Каждый вход локализован либо помечен как не локализованный; проверены двери, козырьки, экраны, лестницы и наружные коммуникации. Газовая труба имеет круглое сечение, вынос, кронштейны и изгибы по референсам; непроверенный диаметр отмечен оценкой. Привязать отмеченную квартиру8-го этажа к реальному5-му подъезду; не путать условную коллекцию House4 entrance05 с подтверждённым адресным номером. Дворовые балконные окна и двери, пожарные лестницы и их связи с балконами выверены отдельно; скрытые части явно отмечены.",
@@ -523,7 +523,8 @@
       },
       "evidence": [
         "References/Facade/rear-user-photo-observations.json",
-        "References/Facade/SourceReview20261112/rear-additional-originals.json"
+        "References/Facade/SourceReview20261112/rear-additional-originals.json",
+        "References/Facade/entry5-proportions-candidate.json"
       ],
       "example_mapping": {
         "rules": [
@@ -548,6 +549,10 @@
           {
             "id": "H4-005-R-REAR-BALCONY-ACCESS",
             "text": "Уточнение пользователя12.11: со стороны двора есть балконные окна, двери выхода на балконы и пожарные лестницы. Различать окно, балконный дверной блок, балконную площадку, вертикальную лестницу и горизонтальные связи; проверять их взаимную привязку по конкретным колонкам и этажам."
+          },
+          {
+            "id": "H4-005-R-ENTRY5-HEADER",
+            "text": "У входа5 на REF024 различать белую остеклённую фрамугу, неподвижную красно-коричневую полосу с номером и две дверные створки. Высоту створки не смешивать с общей высотой нижнего дверного блока."
           }
         ],
         "examples": [
@@ -590,6 +595,18 @@
               "REF-023"
             ],
             "check_status": "user_presence_confirmed_layout_pending"
+          },
+          {
+            "id": "H4-005-E-ENTRY5-HEADER",
+            "rule_id": "H4-005-R-ENTRY5-HEADER",
+            "title": "Фрамуга и неподвижная полоса входа5",
+            "given": "REF024 original identifies entrance5 and shows three vertical bands",
+            "when": "Измеряем относительные пропорции входа в одной плоскости по четырём углам",
+            "then": "Сохранить координаты, матрицу и неопределённости; отдельно смоделировать неподвижную полосу, не продлевать дверные створки до белой фрамуги. Метры не объявлять измеренными.",
+            "source_ids": [
+              "REF-024"
+            ],
+            "check_status": "source_proportion_candidate_model_pending"
           }
         ],
         "questions": [
@@ -644,7 +661,8 @@
         "evidence": "Door plaque Подъезд №5 visually legible on actual original; user identifies gallery01 view toward5",
         "apartment_range": "not_transcribed_out_of_scope",
         "exact_position": "not_registered"
-      }
+      },
+      "progress_note": "Original entrance5 rectangular-opening control candidate fitted numerically; white transom~.252 fixedheader~.094 leaf~.645 total height. Manual corner±3px sensitivity saved; not metric/independently calibrated. Generator no separately modeled fixedheader, leaf definition needs correction for this entry only. Main scene untouched; next source-specific entry5 module + clear door/window/layer semantics."
     },
     {
       "id": "H4-006",
