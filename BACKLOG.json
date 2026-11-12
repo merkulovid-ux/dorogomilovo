@@ -639,7 +639,8 @@
             "source_ids": [
               "REF-024"
             ],
-            "check_status": "technical_pass_visual_pending"
+            "check_status": "technical_pass_visual_pending",
+            "title": "Повторная загрузка prefab и отдельная фотопроверка"
           }
         ],
         "questions": [
