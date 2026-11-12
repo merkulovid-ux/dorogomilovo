@@ -39,13 +39,23 @@ public static class Entry5StudyImport {
    var camera=new GameObject("Study camera").AddComponent<Camera>();SceneManager.MoveGameObjectToScene(camera.gameObject,temporary);camera.scene=temporary;camera.transform.position=new Vector3(5,4.3f,8);camera.transform.LookAt(new Vector3(0,1.55f,.3f));camera.orthographic=true;camera.orthographicSize=3;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.12f,.12f,.12f);camera.nearClipPlane=.05f;camera.farClipPlane=100;
    var light=new GameObject("Study key").AddComponent<Light>();SceneManager.MoveGameObjectToScene(light.gameObject,temporary);light.type=LightType.Directional;light.intensity=1;light.transform.rotation=Quaternion.Euler(45,-35,0);
    foreach(var material in mats.Values)ShaderUtil.CompilePass(material,0,true);r.all_forward_passes_compiled=mats.Values.All(m=>ShaderUtil.IsPassCompiled(m,0));
+   ReconstructionMaterialReview.Capture(camera,"Evidence/Entry5UnityStudy20261112/entry5-lit-first-frame.png");
    ReconstructionMaterialReview.Capture(camera,"Evidence/Entry5UnityStudy20261112/entry5-unity.png");
    // Diagnostic clone materials only: isolate texture/material assignment from Lit lighting.
    var saved=renderers.Select(x=>x.sharedMaterials).ToArray();var controls=new List<Material>();
    try { foreach(var renderer in renderers) renderer.sharedMaterials=renderer.sharedMaterials.Select(m=>{var c=new Material(Shader.Find("Universal Render Pipeline/Unlit"));c.SetColor("_BaseColor",m.GetColor("_BaseColor"));controls.Add(c);return c;}).ToArray();
     ReconstructionMaterialReview.Capture(camera,"Evidence/Entry5UnityStudy20261112/entry5-unlit-control.png");
    } finally {for(int i=0;i<renderers.Length;i++)renderers[i].sharedMaterials=saved[i];foreach(var c in controls)Object.DestroyImmediate(c);}
-r.status="import_and_prefab_checks_pass";
+// Single-variable control: transferred material state with an explicit white base texture.
+   foreach(var m in mats.Values)m.SetTexture("_BaseMap",Texture2D.whiteTexture);
+   ReconstructionMaterialReview.Capture(camera,"Evidence/Entry5UnityStudy20261112/entry5-white-basemap-control.png");
+   foreach(var m in mats.Values)m.SetTexture("_BaseMap",null);
+   // Compare freshly constructed Lit defaults with transferred material state.
+   var fresh=new List<Material>();
+   try {foreach(var renderer in renderers)renderer.sharedMaterials=renderer.sharedMaterials.Select(m=>{var c=new Material(Shader.Find("Universal Render Pipeline/Lit"));c.SetColor("_BaseColor",m.GetColor("_BaseColor"));fresh.Add(c);return c;}).ToArray();
+    ReconstructionMaterialReview.Capture(camera,"Evidence/Entry5UnityStudy20261112/entry5-fresh-lit-control.png");
+   }finally{for(int i=0;i<renderers.Length;i++)renderers[i].sharedMaterials=saved[i];foreach(var c in fresh)Object.DestroyImmediate(c);}
+   r.status="import_and_prefab_checks_pass";
   }catch(Exception e){r.status="failed";r.error=e.ToString();Debug.LogException(e);}
   finally {ShaderUtil.allowAsyncCompilation=oldAsync;if(temporary.IsValid())EditorSceneManager.CloseScene(temporary,true);if(active.IsValid())SceneManager.SetActiveScene(active);Directory.CreateDirectory("Evidence/Entry5UnityStudy20261112");File.WriteAllText("Evidence/Entry5UnityStudy20261112/receipt.json",JsonUtility.ToJson(r,true));}
   EditorApplication.Exit(r.status=="import_and_prefab_checks_pass"?0:1);

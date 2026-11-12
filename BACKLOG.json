@@ -538,7 +538,8 @@
         "Assets/Game/Art/Studies/Entry5/manifest.json",
         "Evidence/Entry5UnityStudy20261112/attempt-result.json",
         "Evidence/Entry5Context20261112/ground-checks.json",
-        "Evidence/Entry5Context20261112/entry5-context-v3.png"
+        "Evidence/Entry5Context20261112/entry5-context-v3.png",
+        "Evidence/Entry5UnityStudy20261112/lit-frame-order-assessment.json"
       ],
       "example_mapping": {
         "rules": [
