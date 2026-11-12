@@ -1,10 +1,10 @@
 """Export isolated entrance study with verified FBX axes and explicit PBR v2 contract."""
 from pathlib import Path
-import bpy,sys,json,hashlib
+import bpy,sys,json,hashlib,argparse
 from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'Tools'))
 from blender_export import export_fbx
-source=ROOT/'ArtSource/Blender/Studies/Entry5ContextCandidateV2.blend';before=hashlib.sha256(source.read_bytes()).hexdigest();bpy.ops.wm.open_mainfile(filepath=str(source));out=ROOT/'Assets/Game/Art/Studies/Entry5';out.mkdir(parents=True,exist_ok=True)
+parser=argparse.ArgumentParser();parser.add_argument('--source',default='ArtSource/Blender/Studies/Entry5ContextCandidateV3.blend');parser.add_argument('--output',default='Assets/Game/Art/Studies/Entry5');args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []);source=(ROOT/args.source).resolve();assert source.is_relative_to(ROOT);before=hashlib.sha256(source.read_bytes()).hexdigest();bpy.ops.wm.open_mainfile(filepath=str(source));out=(ROOT/args.output).resolve();assert out.is_relative_to(ROOT);out.mkdir(parents=True,exist_ok=True)
 bpy.ops.object.select_all(action='DESELECT');objects=[o for o in bpy.context.scene.objects if o.type=='MESH'];materials={};points=[]
 for obj in objects:
  obj.select_set(True);points.extend([obj.matrix_world@Vector(v) for v in obj.bound_box])
