@@ -542,7 +542,9 @@
         "Evidence/Entry5UnityStudy20261112/lit-frame-order-assessment.json",
         "Evidence/Entry5PrefabReload20261113/receipt.json",
         "Evidence/Entry5PrefabReload20261113/validation.json",
-        "Evidence/Entry5PrefabReload20261113/source-detail-review.json"
+        "Evidence/Entry5PrefabReload20261113/source-detail-review.json",
+        "Evidence/Entry5Approach20261113/assessment.json",
+        "Evidence/Entry5Approach20261113/reopen-check.json"
       ],
       "example_mapping": {
         "rules": [
@@ -655,6 +657,10 @@
             "text": "Различия цвета относятся к разным входам или разным датам?",
             "status": "open",
             "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "H4-005-Q-GRADE",
+            "text": "Как соотносятся плоскость асфальта у двери, низ створок и дорожный бордюр? REF023/024 не показывают парные ступени; V4 после удаления имеет измеренный модельный зазор, не переносить его в Unity."
           }
         ],
         "refinement_status": "open_questions"
