@@ -45,6 +45,9 @@ w=dim('door.width');opening_bottom=.12;opening_top=.12+dim('door.opening_height'
 wall_objects=[]
 for name,x,z,width,height in [('left',-(w/2+(3.8-w)/4),wall_top/2,(3.8-w)/2,wall_top),('right',w/2+(3.8-w)/4,wall_top/2,(3.8-w)/2,wall_top),('lintel',0,(opening_top+wall_top)/2,w,wall_top-opening_top),('threshold',0,opening_bottom/2,w,opening_bottom)]:
  box('Entry wall '+name,(x,.15,z),(width,.30,height),mats['Wall study']);wall_objects.append(bpy.context.object)
+# Diagnostic ground surface at the model approach elevation, not a terrain survey.
+threshold=dim('door.opening_height')*(1-sum(fractions.values()));ground_top=.12+threshold-.12
+box('Ground proxy',(-.7,-1.5,ground_top-.05),(7,5,.10),wall)
 # Test the actual wall-only BVH: rays pass through the opening and hit surrounding wall.
 from mathutils.bvhtree import BVHTree
 bpy.context.view_layer.update();verts=[];faces=[]
@@ -56,6 +59,6 @@ checks={'door_opening_clear':not wall_hit(.3,1.0),'transom_opening_clear':not wa
 assert all(checks.values()),checks
 (out/'wall-opening-checks.json').write_text(json.dumps({'task':'H4-005','checks':checks,'wall_thickness_m':.30,'opening_width_prior_m':w,'opening_bottom_prior_m':opening_bottom,'opening_top_prior_m':opening_top,'limits':'Isolated wall proxy, not full house wall or a surveyed footprint'},indent=2),encoding='utf-8')
 cam=bpy.data.cameras.new('Ortho fixture');o=bpy.data.objects.new('Ortho fixture',cam);scene.collection.objects.link(o);o.location=(-5,-8,4.3);o.rotation_euler=(Vector((0,-.3,1.55))-o.location).to_track_quat('-Z','Y').to_euler();cam.type='ORTHO';cam.ortho_scale=8.0;scene.camera=o
-scene.render.engine='BLENDER_WORKBENCH';scene.render.resolution_x=1536;scene.render.resolution_y=1100;scene.render.resolution_percentage=100;scene.display.shading.light='STUDIO';scene.display.shading.color_type='MATERIAL';scene.display.shading.background_type='WORLD';scene.world=bpy.data.worlds.new('Diagnostic world');scene.world.color=(.05,.05,.05);scene.render.image_settings.file_format='PNG';scene.render.filepath=str(out/'entry5-context-v2.png');bpy.ops.render.render(write_still=True)
-target=ROOT/'ArtSource/Blender/Studies/Entry5ContextCandidateV2.blend';assert not target.exists();bpy.ops.wm.save_as_mainfile(filepath=str(target));assert hashlib.sha256(master.read_bytes()).hexdigest()==before
+scene.render.engine='BLENDER_WORKBENCH';scene.render.resolution_x=1536;scene.render.resolution_y=1100;scene.render.resolution_percentage=100;scene.display.shading.light='STUDIO';scene.display.shading.color_type='MATERIAL';scene.display.shading.background_type='WORLD';scene.world=bpy.data.worlds.new('Diagnostic world');scene.world.color=(.05,.05,.05);scene.render.image_settings.file_format='PNG';scene.render.filepath=str(out/'entry5-context-v3.png');bpy.ops.render.render(write_still=True)
+target=ROOT/'ArtSource/Blender/Studies/Entry5ContextCandidateV3.blend';assert not target.exists();bpy.ops.wm.save_as_mainfile(filepath=str(target));assert hashlib.sha256(master.read_bytes()).hexdigest()==before
 (out/'receipt.json').write_text(json.dumps({'task':'H4-005','production_unchanged':True,'master_sha256':before,'records':records,'sources':['REF-024'],'limits':['Band proportions from manual homography candidate; not calibrated metrics','Overall1.4x2.95 reused model prior','Details/hardware are provisional; not a complete source reproduction','Generic canopy/screen/steps dimensions remain model priors; no surveyed envelope or production placement','Wall opening BVH passes, but entire house wall not altered; no production placement or export']},indent=2),encoding='utf-8');print('WINDOW_FIXTURE_READY',flush=True)

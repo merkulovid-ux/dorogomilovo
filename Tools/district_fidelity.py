@@ -141,7 +141,8 @@ def residential_entry(p,u,n,door_spec=None):
   for s in [-1,1]:obox('Curtain',p+u*(1.18+s*.10)+up*1.53+n*.15,u,n,.15,.01,.40)
  light_z=door_spec.get('light_height',door_spec['height']+.28) if door_spec else 3.02
  sphere('White stone',p+up*light_z+n*.12,.13)
- bench(p-u*2.25+n*.38,u,n)
+ bench_ground_offset=observed_front['threshold_m']-.12 if door_spec else 0
+ bench(p-u*2.25+n*.38+up*bench_ground_offset,u,n)
  # Two small steps and a planted border.
  if door_spec:
   threshold=observed_front['threshold_m']

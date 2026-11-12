@@ -536,7 +536,9 @@
         "Evidence/Entry5Context20261112/wall-opening-checks.json",
         "Evidence/Entry5Context20261112/entry5-context-v2.png",
         "Assets/Game/Art/Studies/Entry5/manifest.json",
-        "Evidence/Entry5UnityStudy20261112/attempt-result.json"
+        "Evidence/Entry5UnityStudy20261112/attempt-result.json",
+        "Evidence/Entry5Context20261112/ground-checks.json",
+        "Evidence/Entry5Context20261112/entry5-context-v3.png"
       ],
       "example_mapping": {
         "rules": [
@@ -674,7 +676,8 @@
         "apartment_range": "not_transcribed_out_of_scope",
         "exact_position": "not_registered"
       },
-      "progress_note": "Isolated entry5 FBX exported147meshes/14flatstudyPBRrecords v2 using shared exporter. Entry5StudyImport.cs prepared for manifest/materials/prefab/bounds/render validation; actual UnityPID26324 terminated duringlicensecheck code198. Import/compiler/prefab/render NOTRUN. Existing310protectedfilehashes compared, changed=0. User asked current Personal status asynchronously; no extraEditorrestart."
+      "progress_note": "V3 isolated context adds ground proxy, bench origin aligned to approach. Actual PNGopened and read-only check4verticallegs contactgroundPASS; first selector included diagonal backrest braces, corrected using cylinder axis before pass. Current FBX is olderV2, V3 not exported; userexplicitly defers UnityPersonal activation. Mainhouse untouched.",
+      "unity_gate": "user will activate license later; do not restart until user update"
     },
     {
       "id": "H4-006",
