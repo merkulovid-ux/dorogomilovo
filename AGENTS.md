@@ -39,3 +39,7 @@ Apply `00_Admin/TEAM_RULES.md` and `00_Admin/AI_DEVELOPMENT_WORKFLOW.md`; read t
 - Bind applicable RC-01..RC-12 rules to the selected Example Mapping story; conditional methods need task-specific applicability. Export bridge changes follow RC-12 comparison evidence; routine exports use the verified profile.
 - Preserve evidence-backed variants and dimensions; validate a small fixed-camera Blender/Unity fragment before broad material/export changes.
 - Record actual implementation/verification separately from adopting a rule. Managed center rules remain untouched.
+
+
+## AI consultants — user adopted 2026-11-13
+Apply `00_Admin/AI_CONSULTANTS.md` for Antigravity and OmniRoute, including small delegated text/code drafts, situation-based model choice, free-only checks, minimal sanitized context, verbatim replies and explicit decision mapping. Advisors do not replace evidence or acceptance.

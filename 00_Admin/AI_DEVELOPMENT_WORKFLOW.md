@@ -28,3 +28,6 @@ PROCESS-061, 11.11.2026. Форма цикла перенесена из Dogapp;
 ## Рабочие артефакты
 
 Canonical `BACKLOG.json`; генерируемые `BACKLOG.md/HTML`; `SPRINT_N.md`, `SPRINT_N_REVIEW.md`, `SPRINT_N_RETROSPECTIVE.md`; оценки/прогноз и журнал событий в `00_Admin`; `Evidence` для фактических результатов. Review/Retro создавать как проведённые только по выполненному событию. Шаблоны — [SPRINT_REVIEW_TEMPLATE.md](SPRINT_REVIEW_TEMPLATE.md), [SPRINT_RETROSPECTIVE_TEMPLATE.md](SPRINT_RETROSPECTIVE_TEMPLATE.md).
+
+
+Consultant contract adopted 2026-11-13: [AI_CONSULTANTS.md](AI_CONSULTANTS.md). Applies to Planning/PBR, substantive QA, Review and Retro; failures recorded honestly.

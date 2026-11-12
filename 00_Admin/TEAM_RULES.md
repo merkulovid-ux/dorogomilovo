@@ -68,3 +68,6 @@ Retrospective сначала перечитывает все применимы�
 ## Handoff
 
 ID; пользовательский результат; файлы; свежие проверки и версии/изображения; существенные Clean Code/Karpathy ограничения; непроверенное/риски; следующая карточка; роли и выполненная передача. Коротко для малой правки. Актуальное состояние — `00_Admin/memory-bank/activeContext.md` и `.ai-workspace/CURRENT_STATE.md`, без стирания истории.
+
+
+Consultant contract adopted 2026-11-13: [AI_CONSULTANTS.md](AI_CONSULTANTS.md). Applies to Planning/PBR, substantive QA, Review and Retro; failures recorded honestly.
