@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-11-12",
   "wip_limit": 1,
-  "active_task": "PROCESS-062",
+  "active_task": null,
   "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
   "tasks": [
     {
@@ -3137,7 +3137,7 @@
     {
       "id": "PROCESS-062",
       "priority": "P2",
-      "status": "in_progress",
+      "status": "done",
       "title": "Настроить проверяемое локальное версионирование проекта",
       "tags": [
         "process"
@@ -3145,7 +3145,9 @@
       "input": "PROCESS-061: Git/GitHub not_configured; Dogapp tracking commands not applicable",
       "done_when": "Исходники/binary/references/builds инвентаризированы; выбрана обратимая локальная политика версий, исключения и backup/restore; восстановление одной версии проверено; remote/publication отдельно по реальной авторизации.",
       "evidence": [
-        "00_Admin/PROCESS_IMPROVEMENT_BACKLOG.md"
+        "00_Admin/PROCESS_IMPROVEMENT_BACKLOG.md",
+        "00_Admin/LOCAL_VERSIONING.md",
+        "00_Admin/LOCAL_VERSIONING_VERIFICATION.json"
       ],
       "example_mapping": {
         "rules": [
@@ -3163,19 +3165,21 @@
             "when": "Восстанавливаем исходную в изолированную папку",
             "then": "SHA/зависимости совпадают; текущий master сохранён",
             "source_ids": [],
-            "check_status": "implementation_pending"
+            "check_status": "isolated_modified_blend_restored_sha256_pass_source_git_bytes_pass"
           }
         ],
         "questions": [
           {
             "id": "PROCESS-062-Q01",
             "text": "Какие крупные исходники хранить локальными snapshots/LFS после инвентаризации?",
-            "status": "open",
-            "resolution_owner": "source_inventory_and_project_policy"
+            "status": "resolved",
+            "resolution_owner": "source_inventory_and_project_policy",
+            "resolution": "Local Git source allowlist plus content-addressed snapshots of ArtSource/References/Assets/Packages/ProjectSettings; no LFS/server/publishing required."
           }
         ],
         "refinement_status": "open_questions"
-      }
+      },
+      "progress_note": "Local Git and1216file snapshot625451588bytes; allstoredobjects hashverified; isolatedmodifiedmaster restored exact; source Python gitbyte-roundtrip verified; no remotes. Runtime/fullworkspace restore not claimed."
     },
     {
       "id": "TOOLS-063",

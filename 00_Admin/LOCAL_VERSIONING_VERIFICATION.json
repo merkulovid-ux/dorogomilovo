@@ -1,0 +1,32 @@
+{
+  "task": "PROCESS-062",
+  "snapshot": "verified-baseline-20261112",
+  "snapshot_files": 1216,
+  "snapshot_bytes": 625451588,
+  "source_commit": "9dfbb3c3cf1d0fde7db40c9e6370b0b2c26a8c98",
+  "all_snapshot_objects_verified": true,
+  "invalid_objects": [],
+  "restore_probe": {
+    "path": "ArtSource/Blender/District/Berezhkovskaya800.blend",
+    "baseline_sha256": "29413d4539773c3dd38997b74affc959e65f4f755ca700c74f951ac332d395a4",
+    "isolated_modified_sha256": "aae84da5bf62692bf35bfdaac8d5ded536231c656b383a803c86be240d6fb412",
+    "restored_sha256": "29413d4539773c3dd38997b74affc959e65f4f755ca700c74f951ac332d395a4",
+    "production_unchanged": true
+  },
+  "git_byte_roundtrip": {
+    "path": "Tools/district_fidelity.py",
+    "sha256": "9a9f1e57f032708645f220e9ff5b1c7417a1be16b8cedc3d5287e4e692c6e569",
+    "matches_worktree": true
+  },
+  "remote_list": "",
+  "excluded": [
+    "Unity Library/Temp/Logs/Builds/UserSettings",
+    "Installed programs and vendor runtimes",
+    "Generated Evidence outputs except explicitly recorded process receipts"
+  ],
+  "limits": [
+    "Same disk snapshots, no off-device backup",
+    "Restore verified for master and one source file, not complete Unity runtime rebuild",
+    "Initial f11b1e3 text history normalized; byte-exact source anchor9dfbb3c or later"
+  ]
+}
