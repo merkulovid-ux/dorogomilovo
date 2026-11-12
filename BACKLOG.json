@@ -553,7 +553,8 @@
         "Evidence/Entry5Consolidated20261113/fbx-roundtrip.json",
         "Evidence/Entry5Consolidated20261113/Unity/receipt.json",
         "Evidence/Entry5GroundSurface20261113/receipt.json",
-        "Evidence/Entry5GroundSurface20261113/Unity/receipt.json"
+        "Evidence/Entry5GroundSurface20261113/Unity/receipt.json",
+        "Evidence/Entry5PaintedBrick20261113/assessment.json"
       ],
       "example_mapping": {
         "rules": [
