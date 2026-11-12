@@ -3293,7 +3293,9 @@
         "Evidence/HiggsfieldAudit/account-access-check.md",
         "Evidence/HiggsfieldAudit/recheck-result-20261112.json",
         "Evidence/HiggsfieldAudit/recheck-draft-20261112.json",
-        "Evidence/HiggsfieldAudit/recheck-draft-20261112.png"
+        "Evidence/HiggsfieldAudit/recheck-draft-20261112.png",
+        "Evidence/HiggsfieldAudit/welcome-test-result.json",
+        "Evidence/HiggsfieldAudit/material-study.json"
       ],
       "example_mapping": {
         "rules": [
