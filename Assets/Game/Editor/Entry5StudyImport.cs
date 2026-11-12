@@ -16,6 +16,7 @@ public static class Entry5StudyImport {
  [Serializable] class Metadata { public float[] bounds_min,bounds_max; public string source_sha256; }
  [Serializable] class Receipt { public string status,error,source_sha256,scope="Isolated study prefab/import; no main scene placement or Player build"; public int renderers,materials; public bool bounds_pass,material_pass; public bool async_before,shader_compiling_before,all_forward_passes_compiled; public string render_pipeline; public Color door_color; public Vector3 actual_size,expected_size; }
  public static void Run() {
+  if(Environment.GetCommandLineArgs().Contains("-entry5V8")){Root="Assets/Game/Art/Studies/Entry5V8/";EvidenceRoot="Evidence/Entry5GroundSurface20261113/Unity";}
   if(Environment.GetCommandLineArgs().Contains("-entry5V7")){Root="Assets/Game/Art/Studies/Entry5V7/";EvidenceRoot="Evidence/Entry5Consolidated20261113/Unity";}
   var r=new Receipt(); Scene temporary=default;var active=SceneManager.GetActiveScene();bool oldAsync=ShaderUtil.allowAsyncCompilation;r.async_before=oldAsync;r.shader_compiling_before=ShaderUtil.anythingCompiling;ShaderUtil.allowAsyncCompilation=false;
   try {
