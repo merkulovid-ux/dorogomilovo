@@ -527,7 +527,11 @@
         "References/Facade/entry5-proportions-candidate.json",
         "Evidence/Entry5FrontFixture20261112/receipt.json",
         "Evidence/Entry5FrontFixture20261112/entry5-front.png",
-        "ArtSource/Blender/Studies/Entry5FrontFixture.blend"
+        "ArtSource/Blender/Studies/Entry5FrontFixture.blend",
+        "Evidence/Entry5Assembly20261112/receipt.json",
+        "Evidence/Entry5Assembly20261112/assembly-checks.json",
+        "Evidence/Entry5Assembly20261112/entry5-assembly-front.png",
+        "Evidence/Entry5Assembly20261112/entry5-assembly-overview.png"
       ],
       "example_mapping": {
         "rules": [
@@ -665,7 +669,7 @@
         "apartment_range": "not_transcribed_out_of_scope",
         "exact_position": "not_registered"
       },
-      "progress_note": "Entry5 source-specific front module Tools/entry5_front.py and isolated blend rendered/opened. New paired leaves/fixed brown header/two-light transom distinct. Comparison left is regenerated band baseline, not actual old master. Hardware/metric dimensions provisional; six candidate dimensions registered. Not applied to production or all6entries."
+      "progress_note": "Door_spec variant integrated into residential_entry family (default six-entry path preserved); isolatedEntry5AssemblyV3 reopened, front+overview actually viewed. Actual AABB checks lamp above transom/below canopy, screen-to-canopy contact, landing not burying leaf PASS. Priors not survey; wall/aperture/world placement excluded. Initial prior heights had light overlap and buried leaf, corrected candidate-only; receipt notes old generic leaf metadata superseded."
     },
     {
       "id": "H4-006",

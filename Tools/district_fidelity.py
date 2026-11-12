@@ -94,44 +94,58 @@ def aircon(p,u,n):
  for dx in [-.24,-.16,-.08,0,.08,.16,.24]:obox('Metal',p+u*dx+n*.20,u,n,.018,.02,.30)
  for side in [-1,1]:beam('Metal',p+u*side*.22-up*.25,p+u*side*.22+n*.22-up*.25,.025)
 
-def residential_entry(p,u,n):
+def residential_entry(p,u,n,door_spec=None):
  p=Vector(p);up=Vector((0,0,1));w=dim('door.width')
- dimension_instance('residential_entry',p,u,n,{'width':w,'leaf_height':dim('door.leaf_height'),'opening_height':dim('door.opening_height'),'canopy_width':3.5,'canopy_depth':1.85})
- obox('Recess',p+up*1.48,u,n,w+.18,.12,3.10)
- obox('Door',p+up*(dim('door.leaf_height')/2)+n*.09,u,n,w,.10,dim('door.leaf_height'))
- beam('Metal',p+up*.05+n*.16,p+up*2.15+n*.16,.018)
- for side in [-1,1]:
-  q=p+u*side*.31+up*1.48+n*.17;obox('Glass dark',q,u,n,.30,.018,.68)
-  for dx in [-.10,0,.10]:beam('Metal',q+u*dx-up*.32+n*.02,q+u*dx+up*.32+n*.02,.009)
-  for z in [-.30,.30]:beam('Metal',q-u*.14+up*z+n*.02,q+u*.14+up*z+n*.02,.009)
-  obox('Metal',p+u*side*.07+up*.95+n*.17,u,n,.025,.05,.17)
-  # Recessed lower panels and curved decorative grille observed on photo 07.
-  for z in [.25,.97]:obox('Brown frame',p+u*side*.31+up*z+n*.155,u,n,.34,.02,.022)
-  for dx in [-.17,.17]:obox('Brown frame',p+u*(side*.31+dx)+up*.61+n*.155,u,n,.022,.02,.74)
-  for k in range(16):
-   t0=k/16;t1=(k+1)/16
-   a=p+u*(side*.31+side*.12*math.sin(t0*math.pi))+up*(1.22+t0*.55)+n*.20
-   b=p+u*(side*.31+side*.12*math.sin(t1*math.pi))+up*(1.22+t1*.55)+n*.20
-   beam('Metal',a,b,.008)
- # Entrance photos show a two-light transom without domestic curtains.
- h=dim('door.transom_height');q=p+up*(dim('door.leaf_height')+h/2)+n*.07
- obox('Recess',q,u,n,w+.16,.07,h+.16)
- obox('Glass pale',q+n*.055,u,n,w,.035,h)
- for dx in [-w/2,0,w/2]:obox('Frame white',q+u*dx+n*.10,u,n,.045,.08,h+.06)
- for dz in [-h/2,h/2]:obox('Frame white',q+up*dz+n*.10,u,n,w+.08,.10,.05)
- obox('Concrete',p+n*.70+up*3.18,u,n,3.5,1.85,.16)
- for row in range(11):
+ dimension_instance('residential_entry',p,u,n,{'width':w,'leaf_height':dim('door.leaf_height') if door_spec is None else door_spec['height']*door_spec['fractions']['leaf'],'opening_height':dim('door.opening_height'),'canopy_width':3.5,'canopy_depth':1.85})
+ if door_spec is not None:
+  from entry5_front import build_entry5_front
+  observed_front=build_entry5_front(obox,beam,p,u,n,door_spec)
+  dimension_instance('residential_entry_observed_front',p,u,n,observed_front)
+ else:
+  obox('Recess',p+up*1.48,u,n,w+.18,.12,3.10)
+  obox('Door',p+up*(dim('door.leaf_height')/2)+n*.09,u,n,w,.10,dim('door.leaf_height'))
+  beam('Metal',p+up*.05+n*.16,p+up*2.15+n*.16,.018)
+  for side in [-1,1]:
+   q=p+u*side*.31+up*1.48+n*.17;obox('Glass dark',q,u,n,.30,.018,.68)
+   for dx in [-.10,0,.10]:beam('Metal',q+u*dx-up*.32+n*.02,q+u*dx+up*.32+n*.02,.009)
+   for z in [-.30,.30]:beam('Metal',q-u*.14+up*z+n*.02,q+u*.14+up*z+n*.02,.009)
+   obox('Metal',p+u*side*.07+up*.95+n*.17,u,n,.025,.05,.17)
+   # Recessed lower panels and curved decorative grille observed on photo 07.
+   for z in [.25,.97]:obox('Brown frame',p+u*side*.31+up*z+n*.155,u,n,.34,.02,.022)
+   for dx in [-.17,.17]:obox('Brown frame',p+u*(side*.31+dx)+up*.61+n*.155,u,n,.022,.02,.74)
+   for k in range(16):
+    t0=k/16;t1=(k+1)/16
+    a=p+u*(side*.31+side*.12*math.sin(t0*math.pi))+up*(1.22+t0*.55)+n*.20
+    b=p+u*(side*.31+side*.12*math.sin(t1*math.pi))+up*(1.22+t1*.55)+n*.20
+    beam('Metal',a,b,.008)
+  # Entrance photos show a two-light transom without domestic curtains.
+  h=dim('door.transom_height');q=p+up*(dim('door.leaf_height')+h/2)+n*.07
+  obox('Recess',q,u,n,w+.16,.07,h+.16)
+  obox('Glass pale',q+n*.055,u,n,w,.035,h)
+  for dx in [-w/2,0,w/2]:obox('Frame white',q+u*dx+n*.10,u,n,.045,.08,h+.06)
+  for dz in [-h/2,h/2]:obox('Frame white',q+up*dz+n*.10,u,n,w+.08,.10,.05)
+ canopy_z=door_spec.get('canopy_height',door_spec['height']+.55) if door_spec else 3.18
+ obox('Concrete',p+n*.70+up*canopy_z,u,n,3.5,1.85,.16)
+ screen_rows=math.ceil((canopy_z-.20)/.27) if door_spec else 11
+ for row in range(screen_rows):
   for col in range(5):
    if row%2 and col%2:continue
    obox('Light brick',p+u*1.58+n*(col*.27)+up*(.15+row*.27),u,n,.27,.25,.25)
  obox('Metal',p-u*.96+up*1.48+n*.10,u,n,.12,.09,.23)
  obox('Signboard',p+u*1.18+up*1.53+n*.10,u,n,.45,.08,.53)
  for s in [-1,1]:obox('Curtain',p+u*(1.18+s*.10)+up*1.53+n*.15,u,n,.15,.01,.40)
- sphere('White stone',p+up*3.02+n*.12,.13)
+ light_z=door_spec.get('light_height',door_spec['height']+.28) if door_spec else 3.02
+ sphere('White stone',p+up*light_z+n*.12,.13)
  bench(p-u*2.25+n*.38,u,n)
  # Two small steps and a planted border.
- for i in range(2):obox('Paving',p+n*(.40+i*.28)+up*(.12-i*.06),u,n,1.75,.60,.12)
- obox('Paving',p+n*1.65+up*.025,u,n,1.85,3.4,.05)
+ if door_spec:
+  threshold=observed_front['threshold_m']
+  for i in range(2):obox('Paving',p+n*(.40+i*.28)+up*(threshold-.06-i*.06),u,n,1.75,.60,.12)
+  obox('Paving',p+n*.20+up*(threshold-.08),u,n,1.75,.50,.16)
+  obox('Paving',p+n*1.65+up*(threshold-.145),u,n,1.85,3.4,.05)
+ else:
+  for i in range(2):obox('Paving',p+n*(.40+i*.28)+up*(.12-i*.06),u,n,1.75,.60,.12)
+  obox('Paving',p+n*1.65+up*.025,u,n,1.85,3.4,.05)
 
 def bench(p,u,n):
  p=Vector(p);up=Vector((0,0,1));length=dim('bench.length');z=dim('bench.seat_height')
