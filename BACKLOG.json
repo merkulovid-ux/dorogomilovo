@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-11-13",
   "wip_limit": 1,
-  "active_task": "PROCESS-066",
+  "active_task": "H4-005",
   "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
   "tasks": [
     {
@@ -503,7 +503,7 @@
     {
       "id": "H4-005",
       "priority": "P1",
-      "status": "needs_review",
+      "status": "in_progress",
       "title": "Уточнить шесть входов в подъезды и дворовой фасад",
       "input": "Пользователь подтвердил6; фото дверей/двора",
       "done_when": "Каждый вход локализован либо помечен как не локализованный; проверены двери, козырьки, экраны, лестницы и наружные коммуникации. Газовая труба имеет круглое сечение, вынос, кронштейны и изгибы по референсам; непроверенный диаметр отмечен оценкой. Привязать отмеченную квартиру8-го этажа к реальному5-му подъезду; не путать условную коллекцию House4 entrance05 с подтверждённым адресным номером. Дворовые балконные окна и двери, пожарные лестницы и их связи с балконами выверены отдельно; скрытые части явно отмечены.",
@@ -3404,13 +3404,14 @@
     {
       "id": "PROCESS-066",
       "priority": "P0",
-      "status": "in_progress",
+      "status": "needs_review",
       "title": "Интеграция Antigravity и OmniRoute с проверкой бесплатного маршрута",
       "input": "Dogapp MCP docs; AI Workspace OmniRoute; user 2026-11-13",
       "done_when": "Правила адаптированы, происхождение сохранено, локальный router проверен; доступность и ошибки моделей отражены без ложного pass.",
       "evidence": [
         "00_Admin/AI_CONSULTANTS.md",
-        ".ai-workspace/ConsultantAdoption20261113/manifest.json"
+        ".ai-workspace/ConsultantAdoption20261113/manifest.json",
+        "Evidence/AIConsultants20261113/status.json"
       ],
       "example_mapping": {
         "rules": [

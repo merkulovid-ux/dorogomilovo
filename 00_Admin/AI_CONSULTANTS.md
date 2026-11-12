@@ -32,3 +32,6 @@
 6. Retro: одна небольшая проверяемая процессная правка с наблюдаемым критерием.
 
 Журнал: backlog ID; prompt/context; requested/actual model; tool status; verbatim answer/error; decision mapping; собственные проверки Codex; ограничения.
+
+## Проверка маршрута 13.11.2026
+OmniRoute PID23732 слушает loopback20128; models query PASS. Общие ddgw профили используют Duck.ai web endpoint. Официальные условия https://duckduckgo.com/duckai/privacy-terms (обновлены1октября2026), раздел запрещённого использования, включают automated querying. Поэтому ddgw не используется для автоматических запросов Game. Глобальную конфигурацию не меняем; подходящий бесплатный разрешённый inference-маршрут пока не подтверждён.
