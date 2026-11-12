@@ -3236,7 +3236,7 @@
     {
       "id": "TOOLS-063",
       "priority": "P0",
-      "status": "queued",
+      "status": "needs_review",
       "title": "Проверить и применить бесплатные возможности Higgsfield",
       "input": "User updated active goal: investigate Higgsfield, apply if free, then continue backlog.",
       "done_when": "Проверены актуальные официальные условия и отдельно BlenderBridge scene-control versus generation; бесплатный применимый инструмент проходит аудит/изолированный тест и подключается без платных планов, trials или покупки кредитов; если бесплатность или доступ не подтверждены, ограничения и фактический статус сохранены без ложного внедрения.",
@@ -3250,7 +3250,10 @@
         "Evidence/HiggsfieldAudit/free-access-review.json",
         "Evidence/HiggsfieldAudit/login-handoff.jpg",
         "Evidence/HiggsfieldAudit/account-access-check.json",
-        "Evidence/HiggsfieldAudit/account-access-check.md"
+        "Evidence/HiggsfieldAudit/account-access-check.md",
+        "Evidence/HiggsfieldAudit/recheck-result-20261112.json",
+        "Evidence/HiggsfieldAudit/recheck-draft-20261112.json",
+        "Evidence/HiggsfieldAudit/recheck-draft-20261112.png"
       ],
       "example_mapping": {
         "rules": [
@@ -3295,7 +3298,8 @@
         "trial_or_purchase": false,
         "generation": "not_submitted",
         "request_id": "9b0c3598-2eb9-4d02-94e6-852b0fa6bf9d"
-      }
+      },
+      "progress_note": "12.11 actual account Assets0/Images0, authenticated. Old /image/z-image redirects landing, workflow tools navigate actual /ai/image?model=z-image. Prior generic steel draft preserved; get_image_draft pricepaid0.15, readytrue blockers[]. Current credit balance notrefreshed, zero-credit model notconfirmed; no submit/trial/purchase/upload. No material applied. Workflow navigation timeout actually completed, not failure/retry."
     },
     {
       "id": "REF-064",
