@@ -531,7 +531,10 @@
         "Evidence/Entry5Assembly20261112/receipt.json",
         "Evidence/Entry5Assembly20261112/assembly-checks.json",
         "Evidence/Entry5Assembly20261112/entry5-assembly-front.png",
-        "Evidence/Entry5Assembly20261112/entry5-assembly-overview.png"
+        "Evidence/Entry5Assembly20261112/entry5-assembly-overview.png",
+        "Evidence/Entry5Context20261112/receipt.json",
+        "Evidence/Entry5Context20261112/wall-opening-checks.json",
+        "Evidence/Entry5Context20261112/entry5-context-v2.png"
       ],
       "example_mapping": {
         "rules": [
@@ -669,7 +672,7 @@
         "apartment_range": "not_transcribed_out_of_scope",
         "exact_position": "not_registered"
       },
-      "progress_note": "Door_spec variant integrated into residential_entry family (default six-entry path preserved); isolatedEntry5AssemblyV3 reopened, front+overview actually viewed. Actual AABB checks lamp above transom/below canopy, screen-to-canopy contact, landing not burying leaf PASS. Priors not survey; wall/aperture/world placement excluded. Initial prior heights had light overlap and buried leaf, corrected candidate-only; receipt notes old generic leaf metadata superseded."
+      "progress_note": "Entry5 isolated context V2 has explicit left/right/lintel/threshold wall pieces. Actual wall-onlyBVH5checksPASS (door/transomclear, bothjambs/lintelpresent), PNGopened. Door_spec noticeboard oriented to inner screen face; intercom back moved flush. V2 draw adapter respects u/n axes. Productionhouse aperture still unchanged; metric/context/material/benchground acceptance pending."
     },
     {
       "id": "H4-006",

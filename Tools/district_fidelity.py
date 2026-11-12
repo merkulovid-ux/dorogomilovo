@@ -131,9 +131,14 @@ def residential_entry(p,u,n,door_spec=None):
   for col in range(5):
    if row%2 and col%2:continue
    obox('Light brick',p+u*1.58+n*(col*.27)+up*(.15+row*.27),u,n,.27,.25,.25)
- obox('Metal',p-u*.96+up*1.48+n*.10,u,n,.12,.09,.23)
- obox('Signboard',p+u*1.18+up*1.53+n*.10,u,n,.45,.08,.53)
- for s in [-1,1]:obox('Curtain',p+u*(1.18+s*.10)+up*1.53+n*.15,u,n,.15,.01,.40)
+ obox('Metal',p-u*.96+up*1.48+n*(.045 if door_spec else .10),u,n,.12,.09,.23)
+ if door_spec:
+  q=p+u*1.405+n*.65+up*1.53
+  obox('Signboard',q,n,-u,.45,.08,.53)
+  for s in [-1,1]:obox('Curtain',q+n*(s*.10)-u*.045,n,-u,.15,.01,.40)
+ else:
+  obox('Signboard',p+u*1.18+up*1.53+n*.10,u,n,.45,.08,.53)
+  for s in [-1,1]:obox('Curtain',p+u*(1.18+s*.10)+up*1.53+n*.15,u,n,.15,.01,.40)
  light_z=door_spec.get('light_height',door_spec['height']+.28) if door_spec else 3.02
  sphere('White stone',p+up*light_z+n*.12,.13)
  bench(p-u*2.25+n*.38,u,n)
