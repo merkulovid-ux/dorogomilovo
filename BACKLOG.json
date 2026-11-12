@@ -546,7 +546,9 @@
         "Evidence/Entry5Approach20261113/assessment.json",
         "Evidence/Entry5Approach20261113/reopen-check.json",
         "Evidence/Entry5Approach20261113/v5-checks.json",
-        "Evidence/Entry5Lamp20261113/receipt.json"
+        "Evidence/Entry5Lamp20261113/receipt.json",
+        "References/Facade/entry5-door-detail-proportions.json",
+        "Evidence/Entry5DoorDetails20261113/receipt.json"
       ],
       "example_mapping": {
         "rules": [

@@ -12,8 +12,11 @@ def build_entry5_front(obox,beam,origin,u,n,spec):
   center=p+u*(side*w/4)+up*(threshold+leaf/2)
   obox('Door',center,u,n,w/2-.012,.10,leaf)
   # Door glazing and lower panel limits are provisional source-shaped details.
-  q=p+u*(side*w*.25)+up*(threshold+leaf*.73)+n*.065
-  gw=w*.23;gh=leaf*.40
+  details=spec.get('detail_ratios',{});prefix='left' if side<0 else 'right'
+  glass=details.get(prefix+'_glazing',{});panel=details.get(prefix+'_lower_panel',{})
+  gx=(glass.get('center_fraction_opening',[.5+side*.25])[0]-.5)*w
+  q=p+u*gx+up*(threshold+leaf*glass.get('center_height_fraction_leaf_from_bottom',.73))+n*.065
+  gw=w*glass.get('width_fraction_opening',.23);gh=leaf*glass.get('height_fraction_leaf',.40)
   obox('Glass dark',q,u,n,gw,.018,gh)
   for dx in [-gw/2,gw/2]:obox('Brown frame',q+u*dx+n*.015,u,n,.025,.018,gh+.04)
   for dz in [-gh/2,gh/2]:obox('Brown frame',q+up*dz+n*.015,u,n,gw+.04,.018,.025)
@@ -21,9 +24,11 @@ def build_entry5_front(obox,beam,origin,u,n,spec):
   for k in range(12):
    t=k/12;t2=(k+1)/12
    beam('Metal',q+u*(side*.10*math.sin(t*math.pi))+up*(gh*(-.4+t*.8))+n*.03,q+u*(side*.10*math.sin(t2*math.pi))+up*(gh*(-.4+t2*.8))+n*.03,.008)
-  lower=p+u*(side*w*.25)+up*(threshold+leaf*.26)+n*.061
-  for dx in [-gw/2,gw/2]:obox('Brown frame',lower+u*dx,u,n,.018,.02,leaf*.36)
-  for dz in [-leaf*.18,leaf*.18]:obox('Brown frame',lower+up*dz,u,n,gw,.02,.018)
+  px=(panel.get('center_fraction_opening',[.5+side*.25])[0]-.5)*w
+  pw=w*panel.get('width_fraction_opening',gw/w);ph=leaf*panel.get('height_fraction_leaf',.36)
+  lower=p+u*px+up*(threshold+leaf*panel.get('center_height_fraction_leaf_from_bottom',.26))+n*.061
+  for dx in [-pw/2,pw/2]:obox('Brown frame',lower+u*dx,u,n,.018,.02,ph)
+  for dz in [-ph/2,ph/2]:obox('Brown frame',lower+up*dz,u,n,pw,.02,.018)
   obox('Metal',p+u*(side*.055)+up*(threshold+leaf*.50)+n*.095,u,n,.025,.045,.12)
  header_z=threshold+leaf+header/2
  obox('Door',p+up*header_z,u,n,w,.10,header)
