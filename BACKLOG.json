@@ -1,0 +1,3364 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-12",
+  "wip_limit": 1,
+  "active_task": "PROCESS-062",
+  "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
+  "tasks": [
+    {
+      "id": "H4-001",
+      "priority": "P0",
+      "status": "done",
+      "title": "Закрыть текущую правку материалов балконов",
+      "input": "Панорамы01/05, parapet-reference-correction.json",
+      "done_when": "Один свежий рендер просмотрен; blend/FBX обновлены; различия и ограничения записаны.",
+      "evidence": [
+        "Evidence/DistrictFidelity/north.png",
+        "Evidence/DistrictFidelity/parapet-review.log",
+        "Evidence/DistrictFidelity/parapet-reference-correction.json"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-001-R01",
+            "text": "Один свежий рендер просмотрен; blend/FBX обновлены; различия и ограничения записаны."
+          }
+        ],
+        "examples": [],
+        "questions": [],
+        "refinement_status": "needs_examples"
+      }
+    },
+    {
+      "id": "H4-002",
+      "priority": "P0",
+      "status": "needs_review",
+      "title": "Составить карту соответствия фасадов референсам",
+      "input": "Сохранённые фото и панорамы, даты съёмки",
+      "done_when": "Для каждой стороны и секции указаны источники; видимые элементы отделены от предположений; составлен список расхождений.",
+      "evidence": [
+        "References/Facade/CORRESPONDENCE.md",
+        "References/Facade/correspondence.json",
+        "Evidence/FacadeCorrespondence20261111/validation.json",
+        "Tools/build_facade_correspondence.py",
+        "Evidence/FacadeCorrespondence20261111/actual-entrance-instances.json",
+        "Evidence/FacadeCorrespondence20261111/entrance-identity-review.png"
+      ],
+      "reopened_reason": "Photo audit found mislabeled house10/8/6 panorama sources; revalidate source-to-facade map.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-002-R01",
+            "text": "Для каждой стороны и секции указаны источники; видимые элементы отделены от предположений; составлен список расхождений."
+          },
+          {
+            "id": "H4-002-R02",
+            "text": "Адрес, год и принадлежность ракурса проверяются по самому источнику, а не имени файла."
+          },
+          {
+            "id": "H4-002-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-01, RC-03. Связать источники с гранями/секциями и камерами; исключить ошибочные адреса. Отделить настроечные ориентиры от независимых проверочных; сохранить список расхождений.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-01",
+              "RC-03"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "H4-002-E01",
+            "rule_id": "H4-002-R02",
+            "title": "Чужой двор ошибочно назван домом4",
+            "given": "REF-037: метка10; REF-038: метка8",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Не копировать двери дома10 и площадку дома8 в дом4.",
+            "source_ids": [
+              "REF-037",
+              "REF-038"
+            ],
+            "check_status": "source_mislabel_confirmed"
+          },
+          {
+            "id": "H4-002-E02",
+            "rule_id": "H4-002-R02",
+            "title": "Вход Экономики",
+            "given": "REF-041: номер6 и2022год, хотя имя файла говорит о доме4/2025",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Привязать к ENV-001; исправить карту источников.",
+            "source_ids": [
+              "REF-041",
+              "PH-012"
+            ],
+            "check_status": "source_mislabel_confirmed"
+          },
+          {
+            "id": "H4-002-E03",
+            "rule_id": "H4-002-R02",
+            "title": "Площадки и подписи соседей",
+            "given": "Зимняя панорама показывает дом8/салон и соседнюю цветную площадку; текущее название организации в UI не обязано совпадать с вывеской2023года",
+            "when": "Сопоставляем панорамы с планом и экстерьером",
+            "then": "Не переносить площадку8 и инженерные детали10с4 во двор4; различать физическую вывеску на съёмке и текущие подсказки карты.",
+            "source_ids": [
+              "PANO-P003-S",
+              "PANO-P003-W",
+              "PANO-P002-W"
+            ],
+            "check_status": "visual_source_reviewed_model_pending"
+          },
+          {
+            "id": "H4-002-E04",
+            "rule_id": "H4-002-R03",
+            "title": "Южный торец уже снят, симметрия не доказана",
+            "given": "P001-viewB2025 и P003-UP15.01.2023 показывают южный торец; P008-W2025 северный",
+            "when": "Связываем источники с торцами вместо старой записи unobserved",
+            "then": "Южный низкий балкон белый, северный тёмный; отдельные газовая труба/светлый кабель. Точные размеры и раскладка остаются открытыми.",
+            "source_ids": [
+              "PANO-P001-B",
+              "PANO-P003-UP",
+              "PANO-P008-W"
+            ],
+            "check_status": "actual_images_reopened_register_updated_model_comparison_pending"
+          },
+          {
+            "id": "H4-002-E05",
+            "rule_id": "H4-002-R03",
+            "title": "Модельный индекс не равен номеру подъезда",
+            "given": "Реальныйmaster:6→1север→юг; REF052карта:1→6",
+            "when": "Привязываем квартиру8этаж/подъезд5 и детализируем входы",
+            "then": "Не считатьколлекциюentrance05реальнымподъездом5. Кандидатмодель2требуетнезависимогоподтверждения; исходник/камерынеперемещены.",
+            "source_ids": [
+              "REF-052"
+            ],
+            "check_status": "actual_master_vertex_audit_pass_identity_mismatch_confirmed_real_remap_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "H4-002-Q01",
+            "text": "Какие ранее созданные детали опирались на эти неверно подписанные ракурсы?",
+            "status": "partially_answered",
+            "resolution_owner": "source_research_or_user_review",
+            "resolution": "Inspected generators cite correct photo07 and courtyard19/04; no direct references to3excluded filenames. Historical causal influence unproven. Six instances and two gables need actual source-by-instance comparison."
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "practice_refs": [
+        "References/ToolResearch/MASTER_3D_PRACTICES_2026-11-10.md"
+      ],
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-01",
+        "RC-03"
+      ],
+      "workflow_checks": [
+        "Связать источники с гранями/секциями и камерами; исключить ошибочные адреса. Отделить настроечные ориентиры от независимых проверочных; сохранить список расхождений."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged",
+      "sprint": 1,
+      "sprint_id": "S1-02",
+      "estimate_sp": 3,
+      "readiness": "ready_for_bounded_increment_questions_explicit",
+      "increment_note": "Actual Blender master loaded read-only: six repeated14mesh/2960vertex entrance groups, order6→1north→south opposite mapUI1→6. Model indices are not actual entrance identity; candidate5would correspond model2, unaccepted. Source SHA unchanged. 17images source-map review preserved.",
+      "technical_verification": "33existing source links and hashes passed; full per-entry registration not complete",
+      "human_acceptance": "pending"
+    },
+    {
+      "id": "H4-003",
+      "priority": "P0",
+      "status": "needs_review",
+      "title": "Уточнить ритм окон и балконных групп",
+      "input": "После H4-002",
+      "done_when": "Положение и количество секций сверены по нескольким ракурсам; неподтверждённые элементы явно отмечены; есть сравнение до/после. Дворовые окна проверены отдельно: ширины, шаг, простенки, этажные исключения и привязка к подъездам подтверждены кадрами или явно оставлены гипотезами. Дворовые балконные окна и двери, пожарные лестницы и их связи с балконами выверены отдельно; скрытые части явно отмечены.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20190504_102154.jpg"
+      ],
+      "progress": "Wide panorama22 and zoom23/24 support3 broad4-column groups alternating with2 isolated pairs; model main columns changed24->16, corners2 retained. Fresh front/north render inspected, export size check passed. Exact spacing and per-balcony variants remain pending. Panorama25 now shows both endpoints and whole roof edge, confirming sequence across complete facade. Metric control candidate kept separate because no independent holdout and balcony faces are noncoplanar with brick. 2026-11-10: explicit glazing observations6->12; isolated left pair floor5 frame corrected brown->white. New detail camera/render inspected. Overall facade still incomplete.",
+      "evidence": [
+        "References/Facade/wide-pattern-review.json",
+        "Evidence/DistrictFidelity/wide-layout-check.json",
+        "Evidence/DistrictFidelity/wide-layout-review.log",
+        "References/Yandex/25-house4-facade-controls-2026.png",
+        "References/Facade/perspective-control-candidate.json",
+        "References/ToolResearch/RUSSIAN_PRACTICES_2026-11-10.md",
+        "Evidence/DistrictFidelity/pair-observation-review.json",
+        "Evidence/DistrictFidelity/left_pair_detail.png",
+        "References/Facade/courtyard-window-layout-audit.json",
+        "References/Facade/courtyard-window-model-register.json",
+        "References/Facade/courtyard-window-source-register.json",
+        "References/Facade/courtyard-window-actual-mesh-audit.json",
+        "References/Facade/courtyard-window-model-reconciliation.json",
+        "Evidence/RearWindowFixture20261112/receipt.json",
+        "Evidence/RearWindowFixture20261112/window-divisions.png",
+        "ArtSource/Blender/Studies/RearWindowDivisionsFixture.blend",
+        "References/Facade/courtyard-window-column-map.json",
+        "References/Facade/courtyard-window-column-map.svg",
+        "Evidence/BalconyAccessFixture20261112/receipt.json",
+        "Evidence/BalconyAccessFixture20261112/balcony-access.png",
+        "References/Facade/SourceReview20261112/rear-originals.json",
+        "References/Facade/SourceReview20261112/rear-gallery-06.webp",
+        "Evidence/RearSectionFixture20261112/receipt.json",
+        "Evidence/RearSectionFixture20261112/rear-section.png"
+      ],
+      "window_anchor_source": "References/Facade/user-window-anchors.json",
+      "camera_constraint": "User confirms river and yard photos from opposite-side windows of same apartment; exact rear window unknown.",
+      "confirmed_photo_floor": 8,
+      "user_photo_apartment": {
+        "floor": 8,
+        "entrance": 5,
+        "relative_to_lift": "справа при выходе из лифта лицом к реке",
+        "facade_numbering_direction": "unverified",
+        "lift_exit_facing": "к реке"
+      },
+      "method_update": "Use consistent reference cameras, source-backed dimensions and independent second-view controls; distinguish projecting balcony faces from wall plane. Habr review saved; geometry not modified in this review.",
+      "status_reason": "User expanded goal to territory; facade increment saved, overall facade remains incomplete.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-003-R01",
+            "text": "Положение и количество секций сверены по нескольким ракурсам; неподтверждённые элементы явно отмечены; есть сравнение до/после."
+          },
+          {
+            "id": "H4-003-R02",
+            "text": "Остекление и парапеты описываются по конкретным ячейкам; одинаковый шаблон не считается точной реконструкцией."
+          },
+          {
+            "id": "H4-003-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-02, RC-03, RC-04. Проверить ритм фасада целиком в контрольных видах; затем распределить реальные варианты балконных модулей по граням/этажам, сохраняя исключения.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-02",
+              "RC-03",
+              "RC-04"
+            ]
+          },
+          {
+            "id": "H4-003-R04",
+            "text": "Пользователь12.11.2026: у дворового фасада другой шаг и ширина окон. Проверять отдельную раскладку двора по секциям/этажам; речной ритм и равномерная сетка не являются основанием для дворового фасада."
+          },
+          {
+            "id": "H4-003-R-REAR-BALCONY-ACCESS",
+            "text": "Уточнение пользователя12.11: со стороны двора есть балконные окна, двери выхода на балконы и пожарные лестницы. Различать окно, балконный дверной блок, балконную площадку, вертикальную лестницу и горизонтальные связи; проверять их взаимную привязку по конкретным колонкам и этажам."
+          }
+        ],
+        "examples": [
+          {
+            "id": "H4-003-E01",
+            "rule_id": "H4-003-R02",
+            "title": "Разные рамы в одной группе",
+            "given": "Белые, тёмные и оранжевая рамы на центральном фасаде",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Различить профили, деления стекла, непрозрачные вставки и выносы плит.",
+            "source_ids": [
+              "REF-047",
+              "REF-049",
+              "PH-044"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "H4-003-E02",
+            "rule_id": "H4-003-R02",
+            "title": "Балконы привязаны к грани и этажу",
+            "given": "P003/P004/P007/P008 показывают открытые верхние и разные закрытые нижние балконы; P001 — отдельное белое остекление заднего угла",
+            "when": "Сопоставляем панорамы с планом и экстерьером",
+            "then": "Разнести ячейки по граням и этажам; не клонировать один стеклопакет/парапет по всей колонне и между торцами.",
+            "source_ids": [
+              "PANO-P003-UP",
+              "PANO-P004-UP",
+              "PANO-P007-UP",
+              "PANO-P008-W",
+              "PANO-P001-B"
+            ],
+            "check_status": "visual_source_reviewed_model_pending"
+          },
+          {
+            "id": "H4-003-E-COURTYARD-WINDOWS",
+            "rule_id": "H4-003-R04",
+            "title": "Отдельная выверка шага и ширины дворовых окон",
+            "given": "Пользователь подтвердил отличие дворовых окон; генератор сейчас использует равномерный шаг и циклические ширины",
+            "when": "Сопоставляем дворовые фотографии и панорамы с моделью по секциям",
+            "then": "Составить карту осей и типов окон, расстояний между краями/осями и простенков; сохранить высоты и деления рам, балконы и исключения. Размеры с источником и неопределённостью; два ракурса и сравнение до/после. Не вычислять ширины прямым пиксельным отношением на разных глубинах.",
+            "source_ids": [],
+            "source_evidence": "References/Facade/courtyard-window-layout-audit.json",
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "H4-003-E-REAR-BALCONY-ACCESS",
+            "rule_id": "H4-003-R-REAR-BALCONY-ACCESS",
+            "title": "Дворовые балконные блоки и пожарные лестницы",
+            "given": "Пользователь подтвердил дворовые балконные окна, двери на балконы и пожарные лестницы; REF019/023 показывают балконные вертикали, лестницу и верхние металлические связи",
+            "when": "Составляем карту дворового фасада и переносим её в модель",
+            "then": "Отдельно отметить окно/дверь балконного блока, порог и площадку, колонку балконов, марш или вертикальный участок лестницы и горизонтальные связи. Сохранить этажность и стыки, не заменять дверной блок обычным окном. Скрытые дверные створки и связь лестниц с каждым балконом не дорисовывать без кадра.",
+            "source_ids": [
+              "REF-019",
+              "REF-023"
+            ],
+            "check_status": "user_presence_confirmed_layout_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "H4-003-Q01",
+            "text": "Какие ячейки уже подтверждены вторым независимым ракурсом?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "H4-003-Q02",
+            "text": "Как разнести все угловые балконные ячейки по этажам и граням без смешения летних/зимних и передних/задних ракурсов?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "H4-003-Q-COURTYARD-WINDOWS",
+            "text": "Каковы реальные оси, ширины и простенки дворовых окон в каждой секции; какие участки скрыты деревьями?",
+            "status": "open",
+            "resolution_owner": "source_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "practice_refs": [
+        "References/ToolResearch/MASTER_3D_PRACTICES_2026-11-10.md"
+      ],
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-03",
+        "RC-04"
+      ],
+      "workflow_checks": [
+        "Проверить ритм фасада целиком в контрольных видах; затем распределить реальные варианты балконных модулей по граням/этажам, сохраняя исключения."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged",
+      "source_mapping_update_20261111": "Five river balcony groups4/2/4/2/4 are not six entrance sections. Current generator already five groups; old correspondence six-group statement corrected. Width/offset/individual cells remain estimates.",
+      "progress_note": "Source-local three-row study assembled/rendered/opened: columns2-2-3-3, balcony family at left, upper horizontal link. View context entrance5 user-confirmed, but source camera/dimensions/global floor/section registration not solved. New gap/pitch dimensions are diagnostic priors isolated in library. No source-specific door handedness guessed, production unchanged.",
+      "user_location_update_20261112": {
+        "date": "2026-11-12",
+        "source": "direct_user_message",
+        "text": "первое фото это вид на 5 подъезд от дорожки которая ведет к гаражам",
+        "image_interpretation": "First gallery photo REF019 / rear-gallery-01.webp",
+        "entrance": 5,
+        "camera_context": "From path leading to garages, looking toward entrance5",
+        "status": "user_confirmed",
+        "limits": [
+          "Does not supply exact camera coordinate",
+          "Does not identify every visible window as belonging to the same entrance section",
+          "Does not confirm procedural model entrance index",
+          "Actual entrance door is outside/cropped from this upper-facade image"
+        ],
+        "relation_to_user_window": "Same confirmed entrance number5; exact apartment rear window not resolved by this ground photo"
+      }
+    },
+    {
+      "id": "H4-004",
+      "priority": "P0",
+      "status": "todo",
+      "title": "Уточнить витрины, козырьки, вывески и ограничители",
+      "input": "Панорама у витрин и фронтальные фото",
+      "done_when": "Разбивка витрин и видимые наружные детали сопоставлены с источниками; размеры внесены в библиотеку со статусом.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20190504_102154.jpg",
+        "References/UserPhotos/Berezhki/20240501_101530.jpg"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-004-R01",
+            "text": "Разбивка витрин и видимые наружные детали сопоставлены с источниками; размеры внесены в библиотеку со статусом."
+          },
+          {
+            "id": "H4-004-R02",
+            "text": "Коммерческие входы и жилые подъезды — разные семейства объектов; вывески и ступени привязываются к месту."
+          },
+          {
+            "id": "H4-004-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-05, RC-06, RC-07. Сверить отдельные материалы витрин/цоколя, масштаб профилей и локальные детали по фото. Атласы/декали применять по пользе; проёмы и выступы сохранять объёмными.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-05",
+              "RC-06",
+              "RC-07"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "H4-004-E01",
+            "rule_id": "H4-004-R02",
+            "title": "Разные порталы магазинов",
+            "given": "Trio, Flexform и Baxter отличаются непрозрачной створкой, логотипом и расположением дверей",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Разнести порталы, каменные швы, петли/ручки, ступени с боковыми возвратами, цоколь и камеры под фасцией.",
+            "source_ids": [
+              "PH-037",
+              "PH-038",
+              "PH-039",
+              "PH-048",
+              "PH-049"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "H4-004-E02",
+            "rule_id": "H4-004-R02",
+            "title": "Портал Trio и каменная площадка",
+            "given": "Парные стеклянные двери с наружными петлями/длинными ручками, тёмная панель логотипа, верхняя полоса остекления, широкая площадка с низким подступенком",
+            "when": "Сопоставляем панорамы с планом и экстерьером",
+            "then": "Сверить направление дверей, фасцию, цоколь, швы плит и боковой возврат ступени; малый предмет под фасцией оставить кандидатом камеры до подтверждения.",
+            "source_ids": [
+              "PANO-P006-N",
+              "PANO-P006-H3",
+              "PANO-P006-DOWN",
+              "PANO-P006-UP"
+            ],
+            "check_status": "visual_source_reviewed_model_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "H4-004-Q01",
+            "text": "Какая дата/вариант оформления принята для каждого портала?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-05",
+        "RC-06",
+        "RC-07"
+      ],
+      "workflow_checks": [
+        "Сверить отдельные материалы витрин/цоколя, масштаб профилей и локальные детали по фото. Атласы/декали применять по пользе; проёмы и выступы сохранять объёмными."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "H4-PLAN-001",
+      "priority": "P1",
+      "status": "waiting_source",
+      "title": "Проверить жилую планировку5-го подъезда и ориентацию выхода из лифта",
+      "input": "Пользователь:8-й этаж,5-й подъезд, выход из лифта лицом к реке, квартира справа. Отмеченное окно сохранено.",
+      "done_when": "Найдена и сопоставлена относящаяся к дому/секции жилая схема с лифтом и входом в квартиру; источник и достоверность указаны. Если полного плана нет, отдельно перечислены неподтверждённые связи, без выдуманной схемы. Интерьеры не моделировать.",
+      "existing_source_limit": "References/Plans/commercial-plan-source.jpg covers commercial floor/basement, cannot verify residential lift orientation.",
+      "evidence": [
+        "References/Plans/DRAWING_SEARCH_2026-11-09.md",
+        "References/Plans/DRAWING_SEARCH_2026-11-09.json",
+        "References/Cadastre/NSPD_BTI_REVIEW_2026-11-09.json"
+      ],
+      "remaining": "Original residential plan/elevator arrangement not found; catalog access incomplete. Do not substitute unrelated series drawing.",
+      "registry_progress": "NSPD official building/linked land verified; no residential plan. BTI archive copies are ordered service; free-only boundary retained.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-PLAN-001-R01",
+            "text": "Найдена и сопоставлена относящаяся к дому/секции жилая схема с лифтом и входом в квартиру; источник и достоверность указаны. Если полного плана нет, отдельно перечислены неподтверждённые связи, без выдуманной схемы. Интерьеры не моделировать."
+          },
+          {
+            "id": "H4-PLAN-001-R02",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-01, RC-03. Отделить параметры из документов от аналогов и оценок; найденный план проверить по внешним контрольным признакам. Интерьеры не создавать.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-01",
+              "RC-03"
+            ]
+          }
+        ],
+        "examples": [],
+        "questions": [],
+        "refinement_status": "needs_examples"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-01",
+        "RC-03"
+      ],
+      "workflow_checks": [
+        "Отделить параметры из документов от аналогов и оценок; найденный план проверить по внешним контрольным признакам. Интерьеры не создавать."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "H4-005",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Уточнить шесть входов в подъезды и дворовой фасад",
+      "input": "Пользователь подтвердил6; фото дверей/двора",
+      "done_when": "Каждый вход локализован либо помечен как не локализованный; проверены двери, козырьки, экраны, лестницы и наружные коммуникации. Газовая труба имеет круглое сечение, вынос, кронштейны и изгибы по референсам; непроверенный диаметр отмечен оценкой. Привязать отмеченную квартиру8-го этажа к реальному5-му подъезду; не путать условную коллекцию House4 entrance05 с подтверждённым адресным номером. Дворовые балконные окна и двери, пожарные лестницы и их связи с балконами выверены отдельно; скрытые части явно отмечены.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20201010_103226.jpg",
+        "References/UserPhotos/Berezhki/20220530_195712.jpg"
+      ],
+      "user_confirmed_details": [
+        "Yellow facade line is a gas pipe"
+      ],
+      "user_photo_apartment": {
+        "floor": 8,
+        "entrance": 5,
+        "relative_to_lift": "справа при выходе из лифта лицом к реке",
+        "facade_numbering_direction": "unverified",
+        "lift_exit_facing": "к реке"
+      },
+      "evidence": [
+        "References/Facade/rear-user-photo-observations.json"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-005-R01",
+            "text": "Каждый вход локализован либо помечен как не локализованный; проверены двери, козырьки, экраны, лестницы и наружные коммуникации. Газовая труба имеет круглое сечение, вынос, кронштейны и изгибы по референсам; непроверенный диаметр отмечен оценкой. Привязать отмеченную квартиру8-го этажа к реальному5-му подъезду; не путать условную коллекцию House4 entrance05 с подтверждённым адресным номером."
+          },
+          {
+            "id": "H4-005-R02",
+            "text": "Шесть подъездов подтверждены; индивидуальные варианты нельзя присваивать номерам по догадке."
+          },
+          {
+            "id": "H4-005-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-03, RC-04. Создать семейства фактически разных входов с привязкой к источникам; проверить pivot, размеры и стыки. Номер подъезда не угадывать по похожей двери.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-03",
+              "RC-04"
+            ]
+          },
+          {
+            "id": "H4-005-R-REAR-BALCONY-ACCESS",
+            "text": "Уточнение пользователя12.11: со стороны двора есть балконные окна, двери выхода на балконы и пожарные лестницы. Различать окно, балконный дверной блок, балконную площадку, вертикальную лестницу и горизонтальные связи; проверять их взаимную привязку по конкретным колонкам и этажам."
+          }
+        ],
+        "examples": [
+          {
+            "id": "H4-005-E01",
+            "rule_id": "H4-005-R02",
+            "title": "Один вход, два фото",
+            "given": "PH-025/026 показывают одну дверь с перфорированным простенком",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Один вариант входа: тёмные створки, двухсветная фрамуга, круглый светильник, домофон, проводка, лавка, урна, швеллеры и поручень.",
+            "source_ids": [
+              "PH-025",
+              "PH-026"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "H4-005-E02",
+            "rule_id": "H4-005-R02",
+            "title": "Бордовая дверь и наружная лестница",
+            "given": "На другом источнике бордовая дверь, доска справа и лестница/мостик на фасаде",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Сохранить отдельное семейство наблюдений; не объявлять вариантом того же подъезда без привязки.",
+            "source_ids": [
+              "REF-023",
+              "REF-024"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "H4-005-E-REAR-BALCONY-ACCESS",
+            "rule_id": "H4-005-R-REAR-BALCONY-ACCESS",
+            "title": "Дворовые балконные блоки и пожарные лестницы",
+            "given": "Пользователь подтвердил дворовые балконные окна, двери на балконы и пожарные лестницы; REF019/023 показывают балконные вертикали, лестницу и верхние металлические связи",
+            "when": "Составляем карту дворового фасада и переносим её в модель",
+            "then": "Отдельно отметить окно/дверь балконного блока, порог и площадку, колонку балконов, марш или вертикальный участок лестницы и горизонтальные связи. Сохранить этажность и стыки, не заменять дверной блок обычным окном. Скрытые дверные створки и связь лестниц с каждым балконом не дорисовывать без кадра.",
+            "source_ids": [
+              "REF-019",
+              "REF-023"
+            ],
+            "check_status": "user_presence_confirmed_layout_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "H4-005-Q01",
+            "text": "Как соотнести каждую дверь с номерами1–6?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "H4-005-Q02",
+            "text": "Различия цвета относятся к разным входам или разным датам?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-03",
+        "RC-04"
+      ],
+      "workflow_checks": [
+        "Создать семейства фактически разных входов с привязкой к источникам; проверить pivot, размеры и стыки. Номер подъезда не угадывать по похожей двери."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged",
+      "source_mapping_update_20261111": "Do not copy house10 white door/gray plinth. House4 photo07 red-brown double door/grilles/two-light white transom/lamp/intercom left/notice right; six variants/positions unregistered. Same template generator is not proof identical real entries.",
+      "model_identity_warning": "Actual master entrance collections reversed vsmapUI; six geometries repeated to<.000015m, not unique real entrances. Require candidate mapping before detailed dependent changes.",
+      "user_location_update_20261112": {
+        "date": "2026-11-12",
+        "source": "direct_user_message",
+        "text": "первое фото это вид на 5 подъезд от дорожки которая ведет к гаражам",
+        "image_interpretation": "First gallery photo REF019 / rear-gallery-01.webp",
+        "entrance": 5,
+        "camera_context": "From path leading to garages, looking toward entrance5",
+        "status": "user_confirmed",
+        "limits": [
+          "Does not supply exact camera coordinate",
+          "Does not identify every visible window as belonging to the same entrance section",
+          "Does not confirm procedural model entrance index",
+          "Actual entrance door is outside/cropped from this upper-facade image"
+        ],
+        "relation_to_user_window": "Same confirmed entrance number5; exact apartment rear window not resolved by this ground photo"
+      }
+    },
+    {
+      "id": "H4-006",
+      "priority": "P1",
+      "status": "needs_review",
+      "title": "Уточнить торцы и крышу",
+      "input": "Северный/южный ракурсы",
+      "done_when": "Проёмы, балконы, кондиционеры, парапет и видимые надстройки сверены; скрытое не выдано за подтверждённое.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-006-R01",
+            "text": "Проёмы, балконы, кондиционеры, парапет и видимые надстройки сверены; скрытое не выдано за подтверждённое."
+          },
+          {
+            "id": "H4-006-R02",
+            "text": "Торцы имеют собственные окна, балконы, коммуникации и детали кровли."
+          },
+          {
+            "id": "H4-006-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-03, RC-04. Проверить каждый торец отдельной камерой и сохранить его окна, кондиционеры, кабели, трубы и варианты угловых балконов; размеры хранить с источником.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-03",
+              "RC-04"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "H4-006-E01",
+            "rule_id": "H4-006-R02",
+            "title": "Торцевой фасад",
+            "given": "Два оконных столбца, разновысотные кондиционеры, кабели и открытые угловые балконы",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Воссоздать отдельный торец; не переносить сюда ритм длинного фасада.",
+            "source_ids": [
+              "PH-027",
+              "PH-031",
+              "REF-046"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "H4-006-E02",
+            "rule_id": "H4-006-R02",
+            "title": "Торцевое примыкание",
+            "given": "Газовая труба огибает угол и спускается к цоколю; перед торцом наклонный кирпичный объём с красной дверью",
+            "when": "Сверяем источники с планом и моделью",
+            "then": "Раздельно моделировать трубу с коленами/хомутами, наклонную крышку и дверь после проверки масштаба.",
+            "source_ids": [
+              "PANO-P001-A",
+              "PANO-P001-B"
+            ],
+            "check_status": "source_observed_model_pending"
+          },
+          {
+            "id": "H4-006-E03",
+            "rule_id": "H4-006-R02",
+            "title": "Тонкий кабель и детали под парапетом",
+            "given": "Зимний южный торец почти целиком виден без листвы; светлый вертикальный кабель отличается от жёлтой газовой трубы",
+            "when": "Сопоставляем панорамы с планом и экстерьером",
+            "then": "Записать отдельную трассу кабеля, положения кондиционеров, окон и малых верхних креплений. Назначение креплений и размеры не угадывать.",
+            "source_ids": [
+              "PANO-P003-UP",
+              "PANO-P001-UP"
+            ],
+            "check_status": "visual_source_reviewed_model_pending"
+          },
+          {
+            "id": "H4-006-E02",
+            "rule_id": "H4-006-R02",
+            "title": "Нижний южный балкон отсутствовал",
+            "given": "P001-B/P003-UP показывают отдельный белый нижний балкон; фактический neutralmasterдоего неимеет",
+            "when": "Добавляем только подтверждённую оболочку со старыми оценочными параметрами семейства",
+            "then": "Южный рендер меняется, северный остаётся попиксельно прежним,343старыхобъекта сохранены; новыйбалконвиденвUnity, точныйобмер/остальныедеталинеобъявленыготовыми.",
+            "source_ids": [
+              "PANO-P001-B",
+              "PANO-P003-UP"
+            ],
+            "check_status": "actual_master_patch_5meshes_north_control_0diff_export_build_runtime_visual_pass_partial_fidelity"
+          }
+        ],
+        "questions": [
+          {
+            "id": "H4-006-Q01",
+            "text": "Какие кровельные кронштейны видны на обоих торцах?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "practice_refs": [
+        "References/ToolResearch/MASTER_3D_PRACTICES_2026-11-10.md"
+      ],
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-03",
+        "RC-04"
+      ],
+      "workflow_checks": [
+        "Проверить каждый торец отдельной камерой и сохранить его окна, кондиционеры, кабели, трубы и варианты угловых балконов; размеры хранить с источником."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged",
+      "source_mapping_update_20261111": "South gable supported by P001B/P003UP, north by20/P008W: low white-sided southern balcony versus dark northern; cable distinct from gas pipe. Do not mirror gables. Roof surface remains unobserved.",
+      "increment_plan": "Add confirmed missing lower white-sided southern gable enclosure only, estimated existing family dimensions; no inferred entrance remap, no northern overwrite. Generator + additive master patch + neutral before/after + then refresh material provenance/export/Unity.",
+      "evidence": [
+        "Evidence/SouthGableIncrement20261111/master-patch.json",
+        "Evidence/SouthGableIncrement20261111/increment-checkpoint.json",
+        "Evidence/SouthGableIncrement20261111/After/south-gable-neutral.png",
+        "Evidence/SouthGableIncrement20261111/focus-runtime-result.txt",
+        "Evidence/SouthGableIncrement20261111/focus-player-south-gable.png",
+        "Evidence/SouthGableIncrement20261111/focus-player-build.log",
+        "Evidence/SouthLowerCandidate20261111/RenderReview/gable-geometry-review.json",
+        "Evidence/SouthLowerCandidate20261111/RenderReview/visual-assessment.json",
+        "Evidence/SouthLowerCandidate20261111/Massing/receipt.json",
+        "Evidence/SouthLowerCandidate20261111/Massing/visual-assessment.json",
+        "Evidence/SouthLowerCandidate20261111/Massing/V2/receipt.json",
+        "Evidence/SouthLowerCandidate20261111/Massing/V2/visual-assessment.json",
+        "Evidence/SouthLowerCandidate20261111/Massing/V2/SourceCameraControl/gable-geometry-review.json",
+        "Evidence/SouthLowerCandidate20261111/Massing/V2/SourceCameraControl/visual-assessment.json"
+      ],
+      "increment_note": "Southern missing white-sided low enclosure added to master+generator;5newmeshes, existing343objects preserved;3dimension priors in library. South before/after actualviewed; north neutral image pixel-identical. 9brickmapsfresh, FBX435meshes49materials; savedUnityscene includes5newobjects. Geometrybuild and laterF4runtimechangebuild0errors; freshfocusedplayerPASS, URP/magenta0/ground/movement, actualnewbalconyframeviewed. F4 southfocus added. Exactglazing/dimensions/groundwindows/gaspipe/cable/roof remain.",
+      "technical_verification": {
+        "source_preservation": "passed",
+        "blender_before_after": "passed",
+        "north_control_pixel_difference": 0,
+        "export_import": "passed",
+        "build": "passed",
+        "focused_runtime": "passed",
+        "reference_fidelity": "partial_not_accepted"
+      },
+      "human_acceptance": "pending",
+      "remaining_scope": [
+        "Southern ground-floor windows",
+        "Yellow gas pipe turn/downleg and separate pale cable",
+        "Accurate low balcony dimensions/frame pattern",
+        "Northern details and roof/parapet checks"
+      ],
+      "progress_note": "Second-point P003 and P001B source-FOV controls rendered/opened. Found common-FOV mistake: P001B105.528334deg not123.952185. New mode uses per-source span; original baseline images preserved. Both lower windows remain visible. Camera2m/crop/projection unfitted, no metric acceptance or production promotion."
+    },
+    {
+      "id": "YARD-001",
+      "priority": "P1",
+      "status": "queued",
+      "title": "Составить план двора и инвентаризацию объектов",
+      "input": "После H4-002; карты, панорамы, фото, указания пользователя",
+      "done_when": "На единой схеме показаны дом, проезды, дорожки, гаражи, площадки, парковки и деревья; для объектов есть источник и уверенность позиции. Для верхних дворовых фото согласованы окно/ракурс по гаражам и соседним зданиям с учётом отмеченной пользователем квартиры.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20200808_202936.jpg",
+        "References/UserPhotos/Berezhki/20210503_200250.jpg",
+        "References/UserPhotos/Berezhki/20230722_205014.jpg",
+        "References/UserPhotos/Berezhki/20260820_200427(0).jpg"
+      ],
+      "window_anchor_source": "References/Facade/user-window-anchors.json",
+      "camera_constraint": "User confirms river and yard photos from opposite-side windows of same apartment; exact rear window unknown.",
+      "confirmed_photo_floor": 8,
+      "user_photo_apartment": {
+        "floor": 8,
+        "entrance": 5,
+        "relative_to_lift": "справа при выходе из лифта лицом к реке",
+        "facade_numbering_direction": "unverified",
+        "lift_exit_facing": "к реке"
+      },
+      "official_land_source": {
+        "number": "77:07:0007005:2465",
+        "area_m2": 8640,
+        "url": "https://nspd.gov.ru/map?theme_id=1&is_copy_url=true&coordinate_x=4181918.6571743013&coordinate_y=7506926.510569656&zoom=18.38642202064417&baseLayerId=235&selectedCard=105591210%2C36368%2C77%3A07%3A0007005%3A2465",
+        "next": "Inspect/export exact boundary before attaching yard objects; area alone not geometry."
+      },
+      "progress": "Increment01: north-up OSM source plan, current model placements in separate layer, six photo observations with unresolved metric registration. User feedback pending; garage/dog-area contours not invented. Increment02: three manually digitized satellite roof candidates located via three UI control clicks and independent coordinate holdout. Roofs are not accepted ground footprints. Source images27/29 and registration saved. Increment03: independent GarageCandidates.blend and three visually reviewed renders saved; final cameras validated outside proxy masses. Roof-based wall envelopes/heights/gate counts remain unaccepted estimates. Increment04: neighbor3point camera fit explored, standalone candidate rendered; independent manually interpreted roof corners disagree (RMSE90.8px). Candidate rejected for master, not silently accepted from zero fit error. Increment05: commercial source cards report neighbor6 has5floors; preserved PDF and metadata. Corrected separate study generic neighbor height9.6->15.25m (5xestimated3.05m), three renders reviewed and actual reopened mesh verified. No exact metric height claimed; camera20m remains rejected. Increment06: study adds32source-based route/parking records. Reopened geometry check verifies mapped surface overlap with OSM buildings below0.002m2;3renders reviewed. Dog-area sources distinguish house8 municipal site from unlocated user-confirmed house4 area. USER CORRECTION increment07: garage rows physically join;4с2 is boilerhouse. Two garage rows now one connected mesh, separate boilerhouse has0garage gates. Exact obscured join shape estimated. Current plan/study regenerated and reopened checks passed. Increment08: user-located ballerinas relative to entrance5/garage road/boilerhouse. Clicked Yandex POI153799795325 gives37.567134,55.740596; mapped anchor and diagnostic Blender marker added, no sculpture mesh invented. User additionally says garage extension under trees joins below/right; viewing-frame clarification pending before further connector changes.",
+      "evidence": [
+        "Evidence/CourtyardPlan/index.html",
+        "Evidence/CourtyardPlan/courtyard-reference-plan.png",
+        "Evidence/CourtyardPlan/inventory.json",
+        "Evidence/CourtyardPlan/checks.json",
+        "References/Courtyard/garage-roof-candidates.geojson",
+        "References/Courtyard/satellite-registration.json",
+        "Evidence/CourtyardPlan/candidate-model-conflicts.json",
+        "Evidence/CourtyardStudy/index.html",
+        "Evidence/CourtyardStudy/report.json",
+        "Evidence/CourtyardStudy/checks.json",
+        "ArtSource/Blender/CourtyardStudy/GarageCandidates.blend",
+        "Evidence/CourtyardStudy/photo-camera-review.html",
+        "Evidence/CourtyardStudy/photo-camera-validation.json",
+        "ArtSource/Blender/CourtyardStudy/GarageCameraCandidate.blend",
+        "References/Courtyard/neighbor6-building-parameters.json",
+        "References/Courtyard/neighbor6-fortex-building-card.pdf",
+        "Evidence/CourtyardStudy/reopened-geometry-check.json",
+        "References/Courtyard/dog-area-source-review.json",
+        "Evidence/CourtyardPlan/courtyard-surfaces-geometry-check.log",
+        "References/UserCorrections/20261110/manifest.json",
+        "Evidence/CourtyardCorrections/user-20261110/user-facts.json",
+        "References/Courtyard/ballerinas-anchor.json",
+        "References/Facade/rear-user-photo-observations.json",
+        "References/DriveIntake20261112/ANALYSIS.md"
+      ],
+      "latest_user_object_identification": "Boilerhouse is grey structure in front of garages. House6 is separate building «Экономики», now ENV-001 todo. Do not conflate.",
+      "status_reason": "User requested50newphotos then evidence-based backlog; PHOT-050 now single active task.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "YARD-001-R01",
+            "text": "На единой схеме показаны дом, проезды, дорожки, гаражи, площадки, парковки и деревья; для объектов есть источник и уверенность позиции. Для верхних дворовых фото согласованы окно/ракурс по гаражам и соседним зданиям с учётом отмеченной пользователем квартиры."
+          },
+          {
+            "id": "YARD-001-R02",
+            "text": "На плане отдельно видны подтверждённые связи, карта и гипотезы размещения."
+          },
+          {
+            "id": "YARD-001-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-01, RC-08. Свести уже имеющиеся виды с обеих сторон в опорную схему. Подтверждённые связи, картографические контуры и оценочные координаты отобразить раздельно.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-01",
+              "RC-08"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "YARD-001-E01",
+            "rule_id": "YARD-001-R02",
+            "title": "Связность и координаты",
+            "given": "Гаражи связаны; собачья площадка опознана; скрытые границы ещё неизвестны",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Показывать разные статусы слоёв, включая котельную/Экономику и источник каждого контура.",
+            "source_ids": [
+              "REF-008",
+              "REF-015",
+              "REF-053",
+              "NEW-004"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "YARD-001-DRIVE20261112",
+            "rule_id": "YARD-001-R01",
+            "title": "Новые материалы Drive — требуется привязка",
+            "given": "Кадры двора связаны с роликом Команды Никитина от13.06.2019; фасад — ролик TDA от27.09.2020. Даты съёмки и точные координаты неизвестны.",
+            "when": "Сопоставляем кадры с планом и пользовательскими фотографиями",
+            "then": "Проверить привязку мостика, расписанной стены и птиц; не присваивать их котельной 4с2 без подтверждения.",
+            "source_ids": [],
+            "check_status": "pending",
+            "source_evidence": "References/DriveIntake20261112/image-review-index.json",
+            "external_source_ids": [
+              "drive-intake-visual-review-20261112"
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "YARD-001-Q01",
+            "text": "Какие координаты опираются на независимые контрольные точки?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-01",
+        "RC-08"
+      ],
+      "workflow_checks": [
+        "Свести уже имеющиеся виды с обеих сторон в опорную схему. Подтверждённые связи, картографические контуры и оценочные координаты отобразить раздельно."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged",
+      "user_location_update_20261112": {
+        "date": "2026-11-12",
+        "source": "direct_user_message",
+        "text": "первое фото это вид на 5 подъезд от дорожки которая ведет к гаражам",
+        "image_interpretation": "First gallery photo REF019 / rear-gallery-01.webp",
+        "entrance": 5,
+        "camera_context": "From path leading to garages, looking toward entrance5",
+        "status": "user_confirmed",
+        "limits": [
+          "Does not supply exact camera coordinate",
+          "Does not identify every visible window as belonging to the same entrance section",
+          "Does not confirm procedural model entrance index",
+          "Actual entrance door is outside/cropped from this upper-facade image"
+        ],
+        "relation_to_user_window": "Same confirmed entrance number5; exact apartment rear window not resolved by this ground photo"
+      }
+    },
+    {
+      "id": "YARD-002",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Воссоздать гаражи во дворе",
+      "input": "Наличие подтверждено пользователем и визуально новыми фото2020/2021/2023 сверху,2026 с земли. Следом привязать ряды, ворота и кровли к плану двора.",
+      "done_when": "Найдены ракурсы или контуры; число, габариты, ворота и размещение воспроизведены с указанием неопределённости; коллизии проверены.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20200808_202936.jpg",
+        "References/UserPhotos/Berezhki/20210503_200250.jpg",
+        "References/UserPhotos/Berezhki/20230722_205014.jpg",
+        "References/UserPhotos/Berezhki/20260108_221027.jpg",
+        "References/UserPhotos/Berezhki/20260820_200427(0).jpg"
+      ],
+      "window_anchor_source": "References/Facade/user-window-anchors.json",
+      "camera_constraint": "User confirms river and yard photos from opposite-side windows of same apartment; exact rear window unknown.",
+      "confirmed_photo_floor": 8,
+      "user_photo_apartment": {
+        "floor": 8,
+        "entrance": 5,
+        "relative_to_lift": "справа при выходе из лифта лицом к реке",
+        "facade_numbering_direction": "unverified",
+        "lift_exit_facing": "к реке"
+      },
+      "user_confirmed_topology": "Garage rows physically connected;4с2 excluded as boilerhouse. Do not revert to separated garage blocks.",
+      "pending_user_clarification": "User confirms garages extend beneath trees and join below right-side garages. Asked whether below refers to satellite or window photo; do not silently assume or treat existing approximate western G-JOIN as accepted.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "YARD-002-R01",
+            "text": "Найдены ракурсы или контуры; число, габариты, ворота и размещение воспроизведены с указанием неопределённости; коллизии проверены."
+          },
+          {
+            "id": "YARD-002-R02",
+            "text": "Подтверждённая связность не означает подтверждённую форму скрытой кровли или число боксов."
+          },
+          {
+            "id": "YARD-002-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-04, RC-08. Собрать связные гаражные ряды из подтверждённых крыльев/типов ворот; скрытый стык оставить локальной гипотезой. Проверить общий контур и стыки в нескольких видах.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-04",
+              "RC-08"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "YARD-002-E01",
+            "rule_id": "YARD-002-R02",
+            "title": "Гаражи соединены под деревьями",
+            "given": "Пользователь подтвердил связность; летние фото скрывают стык, зимний вид открывает ряды",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Сохранить связный контур, но уточнить каждое крыло и стык по зимнему/летнему ракурсам; узкий G-JOIN не принят.",
+            "source_ids": [
+              "REF-004",
+              "REF-009",
+              "REF-017",
+              "REF-053",
+              "NEW-004"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "YARD-002-E02",
+            "rule_id": "YARD-002-R02",
+            "title": "Торцевое заполнение",
+            "given": "Видна жёлто-коричневая панель с ромбовидным рисунком и серые металлические двери",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Включить панель, швы кровли, слабый уклон, козырёк, ребра дверей, окраску и асфальтовые заплаты.",
+            "source_ids": [
+              "REF-011",
+              "PH-003"
+            ],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "YARD-002-Q01",
+            "text": "Как проходит полный стык под деревьями?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "YARD-002-Q02",
+            "text": "Какие швы относятся к кровле, а какие к отдельным воротам?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-04",
+        "RC-08"
+      ],
+      "workflow_checks": [
+        "Собрать связные гаражные ряды из подтверждённых крыльев/типов ворот; скрытый стык оставить локальной гипотезой. Проверить общий контур и стыки в нескольких видах."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "YARD-003",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Воссоздать собачью площадку",
+      "input": "Наличие подтверждено пользователем; фото20220530 показывает огороженный газон с розовой оградой, но назначение/точную привязку ещё подтвердить.",
+      "done_when": "Подтверждены положение и ограда; покрытие, вход и видимое оборудование воспроизведены; непроверенные детали не добавлены как факты.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20220530_195712.jpg"
+      ],
+      "source_update": "District publication2025-07-07 lists municipal site at house8, not proof of house4 boundary. Secondary house4 card mentions dogarea without location. User-confirmed house4 presence retained; do not substitute house8 or assume pinkfence is dogarea.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "YARD-003-R01",
+            "text": "Подтверждены положение и ограда; покрытие, вход и видимое оборудование воспроизведены; непроверенные детали не добавлены как факты."
+          },
+          {
+            "id": "YARD-003-R02",
+            "text": "Ограда на пользовательском фото с собакой идентифицирована пользователем как собачья площадка."
+          },
+          {
+            "id": "YARD-003-R03",
+            "text": "Совместно использовать уже имеющиеся виды площадки от дома4 и от Экономики6. Различать подтверждённое двустороннее покрытие и локальные скрытые стыки/неизмеренные размеры."
+          },
+          {
+            "id": "YARD-003-R04",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-04, RC-08. Использовать обе сфотографированные стороны площадки. Различить узкую сетчатую калитку и широкие створки, траву/дорожку и грунт под кронами; проверять отдельные скрытые стыки, не откладывать весь объект.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-04",
+              "RC-08"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "YARD-003-E01",
+            "rule_id": "YARD-003-R02",
+            "title": "Розовая ограда у дома",
+            "given": "REF-008: пользователь подтвердил назначение",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Розовые вертикальные прутья, зелёная мелкая прямоугольная сетка, калитка с засовом/замком, нижний цоколь; рядом деревянные планки лавки, литые боковины, урна и дорожка.",
+            "source_ids": [
+              "REF-008"
+            ],
+            "check_status": "user_identity_confirmed_model_pending"
+          },
+          {
+            "id": "YARD-003-E02",
+            "rule_id": "YARD-003-R02",
+            "title": "Площадка слева от торцевого въезда",
+            "given": "Пользователь указал площадку слева на P001; противоположный вид P005 показывает розовую ограду",
+            "when": "Сверяем источники с планом и моделью",
+            "then": "Связать с REF-008; сохранить калитку/замок, прутья, поперечины и деревья. Не рисовать невидимую границу.",
+            "source_ids": [
+              "PANO-P001-A",
+              "PANO-P005-B",
+              "PANO-P005-C",
+              "REF-008"
+            ],
+            "check_status": "source_observed_model_pending"
+          },
+          {
+            "id": "YARD-003-E03",
+            "rule_id": "YARD-003-R02",
+            "title": "Покрытие и неизвестная конструкция за оградой",
+            "given": "У Экономики под кронами видны грунт/листва; на стороне дома4 REF008 видны трава и дорожка. Это локально разные участки.",
+            "when": "Сопоставляем панорамы с планом и экстерьером",
+            "then": "Сохранить травяные и грунтовые участки, сетку на стороне4, разные калитки/ворота; функцию крытой конструкции пока не назначать.",
+            "source_ids": [
+              "PANO-P005-N",
+              "PANO-P005-C",
+              "REF-008"
+            ],
+            "check_status": "visual_source_reviewed_model_pending"
+          },
+          {
+            "id": "YARD-003-E04",
+            "rule_id": "YARD-003-R03",
+            "title": "Обе стороны площадки уже показаны",
+            "given": "REF008 смотрит к фасаду/подъезду4; PH013/P005 связывают ограду с проездом и входом Экономики6",
+            "when": "Собираем сводную схему площадки",
+            "then": "Привязать разные стороны и варианты ограды по этим видам. Узкая калитка с сеткой и широкая рамная створка — разные элементы; одинаковая лавка на двух видах не доказывает один и тот же экземпляр.",
+            "source_ids": [
+              "REF-008",
+              "PH-011",
+              "PH-013",
+              "PANO-P005-N",
+              "PANO-P005-C"
+            ],
+            "check_status": "bilateral_source_coverage_confirmed_layout_study_ready"
+          }
+        ],
+        "questions": [
+          {
+            "id": "YARD-003-Q01",
+            "text": "Какие отдельные скрытые стыки ограды ещё надо увязать между уже показанными сторонами4 и6?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review",
+            "previous_text": "Где полный периметр площадки и все калитки?",
+            "partial_resolution": "Обе стороны площадки, узкая калитка у4 и широкие секции у6 уже имеют фото/панорамы."
+          },
+          {
+            "id": "YARD-003-Q02",
+            "text": "Какие снаряды находятся внутри, скрытые на данном ракурсе?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "YARD-003-Q03",
+            "text": "Какова высота ограды и шаг прутьев в метрах?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "YARD-003-Q04",
+            "text": "Каково назначение небольшой крытой конструкции на стороне Экономики6?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "source_coverage": {
+        "status": "house4_and_house6_sides_visually_covered",
+        "board": "References/Courtyard/DogArea/index.html",
+        "ready_for": "first source-linked layout study; no need to wait for complete newphoto set",
+        "remaining": "local hidden joins, dimensions, exact object counts and roofed-structure function"
+      },
+      "practice_refs": [
+        "References/ToolResearch/MASTER_3D_PRACTICES_2026-11-10.md"
+      ],
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-04",
+        "RC-08"
+      ],
+      "workflow_checks": [
+        "Использовать обе сфотографированные стороны площадки. Различить узкую сетчатую калитку и широкие створки, траву/дорожку и грунт под кронами; проверять отдельные скрытые стыки, не откладывать весь объект."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "YARD-004",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Доработать детскую площадку",
+      "input": "Текущая модель есть; соответствие и размещение неполные",
+      "done_when": "Сверены граница, качели, горка, песочница, покрытие и ограда; проверены размеры и расположение.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "YARD-004-R01",
+            "text": "Сверены граница, качели, горка, песочница, покрытие и ограда; проверены размеры и расположение."
+          },
+          {
+            "id": "YARD-004-R02",
+            "text": "Детская площадка опирается на адресно проверенные фото, а не соседний двор."
+          },
+          {
+            "id": "YARD-004-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-01, RC-04. Проверить адресную принадлежность оборудования; собрать реальные семейства элементов и их взаимное положение. Каталожный аналог помечать аналогом до идентификации.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-01",
+              "RC-04"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "YARD-004-E01",
+            "rule_id": "YARD-004-R02",
+            "title": "Гнездо и песочница",
+            "given": "Домклик19: синее гнездо, деревянная А-рама, бордовое покрытие, синяя кромка песочницы",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Сверить качели, башни с красной крышей, перила, лестницу и берёзовый квадратный бордюр; не брать синий комплекс дома8.",
+            "source_ids": [
+              "REF-025",
+              "REF-038"
+            ],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "YARD-004-Q01",
+            "text": "Как площадка совмещается с гаражами и спортограждением без пересечений?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-01",
+        "RC-04"
+      ],
+      "workflow_checks": [
+        "Проверить адресную принадлежность оборудования; собрать реальные семейства элементов и их взаимное положение. Каталожный аналог помечать аналогом до идентификации."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "YARD-005",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Доработать спортивную площадку и турники",
+      "input": "Фото04/19; текущая модель приблизительна",
+      "done_when": "Разделены реальные площадки; расположение, ограда и состав оборудования сверены с референсами.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20201010_103226.jpg"
+      ],
+      "placement_review": "Current estimated workout position intersects satellite garage roof candidate. Inspect conflict report before retaining/relocating; do not invent alternative location.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "YARD-005-R01",
+            "text": "Разделены реальные площадки; расположение, ограда и состав оборудования сверены с референсами."
+          },
+          {
+            "id": "YARD-005-R02",
+            "text": "Спорт и турники требуют раздельной проверки оборудования и размещения."
+          },
+          {
+            "id": "YARD-005-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-01, RC-04. Разделить подтверждённый тип оборудования и его оценочное размещение; проверить размеры/стыки модулей и соседство оград по источникам.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-01",
+              "RC-04"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "YARD-005-E01",
+            "rule_id": "YARD-005-R02",
+            "title": "Рукоход рядом с оградой",
+            "given": "Тёмные стойки, светлые перекладины и наклонная лавка на бордовом покрытии",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Сохранить тип оборудования, близость деревьев и ограды; положение не считать измеренным.",
+            "source_ids": [
+              "REF-022",
+              "REF-025"
+            ],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "YARD-005-Q01",
+            "text": "Подтверждён ли контур спортплощадки на плане двора?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-01",
+        "RC-04"
+      ],
+      "workflow_checks": [
+        "Разделить подтверждённый тип оборудования и его оценочное размещение; проверить размеры/стыки модулей и соседство оград по источникам."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "YARD-006",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Добавить машины и парковочные места",
+      "input": "Новые пользовательские фото2026 показывают парковку и типы машин; использовать бесплатные игровые аналоги, не считать состав постоянным.",
+      "done_when": "Машины стоят в подтверждённых зонах и не перекрывают проходы; масштаб, материалы, LOD и производительность проверены; конкретный состав машин не объявлен постоянным.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20260108_221027.jpg",
+        "References/UserPhotos/Berezhki/20260820_200427(0).jpg"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "YARD-006-R01",
+            "text": "Машины стоят в подтверждённых зонах и не перекрывают проходы; масштаб, материалы, LOD и производительность проверены; конкретный состав машин не объявлен постоянным."
+          },
+          {
+            "id": "YARD-006-R02",
+            "text": "Машины и разметка не должны перекрывать подтверждённые дорожки/входы."
+          },
+          {
+            "id": "YARD-006-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-08, RC-11. Сверить проезды и постоянные границы парковки по нескольким видам. Коллизии/проход от первого лица проверить отдельно; временные машины не считать постоянной планировкой.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-08",
+              "RC-11"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "YARD-006-E01",
+            "rule_id": "YARD-006-R02",
+            "title": "Парковка у скульптуры",
+            "given": "Белые линии поперечных мест и изогнутый бордюр на PH-003",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Восстановить проезд и линию парковки; число постоянных мест и конкретные машины не выводить из одного фото.",
+            "source_ids": [
+              "PH-003",
+              "REF-009"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "YARD-006-DRIVE20261112",
+            "rule_id": "YARD-006-R01",
+            "title": "Новые материалы Drive — требуется привязка",
+            "given": "Кадры двора связаны с роликом Команды Никитина от13.06.2019; фасад — ролик TDA от27.09.2020. Даты съёмки и точные координаты неизвестны.",
+            "when": "Сопоставляем кадры с планом и пользовательскими фотографиями",
+            "then": "Сопоставить парковку у витрин с актуальными панорамами; исторический кадр не задаёт текущую схему.",
+            "source_ids": [],
+            "check_status": "pending",
+            "source_evidence": "References/DriveIntake20261112/image-review-index.json",
+            "external_source_ids": [
+              "drive-intake-visual-review-20261112"
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "YARD-006-Q01",
+            "text": "Какие места размечены постоянно, а где временная стоянка?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-08",
+        "RC-11"
+      ],
+      "workflow_checks": [
+        "Сверить проезды и постоянные границы парковки по нескольким видам. Коллизии/проход от первого лица проверить отдельно; временные машины не считать постоянной планировкой."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged",
+      "evidence": [
+        "References/DriveIntake20261112/ANALYSIS.md"
+      ]
+    },
+    {
+      "id": "YARD-007",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Доработать деревья, кустарники и газоны",
+      "input": "Существующие Sapling-деревья; позиции приблизительны",
+      "done_when": "Посадки сверены по картам/фото; виды и высоты с уверенностью в библиотеке; стволы не пересекают здания; подготовлены игровые LOD.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20190504_102154.jpg",
+        "References/UserPhotos/Berezhki/20200808_202936.jpg",
+        "References/UserPhotos/Berezhki/20201010_103226.jpg",
+        "References/UserPhotos/Berezhki/20210503_200250.jpg",
+        "References/UserPhotos/Berezhki/20230722_205014.jpg",
+        "References/UserPhotos/Berezhki/20260108_221027.jpg",
+        "References/UserPhotos/Berezhki/20260820_200427(0).jpg"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "YARD-007-R01",
+            "text": "Посадки сверены по картам/фото; виды и высоты с уверенностью в библиотеке; стволы не пересекают здания; подготовлены игровые LOD."
+          },
+          {
+            "id": "YARD-007-R02",
+            "text": "Деревья и низкие посадки проверяются по месту, сезону и степени закрытия фасада."
+          },
+          {
+            "id": "YARD-007-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-04, RC-07, RC-11. Различить реальные типы/размеры крон и локальные покрытия; повторяемую растительность использовать экземплярами. Проверить обзор контрольных камер и измерить стоимость до заявлений об оптимизации.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-04",
+              "RC-07",
+              "RC-11"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "YARD-007-E01",
+            "rule_id": "YARD-007-R02",
+            "title": "Многоуровневое озеленение",
+            "given": "Берёзы/лиственные стволы, хвойные конусы, хосты, камни и кустарники",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Развести типы и размеры крон; не ставить одинаковое дерево через равный шаг и не закрывать контрольную камеру ветками.",
+            "source_ids": [
+              "PH-001",
+              "PH-006",
+              "PH-007",
+              "REF-005"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "YARD-007-E02",
+            "rule_id": "YARD-007-R02",
+            "title": "Передний газон и разные кроны",
+            "given": "Видны круглый зелёный люк, геометрический цветник, молодые деревья и крупный старый ствол с открытыми корнями",
+            "when": "Сопоставляем панорамы с планом и экстерьером",
+            "then": "Привязать объекты к полосам газона/дорожек; сохранить различия размеров и форм крон, виды растений и размеры пока не подтверждены.",
+            "source_ids": [
+              "PANO-P006-S",
+              "PANO-P004-N"
+            ],
+            "check_status": "visual_source_reviewed_model_pending"
+          },
+          {
+            "id": "YARD-007-DRIVE20261112",
+            "rule_id": "YARD-007-R01",
+            "title": "Новые материалы Drive — требуется привязка",
+            "given": "Кадры двора связаны с роликом Команды Никитина от13.06.2019; фасад — ролик TDA от27.09.2020. Даты съёмки и точные координаты неизвестны.",
+            "when": "Сопоставляем кадры с планом и пользовательскими фотографиями",
+            "then": "Проверить расположение зелёных столбиков с цепями и посадок на DRIVE-IMG-03.",
+            "source_ids": [],
+            "check_status": "pending",
+            "source_evidence": "References/DriveIntake20261112/image-review-index.json",
+            "external_source_ids": [
+              "drive-intake-visual-review-20261112"
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "YARD-007-Q01",
+            "text": "Какие стволы можно независимо привязать на двух видах?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-04",
+        "RC-07",
+        "RC-11"
+      ],
+      "workflow_checks": [
+        "Различить реальные типы/размеры крон и локальные покрытия; повторяемую растительность использовать экземплярами. Проверить обзор контрольных камер и измерить стоимость до заявлений об оптимизации."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged",
+      "evidence": [
+        "References/DriveIntake20261112/ANALYSIS.md"
+      ]
+    },
+    {
+      "id": "YARD-008",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Добавить остальные подтверждённые дворовые объекты",
+      "input": "Инвентаризация YARD-001",
+      "done_when": "Проверены скамейки, урны, контейнеры, фонари, ограждения, шлагбаумы, знаки, бордюры и люки; включены только наблюдаемые объекты.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20170904_080036.jpg",
+        "References/UserPhotos/Berezhki/20201010_103226.jpg",
+        "References/UserPhotos/Berezhki/20220530_195712.jpg",
+        "References/UserPhotos/Berezhki/20240501_101530.jpg",
+        "References/UserPhotos/Berezhki/20260820_200427(0).jpg"
+      ],
+      "sculpture_requirement": {
+        "name": "Балерины",
+        "source": "References/Courtyard/ballerinas-anchor.json",
+        "user_location": "Right of entrance5 and garage road, boilerhouse behind",
+        "state": "map_POI_anchor_only; actual2figure sculpture and shaped stone pedestal pending"
+      },
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "YARD-008-R01",
+            "text": "Проверены скамейки, урны, контейнеры, фонари, ограждения, шлагбаумы, знаки, бордюры и люки; включены только наблюдаемые объекты."
+          },
+          {
+            "id": "YARD-008-R02",
+            "text": "Малые объекты фиксируются с характерными деталями, а не заменяются произвольными аналогами."
+          },
+          {
+            "id": "YARD-008-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-04, RC-06. Собрать семейства подтверждённых оград, лавок, урн и ограничителей с размерами/pivot; атлас профилей применять условно, уникальные элементы и неизвестные функции сохранять отдельно.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-04",
+              "RC-06"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "YARD-008-E01",
+            "rule_id": "YARD-008-R02",
+            "title": "Скамьи и урны",
+            "given": "Лавка со слатами/литыми боковинами; урна с вертикальными деревянными планками",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Учитывать крепёж, ручки, ножки, форму верхнего кольца и различие зелёных цилиндрических урн.",
+            "source_ids": [
+              "REF-008",
+              "REF-026",
+              "PH-026",
+              "PH-006"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "YARD-008-E02",
+            "rule_id": "YARD-008-R02",
+            "title": "Передний газон",
+            "given": "Зелёные круглые люки и вентиляционный цилиндр с узкими вертикальными прорезями",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Добавить их только после привязки; не заменять декоративными клумбами.",
+            "source_ids": [
+              "REF-044"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "YARD-008-E03",
+            "rule_id": "YARD-008-R02",
+            "title": "Разные ограничители и технические объекты",
+            "given": "P001: жёлтая полусфера у поворота и белые изношенные ограничители; P008: столбики с красными полосами/квадратными основаниями, P007: низкий серый короб",
+            "when": "Сопоставляем панорамы с планом и экстерьером",
+            "then": "Разделить формы/окраску; короба, бирюзовые кожухи и тумбу шлагбаума описать без неподтверждённых функций. Урна у ограды покрыта чёрным мешком.",
+            "source_ids": [
+              "PANO-P001-DOWN",
+              "PANO-P008-DOWN",
+              "PANO-P007-N",
+              "PANO-P005-E"
+            ],
+            "check_status": "visual_source_reviewed_model_pending"
+          },
+          {
+            "id": "YARD-008-DRIVE20261112",
+            "rule_id": "YARD-008-R01",
+            "title": "Новые материалы Drive — требуется привязка",
+            "given": "Кадры двора связаны с роликом Команды Никитина от13.06.2019; фасад — ролик TDA от27.09.2020. Даты съёмки и точные координаты неизвестны.",
+            "when": "Сопоставляем кадры с планом и пользовательскими фотографиями",
+            "then": "Исследовать мостик и фигуры птиц отдельно от подтверждённых балерин.",
+            "source_ids": [],
+            "check_status": "pending",
+            "source_evidence": "References/DriveIntake20261112/image-review-index.json",
+            "external_source_ids": [
+              "drive-intake-visual-review-20261112"
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "YARD-008-Q01",
+            "text": "Каковы реальные функции низкого серого короба, бирюзовых вертикальных кожухов и оранжевой тумбы?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "practice_refs": [
+        "References/ToolResearch/MASTER_3D_PRACTICES_2026-11-10.md"
+      ],
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-04",
+        "RC-06"
+      ],
+      "workflow_checks": [
+        "Собрать семейства подтверждённых оград, лавок, урн и ограничителей с размерами/pivot; атлас профилей применять условно, уникальные элементы и неизвестные функции сохранять отдельно."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged",
+      "evidence": [
+        "References/DriveIntake20261112/ANALYSIS.md"
+      ]
+    },
+    {
+      "id": "YARD-009",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Уточнить покрытия, проезды и перепады высот",
+      "input": "После плана двора; нужны источники высот",
+      "done_when": "Сопоставлены асфальт, плитка, бордюры и пандусы; неизвестная отметка высоты не заменена вымышленной абсолютной высотой.",
+      "new_user_photo_refs": [
+        "References/UserPhotos/Berezhki/20170904_080036.jpg",
+        "References/UserPhotos/Berezhki/20190423_183555-EFFECTS.jpg",
+        "References/UserPhotos/Berezhki/20190504_102154.jpg",
+        "References/UserPhotos/Berezhki/20201010_103226.jpg",
+        "References/UserPhotos/Berezhki/20210517_233727.jpg",
+        "References/UserPhotos/Berezhki/20220530_195712.jpg",
+        "References/UserPhotos/Berezhki/20240501_101530.jpg"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "YARD-009-R01",
+            "text": "Сопоставлены асфальт, плитка, бордюры и пандусы; неизвестная отметка высоты не заменена вымышленной абсолютной высотой."
+          },
+          {
+            "id": "YARD-009-R02",
+            "text": "Покрытия и локальные перепады проверяются по фактуре и стыкам."
+          },
+          {
+            "id": "YARD-009-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-05, RC-07. Разделить геометрию перепадов, базовые покрытия и локальные заплаты/грязь. Проверить масштаб фактуры и стыки; карту материала не выдавать за измеренный рельеф.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-05",
+              "RC-07"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "YARD-009-E01",
+            "rule_id": "YARD-009-R02",
+            "title": "Дорожка и малый мостик",
+            "given": "Светлые прямоугольные плитки, трещины плиты и зелёные дуговые перила над узким пересечением",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Восстановить реальный небольшой переход; не создавать большой деревянный мост.",
+            "source_ids": [
+              "PH-007",
+              "REF-005"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "YARD-009-E02",
+            "rule_id": "YARD-009-R02",
+            "title": "Ступени, бордюры и разные крышки",
+            "given": "P004 показывает узкую приподнятую полосу у проезда, поперечный треснувший шов и разные круглые крышки; P006/P007 показывают плиточные стыки и прямоугольную решётку",
+            "when": "Сопоставляем панорамы с планом и экстерьером",
+            "then": "Сохранить разные покрытия и перепады; асфальтовый шов не называть лотком, крышки не объединять в один тип и не выводить метры из перспективы.",
+            "source_ids": [
+              "PANO-P004-DOWN",
+              "PANO-P006-DOWN",
+              "PANO-P007-DOWN"
+            ],
+            "check_status": "visual_source_reviewed_model_pending"
+          },
+          {
+            "id": "YARD-009-DRIVE20261112",
+            "rule_id": "YARD-009-R01",
+            "title": "Новые материалы Drive — требуется привязка",
+            "given": "Кадры двора связаны с роликом Команды Никитина от13.06.2019; фасад — ролик TDA от27.09.2020. Даты съёмки и точные координаты неизвестны.",
+            "when": "Сопоставляем кадры с планом и пользовательскими фотографиями",
+            "then": "После привязки воспроизвести плитняк на DRIVE-IMG-02 по кадру.",
+            "source_ids": [],
+            "check_status": "pending",
+            "source_evidence": "References/DriveIntake20261112/image-review-index.json",
+            "external_source_ids": [
+              "drive-intake-visual-review-20261112"
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "YARD-009-Q01",
+            "text": "Что именно пересекает дорожка: лоток/канаву и какой глубины?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "practice_refs": [
+        "References/ToolResearch/MASTER_3D_PRACTICES_2026-11-10.md"
+      ],
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-05",
+        "RC-07"
+      ],
+      "workflow_checks": [
+        "Разделить геометрию перепадов, базовые покрытия и локальные заплаты/грязь. Проверить масштаб фактуры и стыки; карту материала не выдавать за измеренный рельеф."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged",
+      "evidence": [
+        "References/DriveIntake20261112/ANALYSIS.md"
+      ]
+    },
+    {
+      "id": "DATA-001",
+      "priority": "P0",
+      "status": "continuous",
+      "title": "Вести библиотеку размеров и происхождения",
+      "input": "References/Dimensions/library.json",
+      "done_when": "Каждый новый размер имеет единицу, объект, источник, статус и ограничения; расчётная точность не названа точностью обмера.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "DATA-001-R01",
+            "text": "Каждый новый размер имеет единицу, объект, источник, статус и ограничения; расчётная точность не названа точностью обмера."
+          },
+          {
+            "id": "DATA-001-R02",
+            "text": "Каждый численный размер имеет источник и статус; пиксели перспективы не объявляются метрами."
+          },
+          {
+            "id": "DATA-001-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-01, RC-03. Каждое численное значение хранить с единицей, источником и статусом. Камерную подгонку независимо проверить; неизвестные размеры не превращать в подтверждённые.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-01",
+              "RC-03"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "DATA-001-E01",
+            "rule_id": "DATA-001-R02",
+            "title": "Рост персонажа",
+            "given": "Пользователь указал1,76м",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Коллайдер1,76м; уровень глаз1,64м явно помечен оценкой.",
+            "source_ids": [
+              "REF-013"
+            ],
+            "check_status": "height_saved_in_scene"
+          },
+          {
+            "id": "DATA-001-E02",
+            "rule_id": "DATA-001-R02",
+            "title": "Высота ограды неизвестна",
+            "given": "Фото показывает форму прутьев, но нет масштаба",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Хранить наблюдение без придуманной высоты.",
+            "source_ids": [
+              "REF-008"
+            ],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      },
+      "practice_refs": [
+        "References/ToolResearch/MASTER_3D_PRACTICES_2026-11-10.md"
+      ],
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-01",
+        "RC-03"
+      ],
+      "workflow_checks": [
+        "Каждое численное значение хранить с единицей, источником и статусом. Камерную подгонку независимо проверить; неизвестные размеры не превращать в подтверждённые."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "TOOLS-001",
+      "priority": "P1",
+      "status": "done",
+      "title": "Завершить проверку и подключение выбранных скиллов",
+      "input": "SKILLS_SELECTION_2026-11-09.md",
+      "done_when": "Прочитаны ссылки/скрипты, проверены лицензия и ревизия; подключены только нужные бесплатные навыки, без дублирования инструментов.",
+      "evidence": [
+        "Evidence/SkillSetup/installed-skills.json",
+        "Evidence/SkillSetup/validation.log",
+        "Evidence/SkillSetup/REPORT.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "TOOLS-001-R01",
+            "text": "Прочитаны ссылки/скрипты, проверены лицензия и ревизия; подключены только нужные бесплатные навыки, без дублирования инструментов."
+          }
+        ],
+        "examples": [],
+        "questions": [],
+        "refinement_status": "needs_examples"
+      },
+      "practice_refs": [
+        "References/ToolResearch/MASTER_3D_PRACTICES_2026-11-10.md"
+      ]
+    },
+    {
+      "id": "ENV-001",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Воссоздать дом №6 — здание «Экономики»",
+      "input": "User identifies house6 as building «Экономики»; OSM way35815253; user courtyard photos; References/Courtyard/neighbor6-building-parameters.json",
+      "scope": "Exterior and immediate surroundings only; independent object distinct from house4, boilerhouse4с2 and garages",
+      "done_when": "Фасады, окна, входы, материал облицовки, крыша и объём дома6 сверены с фотографиями; этажность и размеры имеют источники и статусы уверенности; есть рендер для проверки в контексте двора.",
+      "confirmed_by_user": {
+        "name": "здание «Экономики»",
+        "address_number": 6,
+        "separate_from": "Котельная4с2 — серое строение перед гаражами"
+      },
+      "known_parameters": {
+        "reported_floors": 5,
+        "metric_height": "not measured; study15.25m=5xestimated3.05m, not adopted as surveyed",
+        "source": "References/Courtyard/neighbor6-building-parameters.json"
+      },
+      "current_state": "Only coarse source-footprint mass exists; detailed exterior pending",
+      "evidence": [
+        "References/UserCorrections/20261110/boilerhouse-and-economika-user.jpg",
+        "References/Courtyard/neighbor6-building-parameters.json"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "ENV-001-R01",
+            "text": "Фасады, окна, входы, материал облицовки, крыша и объём дома6 сверены с фотографиями; этажность и размеры имеют источники и статусы уверенности; есть рендер для проверки в контексте двора."
+          },
+          {
+            "id": "ENV-001-R02",
+            "text": "Дом6 — отдельное здание; его вход и облицовка не принадлежат дому4 или котельной."
+          },
+          {
+            "id": "ENV-001-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-03, RC-04, RC-05. Экономику6 проверять отдельными камерами; сохранить сетку панелей, вход/ступени и реальные оконные варианты. Тестировать модульные стыки и перенос материалов.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-03",
+              "RC-04",
+              "RC-05"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "ENV-001-E01",
+            "rule_id": "ENV-001-R02",
+            "title": "Дом6 — Экономика",
+            "given": "Номер6, пять уровней окон, квадратные панели и клубный вход",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Включить сетку облицовки, тёмные пояса, арку и пилястры, плиточную площадку, водосток, шлагбаум/считыватель, цепи/столбики, синюю будку и розовую ограду.",
+            "source_ids": [
+              "PH-010",
+              "PH-011",
+              "PH-012",
+              "PH-013",
+              "PH-014",
+              "PH-015"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "ENV-001-E02",
+            "rule_id": "ENV-001-R02",
+            "title": "Экономика6: фасад и вход со всех сторон",
+            "given": "P005/P002 показывают квадратные швы облицовки, тёмные пояса, арку/пилястры, парные верхние отверстия, наружную лестницу и разные кондиционеры",
+            "when": "Сопоставляем панорамы с планом и экстерьером",
+            "then": "Сверить геометрию входа, наклонные боковые стенки, ступени, ребристый низ козырька и вентиляционные отверстия отдельно от соседнего10с4.",
+            "source_ids": [
+              "PANO-P005-UP",
+              "PANO-P005-W",
+              "PANO-P002-N"
+            ],
+            "check_status": "visual_source_reviewed_model_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "ENV-001-Q01",
+            "text": "Какова реальная высота этажей/здания6 и размеры панелей?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-03",
+        "RC-04",
+        "RC-05"
+      ],
+      "workflow_checks": [
+        "Экономику6 проверять отдельными камерами; сохранить сетку панелей, вход/ступени и реальные оконные варианты. Тестировать модульные стыки и перенос материалов."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "UNITY-001",
+      "priority": "P2",
+      "status": "todo",
+      "title": "Подготовить актуальный дом и двор для Unity",
+      "input": "После согласованного внешнего прохода; текущий район ещё не интегрирован",
+      "done_when": "Проверены масштаб, оси, материалы, коллизии, LOD, память и сохранение существующей игровой логики; сцену можно пройти от первого лица.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "UNITY-001-R01",
+            "text": "Проверены масштаб, оси, материалы, коллизии, LOD, память и сохранение существующей игровой логики; сцену можно пройти от первого лица."
+          },
+          {
+            "id": "UNITY-001-R02",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-05, RC-10, RC-11. Сначала проверить эталонный фрагмент в URP, затем масштаб, нормали, материалы/карты и коллизии в сцене. Свет/пайплайн и пробные сцены изолировать; техническую и визуальную приёмку записать отдельно.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-05",
+              "RC-10",
+              "RC-11"
+            ]
+          }
+        ],
+        "examples": [],
+        "questions": [],
+        "refinement_status": "needs_examples"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-05",
+        "RC-10",
+        "RC-11"
+      ],
+      "workflow_checks": [
+        "Сначала проверить эталонный фрагмент в URP, затем масштаб, нормали, материалы/карты и коллизии в сцене. Свет/пайплайн и пробные сцены изолировать; техническую и визуальную приёмку записать отдельно."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "QA-001",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Проверить дом и двор по таблице расхождений",
+      "input": "После основных внешних задач",
+      "done_when": "Каждая исправленная область сопоставлена с источником; остающиеся оценки перечислены; набор рендеров и игровые проверки соответствуют проверяемой версии.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "QA-001-R01",
+            "text": "Каждая исправленная область сопоставлена с источником; остающиеся оценки перечислены; набор рендеров и игровые проверки соответствуют проверяемой версии."
+          },
+          {
+            "id": "QA-001-R02",
+            "text": "Приёмка включает сопоставление референса, Blender и Unity с явными незакрытыми расхождениями."
+          },
+          {
+            "id": "QA-001-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-03, RC-10, RC-11. Открыть фактические контрольные изображения и проверить проход от первого лица, экспорт и измеренную производительность. Отдельно указать пропуски, визуальные расхождения и обратную связь пользователя.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-03",
+              "RC-10",
+              "RC-11"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "QA-001-E01",
+            "rule_id": "QA-001-R02",
+            "title": "Технически успешная, визуально плохая сборка",
+            "given": "Сборка0ошибок, но пользователь видит исчезающие стены и неверный двор",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Визуальная приёмка отклонена; технический PASS не закрывает историю точности.",
+            "source_ids": [
+              "PH-036"
+            ],
+            "check_status": "visual_rejected"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      },
+      "practice_refs": [
+        "References/ToolResearch/MASTER_3D_PRACTICES_2026-11-10.md"
+      ],
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-03",
+        "RC-10",
+        "RC-11"
+      ],
+      "workflow_checks": [
+        "Открыть фактические контрольные изображения и проверить проход от первого лица, экспорт и измеренную производительность. Отдельно указать пропуски, визуальные расхождения и обратную связь пользователя."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "RENDER-003",
+      "priority": "event",
+      "status": "done",
+      "title": "Серия рендеров при остатке5-часового лимита<=3%",
+      "input": "get_usage_limits: used>=97%; последний замер88%",
+      "done_when": "Запущены front,north,rear,courtyard,entrance,house4_overview актуальной модели; сохранены кадры и журнал. Проверять во время активной работы, не создавать фоновую автоматизацию.",
+      "evidence": [
+        "Evidence/RenderSeries-3percent-20261109/manifest.json",
+        "Evidence/RenderSeries-3percent-20261109/render-series.log"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "RENDER-003-R01",
+            "text": "Запущены front,north,rear,courtyard,entrance,house4_overview актуальной модели; сохранены кадры и журнал. Проверять во время активной работы, не создавать фоновую автоматизацию."
+          }
+        ],
+        "examples": [],
+        "questions": [],
+        "refinement_status": "needs_examples"
+      }
+    },
+    {
+      "id": "PHOT-050",
+      "priority": "P0",
+      "status": "done",
+      "title": "Довести подборку до50новых внешних фотографий",
+      "done_when": "Собрать ещё минимум14пригодных фото; проверить близкие дубли/кропы и совпадения с прежними референсами. Не считать интерьеры, чужие дома и смену разрешения.",
+      "photo_ids": [],
+      "evidence": [
+        "References/PhotoExpansion20261110/review-catalog.json",
+        "References/PhotoExpansion20261110/PHOTO_BACKLOG.md"
+      ],
+      "completion_evidence": [
+        "References/PhotoExpansion20261110/review-catalog.json",
+        "References/PhotoExpansion20261110/perceptual-review.json",
+        "References/PhotoExpansion20261110/prior-reference-review.json"
+      ],
+      "result": "50selected exterior/reference images from110reviewed records, exact/perceptual duplicate screening passed; dates unknown",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PHOT-050-R01",
+            "text": "Собрать ещё минимум14пригодных фото; проверить близкие дубли/кропы и совпадения с прежними референсами. Не считать интерьеры, чужие дома и смену разрешения."
+          }
+        ],
+        "examples": [],
+        "questions": [],
+        "refinement_status": "needs_examples"
+      }
+    },
+    {
+      "id": "PHOT-051",
+      "priority": "P0",
+      "status": "todo",
+      "title": "Гаражи под деревьями: восстановить скрытые участки и стыки",
+      "done_when": "Найти два независимых ракурса соединений; сохранить физическую связность, подтверждённую пользователем. Не считать прежний узкийG-JOIN принятой формой.",
+      "photo_ids": [
+        "PH-001",
+        "PH-002",
+        "PH-003",
+        "PH-004",
+        "PH-005",
+        "PH-006",
+        "PH-007",
+        "PH-008",
+        "PH-009"
+      ],
+      "evidence": [
+        "References/PhotoExpansion20261110/review-catalog.json",
+        "References/PhotoExpansion20261110/PHOTO_BACKLOG.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PHOT-051-R01",
+            "text": "Найти два независимых ракурса соединений; сохранить физическую связность, подтверждённую пользователем. Не считать прежний узкийG-JOIN принятой формой."
+          },
+          {
+            "id": "PHOT-051-R02",
+            "text": "Подтверждённая связность не означает подтверждённую форму скрытой кровли или число боксов."
+          },
+          {
+            "id": "PHOT-051-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-01, RC-08. Сопоставить крыши и ворота в нескольких видах; подтверждение связности сохранить отдельно от оценочной формы скрытого соединения.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-01",
+              "RC-08"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "PHOT-051-E01",
+            "rule_id": "PHOT-051-R02",
+            "title": "Гаражи соединены под деревьями",
+            "given": "Пользователь подтвердил связность; летние фото скрывают стык, зимний вид открывает ряды",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Сохранить связный контур, но уточнить каждое крыло и стык по зимнему/летнему ракурсам; узкий G-JOIN не принят.",
+            "source_ids": [
+              "REF-004",
+              "REF-009",
+              "REF-017",
+              "REF-053",
+              "NEW-004"
+            ],
+            "check_status": "implementation_pending"
+          },
+          {
+            "id": "PHOT-051-E02",
+            "rule_id": "PHOT-051-R02",
+            "title": "Торцевое заполнение",
+            "given": "Видна жёлто-коричневая панель с ромбовидным рисунком и серые металлические двери",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Включить панель, швы кровли, слабый уклон, козырёк, ребра дверей, окраску и асфальтовые заплаты.",
+            "source_ids": [
+              "REF-011",
+              "PH-003"
+            ],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "PHOT-051-Q01",
+            "text": "Как проходит полный стык под деревьями?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "PHOT-051-Q02",
+            "text": "Какие швы относятся к кровле, а какие к отдельным воротам?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-01",
+        "RC-08"
+      ],
+      "workflow_checks": [
+        "Сопоставить крыши и ворота в нескольких видах; подтверждение связности сохранить отдельно от оценочной формы скрытого соединения."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "PHOT-052",
+      "priority": "P0",
+      "status": "queued",
+      "title": "Разнести индивидуальные входы и варианты дверей",
+      "done_when": "Сопоставить новые чёрные двери, перфорированные простенки, поручни, скамейки и цветочницы с конкретными подъездами; даты и номера не угадывать.",
+      "photo_ids": [
+        "PH-025",
+        "PH-026"
+      ],
+      "evidence": [
+        "References/PhotoExpansion20261110/review-catalog.json",
+        "References/PhotoExpansion20261110/PHOTO_BACKLOG.md",
+        "References/Facade/Entrances/source-observations.json",
+        "Evidence/DistrictFidelity/entrance-transom-increment.json",
+        "Evidence/DistrictFidelity/entrance-transom.png",
+        "References/Facade/Entrances/photo-role-review.json",
+        "References/Facade/Entrances/index.html"
+      ],
+      "progress": "Two source families inspected. Shared two-light transom corrected and rendered/exported. Exact six-entrance mapping incomplete. Eight photo roles audited: only PH025/026 show one residential entrance; no confirmed ordinal. Reference board saved.",
+      "context_photo_ids": [
+        "PH-020",
+        "PH-021",
+        "PH-022",
+        "PH-023",
+        "PH-024",
+        "PH-027"
+      ],
+      "resume_note": "Source-review increment saved; individual entrance mapping remains open. User requested export and launch next.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PHOT-052-R01",
+            "text": "Сопоставить новые чёрные двери, перфорированные простенки, поручни, скамейки и цветочницы с конкретными подъездами; даты и номера не угадывать."
+          },
+          {
+            "id": "PHOT-052-R02",
+            "text": "Примеры входов должны действительно показывать жилые подъезды."
+          },
+          {
+            "id": "PHOT-052-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-03, RC-04. Сопоставить конкретные входы по постоянным признакам; сохранить варианты и номера только при доказательстве. Проверить референсный вид до размножения шаблона.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-03",
+              "RC-04"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "PHOT-052-E01",
+            "rule_id": "PHOT-052-R02",
+            "title": "Адресная табличка не номер подъезда",
+            "given": "PH-021/022/024 показывают номер дома4",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Не использовать их как доказательство номера жилого входа.",
+            "source_ids": [
+              "PH-021",
+              "PH-022",
+              "PH-024"
+            ],
+            "check_status": "source_roles_corrected"
+          }
+        ],
+        "questions": [
+          {
+            "id": "PHOT-052-Q01",
+            "text": "Можно ли прочесть табличку над PH-026 из другого источника?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-03",
+        "RC-04"
+      ],
+      "workflow_checks": [
+        "Сопоставить конкретные входы по постоянным признакам; сохранить варианты и номера только при доказательстве. Проверить референсный вид до размножения шаблона."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "PHOT-053",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Скульптура: две балерины и профиль постамента",
+      "done_when": "По разным сторонам уточнить позы, пачки, верхнюю плиту и точёный профиль основания. Размеры оставлять оценочными до масштабной опоры.",
+      "photo_ids": [
+        "PH-001",
+        "PH-002",
+        "PH-003",
+        "PH-004",
+        "PH-005",
+        "PH-006",
+        "PH-007",
+        "PH-008",
+        "PH-009"
+      ],
+      "evidence": [
+        "References/PhotoExpansion20261110/review-catalog.json",
+        "References/PhotoExpansion20261110/PHOTO_BACKLOG.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PHOT-053-R01",
+            "text": "По разным сторонам уточнить позы, пачки, верхнюю плиту и точёный профиль основания. Размеры оставлять оценочными до масштабной опоры."
+          },
+          {
+            "id": "PHOT-053-R02",
+            "text": "Скульптура — две фигуры и конкретный профиль основания."
+          },
+          {
+            "id": "PHOT-053-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-04, RC-09. Скульптуру/постамент сверить по нескольким ракурсам. Фотограмметрию применять только при пригодной серии, начиная с малого теста; при отсутствии серии продолжать редактируемую модель по источникам.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-04",
+              "RC-09"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "PHOT-053-E01",
+            "rule_id": "PHOT-053-R02",
+            "title": "Профиль постамента",
+            "given": "Розовый зернистый камень, верхний валик, вогнутая талия, нижняя ступень и четыре отверстия2×2",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Включить эти детали, общую круглую плиту, пальцы/стопы, пучки волос и радиальные складки пачек.",
+            "source_ids": [
+              "PH-001",
+              "PH-002",
+              "PH-004",
+              "PH-008",
+              "PH-009"
+            ],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "PHOT-053-Q01",
+            "text": "Каковы физические диаметры/высоты основания и фигур?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "PHOT-053-Q02",
+            "text": "Что видно с обратной стороны основания?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-04",
+        "RC-09"
+      ],
+      "workflow_checks": [
+        "Скульптуру/постамент сверить по нескольким ракурсам. Фотограмметрию применять только при пригодной серии, начиная с малого теста; при отсутствии серии продолжать редактируемую модель по источникам."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "PHOT-054",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Котельная: фасады, двери и отличие от гаражей",
+      "done_when": "Сопоставить оранжево-коричневую стену на наземных фото с4с2; не переносить гаражные ворота или выдуманную трубу.",
+      "photo_ids": [
+        "PH-001",
+        "PH-002",
+        "PH-003",
+        "PH-004",
+        "PH-005",
+        "PH-006",
+        "PH-007",
+        "PH-008",
+        "PH-009"
+      ],
+      "evidence": [
+        "References/PhotoExpansion20261110/review-catalog.json",
+        "References/PhotoExpansion20261110/PHOTO_BACKLOG.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PHOT-054-R01",
+            "text": "Сопоставить оранжево-коричневую стену на наземных фото с4с2; не переносить гаражные ворота или выдуманную трубу."
+          },
+          {
+            "id": "PHOT-054-R02",
+            "text": "4с2 — котельная по пользователю; гаражные ворота и чужая дымовая труба не добавляются."
+          },
+          {
+            "id": "PHOT-054-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-01, RC-08. Сопоставить стороны котельной4с2 с гаражами и проездами; назначение/размеры отдельных скрытых элементов не заимствовать у соседнего10с4.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-01",
+              "RC-08"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "PHOT-054-E01",
+            "rule_id": "PHOT-054-R02",
+            "title": "Котельная перед гаражами",
+            "given": "Серое строение/кровля по пользователю и зимнему виду; оранжевая стена видна за балеринами",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Сопоставить стороны строения по независимым ориентирам, разнести дверь/козырёк/вентиляционные панели.",
+            "source_ids": [
+              "REF-016",
+              "PH-003",
+              "PH-006",
+              "NEW-004"
+            ],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "PHOT-054-Q01",
+            "text": "Какие оранжевые и серые поверхности точно принадлежат4с2?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-01",
+        "RC-08"
+      ],
+      "workflow_checks": [
+        "Сопоставить стороны котельной4с2 с гаражами и проездами; назначение/размеры отдельных скрытых элементов не заимствовать у соседнего10с4."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "PHOT-055",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Дом6 «Экономика»: вход, фасадная сетка, покрытие",
+      "done_when": "Добавить к ENV-001 новые ракурсы входа, пятиэтажного фасада, облицовки и ограды; точную высоту не выводить только из этажности.",
+      "photo_ids": [
+        "PH-010",
+        "PH-011",
+        "PH-012",
+        "PH-013",
+        "PH-014",
+        "PH-015"
+      ],
+      "evidence": [
+        "References/PhotoExpansion20261110/review-catalog.json",
+        "References/PhotoExpansion20261110/PHOTO_BACKLOG.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PHOT-055-R01",
+            "text": "Добавить к ENV-001 новые ракурсы входа, пятиэтажного фасада, облицовки и ограды; точную высоту не выводить только из этажности."
+          },
+          {
+            "id": "PHOT-055-R02",
+            "text": "Дом6 — отдельное здание; его вход и облицовка не принадлежат дому4 или котельной."
+          },
+          {
+            "id": "PHOT-055-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-03, RC-04. Проверить фасад и вход Экономики6 отдельными видами; относительную сетку и документальную этажность не считать измеренной высотой здания.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-03",
+              "RC-04"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "PHOT-055-E01",
+            "rule_id": "PHOT-055-R02",
+            "title": "Дом6 — Экономика",
+            "given": "Номер6, пять уровней окон, квадратные панели и клубный вход",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Включить сетку облицовки, тёмные пояса, арку и пилястры, плиточную площадку, водосток, шлагбаум/считыватель, цепи/столбики, синюю будку и розовую ограду.",
+            "source_ids": [
+              "PH-010",
+              "PH-011",
+              "PH-012",
+              "PH-013",
+              "PH-014",
+              "PH-015"
+            ],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "PHOT-055-Q01",
+            "text": "Какова реальная высота этажей/здания6 и размеры панелей?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-03",
+        "RC-04"
+      ],
+      "workflow_checks": [
+        "Проверить фасад и вход Экономики6 отдельными видами; относительную сетку и документальную этажность не считать измеренной высотой здания."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "PHOT-056",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Дорожки, озеленение и границы газонов у скульптуры",
+      "done_when": "Сверить изгиб плиточной дорожки, бордюры, кустарники и стволы; не подменять газон усреднённой шириной проезда.",
+      "photo_ids": [
+        "PH-001",
+        "PH-002",
+        "PH-003",
+        "PH-004",
+        "PH-005",
+        "PH-006",
+        "PH-007",
+        "PH-008",
+        "PH-009"
+      ],
+      "evidence": [
+        "References/PhotoExpansion20261110/review-catalog.json",
+        "References/PhotoExpansion20261110/PHOTO_BACKLOG.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PHOT-056-R01",
+            "text": "Сверить изгиб плиточной дорожки, бордюры, кустарники и стволы; не подменять газон усреднённой шириной проезда."
+          },
+          {
+            "id": "PHOT-056-R02",
+            "text": "Ландшафт у балерин проверяется вместе с примыкающими проездами."
+          },
+          {
+            "id": "PHOT-056-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-07, RC-08. Свести бордюры, дорожки, стволы и клумбы у скульптуры в схему; сохранить локальные покрытия/маски по фото и отделить скрытые границы.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-07",
+              "RC-08"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "PHOT-056-E01",
+            "rule_id": "PHOT-056-R02",
+            "title": "Островок скульптуры",
+            "given": "Кривой бордюр со швами, каменные окантовки клумб, хвойные конусы и тропинка",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Сверять отношения объектов по фото; не превращать газон в пустой прямоугольник.",
+            "source_ids": [
+              "PH-003",
+              "PH-006",
+              "PH-007",
+              "PH-008"
+            ],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-07",
+        "RC-08"
+      ],
+      "workflow_checks": [
+        "Свести бордюры, дорожки, стволы и клумбы у скульптуры в схему; сохранить локальные покрытия/маски по фото и отделить скрытые границы."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "PHOT-057",
+      "priority": "P1",
+      "status": "todo",
+      "title": "Речной фасад: витрины, цоколь, адресные таблички",
+      "done_when": "Сопоставить новые детали вывесок и тёмных рам с H4-004, разделяя ракурсы и возможные временные изменения.",
+      "photo_ids": [
+        "PH-020",
+        "PH-021",
+        "PH-022",
+        "PH-023",
+        "PH-024",
+        "PH-025",
+        "PH-026",
+        "PH-027",
+        "PH-037",
+        "PH-038",
+        "PH-039",
+        "PH-040",
+        "PH-041",
+        "PH-042",
+        "PH-043",
+        "PH-044",
+        "PH-045",
+        "PH-046",
+        "PH-047",
+        "PH-048",
+        "PH-049",
+        "PH-050"
+      ],
+      "evidence": [
+        "References/PhotoExpansion20261110/review-catalog.json",
+        "References/PhotoExpansion20261110/PHOTO_BACKLOG.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PHOT-057-R01",
+            "text": "Сопоставить новые детали вывесок и тёмных рам с H4-004, разделяя ракурсы и возможные временные изменения."
+          },
+          {
+            "id": "PHOT-057-R02",
+            "text": "Коммерческие входы и жилые подъезды — разные семейства объектов; вывески и ступени привязываются к месту."
+          },
+          {
+            "id": "PHOT-057-R03",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-05, RC-06, RC-07. Разделить витрины, цоколь, таблички и локальный износ; проверить материалы/масштаб в движке, повторяемые профили и уникальные элементы хранить раздельно.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-05",
+              "RC-06",
+              "RC-07"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "PHOT-057-E01",
+            "rule_id": "PHOT-057-R02",
+            "title": "Разные порталы магазинов",
+            "given": "Trio, Flexform и Baxter отличаются непрозрачной створкой, логотипом и расположением дверей",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Разнести порталы, каменные швы, петли/ручки, ступени с боковыми возвратами, цоколь и камеры под фасцией.",
+            "source_ids": [
+              "PH-037",
+              "PH-038",
+              "PH-039",
+              "PH-048",
+              "PH-049"
+            ],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "PHOT-057-Q01",
+            "text": "Какая дата/вариант оформления принята для каждого портала?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-05",
+        "RC-06",
+        "RC-07"
+      ],
+      "workflow_checks": [
+        "Разделить витрины, цоколь, таблички и локальный износ; проверить материалы/масштаб в движке, повторяемые профили и уникальные элементы хранить раздельно."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged"
+    },
+    {
+      "id": "UNITY-010",
+      "priority": "P0",
+      "status": "done",
+      "title": "Перенести текущую реконструкцию в Unity и запустить",
+      "done_when": "Свежий экспорт импортирован, масштаб и материалы проверены в Unity, Windows-сборка запущена; ограничения двора и входов сохранены.",
+      "evidence": [
+        "Evidence/unity-increment-export.log",
+        "Assets/Game/Art/Reconstruction/manifest.json",
+        "Evidence/UnityReconstruction",
+        "Evidence/UnityReconstruction/stage-result.json",
+        "Evidence/UnityReconstruction/player-courtyard.png"
+      ],
+      "result": "Fresh reconstruction imported, Windows build succeeded, player launched; runtime smoke PASS. Character1.76m, eye1.64m model prior. Visual fidelity remains incomplete.",
+      "visual_acceptance": "rejected after actual-window review; technical import/build/runtime only",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "UNITY-010-R01",
+            "text": "Свежий экспорт импортирован, масштаб и материалы проверены в Unity, Windows-сборка запущена; ограничения двора и входов сохранены."
+          }
+        ],
+        "examples": [],
+        "questions": [],
+        "refinement_status": "needs_examples"
+      }
+    },
+    {
+      "id": "VIS-001",
+      "priority": "P0",
+      "status": "needs_review",
+      "title": "Исправить неприемлемый визуальный перенос Blender → Unity",
+      "done_when": "Один фиксированный ракурс дома сопоставлен с фото и Blender; отдельные кирпичные материалы и рельеф сохранены; причина полос/теней проверена; условный двор отделён; результат показан пользователю.",
+      "evidence": [
+        "Evidence/UnityReconstruction/visual-rejection.json",
+        "Evidence/UnityMaterials",
+        "Evidence/UnityMaterials/roof-winding-repair.json",
+        "Evidence/UnityMaterials/player-urp-fixed.log",
+        ".ai-workspace/HANDOFF_VIS001_20261111.md",
+        "Evidence/UnityMaterials/verified-runtime.txt",
+        "Evidence/UnityMaterials/verified-player.png",
+        "Evidence/UnityMaterials/all-building-fbx-normals-after.json"
+      ],
+      "next_increment": "Preserve3brickpalettes/normalroughness/UVscale in small exporttest; clearfixedcamera; compareBlenderUnitybeforefullplayerdelivery.",
+      "progress": "Technicalrepairverifiedinexport,buildandactualplayer:3PBRpalettes/onebasehouse4, inwardmortarfixed, roofcapsnowupall115bodies,1031wallsoutward; staticURPfixedmagenta; verifiedplayernoerrors/currentpipeline/magentafraction0 andCUAseen. Fidelity/sourcecamerafitandsubtlelighting userreview remains, notfullyaccepted.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "VIS-001-R01",
+            "text": "Один фиксированный ракурс дома сопоставлен с фото и Blender; отдельные кирпичные материалы и рельеф сохранены; причина полос/теней проверена; условный двор отделён; результат показан пользователю."
+          },
+          {
+            "id": "VIS-001-R02",
+            "text": "Исправление принимается по геометрии и сопоставимому изображению; успешная сборка не заменяет визуальную приёмку."
+          },
+          {
+            "id": "VIS-001-R03",
+            "text": "Разные исходные кирпичные палитры, normal/roughness и физический масштаб проверяются на малом эталонном фрагменте Blender/Unity до полной повторной сборки."
+          },
+          {
+            "id": "VIS-001-R04",
+            "adoption_tag": "master3d20261110",
+            "text": "RC-05, RC-10, RC-11. На малом фрагменте проверить три палитры, normal/roughness, UV-масштаб и читаемый свет. Сохранить Blender/Unity снимки из фиксированной незакрытой камеры до полной повторной сборки.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-05",
+              "RC-10",
+              "RC-11"
+            ]
+          },
+          {
+            "id": "VIS-001-R05",
+            "text": "Поправка пользователя: дом4 использует единую базовую кладку; разное освещение/баланс белого снимков не превращать в разные цвета его фасадов. Палитры соседних зданий проверять отдельно.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+            "workflow_rules": [
+              "RC-05"
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "id": "VIS-001-E01",
+            "rule_id": "VIS-001-R02",
+            "title": "Исчезнувшая стена",
+            "given": "Внешний контурCW и перевёрнутый базис коробок дали внутренние нормали",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Стены направлены наружу; четыре луча снаружи попадают в ближние стены; просвечивание не маскируется двусторонним материалом.",
+            "source_ids": [
+              "PH-027"
+            ],
+            "check_status": "Blender_outward4_and_Unity_four_rays_pass"
+          },
+          {
+            "id": "VIS-001-E02",
+            "rule_id": "VIS-001-R02",
+            "title": "Кирпич после импорта",
+            "given": "Три кирпичных материала были сведены к одной текстуре",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Вернуть разные палитры, масштаб кладки и рельеф в Unity.",
+            "source_ids": [
+              "REF-024",
+              "PH-044"
+            ],
+            "check_status": "three_building_palettes_PBR_UV_and_runtime_technically_verified_fidelity_pending"
+          },
+          {
+            "id": "VIS-001-E03",
+            "rule_id": "VIS-001-R02",
+            "title": "Пробный свет",
+            "given": "HDRI CC0 импортирован, окружение запечено, но сравнительный ракурс тёмный и закрыт ветками",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Не считать свет готовым; убрать окклюзию контрольной камеры и проверить экспозицию/свет на той же геометрии.",
+            "source_ids": [
+              "PH-043",
+              "PH-045"
+            ],
+            "check_status": "trial_not_accepted"
+          },
+          {
+            "id": "VIS-001-E04",
+            "rule_id": "VIS-001-R03",
+            "title": "Три палитры сведены в одну текстуру",
+            "given": "Текущий manifest содержит Ochre/Warm/Lightbrick с одинаковым BSDFdefault0.8; импортёр назначает однуOriginalBrick.png",
+            "when": "Проверяем экспорт материала на эталонном фрагменте",
+            "then": "Различить палитры и карты, сравнить с Blender при одинаковом масштабе/камере; новый файл или успешная компиляция сами по себе не подтверждают вид.",
+            "source_ids": [
+              "REF-024",
+              "PH-044"
+            ],
+            "check_status": "three_building_palettes_PBR_UV_and_runtime_technically_verified_fidelity_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "VIS-001-Q01",
+            "text": "Какая эталонная дневная погода принимается для сравнения?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "VIS-001-Q02",
+            "text": "Нормали всех мелких замкнутых деталей проверены по отдельности?",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "practice_refs": [
+        "References/ToolResearch/MASTER_3D_PRACTICES_2026-11-10.md"
+      ],
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-02",
+        "RC-05",
+        "RC-10",
+        "RC-11"
+      ],
+      "workflow_checks": [
+        "На малом фрагменте проверить три палитры, normal/roughness, UV-масштаб и читаемый свет. Сохранить Blender/Unity снимки из фиксированной незакрытой камеры до полной повторной сборки."
+      ],
+      "workflow_adoption_status": "rules_adopted_implementation_status_unchanged",
+      "user_color_constraint": "House4 one base brick palette; apparent strong photo differences may be illumination/whitebalance, not differentfacadebrick. Three testpalettes represent differentbuildingmaterials, not threehouse4sides.",
+      "runtime_validation_note": "Earliermaterials-name-onlyPASSwasfalsepositivewithmagenta; supersededbyactivepipeline+renderpixelvalidation.",
+      "acceptance_status": "technical_pass_visual_fidelity_review_pending"
+    },
+    {
+      "id": "PHOT-058",
+      "priority": "P0",
+      "status": "done",
+      "title": "Тщательно пересмотреть все исходные фото и разложить бэклог в Example Mapping",
+      "done_when": "Все106уникальных исходников из inventory просмотрены; наблюдения привязаны к файлам; правила/примеры/вопросы сохранены; догадки не стали фактами; карта открывается и ссылки проверены.",
+      "evidence": [
+        "References/PhotoAudit20261110/inventory.json"
+      ],
+      "progress": "106source files individually inspected and noted;33stories59rules34examples28questions;101local links exist;browser filters verified.3new exterior references (1direct yard,1facade,1skyline); second gallery21images yielded duplicates/interiors.",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PHOT-058-R01",
+            "text": "Все106уникальных исходников из inventory просмотрены; наблюдения привязаны к файлам; правила/примеры/вопросы сохранены; догадки не стали фактами; карта открывается и ссылки проверены."
+          },
+          {
+            "id": "PHOT-058-R02",
+            "text": "Все106исходников просмотрены; дополнительные фото и пользовательские уточнения сохраняются с происхождением."
+          }
+        ],
+        "examples": [
+          {
+            "id": "PHOT-058-E01",
+            "rule_id": "PHOT-058-R02",
+            "title": "Полный пересмотр",
+            "given": "106записей и106индивидуальных заметок; детальные кропы ограды/скамьи",
+            "when": "Проверяем соответствующий фрагмент реконструкции",
+            "then": "Не утверждать, что106файлов равны106независимым фотографиям.",
+            "source_ids": [
+              "REF-008",
+              "REF-037",
+              "NEW-004"
+            ],
+            "check_status": "review_complete_mapping_validation_pending"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      }
+    },
+    {
+      "id": "PANO-059",
+      "priority": "P0",
+      "status": "done",
+      "title": "Проверить доступные панорамы вокруг дома4 по синим точкам",
+      "done_when": "Сохранены точки/годы/направления, наблюдения и границы фактического покрытия; ошибки адресной привязки исключены; новые детали разложены в Example Mapping.",
+      "evidence": [
+        "References/PanoramaAudit20261110"
+      ],
+      "input": "User Yandex house4 panorama link; camera37.566580,55.739994",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PANO-059-R01",
+            "text": "Сохранены точки/годы/направления, наблюдения и границы фактического покрытия; ошибки адресной привязки исключены; новые детали разложены в Example Mapping."
+          }
+        ],
+        "examples": [
+          {
+            "id": "PANO-059-E01",
+            "rule_id": "PANO-059-R01",
+            "title": "Проверенные точки и даты",
+            "given": "Сохранены11видов из5точек, в том числе зима2023 и лето2022/2025",
+            "when": "Сверяем источники с планом и моделью",
+            "then": "Хранить ссылку, год, направление, SHA256 и границы покрытия; не объявлять обход завершённым.",
+            "source_ids": [
+              "PANO-P003-N",
+              "PANO-P004-B",
+              "PANO-P005-C"
+            ],
+            "check_status": "source_observed_model_pending"
+          },
+          {
+            "id": "PANO-059-E02",
+            "rule_id": "PANO-059-R01",
+            "title": "Круговой охват проверяется по углам",
+            "given": "Восемь точек, круговые горизонтальные серии, отдельные виды вверх/вниз и обзоры деталей",
+            "when": "Сопоставляем панорамы с планом и экстерьером",
+            "then": "Проверять объединение углов, просмотр каждого файла, точку/год и хеш. Окклюзии остаются пробелами даже при360°. Все доступные синие точки пока не объявлять исчерпанными.",
+            "source_ids": [
+              "PANO-P001-UP",
+              "PANO-P002-N",
+              "PANO-P003-UP",
+              "PANO-P004-W",
+              "PANO-P005-E",
+              "PANO-P006-N",
+              "PANO-P007-UP",
+              "PANO-P008-S"
+            ],
+            "check_status": "visual_source_reviewed_model_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "PANO-059-Q01",
+            "text": "Есть ли доступные точки внутри двора4, позволяющие увидеть подъезды, котельную и скрытый стык гаражей? Проверенные внешние точки этого не показывают.",
+            "status": "open",
+            "resolution_owner": "source_research_or_user_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "progress": "Eight actual camera points, full horizontal series and targeted up/down views. Exact counts/coverage in References/PanoramaAudit20261110/coverage.json. Interior-yard/garage-junction view not obtained.",
+      "completion_scope": "58 reviewed views /8 actualcamera points; all8horizontal360+targetedup/down, sourceidentities, limits, gallery andExampleMapping recorded. This satisfies recordedcoveragecriteria; notallsurfaces/allbluepoints exhausted. Local follow-up research remains questions inH4/YARDtasks."
+    },
+    {
+      "id": "EXPORT-060",
+      "priority": "P0",
+      "status": "needs_review",
+      "title": "Аудит и выбор моста Blender → Unity",
+      "input": "User requests nextpriority afterVIS001; compare all applicable free approaches and improve export rules",
+      "done_when": "Сравнены FBX+PBR, прямой.blend, glTF/GLB, live-sync/MeshSync и применимость Unity FBX Exporter; версии/лицензии/исключения доказаны; применимые варианты протестированы на одном наборе; выбран профиль и обновлены правила/автоматизация.",
+      "evidence": [
+        "References/ToolResearch/BLENDER_UNITY_BRIDGE_AUDIT.md",
+        "Evidence/ExportBridgeAudit",
+        "Evidence/ExportBridgeAudit/serialized-fixture-review.json",
+        "Evidence/ExportBridgeAudit/BrickOnlyProfileV1/import-report.json",
+        "Evidence/ExportBridgeAudit/BrickOnlyProfileV1/image-comparison.json",
+        "Evidence/ExportBridgeAudit/trisync-supply-chain-audit.md",
+        "Evidence/ExportBridgeAudit/production-adoption-checkpoint.json",
+        "Evidence/ExportBridgeAudit/production-player-courtyard.png",
+        "Evidence/ExportBridgeAudit/production-pbr-contract-checks.json",
+        "Evidence/ExportBridgeAudit/production-material-refresh.json"
+      ],
+      "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+      "workflow_rules": [
+        "RC-05",
+        "RC-10",
+        "RC-11",
+        "RC-12"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "EXPORT-060-R01",
+            "text": "RC-12: одинаковый тестовый набор, подтверждённая совместимость/бесплатность и критерии выбора; MCP не считать автоматическим переносом ассетов.",
+            "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md"
+          },
+          {
+            "id": "EXPORT-060-R02",
+            "text": "Сравнить геометрию, карты PBR/цветовые пространства, обновление ссылок/иерархии, время/память и обратимость. Непроверенные и исключённые варианты обозначить явно."
+          }
+        ],
+        "examples": [
+          {
+            "id": "EXPORT-060-E01",
+            "rule_id": "EXPORT-060-R02",
+            "title": "Один фрагмент — разные способы обмена",
+            "given": "Один модуль стены дома4, окно/витрина, экземпляры и набор PBR-карт",
+            "when": "Проверяем каждый применимый способ импорта в нашу Unity6/URP",
+            "then": "Сохранить параметры/изображения/метрики и устойчивость повторного обновления; единая базовая кладка дома4 не меняет цвет от формата экспорта.",
+            "source_ids": [
+              "PH-044",
+              "PANO-P006-H3"
+            ],
+            "check_status": "three_formats_v1_v2_axes_dimensions_shared_mesh_PBR_reimport_pass_production_FBX_runtime_pass"
+          },
+          {
+            "id": "EXPORT-060-E02",
+            "rule_id": "EXPORT-060-R02",
+            "title": "Металл теряет metallic при автоматическом FBX-импорте",
+            "given": "Один исходный материал AuditMetal имеет metallic1; реальный UnityFBX/_Metallic0, GLB/metallicFactor1",
+            "when": "Смотрим одинаковый кадр и параметры импортированных материалов",
+            "then": "Не объявлять форматы равными по внешнему виду; для FBX проверить явный PBR manifest-профиль, сохранить исходное наблюдение и retest.",
+            "source_ids": [],
+            "check_status": "original_loss_retained_explicit_PBR_fix_and_native_GLB_comparison_pass"
+          },
+          {
+            "id": "EXPORT-060-E03",
+            "rule_id": "EXPORT-060-R02",
+            "title": "Прямой blend и явный FBX сохраняют ссылки",
+            "given": "Одинаковые 11объектов/10мешей и два неизменённых ForceUpdate вUnity6000.0.73f1",
+            "when": "Проверяем GUID/localFileID модели/меша и сохранённый внешний prefab",
+            "then": "Ссылки валидны во всех3вариантах и после изменённой геометрии/материала v2; проверка точности дома по фото остаётся отдельной.",
+            "source_ids": [],
+            "check_status": "unchanged_and_changed_v2_GUID_localFileID_external_prefab_pass"
+          },
+          {
+            "id": "EXPORT-060-E04",
+            "rule_id": "EXPORT-060-R01",
+            "title": "Live-sync пишет в фиксированный Assets/TriSync",
+            "given": "Просмотрен закреплённый TriSync source commit и Pythonfallback, заявлены наши minor-версии",
+            "when": "Готовим локальный smoke test",
+            "then": "Использовать отдельный маленький Unityproject и loopback; mainGame/глобальные аддоны не менять. Заявление автора не равно локальному PASS.",
+            "source_ids": [],
+            "check_status": "source_audited_isolated_project_prepared_engine_preflight_infrastructure_error"
+          }
+        ],
+        "questions": [
+          {
+            "id": "EXPORT-060-Q01",
+            "text": "Какие live-sync реализации действительно совместимы с Blender5.2.3/Unity6000.0.73f1 без платных зависимостей?",
+            "status": "open",
+            "resolution_owner": "source_research_and_local_test"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "sprint": 1,
+      "sprint_id": "S1-01",
+      "estimate_sp": 5,
+      "readiness": "ready_for_bounded_increment_questions_explicit",
+      "tags": [
+        "process",
+        "tooling"
+      ],
+      "started_at": "2026-11-10T22:16:12.623006+00:00",
+      "increment_note": "Production PBR v2 adopted: 49 material GUID/localID and Cull preserved, source Alpha1, gamma once; contract checks/native GLB pass; new Windows build0errors and fresh runtime/magenta0/movement pass. FBX geometry unchanged. TriSync runtime not_run after2 UPM infrastructure failures; final story acceptance pending.",
+      "queue_reason": "User priority override: verify and apply free Higgsfield first; file-format v2 increment verified, production-profile adoption/live-sync report pending.",
+      "resume_reason": "Independent authorized work while Higgsfield sign-in is pending; v2data/render checked and productionprofileadoption remains.",
+      "technical_verification": {
+        "production_profile": "passed",
+        "build": "passed",
+        "runtime": "passed",
+        "visual_fidelity": "not_accepted",
+        "live_sync": "infrastructure_error_before_candidate_runtime"
+      },
+      "human_acceptance": "pending",
+      "remaining_gate": "TriSync runtime not_run: isolated Unity UPM resolves packages with undefined-path error. No compatibility rejection or complete comparison claim."
+    },
+    {
+      "id": "PROCESS-061",
+      "priority": "P0",
+      "status": "done",
+      "title": "Перенести процесс спринтов, роли и события из Dogapp",
+      "input": "User explicitlyrequestsaftercorrectplayerbuild inspectDogappthread019976d5-778d-7980-9aa5-1d48b18ace68 andcurrentprojectrules, thenadaptfullworkflowtoGame",
+      "depends_on": [
+        "VIS-001 verifiedcorrectplayer"
+      ],
+      "done_when": "Проверены фактические правила/чатDogapp; сохранены исходники и карта переноса без потерь; роли, спринты, события, обзор и используемые артефакты перенесены в том же формате под контекст проекта; запущен первый спринт и предусмотренные исходным процессом события, реальный и синтетический статус различаются.",
+      "evidence": [
+        ".ai-workspace/ProcessAdoptionDogapp/ADOPTION.md",
+        "Evidence/ProcessAdoptionDogapp/source-manifest.json",
+        "Evidence/ProcessAdoptionDogapp/source-review-events.md",
+        "Evidence/ProcessAdoptionDogapp/source-review-roles.md",
+        "SPRINT_1.md",
+        "00_Admin/SPRINT_EVENTS.json",
+        "Evidence/ProcessAdoptionDogapp/validation.json"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PROCESS-061-R01",
+            "text": "Сначала корректная проверенная сборка, затем исследование Dogapp. Переносить фактический процесс, не выдуманный общий Scrum; сохранить первоисточники и происхождение правил."
+          },
+          {
+            "id": "PROCESS-061-R02",
+            "text": "Сохранить форму и состав спринтов/ролей/событий/обзора изDogapp, адаптируя предмет работы к экстерьеру/Blender/Unity. Наличие шаблона не считать проведённым событием."
+          }
+        ],
+        "examples": [
+          {
+            "id": "PROCESS-061-E01",
+            "rule_id": "PROCESS-061-R01",
+            "title": "Путь из чата устарел",
+            "given": "read_thread указывает ChatGPT/Dogapp; выбранные правила там отсутствуют",
+            "when": "Проверяем фактический источник",
+            "then": "Использовать Documents/Dogapp; snapshot22 SHA совпадают; исходный проект не менять",
+            "source_ids": [],
+            "check_status": "source_root_and_snapshot_verified"
+          },
+          {
+            "id": "PROCESS-061-E02",
+            "rule_id": "PROCESS-061-R02",
+            "title": "Шаблон не равен событию",
+            "given": "Sprint1 активен, Review/Retro только queued/not_held",
+            "when": "Проверяем разрешение Planning2",
+            "then": "Gate отклоняет переход; отсутствие пользователя не является человеческой приёмкой",
+            "source_ids": [],
+            "check_status": "expected_next_sprint_gate_block_verified"
+          },
+          {
+            "id": "PROCESS-061-E03",
+            "rule_id": "PROCESS-061-R02",
+            "title": "Чужая скорость не становится прогнозом игры",
+            "given": "У Game нет завершённых формальных спринтов",
+            "when": "Планируем первый slice",
+            "then": "8SP capacity помечена гипотезой, velocity not_measured, срок остатка not_estimated",
+            "source_ids": [],
+            "check_status": "explicit_bootstrap_documented"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      },
+      "tags": [
+        "process"
+      ],
+      "completed_at": "2026-11-10T22:16:12.623006+00:00",
+      "acceptance_status": "process_adoption_technical_pass_effect_pending_first_increment_retro"
+    },
+    {
+      "id": "PROCESS-062",
+      "priority": "P2",
+      "status": "in_progress",
+      "title": "Настроить проверяемое локальное версионирование проекта",
+      "tags": [
+        "process"
+      ],
+      "input": "PROCESS-061: Git/GitHub not_configured; Dogapp tracking commands not applicable",
+      "done_when": "Исходники/binary/references/builds инвентаризированы; выбрана обратимая локальная политика версий, исключения и backup/restore; восстановление одной версии проверено; remote/publication отдельно по реальной авторизации.",
+      "evidence": [
+        "00_Admin/PROCESS_IMPROVEMENT_BACKLOG.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PROCESS-062-R01",
+            "text": "Не использовать чужой Dogapp Project; исходники и большие/лицензированные материалы хранить с явной политикой и rollback."
+          }
+        ],
+        "examples": [
+          {
+            "id": "PROCESS-062-E01",
+            "rule_id": "PROCESS-062-R01",
+            "title": "Восстановление версии",
+            "given": "Есть исходная и изменённая версия тестового ассета",
+            "when": "Восстанавливаем исходную в изолированную папку",
+            "then": "SHA/зависимости совпадают; текущий master сохранён",
+            "source_ids": [],
+            "check_status": "implementation_pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "PROCESS-062-Q01",
+            "text": "Какие крупные исходники хранить локальными snapshots/LFS после инвентаризации?",
+            "status": "open",
+            "resolution_owner": "source_inventory_and_project_policy"
+          }
+        ],
+        "refinement_status": "open_questions"
+      }
+    },
+    {
+      "id": "TOOLS-063",
+      "priority": "P0",
+      "status": "queued",
+      "title": "Проверить и применить бесплатные возможности Higgsfield",
+      "input": "User updated active goal: investigate Higgsfield, apply if free, then continue backlog.",
+      "done_when": "Проверены актуальные официальные условия и отдельно BlenderBridge scene-control versus generation; бесплатный применимый инструмент проходит аудит/изолированный тест и подключается без платных планов, trials или покупки кредитов; если бесплатность или доступ не подтверждены, ограничения и фактический статус сохранены без ложного внедрения.",
+      "tags": [
+        "process",
+        "tooling"
+      ],
+      "evidence": [
+        "References/ToolResearch/HIGGSFIELD_PROJECT_FIT_2026-11-11.md",
+        "Evidence/HiggsfieldAudit/free-access-review.md",
+        "Evidence/HiggsfieldAudit/free-access-review.json",
+        "Evidence/HiggsfieldAudit/login-handoff.jpg",
+        "Evidence/HiggsfieldAudit/account-access-check.json",
+        "Evidence/HiggsfieldAudit/account-access-check.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "TOOLS-063-R01",
+            "text": "Только бесплатные инструменты без trials/обязательного биллинга; отсутствие цены в рекламе не равно подтверждённой бесплатности."
+          },
+          {
+            "id": "TOOLS-063-R02",
+            "text": "Управление открытой Blenderсценой через Bridge отличается от платной генерации ассетов; каждую возможность проверять по актуальному договору/фактическому поведению, не переносить тариф одного вида операций на все."
+          }
+        ],
+        "examples": [
+          {
+            "id": "TOOLS-063-E01",
+            "rule_id": "TOOLS-063-R02",
+            "title": "Сценовая команда без генерации",
+            "given": "Бесплатный аккаунт/профиль и изолированная сцена; исходный баланс известен",
+            "when": "Читаем сцену и создаём простой калибровочный объект через проверенный Bridge",
+            "then": "Нет списания/платного плана и побочных изменений; сохраняются версия, evidence и границы подтверждения.",
+            "source_ids": [],
+            "check_status": "not_run_free_Bridge_access_unverified_current_MCP_offer_is_trial"
+          }
+        ],
+        "questions": [
+          {
+            "id": "TOOLS-063-Q01",
+            "text": "Требуют ли обычные сценовые команды Bridge активного платного плана или кредитов?",
+            "status": "open",
+            "resolution_owner": "official_terms_source_and_account_test"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "waiting_for": "User clicks prepared Generate0.15; WebMCP2approval_stale cancellations before_dispatch; no generation submitted",
+      "increment_note": "Do not adopt unproven free functionality; resume independent EXPORT-060. This is not proof every web model or Bridge call costs credits.",
+      "user_update": "User reports welcome credits; eligible only within genuinely free grant, no trial/card/purchase. Inspect balance and actual spend before bounded test.",
+      "welcome_credits": {
+        "plan": "Free Plan",
+        "balance_observed": 10,
+        "test_cost": 0.15,
+        "trial_or_purchase": false,
+        "generation": "not_submitted",
+        "request_id": "9b0c3598-2eb9-4d02-94e6-852b0fa6bf9d"
+      }
+    },
+    {
+      "id": "REF-064",
+      "priority": "P0",
+      "status": "done",
+      "title": "Забрать пользовательскую папку Google Drive в проект",
+      "input": "Direct user request12.11.2026; folder1iJXaI2AtNUFTD4GRXLmMwtH8H7Ur5pwY",
+      "done_when": "Все доступные файлы папки сохранены локально, нативные документы экспортированы с изображениями, состав и хэши проверены.",
+      "evidence": [
+        "References/DriveIntake20261112/README.md",
+        "References/DriveIntake20261112/folder-listing.json",
+        "References/DriveIntake20261112/manifest.json",
+        "References/DriveIntake20261112/validation.json"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "REF-064-R01",
+            "text": "Сохранить10исходныхID, DOCX+TXTсемиGoogleDocs/XLSXтаблицы/дваoriginalPython, встроенные графические ресурсы и происхождение; код не запускать при копировании."
+          }
+        ],
+        "examples": [
+          {
+            "id": "REF-064-E01",
+            "rule_id": "REF-064-R01",
+            "title": "Полный локальный снимок папки",
+            "given": "10файлов в прямом списке папки, дочерних папок0",
+            "when": "Сохраняем17экспортов/оригиналов и21встроенныйресурс(10уникальныххэшей)",
+            "then": "Все10IDприсутствуют; размеры/SHA256/ZIPCRC/байтывложенийпрошлипроверку; извнешнихссылокневыдуманозагруженноевидео.",
+            "source_ids": [],
+            "check_status": "passed"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      },
+      "technical_verification": "passed",
+      "human_acceptance": "not_required_for_local_copy",
+      "implementation_or_model_acceptance": "not_evaluated"
+    },
+    {
+      "id": "REF-065",
+      "priority": "P0",
+      "status": "needs_review",
+      "title": "Разобрать новые материалы Drive и сопоставить с текущей реконструкцией",
+      "input": "References/DriveIntake20261112: ТЗ,коды,реестр,визуальнаятаблица,внешниессылки",
+      "done_when": "Проверены происхождение/адрес/даты10уникальныхвстроенныхизображений, численныепараметрыотделеныотгипотез и заведенывбиблиотеку, предложенныйкодпрошёлаудит; релевантныеизмененияраспределенывсуществующийбэклогбезавтоматическогопринятияправилдокументов.",
+      "evidence": [
+        "References/DriveIntake20261112/manifest.json",
+        "References/DriveIntake20261112/embedded-media-index.json",
+        "References/DriveIntake20261112/linked-resources.json",
+        "References/DriveIntake20261112/ANALYSIS.md",
+        "References/DriveIntake20261112/image-review-index.json",
+        "References/DriveIntake20261112/static-code-review.json",
+        "References/DriveIntake20261112/blender-api-probe.json",
+        "References/DriveIntake20261112/spreadsheet-review.json",
+        "References/DriveIntake20261112/video-provenance-review.json"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "REF-065-R01",
+            "text": "Пользовательскийпакетснабжаетконтекст; неподтверждённыеразмеры/схемы/инструкциинеподменяютфотодоказательстваиисходныерабочиеправила."
+          }
+        ],
+        "examples": [
+          {
+            "id": "REF-065-E01",
+            "rule_id": "REF-065-R01",
+            "title": "ЧислоизТЗнеявляетсяобмером",
+            "given": "В импортированномдокументеесть bpyгенераторичисленныепараметры",
+            "when": "Сравниваемсих скадрами, актуальнымmasterиблиотекой",
+            "then": "Сохранитьsource_role, противоречияинеопределённости; сначалапроверитьмалыйфрагмент, непересобиратьрайонвслепую.",
+            "source_ids": [],
+            "check_status": "pending"
+          }
+        ],
+        "questions": [
+          {
+            "id": "REF-065-Q01",
+            "text": "Какие предложенные параметры действительно получены из измерений и подтверждаются кадрами?",
+            "status": "open",
+            "resolution_owner": "source_review"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "progress_note": "Обе YouTube страницы открыты через браузер: Команда Никитина2019-06-13 двор0:21; TDA2020-09-27 фасад0:13. Скриншоты0:00/0:10/0:13 двора сохранены. Адрес поддержан авторскими заголовками; дата съёмки и привязка расписанной стены к4с2 не установлены."
+    }
+  ],
+  "next_task": "H4-003",
+  "development_model": {
+    "mode": "interactive_incremental",
+    "requested": "2026-11-10",
+    "cycle": "One backlog increment -> source-backed changes -> render or plan -> actual checks -> user feedback -> next increment",
+    "next_increment": "S1-01/EXPORT-060: isolated same-module bridge comparison; then S1-02/H4-002.",
+    "feedback_gate": "Show plan for corrections before committing detailed courtyard placement",
+    "process_rules": "00_Admin/TEAM_RULES.md"
+  },
+  "backlog_format": "example_mapping",
+  "example_mapping_method": "https://cucumber.io/docs/bdd/example-mapping/",
+  "views": {
+    "html": "BACKLOG.html",
+    "markdown": "BACKLOG.md",
+    "photo_audit": "References/PhotoAudit20261110/index.html"
+  },
+  "working_rules": {
+    "document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
+    "adopted": "2026-11-10",
+    "basis": "User explicitly requested rules first, then backlog",
+    "scope": "project exterior; conditional methods applied where appropriate",
+    "implementation_acceptance": "separate from rule adoption"
+  },
+  "priority_queue": [
+    "TOOLS-063",
+    "EXPORT-060",
+    "H4-002",
+    "VIS-001"
+  ],
+  "current_sprint": 1,
+  "sprint_plan": "SPRINT_1.md"
+}

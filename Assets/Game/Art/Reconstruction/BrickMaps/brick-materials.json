@@ -1,0 +1,610 @@
+{
+  "schema_version": 1,
+  "task": "VIS-001",
+  "status": "baked_and_fragment_rendered_visual_review_pending",
+  "source_master": "ArtSource/Blender/District/Berezhkovskaya800.blend",
+  "source_master_sha256": "29413d4539773c3dd38997b74affc959e65f4f755ca700c74f951ac332d395a4",
+  "resolution": 512,
+  "bake_engine": "Cycles CPU",
+  "base_color_pass": "DIFFUSE COLOR only; no direct/indirect illumination",
+  "materials": [
+    {
+      "name": "Ochre brick",
+      "original_brick": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "base_color_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Ochre_brick_BaseColor.png",
+      "normal_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Ochre_brick_Normal.png",
+      "roughness_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Ochre_brick_Roughness.png",
+      "file_hashes": {
+        "base_color_texture": "a5d55e0e35a970472e991918c1eadcb2a20c6b8c942a95a6cc2c85af9327f5ac",
+        "normal_texture": "580063faee841eff2b88e9097108dac0591948abb71161418ec92bfa5302b732",
+        "roughness_texture": "fd9853d18f6017c0f6a6e392ef8744115c6f74a480755f3f858ea3e4702aaccd"
+      },
+      "texture_scale": [
+        1.0,
+        1.111111066959524
+      ],
+      "tile_metres": [
+        1.0,
+        0.9000000357627869
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0,
+      "source_parameters": {
+        "brick_inputs": {
+          "Color1": [
+            0.5899999737739563,
+            0.4099999964237213,
+            0.20000000298023224,
+            1.0
+          ],
+          "Color2": [
+            0.46000000834465027,
+            0.3199999928474426,
+            0.1599999964237213,
+            1.0
+          ],
+          "Mortar": [
+            0.33000001311302185,
+            0.3100000023841858,
+            0.25,
+            1.0
+          ],
+          "Scale": 1.0,
+          "Mortar Size": 0.004000000189989805,
+          "Mortar Smooth": 0.10000000149011612,
+          "Bias": 0.0,
+          "Brick Width": 0.25,
+          "Row Height": 0.07500000298023224
+        },
+        "brick_attributes": {
+          "offset": 0.5,
+          "offset_frequency": 2,
+          "squash": 1.0,
+          "squash_frequency": 2
+        },
+        "bump": {
+          "strength": 0.2199999988079071,
+          "distance": 0.008999999612569809,
+          "invert": true,
+          "height_source": "Factor"
+        },
+        "roughness": {
+          "linked": false,
+          "constant": 0.8600000143051147
+        },
+        "metallic": 0.0,
+        "coordinates": "Source UV values are metres; bake-copy multiplies normalized tile UV by tile metres."
+      },
+      "normal_convention": "Tangent +X/+Y/+Z (OpenGL); Unity import flipGreenChannel=false.",
+      "texture_color_spaces": {
+        "base_color_texture": "sRGB",
+        "normal_texture": "linear",
+        "roughness_texture": "linear"
+      },
+      "normal_nonflat_check": true,
+      "metric_status": "Existing model parameters, not physically measured brick dimensions.",
+      "color_status": "Actual master procedural palette preserved; not photometrically calibrated against photos.",
+      "tile_limits": "Finite procedural tile repeats; infinite procedural per-brick color randomness is not preserved beyond the sampled tile. Inspect wrap seams visually."
+    },
+    {
+      "name": "Light brick",
+      "original_brick": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "base_color_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Light_brick_BaseColor.png",
+      "normal_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Light_brick_Normal.png",
+      "roughness_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Light_brick_Roughness.png",
+      "file_hashes": {
+        "base_color_texture": "85e0894d1f9d425e74cf54f7447388e04838e17183713e6cbd608e0c5724bfaf",
+        "normal_texture": "580063faee841eff2b88e9097108dac0591948abb71161418ec92bfa5302b732",
+        "roughness_texture": "fd9853d18f6017c0f6a6e392ef8744115c6f74a480755f3f858ea3e4702aaccd"
+      },
+      "texture_scale": [
+        1.0,
+        1.111111066959524
+      ],
+      "tile_metres": [
+        1.0,
+        0.9000000357627869
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0,
+      "source_parameters": {
+        "brick_inputs": {
+          "Color1": [
+            0.6100000143051147,
+            0.5199999809265137,
+            0.36000001430511475,
+            1.0
+          ],
+          "Color2": [
+            0.49000000953674316,
+            0.4300000071525574,
+            0.30000001192092896,
+            1.0
+          ],
+          "Mortar": [
+            0.33000001311302185,
+            0.3100000023841858,
+            0.25,
+            1.0
+          ],
+          "Scale": 1.0,
+          "Mortar Size": 0.004000000189989805,
+          "Mortar Smooth": 0.10000000149011612,
+          "Bias": 0.0,
+          "Brick Width": 0.25,
+          "Row Height": 0.07500000298023224
+        },
+        "brick_attributes": {
+          "offset": 0.5,
+          "offset_frequency": 2,
+          "squash": 1.0,
+          "squash_frequency": 2
+        },
+        "bump": {
+          "strength": 0.2199999988079071,
+          "distance": 0.008999999612569809,
+          "invert": true,
+          "height_source": "Factor"
+        },
+        "roughness": {
+          "linked": false,
+          "constant": 0.8600000143051147
+        },
+        "metallic": 0.0,
+        "coordinates": "Source UV values are metres; bake-copy multiplies normalized tile UV by tile metres."
+      },
+      "normal_convention": "Tangent +X/+Y/+Z (OpenGL); Unity import flipGreenChannel=false.",
+      "texture_color_spaces": {
+        "base_color_texture": "sRGB",
+        "normal_texture": "linear",
+        "roughness_texture": "linear"
+      },
+      "normal_nonflat_check": true,
+      "metric_status": "Existing model parameters, not physically measured brick dimensions.",
+      "color_status": "Actual master procedural palette preserved; not photometrically calibrated against photos.",
+      "tile_limits": "Finite procedural tile repeats; infinite procedural per-brick color randomness is not preserved beyond the sampled tile. Inspect wrap seams visually."
+    },
+    {
+      "name": "Warm brick",
+      "original_brick": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "base_color_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Warm_brick_BaseColor.png",
+      "normal_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Warm_brick_Normal.png",
+      "roughness_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Warm_brick_Roughness.png",
+      "file_hashes": {
+        "base_color_texture": "8f9acc896f58c2463cfe44488cfc2d7d020a15f9bd49ec42c5b15b19ce501cae",
+        "normal_texture": "580063faee841eff2b88e9097108dac0591948abb71161418ec92bfa5302b732",
+        "roughness_texture": "fd9853d18f6017c0f6a6e392ef8744115c6f74a480755f3f858ea3e4702aaccd"
+      },
+      "texture_scale": [
+        1.0,
+        1.111111066959524
+      ],
+      "tile_metres": [
+        1.0,
+        0.9000000357627869
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0,
+      "source_parameters": {
+        "brick_inputs": {
+          "Color1": [
+            0.6100000143051147,
+            0.3700000047683716,
+            0.20000000298023224,
+            1.0
+          ],
+          "Color2": [
+            0.49000000953674316,
+            0.2800000011920929,
+            0.14000000059604645,
+            1.0
+          ],
+          "Mortar": [
+            0.33000001311302185,
+            0.3100000023841858,
+            0.25,
+            1.0
+          ],
+          "Scale": 1.0,
+          "Mortar Size": 0.004000000189989805,
+          "Mortar Smooth": 0.10000000149011612,
+          "Bias": 0.0,
+          "Brick Width": 0.25,
+          "Row Height": 0.07500000298023224
+        },
+        "brick_attributes": {
+          "offset": 0.5,
+          "offset_frequency": 2,
+          "squash": 1.0,
+          "squash_frequency": 2
+        },
+        "bump": {
+          "strength": 0.2199999988079071,
+          "distance": 0.008999999612569809,
+          "invert": true,
+          "height_source": "Factor"
+        },
+        "roughness": {
+          "linked": false,
+          "constant": 0.8600000143051147
+        },
+        "metallic": 0.0,
+        "coordinates": "Source UV values are metres; bake-copy multiplies normalized tile UV by tile metres."
+      },
+      "normal_convention": "Tangent +X/+Y/+Z (OpenGL); Unity import flipGreenChannel=false.",
+      "texture_color_spaces": {
+        "base_color_texture": "sRGB",
+        "normal_texture": "linear",
+        "roughness_texture": "linear"
+      },
+      "normal_nonflat_check": true,
+      "metric_status": "Existing model parameters, not physically measured brick dimensions.",
+      "color_status": "Actual master procedural palette preserved; not photometrically calibrated against photos.",
+      "tile_limits": "Finite procedural tile repeats; infinite procedural per-brick color randomness is not preserved beyond the sampled tile. Inspect wrap seams visually."
+    }
+  ],
+  "test_rig": {
+    "panel_order": [
+      "Ochre brick",
+      "Light brick",
+      "Warm brick"
+    ],
+    "panels": [
+      {
+        "name": "Ochre brick",
+        "center_x": -2.2,
+        "bottom_z": 0,
+        "y": 0,
+        "width_m": 2,
+        "height_m": 2,
+        "uv_range": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "normal_blender": [
+          0,
+          -1,
+          0
+        ]
+      },
+      {
+        "name": "Light brick",
+        "center_x": 0,
+        "bottom_z": 0,
+        "y": 0,
+        "width_m": 2,
+        "height_m": 2,
+        "uv_range": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "normal_blender": [
+          0,
+          -1,
+          0
+        ]
+      },
+      {
+        "name": "Warm brick",
+        "center_x": 2.2,
+        "bottom_z": 0,
+        "y": 0,
+        "width_m": 2,
+        "height_m": 2,
+        "uv_range": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "normal_blender": [
+          0,
+          -1,
+          0
+        ]
+      }
+    ],
+    "camera": {
+      "location_blender": [
+        0,
+        -8,
+        2.6
+      ],
+      "target_blender": [
+        0,
+        0,
+        1
+      ],
+      "lens_mm": 35,
+      "sensor_width_mm": 36,
+      "sensor_fit": "HORIZONTAL",
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    "sun": {
+      "ray_direction_blender": [
+        0.2591605484485626,
+        0.4319342076778412,
+        -0.8638684153556824
+      ],
+      "energy": 2,
+      "angle_radians": 0.1
+    },
+    "world": {
+      "color_linear": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "strength": 0.8
+    },
+    "color_management": {
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0,
+      "gamma": 1
+    },
+    "limits": "Camera/geometry/UV are fixed; Blender and Unity lighting models/units are not identical, so no pixel-identical rendering claim."
+  },
+  "validation": {
+    "normal_nonflat_all": true,
+    "palette_mean_rgb": [
+      [
+        0.7300896379097139,
+        0.6292882654086043,
+        0.4686636699159408
+      ],
+      [
+        0.743439475695368,
+        0.6984937959755371,
+        0.5968036218753241
+      ],
+      [
+        0.743439475695368,
+        0.6011499829635341,
+        0.45887256930564035
+      ]
+    ],
+    "pairwise_palette_distance": [
+      0.1462445585931559,
+      0.032647308603051,
+      0.16882177938493798
+    ],
+    "master_sha256_unchanged": true,
+    "image_stats": {
+      "Ochre brick": {
+        "base_color_texture": {
+          "mean_rgb": [
+            0.7300896379097139,
+            0.6292882654086043,
+            0.4686636699159408
+          ],
+          "range_rgb": [
+            [
+              0.6039215922355652,
+              0.7803922295570374
+            ],
+            [
+              0.5882353186607361,
+              0.6627451181411743
+            ],
+            [
+              0.43529415130615234,
+              0.5333333611488342
+            ]
+          ],
+          "pixel_count": 262144
+        },
+        "normal_texture": {
+          "mean_rgb": [
+            0.501879807785599,
+            0.5018731208460849,
+            0.9999719661425388
+          ],
+          "range_rgb": [
+            [
+              0.46666669845581055,
+              0.5411764979362488
+            ],
+            [
+              0.4235294461250305,
+              0.5764706134796143
+            ],
+            [
+              0.9921569228172302,
+              1.0
+            ]
+          ],
+          "pixel_count": 262144
+        },
+        "roughness_texture": {
+          "mean_rgb": [
+            0.8588235974311829,
+            0.8588235974311829,
+            0.8588235974311829
+          ],
+          "range_rgb": [
+            [
+              0.8588235974311829,
+              0.8588235974311829
+            ],
+            [
+              0.8588235974311829,
+              0.8588235974311829
+            ],
+            [
+              0.8588235974311829,
+              0.8588235974311829
+            ]
+          ],
+          "pixel_count": 262144
+        }
+      },
+      "Light brick": {
+        "base_color_texture": {
+          "mean_rgb": [
+            0.743439475695368,
+            0.6984937959755371,
+            0.5968036218753241
+          ],
+          "range_rgb": [
+            [
+              0.6039215922355652,
+              0.7921569347381592
+            ],
+            [
+              0.5882353186607361,
+              0.7372549176216125
+            ],
+            [
+              0.5333333611488342,
+              0.6274510025978088
+            ]
+          ],
+          "pixel_count": 262144
+        },
+        "normal_texture": {
+          "mean_rgb": [
+            0.501879807785599,
+            0.5018731208460849,
+            0.9999719661425388
+          ],
+          "range_rgb": [
+            [
+              0.46666669845581055,
+              0.5411764979362488
+            ],
+            [
+              0.4235294461250305,
+              0.5764706134796143
+            ],
+            [
+              0.9921569228172302,
+              1.0
+            ]
+          ],
+          "pixel_count": 262144
+        },
+        "roughness_texture": {
+          "mean_rgb": [
+            0.8588235974311829,
+            0.8588235974311829,
+            0.8588235974311829
+          ],
+          "range_rgb": [
+            [
+              0.8588235974311829,
+              0.8588235974311829
+            ],
+            [
+              0.8588235974311829,
+              0.8588235974311829
+            ],
+            [
+              0.8588235974311829,
+              0.8588235974311829
+            ]
+          ],
+          "pixel_count": 262144
+        }
+      },
+      "Warm brick": {
+        "base_color_texture": {
+          "mean_rgb": [
+            0.743439475695368,
+            0.6011499829635341,
+            0.45887256930564035
+          ],
+          "range_rgb": [
+            [
+              0.6039215922355652,
+              0.7921569347381592
+            ],
+            [
+              0.5647059082984924,
+              0.6313725709915161
+            ],
+            [
+              0.4117647409439087,
+              0.5333333611488342
+            ]
+          ],
+          "pixel_count": 262144
+        },
+        "normal_texture": {
+          "mean_rgb": [
+            0.501879807785599,
+            0.5018731208460849,
+            0.9999719661425388
+          ],
+          "range_rgb": [
+            [
+              0.46666669845581055,
+              0.5411764979362488
+            ],
+            [
+              0.4235294461250305,
+              0.5764706134796143
+            ],
+            [
+              0.9921569228172302,
+              1.0
+            ]
+          ],
+          "pixel_count": 262144
+        },
+        "roughness_texture": {
+          "mean_rgb": [
+            0.8588235974311829,
+            0.8588235974311829,
+            0.8588235974311829
+          ],
+          "range_rgb": [
+            [
+              0.8588235974311829,
+              0.8588235974311829
+            ],
+            [
+              0.8588235974311829,
+              0.8588235974311829
+            ],
+            [
+              0.8588235974311829,
+              0.8588235974311829
+            ]
+          ],
+          "pixel_count": 262144
+        }
+      }
+    }
+  },
+  "evidence": [
+    "Evidence/UnityMaterials/blender-procedural.png",
+    "Evidence/UnityMaterials/blender-baked.png",
+    "Evidence/UnityMaterials/blender-materials.blend"
+  ]
+}

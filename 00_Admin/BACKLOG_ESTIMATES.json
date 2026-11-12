@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scale": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    13
+  ],
+  "source_of_truth": "SP only; task status remains BACKLOG.json",
+  "estimates": {
+    "EXPORT-060": {
+      "sp": 5,
+      "basis": "Cross-tool comparison with actual import, materials, update stability and profile automation.",
+      "estimated_before_work": true
+    },
+    "H4-002": {
+      "sp": 3,
+      "basis": "Source-to-facade address/date/section mapping, reclassified neighboring sources, discrepancy report; no geometry rebuild.",
+      "estimated_before_work": true
+    }
+  },
+  "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Dorogomilovo.Tests",
+  "references": ["Dorogomilovo.Runtime"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

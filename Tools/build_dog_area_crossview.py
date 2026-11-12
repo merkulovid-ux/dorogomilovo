@@ -1,0 +1,43 @@
+"""Source board for the two already photographed dog-area sides; no invented dimensions."""
+from pathlib import Path
+import json, html
+R=Path(__file__).resolve().parents[1];A=R/'References/PanoramaAudit20261110';D=R/'References/Courtyard/DogArea';D.mkdir(parents=True,exist_ok=True)
+def read(p):return json.loads(p.read_text(encoding='utf-8'))
+def write(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+review=read(A/'dog-area-crossview-review.json');sources={s['id']:s for s in review['sources_actually_reopened']}
+order=['REF-008','PH-013','PANO-P005-C','PANO-P005-N','PH-011','PANO-P001-A','REF-012','REF-042']
+notes={
+'REF-008':('К дому4','За оградой — жилой вход и кирпичный задний фасад. Узкая калитка с замком, зелёная мелкая сетка и низкий зелёный цоколь. Внутри — трава, дорожка, деревянная лавка с литыми боковинами и урна.'),
+'PH-013':('К Экономике6','Вход клуба в конце проезда; розовая ограда справа, цепные столбики вдоль неё. Шлагбаум и тумба, посадки с другой стороны. Это обратное направление относительно P005.'),
+'PANO-P005-C':('Сторона Экономики6 — увеличение','Широкие рамные створки/секция с диагональю и навесным замком, верхняя открытая полоса. За ними — деревья, лавка и малая крытая конструкция. Не та же узкая калитка, что на REF008.'),
+'PANO-P005-N':('Вход6 и ограда в одном кадре','Клуб слева, ограда справа. Грунт и листва под деревьями относятся к видимой части участка; травяная часть на REF008 тоже подтверждена.'),
+'PH-011':('Контекст входа6','Вход клуба, сине-зелёное металлическое ограждение/будка и розовая ограда помогают связать виды. Назначение металлического объёма не установлено.'),
+'PANO-P001-A':('Подход у торца4','Пользователь подтвердил: площадка слева. Торец4, газовая труба, въездные ворота и металлическое ограждение связывают кадр с видом к Экономике.'),
+'REF-012':('Промежуточный вид','Розовая ограда за машинами, низкий металлический объём, деревья и провода. Камера не откалибрована, поэтому этот вид подтверждает контекст, а не размеры.'),
+'REF-042':('Ранее сохранённый ракурс у6','Та же семья панорамы2022, что P005: вход клуба, ограда и крытая конструкция. Это существующее покрытие, а не ещё один независимый источник.')}
+esc=lambda s:html.escape(str(s),quote=True)
+cards=[]
+for sid in order:
+    s=sources[sid];title,note=notes[sid];rel='../../../'+s['path']
+    cards.append(f'<article><h2>{esc(sid)} · {esc(title)}</h2><a href="{esc(rel)}" target="_blank"><img src="{esc(rel)}" alt="{esc(sid)}" loading="lazy"></a><p>{esc(note)}</p></article>')
+schema='''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" role="img" aria-label="Связи видов площадки"><style>text{font:18px Arial;fill:#203448}.s{font-size:15px}</style><rect x="8" y="30" width="220" height="142" rx="8" fill="#d9e9f9"/><text x="24" y="60">Дом4 / задний фасад</text><text x="24" y="90" class="s">REF008: вход за оградой</text><text x="24" y="118" class="s">Узкая калитка + сетка</text><text x="24" y="146" class="s">Низкий зелёный цоколь</text><path d="M237 100 H295 M277 90 L295 100 L277 110" stroke="#526d7c" fill="none" stroke-width="3"/><rect x="307" y="30" width="550" height="142" rx="8" fill="#e1efdd"/><text x="326" y="60">Одна площадка — несколько видимых участков</text><text x="326" y="90" class="s">Трава + дорожка + лавка/урна со стороны дома4</text><text x="326" y="118" class="s">Деревья + местами грунт + крытая конструкция у6</text><text x="326" y="146" class="s">Лавки похожи; их точное число/тождество ещё не установлено</text><path d="M868 100 H926 M908 90 L926 100 L908 110" stroke="#526d7c" fill="none" stroke-width="3"/><rect x="938" y="30" width="252" height="142" rx="8" fill="#f4dfe9"/><text x="954" y="60">Сторона Экономики6</text><text x="954" y="90" class="s">Широкие рамы / створки</text><text x="954" y="118" class="s">Вход клуба рядом с оградой</text><text x="954" y="146" class="s">Проезд, цепи, шлагбаум</text><text x="10" y="200" class="s">Схема связей источников, не план в масштабе. Стрелки не задают стороны света или прямолинейный маршрут.</text></svg>'''
+page='''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Собачья площадка — сопоставление сторон</title><style>body{font:17px/1.5 system-ui;background:#eef1f4;color:#203448;margin:24px}article{background:white;padding:16px;border-radius:8px}img,svg{width:100%;height:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}a{color:#0759a5}.known{background:#e1efdd;padding:16px}.open{background:#fff1dd;padding:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}}</style><h1>Собачья площадка: виды от дома4 и от Экономики6</h1><p class="known"><b>Уже подтверждено:</b> площадка имеет несколько видов с обеих сторон. Они показывают розовую ограду, разные калитки/створки, сетку со стороны дома4, лавки, урну, дорожку, траву и деревья. Этого достаточно для первого сопоставленного эскиза; площадка не считается «неувиденной».</p><p class="open"><b>Локальные уточнения:</b> отдельные скрытые стыки ограды, физические размеры, точные количества одинаковых объектов и назначение малой крытой конструкции. Трава и грунт относятся к разным видимым участкам. Широкие ворота у6 и узкая калитка у4 различаются.</p><p><a href="../../../BACKLOG.html">Example Mapping</a> · <a href="../../PanoramaAudit20261110/index.html">58 ракурсов панорам</a> · <a href="../../PanoramaAudit20261110/dog-area-crossview-review.json">Проверка соответствий источников</a></p>'''+schema+'<div class="grid">'+''.join(cards)+'</div></html>'
+for before,after in [('дома4','дома 4'),('дома6','дома 6'),('Дом4','Дом 4'),('Экономики6','Экономики 6'),('Экономике6','Экономике 6'),('дому4','дому 4'),('К Экономике6','К Экономике 6'),('стороны4','стороны 4'),('у4','у 4'),('у6','у 6')]:page=page.replace(before,after)
+(D/'index.html').write_text(page,encoding='utf-8')
+p=R/'BACKLOG.json';d=read(p);t=next(t for t in d['tasks'] if t['id']=='YARD-003');m=t['example_mapping']
+rid='YARD-003-R03'
+if not any(r['id']==rid for r in m['rules']):m['rules'].append({'id':rid,'text':'Совместно использовать уже имеющиеся виды площадки от дома4 и от Экономики6. Различать подтверждённое двустороннее покрытие и локальные скрытые стыки/неизмеренные размеры.'})
+for e in m['examples']:
+    if e['title']=='Покрытие и неизвестная конструкция за оградой':
+        e['given']='У Экономики под кронами видны грунт/листва; на стороне дома4 REF008 видны трава и дорожка. Это локально разные участки.'
+        e['then']='Сохранить травяные и грунтовые участки, сетку на стороне4, разные калитки/ворота; функцию крытой конструкции пока не назначать.'
+eid='YARD-003-E04'
+if not any(e['id']==eid for e in m['examples']):m['examples'].append({'id':eid,'rule_id':rid,'title':'Обе стороны площадки уже показаны','given':'REF008 смотрит к фасаду/подъезду4; PH013/P005 связывают ограду с проездом и входом Экономики6','when':'Собираем сводную схему площадки','then':'Привязать разные стороны и варианты ограды по этим видам. Узкая калитка с сеткой и широкая рамная створка — разные элементы; одинаковая лавка на двух видах не доказывает один и тот же экземпляр.','source_ids':['REF-008','PH-011','PH-013','PANO-P005-N','PANO-P005-C'],'check_status':'bilateral_source_coverage_confirmed_layout_study_ready'})
+for q in m['questions']:
+    if q['id']=='YARD-003-Q01':
+        q['previous_text']=q.get('previous_text',q['text']);q['text']='Какие отдельные скрытые стыки ограды ещё надо увязать между уже показанными сторонами4 и6?';q['partial_resolution']='Обе стороны площадки, узкая калитка у4 и широкие секции у6 уже имеют фото/панорамы.'
+    if q['id']=='YARD-003-Q04':q['text']='Каково назначение небольшой крытой конструкции на стороне Экономики6?'
+t['source_coverage']={'status':'house4_and_house6_sides_visually_covered','board':'References/Courtyard/DogArea/index.html','ready_for':'first source-linked layout study; no need to wait for complete newphoto set','remaining':'local hidden joins, dimensions, exact object counts and roofed-structure function'}
+write(p,d)
+p=R/'References/Courtyard/dog-area-source-review.json';d=read(p);d['dog_area']['user_fact']='User confirms house4 dog area; existing sources show house4-facing and Economika6-facing sides.';d['dog_area']['decision']='Use existing bilateral photo/panorama coverage for source-linked layout study. Separate narrow mesh-backed wicket near4 from wide framed gate near6; retain grass/path and locally bare ground. Only local hidden joins and metric dimensions remain uncertain.';d['crossview_board']='References/Courtyard/DogArea/index.html';write(p,d)
+print('DOG_AREA_CROSSVIEW_PASS',len(cards),'source views; both sides covered')

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "bootstrap_first_sprint": true,
+  "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
+  "current_sprint": 1,
+  "sprints": {
+    "1": {
+      "status": "active",
+      "capacity_sp": 8,
+      "capacity_basis": "bootstrap_hypothesis_not_measured_velocity",
+      "committed": [
+        {
+          "sprint_id": "S1-01",
+          "backlog_id": "EXPORT-060",
+          "sp": 5
+        },
+        {
+          "sprint_id": "S1-02",
+          "backlog_id": "H4-002",
+          "sp": 3
+        }
+      ],
+      "stretch": []
+    }
+  },
+  "events": [
+    {
+      "sprint": 1,
+      "kind": "refinement",
+      "status": "completed",
+      "at": "2026-11-10T22:09:45.940940+00:00",
+      "artifact": "SPRINT_1.md",
+      "actor": "Codex analytical Product/Analyst/QA perspectives",
+      "result": "Two existing stories source-backed; examples/dependencies and estimates reviewed before implementation; not human acceptance."
+    },
+    {
+      "sprint": 1,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-11-10T22:09:45.940940+00:00",
+      "artifact": "SPRINT_1.md",
+      "actor": "Codex Scrum Master under explicit user authorization",
+      "result": "Goal, bootstrap capacity8, committed5+3, stretch0, DoD and role handoffs; initial preflight passed before plan creation."
+    },
+    {
+      "sprint": 1,
+      "kind": "daily",
+      "status": "completed",
+      "at": "2026-11-10T22:16:12.623006+00:00",
+      "artifact": "00_Admin/memory-bank/activeContext.md",
+      "actor": "Codex Scrum Master/tools/QA perspectives",
+      "result": "PROCESS061 transferred after independent QA retest13 and6negative probes; gamePID28512 kept; EXPORT060 starts alone; risk live-sync version compatibility; next bounded common fixture/import comparison."
+    },
+    {
+      "sprint": 1,
+      "kind": "review",
+      "status": "queued",
+      "execution": "not_held",
+      "trigger": "Sprint1 development and QA ready or explicitly rescoped",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md"
+    },
+    {
+      "sprint": 1,
+      "kind": "retrospective",
+      "status": "queued",
+      "execution": "not_held",
+      "trigger": "After actual Sprint1 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md"
+    },
+    {
+      "sprint": 1,
+      "kind": "forecast",
+      "status": "queued",
+      "execution": "not_held",
+      "trigger": "After actual Sprint1 Review and Retro; own actuals only"
+    }
+  ]
+}
