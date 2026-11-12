@@ -557,7 +557,8 @@
         "Evidence/Entry5PaintedBrick20261113/assessment.json",
         "Evidence/House4EntryScreen20261113/receipt.json",
         "References/House8/reuse-candidate.json",
-        "Evidence/House4EntryScreen20261113/V2/assessment.json"
+        "Evidence/House4EntryScreen20261113/V2/assessment.json",
+        "Evidence/House4EntryScreen20261113/Camera/fit.json"
       ],
       "example_mapping": {
         "rules": [
@@ -678,6 +679,10 @@
           {
             "id": "H4-005-Q-GRADE",
             "text": "Как соотносятся плоскость асфальта у двери, низ створок и дорожный бордюр? REF023/024 не показывают парные ступени; V4 после удаления имеет измеренный модельный зазор, не переносить его в Unity."
+          },
+          {
+            "id": "H4-005-Q-PLANES",
+            "text": "Совместная диагностика камеры по дверному проёму и стенке REF023 даёт RMSE11px/max22px при ручной разметке±4px. Перепроверить пиксельные углы и соответствие плоскостей до новых размеров или экспорта; малая ошибка сама по себе не доказывает метрику."
           }
         ],
         "refinement_status": "open_questions"
