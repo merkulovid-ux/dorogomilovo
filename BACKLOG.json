@@ -554,7 +554,9 @@
         "Evidence/Entry5Consolidated20261113/Unity/receipt.json",
         "Evidence/Entry5GroundSurface20261113/receipt.json",
         "Evidence/Entry5GroundSurface20261113/Unity/receipt.json",
-        "Evidence/Entry5PaintedBrick20261113/assessment.json"
+        "Evidence/Entry5PaintedBrick20261113/assessment.json",
+        "Evidence/House4EntryScreen20261113/receipt.json",
+        "References/House8/reuse-candidate.json"
       ],
       "example_mapping": {
         "rules": [
@@ -587,6 +589,10 @@
           {
             "id": "H4-005-R-PERSIST",
             "text": "Проверять сохранённый prefab независимо от импорта; отделять стабильный технический рендер от соответствия фото. Ступени сверять по нескольким видам и отметке асфальта, внутреннюю сплошную стенку не путать с внешней перфорированной гранью."
+          },
+          {
+            "id": "H4-005-R-SCREEN",
+            "text": "Правая стенка по уточнению пользователя — непрерывная кирпичная плоскость с отдельными шахматными отверстиями; горизонтальные сквозные щели между рядами неверны. Прежний вариант сохранить для дома8. Точное число отверстий, доску объявлений и нижнюю клумбу выверять отдельно."
           }
         ],
         "examples": [
@@ -3456,6 +3462,28 @@
           {
             "id": "PROCESS-066-R01",
             "text": "Минимальные очищенные выдержки; только подтверждённо бесплатные маршруты; ответ дословно, решения и проверки отдельно."
+          }
+        ],
+        "examples": [],
+        "questions": [],
+        "refinement_status": "needs_examples"
+      }
+    },
+    {
+      "id": "H8-001",
+      "priority": "P2",
+      "status": "queued",
+      "title": "Сохранить и адаптировать прежний модуль входа для дома8",
+      "input": "Пользователь13.11: прежний вариант относится к дому8; References/House8/reuse-candidate.json",
+      "done_when": "Вариант сохранён; перед размещением у дома8 проверены его геометрия, материалы и привязка по источникам.",
+      "evidence": [
+        "References/House8/reuse-candidate.json"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H8-001-R01",
+            "text": "Не удалять и не перезаписывать Entry5ConsolidatedV8 и Unity Entry5V8; назначение для повторного использования у дома8 подтверждено пользователем, точность всех деталей не подтверждена."
           }
         ],
         "examples": [],
