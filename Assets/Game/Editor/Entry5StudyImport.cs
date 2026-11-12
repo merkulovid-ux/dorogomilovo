@@ -1,0 +1,43 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
+using Object=UnityEngine.Object;
+namespace Dorogomilovo.Editor {
+public static class Entry5StudyImport {
+ const string Root="Assets/Game/Art/Studies/Entry5/";
+ [Serializable] class Metadata { public float[] bounds_min,bounds_max; public string source_sha256; }
+ [Serializable] class Receipt { public string status,error,source_sha256,scope="Isolated study prefab/import; no main scene placement or Player build"; public int renderers,materials; public bool bounds_pass,material_pass; public Vector3 actual_size,expected_size; }
+ public static void Run() {
+  var r=new Receipt(); Scene temporary=default;var active=SceneManager.GetActiveScene();
+  try {
+   Directory.CreateDirectory("Evidence/Entry5UnityStudy20261112");
+   AssetDatabase.Refresh(); var importer=(ModelImporter)AssetImporter.GetAtPath(Root+"Entry5Context.fbx");
+   importer.globalScale=1;importer.useFileScale=true;importer.bakeAxisConversion=false;importer.isReadable=true;importer.importCameras=false;importer.importLights=false;importer.SaveAndReimport();
+   var manifest=ReconstructionPbrTransfer.LoadManifest(Root+"manifest.json");var meta=JsonUtility.FromJson<Metadata>(File.ReadAllText(Root+"manifest.json"));r.source_sha256=meta.source_sha256;
+   Directory.CreateDirectory(Root+"Materials");AssetDatabase.Refresh();var mats=new Dictionary<string,Material>();
+   foreach(var record in manifest.materials) {string safe=string.Concat(record.name.Select(c=>char.IsLetterOrDigit(c)?c:'_'));string path=Root+"Materials/"+safe+".mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(path);if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(mat,path);}ReconstructionPbrTransfer.ApplyConstant(mat,record,2);mats.Add(record.name,mat);}
+   temporary=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);SceneManager.SetActiveScene(temporary);
+   var model=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Entry5Context.fbx");var go=(GameObject)PrefabUtility.InstantiatePrefab(model,temporary);go.name="Entry5Context_CANDIDATE_NOT_PLACED";
+   var renderers=go.GetComponentsInChildren<MeshRenderer>(true);r.renderers=renderers.Length;r.materials=mats.Count;
+   foreach(var renderer in renderers)renderer.sharedMaterials=renderer.sharedMaterials.Select(m=>mats[m.name]).ToArray();
+   var bounds=renderers[0].bounds;foreach(var renderer in renderers)bounds.Encapsulate(renderer.bounds);
+   Vector3 expectedMin=new Vector3(-meta.bounds_max[0],meta.bounds_min[2],-meta.bounds_max[1]);Vector3 expectedMax=new Vector3(-meta.bounds_min[0],meta.bounds_max[2],-meta.bounds_min[1]);
+   r.actual_size=bounds.size;r.expected_size=expectedMax-expectedMin;r.bounds_pass=(r.actual_size-r.expected_size).magnitude<.005f && (bounds.center-(expectedMin+expectedMax)/2).magnitude<.005f;
+   r.material_pass=renderers.All(x=>x.sharedMaterials.All(m=>m&&m.shader&&m.shader.name=="Universal Render Pipeline/Lit"&&m.GetFloat("_Surface")==0));
+   if(!r.bounds_pass||!r.material_pass||r.renderers!=manifest.mesh_count)throw new Exception("Study import checks failed");
+   PrefabUtility.SaveAsPrefabAsset(go,Root+"Entry5Context.prefab");AssetDatabase.SaveAssets();
+   RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.6f,.6f,.6f);var sh=new SphericalHarmonicsL2();sh.AddAmbientLight(new Color(.6f,.6f,.6f));RenderSettings.ambientProbe=sh;RenderSettings.fog=false;
+   var camera=new GameObject("Study camera").AddComponent<Camera>();camera.transform.position=new Vector3(5,4.3f,8);camera.transform.LookAt(new Vector3(0,1.55f,.3f));camera.orthographic=true;camera.orthographicSize=3;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.12f,.12f,.12f);camera.nearClipPlane=.05f;camera.farClipPlane=100;
+   var light=new GameObject("Study key").AddComponent<Light>();light.type=LightType.Directional;light.intensity=1;light.transform.rotation=Quaternion.Euler(45,-35,0);
+   ReconstructionMaterialReview.Capture(camera,"Evidence/Entry5UnityStudy20261112/entry5-unity.png");r.status="import_and_prefab_checks_pass";
+  }catch(Exception e){r.status="failed";r.error=e.ToString();Debug.LogException(e);}
+  finally {if(temporary.IsValid())EditorSceneManager.CloseScene(temporary,true);if(active.IsValid())SceneManager.SetActiveScene(active);Directory.CreateDirectory("Evidence/Entry5UnityStudy20261112");File.WriteAllText("Evidence/Entry5UnityStudy20261112/receipt.json",JsonUtility.ToJson(r,true));}
+  EditorApplication.Exit(r.status=="import_and_prefab_checks_pass"?0:1);
+ }
+}}
