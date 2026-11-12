@@ -556,7 +556,8 @@
         "Evidence/Entry5GroundSurface20261113/Unity/receipt.json",
         "Evidence/Entry5PaintedBrick20261113/assessment.json",
         "Evidence/House4EntryScreen20261113/receipt.json",
-        "References/House8/reuse-candidate.json"
+        "References/House8/reuse-candidate.json",
+        "Evidence/House4EntryScreen20261113/V2/assessment.json"
       ],
       "example_mapping": {
         "rules": [
