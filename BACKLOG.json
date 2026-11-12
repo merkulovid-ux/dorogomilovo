@@ -539,7 +539,10 @@
         "Evidence/Entry5UnityStudy20261112/attempt-result.json",
         "Evidence/Entry5Context20261112/ground-checks.json",
         "Evidence/Entry5Context20261112/entry5-context-v3.png",
-        "Evidence/Entry5UnityStudy20261112/lit-frame-order-assessment.json"
+        "Evidence/Entry5UnityStudy20261112/lit-frame-order-assessment.json",
+        "Evidence/Entry5PrefabReload20261113/receipt.json",
+        "Evidence/Entry5PrefabReload20261113/validation.json",
+        "Evidence/Entry5PrefabReload20261113/source-detail-review.json"
       ],
       "example_mapping": {
         "rules": [
@@ -568,6 +571,10 @@
           {
             "id": "H4-005-R-ENTRY5-HEADER",
             "text": "У входа5 на REF024 различать белую остеклённую фрамугу, неподвижную красно-коричневую полосу с номером и две дверные створки. Высоту створки не смешивать с общей высотой нижнего дверного блока."
+          },
+          {
+            "id": "H4-005-R-PERSIST",
+            "text": "Проверять сохранённый prefab независимо от импорта; отделять стабильный технический рендер от соответствия фото. Ступени сверять по нескольким видам и отметке асфальта, внутреннюю сплошную стенку не путать с внешней перфорированной гранью."
           }
         ],
         "examples": [
@@ -622,6 +629,17 @@
               "REF-024"
             ],
             "check_status": "isolated_fixture_render_visually_reviewed_production_pending"
+          },
+          {
+            "id": "H4-005-E-PERSIST",
+            "rule_id": "H4-005-R-PERSIST",
+            "given": "Сохранённый модуль подъезда5 и оригинал REF024",
+            "when": "Prefab открыт заново без запуска FBX-переноса",
+            "then": "148 объектов/15 материалов и ссылки сохранены; кадры2/3 стабильны. Кирпич, ступени, верхние коммуникации и решётки остаются отдельными визуальными доработками.",
+            "source_ids": [
+              "REF024"
+            ],
+            "check_status": "technical_pass_visual_pending"
           }
         ],
         "questions": [
