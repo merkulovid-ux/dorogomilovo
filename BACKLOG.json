@@ -544,7 +544,8 @@
         "Evidence/Entry5PrefabReload20261113/validation.json",
         "Evidence/Entry5PrefabReload20261113/source-detail-review.json",
         "Evidence/Entry5Approach20261113/assessment.json",
-        "Evidence/Entry5Approach20261113/reopen-check.json"
+        "Evidence/Entry5Approach20261113/reopen-check.json",
+        "Evidence/Entry5Approach20261113/v5-checks.json"
       ],
       "example_mapping": {
         "rules": [
