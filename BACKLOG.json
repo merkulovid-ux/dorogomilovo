@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-11-13",
   "wip_limit": 1,
-  "active_task": "H4-004",
+  "active_task": "TOOLS-063",
   "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
   "tasks": [
     {
@@ -368,7 +368,7 @@
     {
       "id": "H4-004",
       "priority": "P0",
-      "status": "in_progress",
+      "status": "needs_review",
       "title": "Уточнить витрины, козырьки, вывески и ограничители",
       "input": "Панорама у витрин и фронтальные фото",
       "done_when": "Разбивка витрин и видимые наружные детали сопоставлены с источниками; размеры внесены в библиотеку со статусом.",
@@ -3305,7 +3305,7 @@
     {
       "id": "TOOLS-063",
       "priority": "P0",
-      "status": "needs_review",
+      "status": "in_progress",
       "title": "Проверить и применить бесплатные возможности Higgsfield",
       "input": "User updated active goal: investigate Higgsfield, apply if free, then continue backlog.",
       "done_when": "Проверены актуальные официальные условия и отдельно BlenderBridge scene-control versus generation; бесплатный применимый инструмент проходит аудит/изолированный тест и подключается без платных планов, trials или покупки кредитов; если бесплатность или доступ не подтверждены, ограничения и фактический статус сохранены без ложного внедрения.",
@@ -3324,7 +3324,8 @@
         "Evidence/HiggsfieldAudit/recheck-draft-20261112.json",
         "Evidence/HiggsfieldAudit/recheck-draft-20261112.png",
         "Evidence/HiggsfieldAudit/welcome-test-result.json",
-        "Evidence/HiggsfieldAudit/material-study.json"
+        "Evidence/HiggsfieldAudit/material-study.json",
+        "00_Admin/HIGGSFIELD_CITY_WORKFLOWS.md"
       ],
       "example_mapping": {
         "rules": [
@@ -3335,6 +3336,10 @@
           {
             "id": "TOOLS-063-R02",
             "text": "Управление открытой Blenderсценой через Bridge отличается от платной генерации ассетов; каждую возможность проверять по актуальному договору/фактическому поведению, не переносить тариф одного вида операций на все."
+          },
+          {
+            "id": "TOOLS-063-R-CITY",
+            "text": "Проверять scene-builder/Bridge и бесплатный3DJutsuAuto отдельно от image/videoгенерации. Готовность — editableGLB/Blender+экспортные проверки, а не красивыйролик. Начинать с синтетического квартала и подтверждённой цены0 безtrial."
           }
         ],
         "examples": [
