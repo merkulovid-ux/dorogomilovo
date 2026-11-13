@@ -164,7 +164,8 @@
       "readiness": "ready_for_bounded_increment_questions_explicit",
       "increment_note": "Actual Blender master loaded read-only: six repeated14mesh/2960vertex entrance groups, order6→1north→south opposite mapUI1→6. Model indices are not actual entrance identity; candidate5would correspond model2, unaccepted. Source SHA unchanged. 17images source-map review preserved.",
       "technical_verification": "33existing source links and hashes passed; full per-entry registration not complete",
-      "human_acceptance": "pending"
+      "human_acceptance": "pending",
+      "implementation_verification": "passed_current_source_map"
     },
     {
       "id": "H4-003",
@@ -3653,7 +3654,10 @@
       "done_when": "Рейтинг проверен по API; польза, ограничения лицензий/ПК и следующий пилот отделены от установки и реализации.",
       "evidence": [
         "References/ToolResearch/GITHUB_STARS_20261114.json",
-        "References/ToolResearch/GITHUB_STARS_20261114.md"
+        "References/ToolResearch/GITHUB_STARS_20261114.md",
+        "00_Admin/RECONSTRUCTION_TOOLCHAIN.md",
+        "Evidence/ToolIntegration20261114/open3d-check.json",
+        "Evidence/ToolIntegration20261114/blender-addons.json"
       ],
       "example_mapping": {
         "rules": [
@@ -3684,7 +3688,8 @@
         ],
         "refinement_status": "open_questions"
       },
-      "sprint_scope": "emergent_unestimated_not_added_to_Sprint1commitment"
+      "sprint_scope": "emergent_unestimated_not_added_to_Sprint1commitment",
+      "increment_note": "Open3D0.20 projectvendor installed+actual mesh/CPUICPcontrol PASS; existing fSpy/BlenderGISofflinechecksPASS; PyCOLMAP4.2.1importPASS. ExistingBlenderPythonrunner repairs absentexternalbase withoutglobalmodification. GPU-only stacks deferred; realphotoSfMnotrun."
     }
   ],
   "next_task": "EXPORT-060",
