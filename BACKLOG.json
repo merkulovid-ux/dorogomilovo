@@ -798,6 +798,10 @@
           {
             "id": "H4-006-R-GOOGLE-DATE",
             "text": "Capture date and publication date differ; historic panorama observations do not establish current objects, metric sizes or accepted model geometry. RC01/02/03 apply."
+          },
+          {
+            "id": "H4-006-R-EXPORT-POSE",
+            "text": "Preserve world transforms before detaching imported parents; verify meaningful physical envelopes independently of exported manifest. Self-consistent wrong bounds are not a valid transfer."
           }
         ],
         "examples": [
@@ -864,6 +868,17 @@
             "source_ids": [],
             "check_status": "sources_reviewed_model_not_accepted",
             "source_manifest": "References/GooglePanoramas20261113/manifest.json"
+          },
+          {
+            "id": "H4-006-E-PIPE-POSE",
+            "rule_id": "H4-006-R-EXPORT-POSE",
+            "title": "Pipe-only export must remain a shallow facade attachment",
+            "given": "Imported100m study offset and mixed parented meshes/unparented curves",
+            "when": "Detach parents preserving world transforms, remove100m study translation, export FBX and import Unity",
+            "then": "9renderers,3materials; depth below0.5m; all source objects retained; no main-house placement",
+            "source_ids": [],
+            "check_status": "technical_pass_actual_unity_image_reviewed_not_photoaccepted",
+            "evidence": "Evidence/GP09PipeRefinement20261113/Unity/receipt.json"
           }
         ],
         "questions": [
@@ -872,6 +887,12 @@
             "text": "Какие кровельные кронштейны видны на обоих торцах?",
             "status": "open",
             "resolution_owner": "source_research_or_user_review"
+          },
+          {
+            "id": "H4-006-Q-GP09-COVER",
+            "text": "Does GP09 basement cover descend along facade or outward? Require second identifiable view and calibrated proportions before production placement.",
+            "status": "open",
+            "resolution_owner": "source_correspondence_review"
           }
         ],
         "refinement_status": "open_questions"
@@ -908,9 +929,13 @@
         "Evidence/SouthLowerCandidate20261111/Massing/V2/SourceCameraControl/visual-assessment.json",
         "References/GooglePanoramas20261113/manifest.json",
         "Evidence/HiggsfieldDorogomilovo20261113/R9/geometry-validation.json",
-        "Evidence/HiggsfieldDorogomilovo20261113/R9/overview.png"
+        "Evidence/HiggsfieldDorogomilovo20261113/R9/overview.png",
+        "Evidence/GP09PipeRefinement20261113/receipt.json",
+        "Evidence/GP09PipeRefinement20261113/export-check.json",
+        "Evidence/GP09PipeRefinement20261113/Unity/receipt.json",
+        "Evidence/GP09PipeRefinement20261113/Unity/pipe-unity.png"
       ],
-      "increment_note": "Higgsfield r9 downloaded/imported in Blender; isolated GP09gas main/service branch+basement enclosure study. Actual render viewed; coarse valve and inferred dimensions/shape require source comparison, no facade placement. User asked to stop credit consumption; no new Higgsfield tasks.",
+      "increment_note": "GP09pipe silhouette corrected and transferred to isolated Unity prefab;9meshes3materials,5.6x3.28852x0.19201m actualbounds. Source-facing final PNG viewed; parentdetachment100m bug fixed and failedreceipts preserved. Mainpose and source metric proportions pending, no production placement.",
       "technical_verification": {
         "source_preservation": "passed",
         "blender_before_after": "passed",
