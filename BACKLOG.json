@@ -950,9 +950,10 @@
         "Evidence/GP09PipeRefinement20261113/Unity/receipt.json",
         "Evidence/GP09PipeRefinement20261113/Unity/pipe-unity.png",
         "Evidence/SouthServicesPlacement20261113/receipt.json",
-        "Evidence/SouthServicesPlacement20261113/south-gable-context.png"
+        "Evidence/SouthServicesPlacement20261113/south-gable-context.png",
+        "Evidence/SouthSourcePlane20261114/diagnostic.json"
       ],
-      "increment_note": "South gable identified GP09+P001. Whole-house candidate: along-gable basement slope, main/branch,2lower grilled windows. Branch moved between windows; cover ends before branch.44new objects;346original mesh counts retained; closed new meshes normals recalculated/nonmanifold0. Actual PNG viewed. Anchor metric/photo fidelity pending; no production or Unity promotion.",
+      "increment_note": "Independent upper-window control errors87–96px: candidate wall-plane correspondence NOT validated; no metric correction or production promotion. User now prioritizes completion of actual Sprint1commitment EXPORT060+H4002.",
       "technical_verification": {
         "source_preservation": "passed",
         "blender_before_after": "passed",
@@ -3644,7 +3645,7 @@
       }
     }
   ],
-  "next_task": "H4-006",
+  "next_task": "EXPORT-060",
   "development_model": {
     "mode": "interactive_incremental",
     "requested": "2026-11-10",
