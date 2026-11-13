@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-11-13",
   "wip_limit": 1,
-  "active_task": "TOOLS-063",
+  "active_task": "H4-004",
   "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
   "tasks": [
     {
@@ -368,7 +368,7 @@
     {
       "id": "H4-004",
       "priority": "P0",
-      "status": "needs_review",
+      "status": "in_progress",
       "title": "Уточнить витрины, козырьки, вывески и ограничители",
       "input": "Панорама у витрин и фронтальные фото",
       "done_when": "Разбивка витрин и видимые наружные детали сопоставлены с источниками; размеры внесены в библиотеку со статусом.",
@@ -3305,7 +3305,7 @@
     {
       "id": "TOOLS-063",
       "priority": "P0",
-      "status": "in_progress",
+      "status": "needs_review",
       "title": "Проверить и применить бесплатные возможности Higgsfield",
       "input": "User updated active goal: investigate Higgsfield, apply if free, then continue backlog.",
       "done_when": "Проверены актуальные официальные условия и отдельно BlenderBridge scene-control versus generation; бесплатный применимый инструмент проходит аудит/изолированный тест и подключается без платных планов, trials или покупки кредитов; если бесплатность или доступ не подтверждены, ограничения и фактический статус сохранены без ложного внедрения.",
@@ -3325,7 +3325,9 @@
         "Evidence/HiggsfieldAudit/recheck-draft-20261112.png",
         "Evidence/HiggsfieldAudit/welcome-test-result.json",
         "Evidence/HiggsfieldAudit/material-study.json",
-        "00_Admin/HIGGSFIELD_CITY_WORKFLOWS.md"
+        "00_Admin/HIGGSFIELD_CITY_WORKFLOWS.md",
+        "Evidence/HiggsfieldJutsu20261113/run.json",
+        "Evidence/HiggsfieldJutsu20261113/blender-import.json"
       ],
       "example_mapping": {
         "rules": [
@@ -3360,6 +3362,10 @@
             "text": "Требуют ли обычные сценовые команды Bridge активного платного плана или кредитов?",
             "status": "open",
             "resolution_owner": "official_terms_source_and_account_test"
+          },
+          {
+            "id": "TOOLS-063-Q-AUTO-USAGE",
+            "text": "ПочемуAuto, заявленныйбесплатным, показывает2.18textcredits/78%remaining вUsage? До выяснения не запускать новыеагентныечаты как0credits. GLB/Blenderпроверены, агент остановлен."
           }
         ],
         "refinement_status": "open_questions"
