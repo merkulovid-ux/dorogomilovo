@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-11-13",
   "wip_limit": 1,
-  "active_task": null,
+  "active_task": "EXPORT-060",
   "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
   "tasks": [
     {
@@ -32,7 +32,7 @@
     {
       "id": "H4-002",
       "priority": "P0",
-      "status": "needs_review",
+      "status": "queued",
       "title": "Составить карту соответствия фасадов референсам",
       "input": "Сохранённые фото и панорамы, даты съёмки",
       "done_when": "Для каждой стороны и секции указаны источники; видимые элементы отделены от предположений; составлен список расхождений.",
@@ -42,7 +42,8 @@
         "Evidence/FacadeCorrespondence20261111/validation.json",
         "Tools/build_facade_correspondence.py",
         "Evidence/FacadeCorrespondence20261111/actual-entrance-instances.json",
-        "Evidence/FacadeCorrespondence20261111/entrance-identity-review.png"
+        "Evidence/FacadeCorrespondence20261111/entrance-identity-review.png",
+        "Evidence/Sprint1Close20261114/source-audit.json"
       ],
       "reopened_reason": "Photo audit found mislabeled house10/8/6 panorama sources; revalidate source-to-facade map.",
       "example_mapping": {
@@ -163,7 +164,7 @@
       "estimate_sp": 3,
       "readiness": "ready_for_bounded_increment_questions_explicit",
       "increment_note": "Actual Blender master loaded read-only: six repeated14mesh/2960vertex entrance groups, order6→1north→south opposite mapUI1→6. Model indices are not actual entrance identity; candidate5would correspond model2, unaccepted. Source SHA unchanged. 17images source-map review preserved.",
-      "technical_verification": "33existing source links and hashes passed; full per-entry registration not complete",
+      "technical_verification": "source_map_current_files_hashes_verified",
       "human_acceptance": "pending",
       "implementation_verification": "passed_current_source_map"
     },
@@ -3182,7 +3183,7 @@
     {
       "id": "EXPORT-060",
       "priority": "P0",
-      "status": "needs_review",
+      "status": "in_progress",
       "title": "Аудит и выбор моста Blender → Unity",
       "input": "User requests nextpriority afterVIS001; compare all applicable free approaches and improve export rules",
       "done_when": "Сравнены FBX+PBR, прямой.blend, glTF/GLB, live-sync/MeshSync и применимость Unity FBX Exporter; версии/лицензии/исключения доказаны; применимые варианты протестированы на одном наборе; выбран профиль и обновлены правила/автоматизация.",
