@@ -8,7 +8,7 @@ class DimensionLibrary:
   self.records={}
   for r in self.document['records']:
    assert r['key'] not in self.records, 'Duplicate dimension: '+r['key']
-   assert r['unit'] in ['m','m2','count'] and r['value']>0 and math.isfinite(r['value']),r
+   assert r['unit'] in ['m','m2','count','ratio'] and r['value']>0 and math.isfinite(r['value']),r
    assert r['source'] and r['status'] and r['applies_to'],r
    self.records[r['key']]=r
  def value(self,key,unit='m'):

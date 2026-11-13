@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-11-13",
   "wip_limit": 1,
-  "active_task": "H4-004",
+  "active_task": null,
   "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
   "tasks": [
     {
@@ -202,7 +202,8 @@
         "References/Facade/SourceReview20261112/rear-gallery-06.webp",
         "Evidence/RearSectionFixture20261112/receipt.json",
         "Evidence/RearSectionFixture20261112/rear-section.png",
-        "References/Facade/SourceReview20261112/rear-additional-originals.json"
+        "References/Facade/SourceReview20261112/rear-additional-originals.json",
+        "References/GooglePanoramas20261113/manifest.json"
       ],
       "window_anchor_source": "References/Facade/user-window-anchors.json",
       "camera_constraint": "User confirms river and yard photos from opposite-side windows of same apartment; exact rear window unknown.",
@@ -244,6 +245,10 @@
           {
             "id": "H4-003-R-REAR-BALCONY-ACCESS",
             "text": "Уточнение пользователя12.11: со стороны двора есть балконные окна, двери выхода на балконы и пожарные лестницы. Различать окно, балконный дверной блок, балконную площадку, вертикальную лестницу и горизонтальные связи; проверять их взаимную привязку по конкретным колонкам и этажам."
+          },
+          {
+            "id": "H4-003-R-GOOGLE-DATE",
+            "text": "Capture date and publication date differ; historic panorama observations do not establish current objects, metric sizes or accepted model geometry. RC01/02/03 apply."
           }
         ],
         "examples": [
@@ -300,6 +305,17 @@
               "REF-023"
             ],
             "check_status": "user_presence_confirmed_layout_pending"
+          },
+          {
+            "id": "H4-003-E-GOOGLE-20261113",
+            "rule_id": "H4-003-R-GOOGLE-DATE",
+            "title": "Dated Google panorama observations",
+            "given": "12user screenshots registered with hashes and dates",
+            "when": "Compare relevant facades/site features with latest Yandex/user sources",
+            "then": "GP02/04/06/08: compare rear escape galleries, balcony variants and window axes; no panorama-derived metric spacing.",
+            "source_ids": [],
+            "check_status": "sources_reviewed_model_not_accepted",
+            "source_manifest": "References/GooglePanoramas20261113/manifest.json"
           }
         ],
         "questions": [
@@ -368,7 +384,7 @@
     {
       "id": "H4-004",
       "priority": "P0",
-      "status": "in_progress",
+      "status": "needs_review",
       "title": "Уточнить витрины, козырьки, вывески и ограничители",
       "input": "Панорама у витрин и фронтальные фото",
       "done_when": "Разбивка витрин и видимые наружные детали сопоставлены с источниками; размеры внесены в библиотеку со статусом.",
@@ -563,7 +579,8 @@
         "References/House8/reuse-candidate.json",
         "Evidence/House4EntryScreen20261113/V2/assessment.json",
         "Evidence/House4EntryScreen20261113/Camera/fit.json",
-        "Evidence/House4EntryScreen20261113/Camera/fit-visible-controls.json"
+        "Evidence/House4EntryScreen20261113/Camera/fit-visible-controls.json",
+        "References/GooglePanoramas20261113/manifest.json"
       ],
       "example_mapping": {
         "rules": [
@@ -604,6 +621,10 @@
           {
             "id": "H4-005-R-OCCLUSION",
             "text": "Не использовать угол цветника или силуэт переднего объекта как скрытое основание стенки. Для привязки камеры отмечать видимость точки и физическую плоскость; ошибочные соответствия исключать с сохранением исходного опыта."
+          },
+          {
+            "id": "H4-005-R-GOOGLE-DATE",
+            "text": "Capture date and publication date differ; historic panorama observations do not establish current objects, metric sizes or accepted model geometry. RC01/02/03 apply."
           }
         ],
         "examples": [
@@ -670,6 +691,17 @@
             ],
             "check_status": "technical_pass_visual_pending",
             "title": "Повторная загрузка prefab и отдельная фотопроверка"
+          },
+          {
+            "id": "H4-005-E-GOOGLE-20261113",
+            "rule_id": "H4-005-R-GOOGLE-DATE",
+            "title": "Dated Google panorama observations",
+            "given": "12user screenshots registered with hashes and dates",
+            "when": "Compare relevant facades/site features with latest Yandex/user sources",
+            "then": "GP09/10: yellow gas main offsets/service branch, grilles, basement descent enclosure, painted plinth; source dates2021, current state needs comparison.",
+            "source_ids": [],
+            "check_status": "sources_reviewed_model_not_accepted",
+            "source_manifest": "References/GooglePanoramas20261113/manifest.json"
           }
         ],
         "questions": [
@@ -762,6 +794,10 @@
               "RC-03",
               "RC-04"
             ]
+          },
+          {
+            "id": "H4-006-R-GOOGLE-DATE",
+            "text": "Capture date and publication date differ; historic panorama observations do not establish current objects, metric sizes or accepted model geometry. RC01/02/03 apply."
           }
         ],
         "examples": [
@@ -817,6 +853,17 @@
               "PANO-P003-UP"
             ],
             "check_status": "actual_master_patch_5meshes_north_control_0diff_export_build_runtime_visual_pass_partial_fidelity"
+          },
+          {
+            "id": "H4-006-E-GOOGLE-20261113",
+            "rule_id": "H4-006-R-GOOGLE-DATE",
+            "title": "Dated Google panorama observations",
+            "given": "12user screenshots registered with hashes and dates",
+            "when": "Compare relevant facades/site features with latest Yandex/user sources",
+            "then": "GP04/08: narrow end, balcony slabs, wrapped commercial fascia; verify against latest sources.",
+            "source_ids": [],
+            "check_status": "sources_reviewed_model_not_accepted",
+            "source_manifest": "References/GooglePanoramas20261113/manifest.json"
           }
         ],
         "questions": [
@@ -858,9 +905,12 @@
         "Evidence/SouthLowerCandidate20261111/Massing/V2/receipt.json",
         "Evidence/SouthLowerCandidate20261111/Massing/V2/visual-assessment.json",
         "Evidence/SouthLowerCandidate20261111/Massing/V2/SourceCameraControl/gable-geometry-review.json",
-        "Evidence/SouthLowerCandidate20261111/Massing/V2/SourceCameraControl/visual-assessment.json"
+        "Evidence/SouthLowerCandidate20261111/Massing/V2/SourceCameraControl/visual-assessment.json",
+        "References/GooglePanoramas20261113/manifest.json",
+        "Evidence/HiggsfieldDorogomilovo20261113/R9/geometry-validation.json",
+        "Evidence/HiggsfieldDorogomilovo20261113/R9/overview.png"
       ],
-      "increment_note": "Southern missing white-sided low enclosure added to master+generator;5newmeshes, existing343objects preserved;3dimension priors in library. South before/after actualviewed; north neutral image pixel-identical. 9brickmapsfresh, FBX435meshes49materials; savedUnityscene includes5newobjects. Geometrybuild and laterF4runtimechangebuild0errors; freshfocusedplayerPASS, URP/magenta0/ground/movement, actualnewbalconyframeviewed. F4 southfocus added. Exactglazing/dimensions/groundwindows/gaspipe/cable/roof remain.",
+      "increment_note": "Higgsfield r9 downloaded/imported in Blender; isolated GP09gas main/service branch+basement enclosure study. Actual render viewed; coarse valve and inferred dimensions/shape require source comparison, no facade placement. User asked to stop credit consumption; no new Higgsfield tasks.",
       "technical_verification": {
         "source_preservation": "passed",
         "blender_before_after": "passed",
@@ -933,7 +983,8 @@
         "Evidence/CourtyardCorrections/user-20261110/user-facts.json",
         "References/Courtyard/ballerinas-anchor.json",
         "References/Facade/rear-user-photo-observations.json",
-        "References/DriveIntake20261112/ANALYSIS.md"
+        "References/DriveIntake20261112/ANALYSIS.md",
+        "References/GooglePanoramas20261113/manifest.json"
       ],
       "latest_user_object_identification": "Boilerhouse is grey structure in front of garages. House6 is separate building «Экономики», now ENV-001 todo. Do not conflate.",
       "status_reason": "User requested50newphotos then evidence-based backlog; PHOT-050 now single active task.",
@@ -956,6 +1007,10 @@
               "RC-01",
               "RC-08"
             ]
+          },
+          {
+            "id": "YARD-001-R-GOOGLE-DATE",
+            "text": "Capture date and publication date differ; historic panorama observations do not establish current objects, metric sizes or accepted model geometry. RC01/02/03 apply."
           }
         ],
         "examples": [
@@ -987,6 +1042,17 @@
             "external_source_ids": [
               "drive-intake-visual-review-20261112"
             ]
+          },
+          {
+            "id": "YARD-001-E-GOOGLE-20261113",
+            "rule_id": "YARD-001-R-GOOGLE-DATE",
+            "title": "Dated Google panorama observations",
+            "given": "12user screenshots registered with hashes and dates",
+            "when": "Compare relevant facades/site features with latest Yandex/user sources",
+            "then": "GP07/10/11/12: curved access lane, pink/black fences, barrier and booth;2016brown vs2021blue are historical variants. Connected garage full outline still uncertain.",
+            "source_ids": [],
+            "check_status": "sources_reviewed_model_not_accepted",
+            "source_manifest": "References/GooglePanoramas20261113/manifest.json"
           }
         ],
         "questions": [
@@ -3327,7 +3393,10 @@
         "Evidence/HiggsfieldAudit/material-study.json",
         "00_Admin/HIGGSFIELD_CITY_WORKFLOWS.md",
         "Evidence/HiggsfieldJutsu20261113/run.json",
-        "Evidence/HiggsfieldJutsu20261113/blender-import.json"
+        "Evidence/HiggsfieldJutsu20261113/blender-import.json",
+        "00_Admin/DOROGOMILOVO_EXTERNAL_AI_BRIEF.txt",
+        "References/GooglePanoramas20261113/manifest.json",
+        "Evidence/HiggsfieldDorogomilovo20261113/R8/geometry-validation.json"
       ],
       "example_mapping": {
         "rules": [
@@ -3342,6 +3411,10 @@
           {
             "id": "TOOLS-063-R-CITY",
             "text": "Проверять scene-builder/Bridge и бесплатный3DJutsuAuto отдельно от image/videoгенерации. Готовность — editableGLB/Blender+экспортные проверки, а не красивыйролик. Начинать с синтетического квартала и подтверждённой цены0 безtrial."
+          },
+          {
+            "id": "TOOLS-063-R-GOOGLE-DATE",
+            "text": "Capture date and publication date differ; historic panorama observations do not establish current objects, metric sizes or accepted model geometry. RC01/02/03 apply."
           }
         ],
         "examples": [
@@ -3354,6 +3427,17 @@
             "then": "Нет списания/платного плана и побочных изменений; сохраняются версия, evidence и границы подтверждения.",
             "source_ids": [],
             "check_status": "not_run_free_Bridge_access_unverified_current_MCP_offer_is_trial"
+          },
+          {
+            "id": "TOOLS-063-E-GOOGLE-20261113",
+            "rule_id": "TOOLS-063-R-GOOGLE-DATE",
+            "title": "Dated Google panorama observations",
+            "given": "12user screenshots registered with hashes and dates",
+            "when": "Compare relevant facades/site features with latest Yandex/user sources",
+            "then": "User resumed modelling;11of12Google references uploaded, corporate-sidebarGP03 excluded; bounded garage review in same Higgsfield scene, welcome credits authorized, no purchases.",
+            "source_ids": [],
+            "check_status": "sources_reviewed_model_not_accepted",
+            "source_manifest": "References/GooglePanoramas20261113/manifest.json"
           }
         ],
         "questions": [
@@ -3370,8 +3454,8 @@
         ],
         "refinement_status": "open_questions"
       },
-      "waiting_for": "User clicks prepared Generate0.15; WebMCP2approval_stale cancellations before_dispatch; no generation submitted",
-      "increment_note": "Do not adopt unproven free functionality; resume independent EXPORT-060. This is not proof every web model or Bridge call costs credits.",
+      "waiting_for": "Human silhouette review; independent R8geometry check complete",
+      "increment_note": "User resumed modelling;11of12Google references uploaded, corporate-sidebarGP03 excluded; bounded garage review in same Higgsfield scene, welcome credits authorized, no purchases.",
       "user_update": "User reports welcome credits; eligible only within genuinely free grant, no trial/card/purchase. Inspect balance and actual spend before bounded test.",
       "welcome_credits": {
         "plan": "Free Plan",
@@ -3518,7 +3602,7 @@
       }
     }
   ],
-  "next_task": "H4-003",
+  "next_task": "H4-006",
   "development_model": {
     "mode": "interactive_incremental",
     "requested": "2026-11-10",
