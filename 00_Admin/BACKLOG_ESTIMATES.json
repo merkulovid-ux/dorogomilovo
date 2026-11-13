@@ -19,6 +19,16 @@
       "sp": 3,
       "basis": "Source-to-facade address/date/section mapping, reclassified neighboring sources, discrepancy report; no geometry rebuild.",
       "estimated_before_work": true
+    },
+    "YARD-002A": {
+      "sp": 2,
+      "basis": "Prospective new verification/guard slice; parentconstruction/UPMfixnotcounted",
+      "estimated_before_work": true
+    },
+    "PROCESS-069A": {
+      "sp": 1,
+      "basis": "Prospective new verification/guard slice; parentconstruction/UPMfixnotcounted",
+      "estimated_before_work": true
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

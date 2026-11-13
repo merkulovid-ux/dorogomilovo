@@ -1,5 +1,9 @@
 # Улучшения процесса
 
+## Актуализация после Sprint2,14.11.2026
+
+PROCESS-069A done implementation: автоматический допуск `Tools/plugin_benchmark_guard.py`;14/14 проб и реальный отрицательный лог, human/effect pending. PROCESS-069 queued: чистая компиляция baseline ещё не доказана; критерий — свежий Unity log/terminal exit/probe, успешный допуск и блокировка изменённых входов. Ведущая роль tools engineer→QA, до следующего live-sync. EXPORT-060 остаётся queued carryover5SP, не закрывается этим guard. Историческая таблица ниже сохраняется как состояние при запуске Sprint1.
+
 Зеркало canonical BACKLOG.json, не второй источник статусов. Tag `process`. Польза проверяется эффектом после применения.
 
 | ID | Статус на запуске Sprint1 | Улучшение / источник | Роль | Критерий / проверка эффекта |

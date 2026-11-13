@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-13",
+  "updated": "2026-11-14",
   "wip_limit": 1,
   "active_task": null,
   "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
@@ -3739,9 +3739,108 @@
         "refinement_status": "needs_examples"
       },
       "sp": 1
+    },
+    {
+      "id": "YARD-002A",
+      "parent_id": "YARD-002",
+      "priority": "P1",
+      "status": "done",
+      "title": "Проверить связную детализированную сборку гаражей в Unity",
+      "input": "Sprint2Planning, source/scene already present; newchecksnotpreviousmeshconstruction",
+      "done_when": "Актуальная сцена: связность сетки/стык/коллизии/F3+свежийPNG; детали сохранены, точностьпривязкиневыдумана",
+      "sp": 2,
+      "evidence": [
+        "Evidence/Sprint2GarageVerification/receipt.json",
+        "Evidence/Sprint2GarageVerification/build.txt",
+        "Evidence/Sprint2GarageVerification/player-F3-on.png",
+        "Evidence/Sprint2GarageVerification/player-F3-off.png"
+      ],
+      "human_acceptance": "pending",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "YARD-002A-R01",
+            "text": "Актуальная сцена: связность сетки/стык/коллизии/F3+свежийPNG; детали сохранены, точностьпривязкиневыдумана"
+          }
+        ],
+        "examples": [
+          {
+            "id": "YARD-002A-E01",
+            "rule_id": "YARD-002A-R01",
+            "title": "Actual boundary check",
+            "given": "Existing current source/scene or baseline receipt",
+            "when": "Execute scoped verification",
+            "then": "Актуальная сцена: связность сетки/стык/коллизии/F3+свежийPNG; детали сохранены, точностьпривязкиневыдумана",
+            "source_ids": [],
+            "check_status": "passed"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      },
+      "technical_verification": "passed"
+    },
+    {
+      "id": "PROCESS-069A",
+      "parent_id": "PROCESS-069",
+      "priority": "P1",
+      "status": "done",
+      "title": "Блокировать pluginbenchmark при неуспешном baseline",
+      "input": "Sprint2Planning, source/scene already present; newchecksnotpreviousmeshconstruction",
+      "done_when": "Guard запускает pluginтолько при явном успешном baseline; негативные/отсутствующие/устаревшиеreceiptsотклоняются",
+      "sp": 1,
+      "evidence": [
+        "Evidence/Sprint2ProcessGuard/unit-tests.txt",
+        "Evidence/Sprint2ProcessGuard/real-rejection.json",
+        "00_Admin/PLUGIN_BENCHMARK_GATE.md"
+      ],
+      "human_acceptance": "pending",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PROCESS-069A-R01",
+            "text": "Guard запускает pluginтолько при явном успешном baseline; негативные/отсутствующие/устаревшиеreceiptsотклоняются"
+          }
+        ],
+        "examples": [
+          {
+            "id": "PROCESS-069A-E01",
+            "rule_id": "PROCESS-069A-R01",
+            "title": "Baseline failure blocks plugin start",
+            "given": "Saved failed no-UPM log and no successful baseline marker",
+            "when": "Guard evaluates receipt",
+            "then": "infrastructure_error; launch callback is not invoked",
+            "source_ids": [],
+            "check_status": "passed"
+          },
+          {
+            "id": "PROCESS-069A-E02",
+            "rule_id": "PROCESS-069A-R01",
+            "title": "Changed inputs invalidate baseline",
+            "given": "Synthetic successful receipt, then changed source/editor/log or age over24h",
+            "when": "Run guard",
+            "then": "No plugin process starts",
+            "source_ids": [],
+            "check_status": "passed"
+          },
+          {
+            "id": "PROCESS-069A-E03",
+            "rule_id": "PROCESS-069A-R01",
+            "title": "Successful baseline permits isolated command",
+            "given": "Fresh unchanged synthetic receipt and matching isolated trial dependencies",
+            "when": "Run with observed test callback",
+            "then": "Exactly one command; not a real Unity or TriSync success",
+            "source_ids": [],
+            "check_status": "passed"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      },
+      "technical_verification": "passed_guard_only"
     }
   ],
-  "next_task": "EXPORT-060",
+  "next_task": "PROCESS-069",
   "development_model": {
     "mode": "interactive_incremental",
     "requested": "2026-11-10",
@@ -3770,6 +3869,6 @@
     "H4-002",
     "VIS-001"
   ],
-  "current_sprint": 1,
-  "sprint_plan": "SPRINT_1.md"
+  "current_sprint": 2,
+  "sprint_plan": "SPRINT_2.md"
 }

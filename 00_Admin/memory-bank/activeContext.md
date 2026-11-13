@@ -53,3 +53,9 @@ H4-006 current11.11.2026~22:06Moscow: H4002needs_review, H4006solein_progress/WI
 
 Sprint1Review/Retro/Forecastperformed14.11,3/8SPimplementation5carryover,humanpending. GoalstillincludesPlanning/conductingSprint2.
 Next Scrum event: Sprint 2 Planning
+
+Sprint2Planningheld; productYARD002A2SP+PROCESS069A1SP, no parentdoublecount.
+Next Scrum event: Sprint 2 Development
+
+Sprint2 closed implementation3/3SP; Review/Retro/Forecast completed. YARD002A verified saved scene, Windows build and actual F3; PROCESS069A guard14tests. Human acceptance pending. EXPORT060/PROCESS069 remain queued; no Sprint3 commitment.
+Next Scrum event: Sprint 3 Planning

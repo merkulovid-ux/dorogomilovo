@@ -40,3 +40,9 @@ SP — относительные объём/неопределённость/р
 Committed8SP: H4002Done3SPimplementation; EXPORT060unfinished5SPcarryover. Stretch0; emergentunestimated, без ретроSP. Rollingimplementationvelocity3SPна1завершённыйцикл — слабаявыборка, не устойчиваяскорость. Humanaccepted0подтверждённыхSP, release/effectnot_evaluated. ПредложеннаяcapacitySprint2=3SP с продуктовымсрезом и максимум1SPпроцессным. Полныйостатокbacklogнеоценён; прогнозврабочихдняхnot_estimated: нет измеренныхfocused days,1цикл с большойemergentнагрузкой.
 
 FORECAST_UPDATED_AFTER_SPRINT_1
+
+## Фактический прогноз после Sprint2 —14.11.2026
+
+Committed3SP: YARD-002A2SP и PROCESS-069A1SP implementation done; stretch0, emergent unestimated. Parent/child не дублируются. За два закрытых цикла implementation velocity=(3+3)/2=3SP/цикл; это слабая неоднородная выборка, а не стабильная скорость. Human accepted0 подтверждённыхSP, release/effect not_evaluated. Следующая capacity только гипотеза3SP; Sprint3 не спланирован. EXPORT-0605SP остаётся unfinished из Sprint1; PROCESS-069 реальная среда baseline ещё queued. Полный backlog и родители не оценены суммарно; focused-days not_estimated: фактические рабочие дни не измерены, ограничения среды не превращаются в производительность. По сравнению с Forecast1 появился второй технически выполненный срез, но нет новой человеческой приёмки или доказанного live-sync.
+
+FORECAST_UPDATED_AFTER_SPRINT_2

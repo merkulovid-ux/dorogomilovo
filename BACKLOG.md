@@ -482,3 +482,19 @@
 - 🔵 **PROCESS-069-R01**: Проверяемая граница процесса и явный инфраструктурный отказ
 - 🟢 Примеры ещё не разобраны.
 
+## YARD-002A — Проверить связную детализированную сборку гаражей в Unity
+
+Статус: done. Уточнение карты: examples_recorded.
+
+- 🔵 **YARD-002A-R01**: Актуальная сцена: связность сетки/стык/коллизии/F3+свежийPNG; детали сохранены, точностьпривязкиневыдумана
+- 🟢 **YARD-002A-E01** (YARD-002A-R01): Дано Existing current source/scene or baseline receipt. Когда execute scoped verification. Тогда Актуальная сцена: связность сетки/стык/коллизии/F3+свежийPNG; детали сохранены, точностьпривязкиневыдумана Источники: . Проверка: passed.
+
+## PROCESS-069A — Блокировать pluginbenchmark при неуспешном baseline
+
+Статус: done. Уточнение карты: examples_recorded.
+
+- 🔵 **PROCESS-069A-R01**: Guard запускает pluginтолько при явном успешном baseline; негативные/отсутствующие/устаревшиеreceiptsотклоняются
+- 🟢 **PROCESS-069A-E01** (PROCESS-069A-R01): Дано Saved failed no-UPM log and no successful baseline marker. Когда guard evaluates receipt. Тогда infrastructure_error; launch callback is not invoked Источники: . Проверка: passed.
+- 🟢 **PROCESS-069A-E02** (PROCESS-069A-R01): Дано Synthetic successful receipt, then changed source/editor/log or age over24h. Когда run guard. Тогда No plugin process starts Источники: . Проверка: passed.
+- 🟢 **PROCESS-069A-E03** (PROCESS-069A-R01): Дано Fresh unchanged synthetic receipt and matching isolated trial dependencies. Когда run with observed test callback. Тогда Exactly one command; not a real Unity or TriSync success Источники: . Проверка: passed.
+
