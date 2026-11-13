@@ -460,3 +460,11 @@
 - 🔵 **H8-001-R01**: Не удалять и не перезаписывать Entry5ConsolidatedV8 и Unity Entry5V8; назначение для повторного использования у дома8 подтверждено пользователем, точность всех деталей не подтверждена.
 - 🟢 Примеры ещё не разобраны.
 
+## TOOLS-067 — Отобрать GitHub-инструменты по звёздам и пользе для точной реконструкции
+
+Статус: needs_review. Уточнение карты: open_questions.
+
+- 🔵 **TOOLS-067-R01**: Stars are a discovery filter; retain RC01..12, compare existing tools before adding duplicates; validate license, hardware and actual benefit.
+- 🟢 **TOOLS-067-E01** (TOOLS-067-R01): Дано GitHub metadata and primary README plus actual Win32 GPU inventory. Когда compare trellis/nerf requirements with installed hardware. Тогда Do not install heavy NVIDIA stack as a claimed local improvement; prioritize camera/source geometry pilot with existing tools. Источники: . Проверка: research_complete_no_installation_or_benchmark.
+- 🔴 **TOOLS-067-Q01**: Which existing photo series has enough independent overlap for sparse COLMAP and a meaningful Open3D check?
+

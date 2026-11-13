@@ -3643,6 +3643,48 @@
         "questions": [],
         "refinement_status": "needs_examples"
       }
+    },
+    {
+      "id": "TOOLS-067",
+      "priority": "P2",
+      "status": "needs_review",
+      "title": "Отобрать GitHub-инструменты по звёздам и пользе для точной реконструкции",
+      "input": "User GitHub stars research14.11; existing RC01..12 and toolset",
+      "done_when": "Рейтинг проверен по API; польза, ограничения лицензий/ПК и следующий пилот отделены от установки и реализации.",
+      "evidence": [
+        "References/ToolResearch/GITHUB_STARS_20261114.json",
+        "References/ToolResearch/GITHUB_STARS_20261114.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "TOOLS-067-R01",
+            "text": "Stars are a discovery filter; retain RC01..12, compare existing tools before adding duplicates; validate license, hardware and actual benefit."
+          }
+        ],
+        "examples": [
+          {
+            "id": "TOOLS-067-E01",
+            "rule_id": "TOOLS-067-R01",
+            "title": "Popular CUDA model does not fit current Intel UHD machine",
+            "given": "GitHub metadata and primary README plus actual Win32 GPU inventory",
+            "when": "Compare TRELLIS/NeRF requirements with installed hardware",
+            "then": "Do not install heavy NVIDIA stack as a claimed local improvement; prioritize camera/source geometry pilot with existing tools.",
+            "source_ids": [],
+            "check_status": "research_complete_no_installation_or_benchmark"
+          }
+        ],
+        "questions": [
+          {
+            "id": "TOOLS-067-Q01",
+            "text": "Which existing photo series has enough independent overlap for sparse COLMAP and a meaningful Open3D check?",
+            "status": "open",
+            "resolution_owner": "source_research"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "sprint_scope": "emergent_unestimated_not_added_to_Sprint1commitment"
     }
   ],
   "next_task": "EXPORT-060",
