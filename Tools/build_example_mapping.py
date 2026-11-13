@@ -40,8 +40,8 @@ if pano_index.exists():
         sources[r['id']]=r
 d=read('BACKLOG.json');old=read('Evidence/ExampleMapping/before/BACKLOG.json')
 tasks={t['id']:t for t in d['tasks']}
-if tasks['H4-002']['status']=='done':
-    tasks['H4-002']['status']='queued';tasks['H4-002']['reopened_reason']='Photo audit found mislabeled house10/8/6 panorama sources; revalidate source-to-facade map.'
+# The historical source-identity migration already reopened H4-002 once.
+# Rendering views must not reopen the subsequently verified story on every run.
 for t in d['tasks']:
     t.setdefault('example_mapping',{'rules':[{'id':t['id']+'-R01','text':t.get('done_when','Критерий приёмки требует уточнения.')}], 'examples':[], 'questions':[]})
 
