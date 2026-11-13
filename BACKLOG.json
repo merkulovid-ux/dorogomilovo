@@ -802,6 +802,10 @@
           {
             "id": "H4-006-R-EXPORT-POSE",
             "text": "Preserve world transforms before detaching imported parents; verify meaningful physical envelopes independently of exported manifest. Self-consistent wrong bounds are not a valid transfer."
+          },
+          {
+            "id": "H4-006-R-SOUTH-PLACEMENT",
+            "text": "GP09 is south gable; source X maps+n toward river. Do not stretch6m study to12.59m gable. Branch belongs between lower windows and beyond low cover end; dimensions remain priors."
           }
         ],
         "examples": [
@@ -879,6 +883,16 @@
             "source_ids": [],
             "check_status": "technical_pass_actual_unity_image_reviewed_not_photoaccepted",
             "evidence": "Evidence/GP09PipeRefinement20261113/Unity/receipt.json"
+          },
+          {
+            "id": "H4-006-E-SOUTH-PLACEMENT",
+            "rule_id": "H4-006-R-SOUTH-PLACEMENT",
+            "title": "Source-corroborated whole-house assembly",
+            "given": "GP09 and P001-viewB show same pipe/cover/low balcony",
+            "when": "Rebuild gable-relative path and compare whole-house candidate",
+            "then": "Branch is between windows, cover slope toward river, previous master preserved; actual Blender PNG reviewed",
+            "source_ids": [],
+            "check_status": "candidate_verified_not_photoaccepted"
           }
         ],
         "questions": [
@@ -891,8 +905,9 @@
           {
             "id": "H4-006-Q-GP09-COVER",
             "text": "Does GP09 basement cover descend along facade or outward? Require second identifiable view and calibrated proportions before production placement.",
-            "status": "open",
-            "resolution_owner": "source_correspondence_review"
+            "status": "resolved_topology_only",
+            "resolution_owner": "source_correspondence_review",
+            "resolution": "P001-viewB corroborates south gable; slope along+n toward river. Exact profile/positions still priors."
           }
         ],
         "refinement_status": "open_questions"
@@ -933,9 +948,11 @@
         "Evidence/GP09PipeRefinement20261113/receipt.json",
         "Evidence/GP09PipeRefinement20261113/export-check.json",
         "Evidence/GP09PipeRefinement20261113/Unity/receipt.json",
-        "Evidence/GP09PipeRefinement20261113/Unity/pipe-unity.png"
+        "Evidence/GP09PipeRefinement20261113/Unity/pipe-unity.png",
+        "Evidence/SouthServicesPlacement20261113/receipt.json",
+        "Evidence/SouthServicesPlacement20261113/south-gable-context.png"
       ],
-      "increment_note": "GP09pipe silhouette corrected and transferred to isolated Unity prefab;9meshes3materials,5.6x3.28852x0.19201m actualbounds. Source-facing final PNG viewed; parentdetachment100m bug fixed and failedreceipts preserved. Mainpose and source metric proportions pending, no production placement.",
+      "increment_note": "South gable identified GP09+P001. Whole-house candidate: along-gable basement slope, main/branch,2lower grilled windows. Branch moved between windows; cover ends before branch.44new objects;346original mesh counts retained; closed new meshes normals recalculated/nonmanifold0. Actual PNG viewed. Anchor metric/photo fidelity pending; no production or Unity promotion.",
       "technical_verification": {
         "source_preservation": "passed",
         "blender_before_after": "passed",
