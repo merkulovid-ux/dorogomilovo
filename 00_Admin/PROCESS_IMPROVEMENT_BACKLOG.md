@@ -9,3 +9,6 @@
 | PROCESS-062 | queued | Граница Git/версий выявлена при переносе Dogapp | tools-инженер → Scrum Master | Инвентаризация исходников/binary/reference, план версий и локальная политика; восстановление одной версии доказано. Публикация/remote отдельно; не трогать Dogapp Project |
 
 Следующее Planning проверяет открытые process items, включает небольшое применимое улучшение и оставляет продуктовый результат основой спринта.
+
+| PROCESS-068 | done | Представления не переоткрывают Done | tools→QA |29d52b3+currentgatePASS|
+| PROCESS-069 | queued | Чистый URPbaseline передplugin | tools→QA | Отдельный smoke до TriSync |

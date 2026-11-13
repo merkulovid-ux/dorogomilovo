@@ -390,7 +390,7 @@
 
 ## EXPORT-060 — Аудит и выбор моста Blender → Unity
 
-Статус: in_progress. Уточнение карты: open_questions.
+Статус: queued. Уточнение карты: open_questions.
 
 - 🔵 **EXPORT-060-R01**: RC-12: одинаковый тестовый набор, подтверждённая совместимость/бесплатность и критерии выбора; MCP не считать автоматическим переносом ассетов. [Рабочие правила](.ai-workspace/RECONSTRUCTION_WORKFLOW.md).
 - 🔵 **EXPORT-060-R02**: Сравнить геометрию, карты PBR/цветовые пространства, обновление ссылок/иерархии, время/память и обратимость. Непроверенные и исключённые варианты обозначить явно.
@@ -467,4 +467,18 @@
 - 🔵 **TOOLS-067-R01**: Stars are a discovery filter; retain RC01..12, compare existing tools before adding duplicates; validate license, hardware and actual benefit.
 - 🟢 **TOOLS-067-E01** (TOOLS-067-R01): Дано GitHub metadata and primary README plus actual Win32 GPU inventory. Когда compare trellis/nerf requirements with installed hardware. Тогда Do not install heavy NVIDIA stack as a claimed local improvement; prioritize camera/source geometry pilot with existing tools. Источники: . Проверка: research_complete_no_installation_or_benchmark.
 - 🔴 **TOOLS-067-Q01**: Which existing photo series has enough independent overlap for sparse COLMAP and a meaningful Open3D check?
+
+## PROCESS-068 — Сохранять статусы при генерации представлений backlog
+
+Статус: done. Уточнение карты: needs_examples.
+
+- 🔵 **PROCESS-068-R01**: Проверяемая граница процесса и явный инфраструктурный отказ
+- 🟢 Примеры ещё не разобраны.
+
+## PROCESS-069 — Проверять чистый package baseline до подключения live-sync
+
+Статус: queued. Уточнение карты: needs_examples.
+
+- 🔵 **PROCESS-069-R01**: Проверяемая граница процесса и явный инфраструктурный отказ
+- 🟢 Примеры ещё не разобраны.
 

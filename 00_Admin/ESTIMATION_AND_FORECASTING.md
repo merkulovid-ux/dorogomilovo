@@ -33,3 +33,10 @@ SP — относительные объём/неопределённость/р
 6. Только после фактического пересчёта добавить точный marker `FORECAST_UPDATED_AFTER_SPRINT_N`, receipt и следующий Planning в activeContext.
 
 Для bootstrap такого marker прошедшего спринта нет; Sprint2 сейчас должен блокироваться.
+
+
+## Фактический прогноз после Sprint1 —14.11.2026
+
+Committed8SP: H4002Done3SPimplementation; EXPORT060unfinished5SPcarryover. Stretch0; emergentunestimated, без ретроSP. Rollingimplementationvelocity3SPна1завершённыйцикл — слабаявыборка, не устойчиваяскорость. Humanaccepted0подтверждённыхSP, release/effectnot_evaluated. ПредложеннаяcapacitySprint2=3SP с продуктовымсрезом и максимум1SPпроцессным. Полныйостатокbacklogнеоценён; прогнозврабочихдняхnot_estimated: нет измеренныхfocused days,1цикл с большойemergentнагрузкой.
+
+FORECAST_UPDATED_AFTER_SPRINT_1

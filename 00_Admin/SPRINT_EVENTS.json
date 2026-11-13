@@ -5,7 +5,7 @@
   "current_sprint": 1,
   "sprints": {
     "1": {
-      "status": "active",
+      "status": "closed_with_carryover",
       "capacity_sp": 8,
       "capacity_basis": "bootstrap_hypothesis_not_measured_velocity",
       "committed": [
@@ -20,7 +20,9 @@
           "sp": 3
         }
       ],
-      "stretch": []
+      "stretch": [],
+      "implementation_done_sp": 3,
+      "human_acceptance": "pending"
     }
   },
   "events": [
@@ -54,25 +56,34 @@
     {
       "sprint": 1,
       "kind": "review",
-      "status": "queued",
-      "execution": "not_held",
+      "status": "completed",
+      "execution": "analytical_review_performed_not_human_meeting",
       "trigger": "Sprint1 development and QA ready or explicitly rescoped",
-      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md"
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-11-13T22:06:40.100601+00:00",
+      "artifact": "SPRINT_1_REVIEW.md",
+      "result": "3/8implementationSP;EXPORT0605SPcarryover;humanpending"
     },
     {
       "sprint": 1,
       "kind": "retrospective",
-      "status": "queued",
-      "execution": "not_held",
+      "status": "completed",
+      "execution": "analytical_retrospective_performed",
       "trigger": "After actual Sprint1 Review",
-      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md"
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-11-13T22:07:27.402382+00:00",
+      "artifact": "SPRINT_1_RETROSPECTIVE.md",
+      "result": "PROCESS068statuspreservation,PROCESS069baselinegate;capacityhypothesis3SP"
     },
     {
       "sprint": 1,
       "kind": "forecast",
-      "status": "queued",
-      "execution": "not_held",
-      "trigger": "After actual Sprint1 Review and Retro; own actuals only"
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After actual Sprint1 Review and Retro; own actuals only",
+      "at": "2026-11-13T22:08:09.852404+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation3/8,carryover5SP,capacity2hypothesis3SP,daysnot_estimated"
     }
   ]
 }
