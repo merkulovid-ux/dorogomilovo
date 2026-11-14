@@ -45,4 +45,9 @@ FORECAST_UPDATED_AFTER_SPRINT_1
 
 Committed3SP: YARD-002A2SP и PROCESS-069A1SP implementation done; stretch0, emergent unestimated. Parent/child не дублируются. За два закрытых цикла implementation velocity=(3+3)/2=3SP/цикл; это слабая неоднородная выборка, а не стабильная скорость. Human accepted0 подтверждённыхSP, release/effect not_evaluated. Следующая capacity только гипотеза3SP; Sprint3 не спланирован. EXPORT-0605SP остаётся unfinished из Sprint1; PROCESS-069 реальная среда baseline ещё queued. Полный backlog и родители не оценены суммарно; focused-days not_estimated: фактические рабочие дни не измерены, ограничения среды не превращаются в производительность. По сравнению с Forecast1 появился второй технически выполненный срез, но нет новой человеческой приёмки или доказанного live-sync.
 
+
+
+## Дополнение после закрытия переноса14.11
+Срезы Sprint2 остаются3/3SP; исходный Review1 остаётся3/8 на момент закрытия. Теперь EXPORT0605SP технически завершён после переноса; это отдельный факт, не увеличение velocity Sprint2. PROCESS069doneпо чистому baseline, без повторного счёта guardchild. Rolling по исходнымзакрытиям3SP/цикл на2наблюдениях, humanaccepted0подтверждённыхSP, release/effectnot_evaluated. Полный остатокбэклога не оценён, focused-daysnot_estimated. Capacity3SPтолько будущаягипотеза; новыйспринт не планируется.
+
 FORECAST_UPDATED_AFTER_SPRINT_2

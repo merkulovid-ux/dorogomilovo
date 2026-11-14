@@ -390,14 +390,15 @@
 
 ## EXPORT-060 — Аудит и выбор моста Blender → Unity
 
-Статус: queued. Уточнение карты: open_questions.
+Статус: done. Уточнение карты: open_questions.
 
 - 🔵 **EXPORT-060-R01**: RC-12: одинаковый тестовый набор, подтверждённая совместимость/бесплатность и критерии выбора; MCP не считать автоматическим переносом ассетов. [Рабочие правила](.ai-workspace/RECONSTRUCTION_WORKFLOW.md).
 - 🔵 **EXPORT-060-R02**: Сравнить геометрию, карты PBR/цветовые пространства, обновление ссылок/иерархии, время/память и обратимость. Непроверенные и исключённые варианты обозначить явно.
-- 🟢 **EXPORT-060-E01** (EXPORT-060-R02): Дано Один модуль стены дома4, окно/витрина, экземпляры и набор PBR-карт. Когда проверяем каждый применимый способ импорта в нашу unity6/urp. Тогда Сохранить параметры/изображения/метрики и устойчивость повторного обновления; единая базовая кладка дома4 не меняет цвет от формата экспорта. Источники: [PH-044](References/PhotoExpansion20261110/root/ya-728161a21c85a738.jpg), [PANO-P006-H3](References/PanoramaAudit20261110/P006-H3.png). Проверка: three_formats_v1_v2_axes_dimensions_shared_mesh_PBR_reimport_pass_production_FBX_runtime_pass.
+- 🟢 **EXPORT-060-E01** (EXPORT-060-R02): Дано Один синтетический wall/window модуль, экземпляры и PBR-карты; не обмер дома4. Когда проверяем каждый применимый способ импорта в нашу unity6/urp. Тогда Сохранить параметры/изображения/метрики и устойчивость повторного обновления; единая базовая кладка дома4 не меняет цвет от формата экспорта. Источники: [PH-044](References/PhotoExpansion20261110/root/ya-728161a21c85a738.jpg), [PANO-P006-H3](References/PanoramaAudit20261110/P006-H3.png). Проверка: three_formats_v1_v2_axes_dimensions_shared_mesh_PBR_reimport_pass_production_FBX_runtime_pass.
 - 🟢 **EXPORT-060-E02** (EXPORT-060-R02): Дано Один исходный материал AuditMetal имеет metallic1; реальный UnityFBX/_Metallic0, GLB/metallicFactor1. Когда смотрим одинаковый кадр и параметры импортированных материалов. Тогда Не объявлять форматы равными по внешнему виду; для FBX проверить явный PBR manifest-профиль, сохранить исходное наблюдение и retest. Источники: . Проверка: original_loss_retained_explicit_PBR_fix_and_native_GLB_comparison_pass.
 - 🟢 **EXPORT-060-E03** (EXPORT-060-R02): Дано Одинаковые 11объектов/10мешей и два неизменённых ForceUpdate вUnity6000.0.73f1. Когда проверяем guid/localfileid модели/меша и сохранённый внешний prefab. Тогда Ссылки валидны во всех3вариантах и после изменённой геометрии/материала v2; проверка точности дома по фото остаётся отдельной. Источники: . Проверка: unchanged_and_changed_v2_GUID_localFileID_external_prefab_pass.
-- 🟢 **EXPORT-060-E04** (EXPORT-060-R01): Дано Просмотрен закреплённый TriSync source commit и Pythonfallback, заявлены наши minor-версии. Когда готовим локальный smoke test. Тогда Использовать отдельный маленький Unityproject и loopback; mainGame/глобальные аддоны не менять. Заявление автора не равно локальному PASS. Источники: . Проверка: source_audited_isolated_project_prepared_engine_preflight_infrastructure_error.
+- 🟢 **EXPORT-060-E04** (EXPORT-060-R01): Дано Просмотрен закреплённый TriSync source commit и Pythonfallback, заявлены наши minor-версии. Когда готовим локальный smoke test. Тогда Использовать отдельный маленький Unityproject и loopback; mainGame/глобальные аддоны не менять. Заявление автора не равно локальному PASS. Источники: . Проверка: actual_preflight_pass_manual_exchange_partial_candidate_rejected.
+- 🟢 **EXPORT-060-E05** (EXPORT-060-R02): Дано Real TriSync manual v1 import followed by v2 update. Когда inspect geometry, materials, guids and shared meshes. Тогда Geometry/transform/roughness update; missing mesh GUIDs, instancing and brick maps reject production adoption Источники: . Проверка: audit_pass_candidate_rejected.
 - 🔴 **EXPORT-060-Q01**: Какие live-sync реализации действительно совместимы с Blender5.2.3/Unity6000.0.73f1 без платных зависимостей?
 
 ## PROCESS-061 — Перенести процесс спринтов, роли и события из Dogapp
@@ -477,10 +478,10 @@
 
 ## PROCESS-069 — Проверять чистый package baseline до подключения live-sync
 
-Статус: queued. Уточнение карты: needs_examples.
+Статус: done. Уточнение карты: examples_recorded.
 
 - 🔵 **PROCESS-069-R01**: Проверяемая граница процесса и явный инфраструктурный отказ
-- 🟢 Примеры ещё не разобраны.
+- 🟢 **PROCESS-069-E01** (PROCESS-069-R01): Дано Plugin-free isolated project and standard child Windows environment. Когда run real unity compile probe. Тогда exit0 and readiness marker; guarded trial compile succeeds afterward Источники: . Проверка: passed.
 
 ## YARD-002A — Проверить связную детализированную сборку гаражей в Unity
 

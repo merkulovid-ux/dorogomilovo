@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import plugin_benchmark_guard as guard
 
@@ -47,6 +48,13 @@ class GuardBehavior(unittest.TestCase):
         self.assertEqual(len(self.starts), 1)
         self.assertIn("Export060TriSyncSmoke.Run", self.starts[0])
         self.assertNotIn("-noUpm", self.starts[0])
+
+    def test_preflight_uses_compile_only_method(self):
+        result = guard.run(self.receipt, self.base, self.unity, self.trial,
+                           self.root / "preflight.log", launcher=self.launch, preflight=True)
+        self.assertTrue(result["plugin_start_allowed"])
+        self.assertIn("Export060TriSyncSmoke.Preflight", self.starts[0])
+        self.assertIn("-quit", self.starts[0])
 
     def test_missing_receipt_never_starts(self):
         self.receipt.unlink()
@@ -96,6 +104,10 @@ class GuardBehavior(unittest.TestCase):
     def test_changed_unity_never_starts(self):
         self.unity.write_text("new version")
         self.denied()
+
+    def test_changed_upm_environment_never_starts(self):
+        with patch.dict("os.environ", {"UPM_CACHE_ROOT": str(self.root / "other-cache")}):
+            self.denied()
 
     def test_trial_dependency_mismatch_never_starts(self):
         (self.trial / "Packages/manifest.json").write_text('{"dependencies":{"urp":"18"}}')

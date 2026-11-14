@@ -41,3 +41,13 @@
 Actual committed3/3SP implementation, stretch0, emergent unestimated. Human accepted0 подтверждённыхSP; release/effect not_evaluated. Rolling implementation после двух циклов: (3+3)/2=3SP/цикл, слабая и неоднородная выборка. Capacity следующего цикла — предварительно3SP, не новый commitment. Полный backlog неоценён; focused-days not_estimated. Пересчёт и точный marker записываются после этой Retro.
 
 Checklist: Review раньше Retro; соглашения восстановлены; роли/критерии и PROCESS069/069A сохранены; далее Forecast2 и sequence gate. Sprint3 не планируется без поручения. Последний activeContext после forecast: Next Scrum event: Sprint 3 Planning.
+
+## Дополнительная Retro после закрытия переноса —14.11.2026
+
+Проведена после дополнительного Review. Повторно применены исходные RC-11/12, WIP1, TEAM_RULES, правила текущего провайдера и разделение candidate failure/инфраструктуры. PROCESS069 теперь done по реальному чистому baseline; цель исходного улучшения достигнута. Отдельная переменная окружения дочернего Unity устранила наблюдаемый UPM500. Guard усилен UPM environment contract и compile-onlypreflight,16/16 проб.
+
+Первый liveтест выявил неверное предположение harness об emptyroot; сохранён отказ и независимо подтверждён identityorigin в source. Второй тест дал реально полезный отрицательный результат о стабильности мешей/материалах; не потрачено время на принудительное внедрение кандидата, не прошедшего критерии. При отказе Unity sender теперь останавливается раньше, избегая ожидания полного timeout. Это фактические изменения процесса; ускорение работы над домом не измерено.
+
+Исследование перепроверено14.11: [Gitdiff](https://git-scm.com/docs/git-diff) — просмотр явного staged scope; [Хабр/Сравни](https://habr.com/ru/companies/sravni/articles/813851/) — опора на собственные результаты, а не фиктивную успешность испытаний. Применили наблюдения exit0/partial2 и16тестов, без выдуманного FPS/дней. PROCESS069/069A закрыты в canonical и зеркале. Новый процессный backlog не нужен: следовать уже принятому RC-12. Владелец Tools→QA, следующий триггер — изменившаяся версия/новый кандидат/реальный дефект.
+
+Исторические3SP Sprint2 не пересчитываются. EXPORT0605SP закрыты после переноса, вне исходного commitment этого цикла. Не выдавать их за новую устойчивую скорость. Далее supplemental forecast с этим разграничением; humanacceptancepending, релиз не производится, Sprint3 не запускается.

@@ -1,5 +1,7 @@
 # Улучшения процесса
 
+Финальное дополнение14.11: PROCESS-069 done — чистый URP compileprobe exit0 и реальный guardedpluginpreflight прошли; наблюдаемый UPM500 устранён через стандартное ALLUSERSPROFILE только дочернему процессу. PROCESS-069A guard теперь16тестов/environmentcontract/preflight. EXPORT-060 done как сравнительный аудит; TriSyncmanual кандидат протестирован и отклонён по GUID/sharedmesh/PBRmaps, принятFBXv2. Польза baselinegate подтверждена действительным отделением отказа кандидата от среды. Более ранние статусы ниже — история, не актуальная очередь.
+
 ## Актуализация после Sprint2,14.11.2026
 
 PROCESS-069A done implementation: автоматический допуск `Tools/plugin_benchmark_guard.py`;14/14 проб и реальный отрицательный лог, human/effect pending. PROCESS-069 queued: чистая компиляция baseline ещё не доказана; критерий — свежий Unity log/terminal exit/probe, успешный допуск и блокировка изменённых входов. Ведущая роль tools engineer→QA, до следующего live-sync. EXPORT-060 остаётся queued carryover5SP, не закрывается этим guard. Историческая таблица ниже сохраняется как состояние при запуске Sprint1.

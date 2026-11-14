@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from unity_environment import child_environment, contract
 
 READY = "BASELINE_COMPILE_READY_NO_PLUGIN"
 ERRORS = re.compile(r"error CS\d+|Failed to resolve packages|Package Manager.*(?:error|failed)|Scripts have compiler errors", re.I)
@@ -37,6 +38,7 @@ def record(project, unity, log, exit_code, output):
     data = dict(schema_version=1, project=str(Path(project).resolve()),
                 unity=str(Path(unity).resolve()), unity_sha256=digest(unity),
                 at=datetime.now(timezone.utc).isoformat(), inputs=source_inputs, plugin_free=plugin_free,
+                environment_contract=contract(),
                 log=str(Path(log).resolve()), log_sha256=digest(log), exit_code=exit_code,
                 status="passed" if plugin_free and exit_code == 0 and READY in text and not ERRORS.search(text) else "infrastructure_error")
     Path(output).write_text(json.dumps(data, indent=2), encoding="utf-8")
@@ -53,6 +55,8 @@ def check(receipt, project, unity, now=None):
         age = ((now or datetime.now(timezone.utc)) - datetime.fromisoformat(data["at"])).total_seconds()
         if not 0 <= age <= 86400:
             raise ValueError("baseline expired or future dated")
+        if data.get("environment_contract") != contract():
+            raise ValueError("baseline UPM environment differs")
         if data["project"] != str(Path(project).resolve()) or data["inputs"] != inputs(project):
             raise ValueError("baseline inputs changed or project mismatch")
         if data["unity"] != str(Path(unity).resolve()) or data["unity_sha256"] != digest(unity):
@@ -66,7 +70,7 @@ def check(receipt, project, unity, now=None):
         return dict(status="infrastructure_error", plugin_start_allowed=False, reason=str(exc))
 
 
-def run(receipt, project, unity, trial, log, launcher=subprocess.run):
+def run(receipt, project, unity, trial, log, launcher=subprocess.run, preflight=False):
     result = check(receipt, project, unity)
     if not result["plugin_start_allowed"]:
         return result
@@ -82,8 +86,10 @@ def run(receipt, project, unity, trial, log, launcher=subprocess.run):
             raise ValueError("trial does not preserve baseline package dependencies")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return dict(status="infrastructure_error", plugin_start_allowed=False, reason=str(exc))
-    process = launcher([str(unity), "-batchmode", "-projectPath", str(trial),
-                        "-executeMethod", "Export060TriSyncSmoke.Run", "-logFile", str(Path(log).resolve())], check=False)
+    method = "Export060TriSyncSmoke.Preflight" if preflight else "Export060TriSyncSmoke.Run"
+    process = launcher([str(unity), "-batchmode"] + (["-quit"] if preflight else []) +
+                       ["-projectPath", str(trial), "-executeMethod", method, "-logFile", str(Path(log).resolve())],
+                       check=False, env=child_environment())
     return dict(status="plugin_process_finished", plugin_start_allowed=True, exit_code=process.returncode,
                 compatibility="not_evaluated; inspect actual plugin result")
 
@@ -97,6 +103,7 @@ def main():
     parser.add_argument("--log", type=Path)
     parser.add_argument("--exit-code", type=int)
     parser.add_argument("--trial", type=Path)
+    parser.add_argument("--preflight", action="store_true", help="compile/import only; no live session")
     args = parser.parse_args()
     if args.action == "record":
         if args.log is None or args.exit_code is None:
@@ -105,7 +112,7 @@ def main():
     elif args.action == "run":
         if args.trial is None or args.log is None:
             parser.error("run requires --trial and fresh --log")
-        result = run(args.receipt, args.project, args.unity, args.trial, args.log)
+        result = run(args.receipt, args.project, args.unity, args.trial, args.log, preflight=args.preflight)
     else:
         result = check(args.receipt, args.project, args.unity)
     print(json.dumps(result, ensure_ascii=False, indent=2))

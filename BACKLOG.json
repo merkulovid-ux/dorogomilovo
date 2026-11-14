@@ -3183,7 +3183,7 @@
     {
       "id": "EXPORT-060",
       "priority": "P0",
-      "status": "queued",
+      "status": "done",
       "title": "Аудит и выбор моста Blender → Unity",
       "input": "User requests nextpriority afterVIS001; compare all applicable free approaches and improve export rules",
       "done_when": "Сравнены FBX+PBR, прямой.blend, glTF/GLB, live-sync/MeshSync и применимость Unity FBX Exporter; версии/лицензии/исключения доказаны; применимые варианты протестированы на одном наборе; выбран профиль и обновлены правила/автоматизация.",
@@ -3197,7 +3197,12 @@
         "Evidence/ExportBridgeAudit/production-adoption-checkpoint.json",
         "Evidence/ExportBridgeAudit/production-player-courtyard.png",
         "Evidence/ExportBridgeAudit/production-pbr-contract-checks.json",
-        "Evidence/ExportBridgeAudit/production-material-refresh.json"
+        "Evidence/ExportBridgeAudit/production-material-refresh.json",
+        "00_Admin/EXPORT_060_COMPLETION.md",
+        "Evidence/ExportCompletion20261114/baseline-receipt.json",
+        "Evidence/ExportCompletion20261114/LiveRun2/unity-result.json",
+        "Evidence/ExportCompletion20261114/LiveRun2/fixture-review.json",
+        "Evidence/ExportCompletion20261114/LiveRun2/unity-fixture.png"
       ],
       "workflow_document": ".ai-workspace/RECONSTRUCTION_WORKFLOW.md",
       "workflow_rules": [
@@ -3223,7 +3228,7 @@
             "id": "EXPORT-060-E01",
             "rule_id": "EXPORT-060-R02",
             "title": "Один фрагмент — разные способы обмена",
-            "given": "Один модуль стены дома4, окно/витрина, экземпляры и набор PBR-карт",
+            "given": "Один синтетический wall/window модуль, экземпляры и PBR-карты; не обмер дома4",
             "when": "Проверяем каждый применимый способ импорта в нашу Unity6/URP",
             "then": "Сохранить параметры/изображения/метрики и устойчивость повторного обновления; единая базовая кладка дома4 не меняет цвет от формата экспорта.",
             "source_ids": [
@@ -3260,15 +3265,26 @@
             "when": "Готовим локальный smoke test",
             "then": "Использовать отдельный маленький Unityproject и loopback; mainGame/глобальные аддоны не менять. Заявление автора не равно локальному PASS.",
             "source_ids": [],
-            "check_status": "source_audited_isolated_project_prepared_engine_preflight_infrastructure_error"
+            "check_status": "actual_preflight_pass_manual_exchange_partial_candidate_rejected"
+          },
+          {
+            "id": "EXPORT-060-E05",
+            "rule_id": "EXPORT-060-R02",
+            "title": "Working exchange still loses production requirements",
+            "given": "Real TriSync manual v1 import followed by v2 update",
+            "when": "Inspect geometry, materials, GUIDs and shared meshes",
+            "then": "Geometry/transform/roughness update; missing mesh GUIDs, instancing and brick maps reject production adoption",
+            "source_ids": [],
+            "check_status": "audit_pass_candidate_rejected"
           }
         ],
         "questions": [
           {
             "id": "EXPORT-060-Q01",
             "text": "Какие live-sync реализации действительно совместимы с Blender5.2.3/Unity6000.0.73f1 без платных зависимостей?",
-            "status": "open",
-            "resolution_owner": "source_research_and_local_test"
+            "status": "resolved_for_current_scope",
+            "resolution_owner": "source_research_and_local_test",
+            "resolution": "TriSync tested on our versions in source-only manual mode, not admitted due measured losses; MeshSync5.2 remains unproven outside current candidate set. No universal compatibility claim."
           }
         ],
         "refinement_status": "open_questions"
@@ -3285,13 +3301,7 @@
       "increment_note": "Production PBR v2 adopted: 49 material GUID/localID and Cull preserved, source Alpha1, gamma once; contract checks/native GLB pass; new Windows build0errors and fresh runtime/magenta0/movement pass. FBX geometry unchanged. TriSync runtime not_run after2 UPM infrastructure failures; final story acceptance pending.",
       "queue_reason": "User priority override: verify and apply free Higgsfield first; file-format v2 increment verified, production-profile adoption/live-sync report pending.",
       "resume_reason": "Independent authorized work while Higgsfield sign-in is pending; v2data/render checked and productionprofileadoption remains.",
-      "technical_verification": {
-        "production_profile": "passed",
-        "build": "passed",
-        "runtime": "passed",
-        "visual_fidelity": "not_accepted",
-        "live_sync": "infrastructure_error_before_candidate_runtime"
-      },
+      "technical_verification": "comparison_completed_live_candidate_rejected_primary_FBX_retained",
       "human_acceptance": "pending",
       "remaining_gate": "TriSync runtime not_run: isolated Unity UPM resolves packages with undefined-path error. No compatibility rejection or complete comparison claim."
     },
@@ -3719,13 +3729,14 @@
     {
       "id": "PROCESS-069",
       "priority": "P1",
-      "status": "queued",
+      "status": "done",
       "title": "Проверять чистый package baseline до подключения live-sync",
       "tag": "process",
       "input": "Sprint1Retro",
       "done_when": "Пустой изолированный URPproject компилируется; отказbaseline не трактуется как несовместимостьплагина",
       "evidence": [
-        "SPRINT_1_RETROSPECTIVE.md"
+        "SPRINT_1_RETROSPECTIVE.md",
+        "Evidence/ExportCompletion20261114/baseline-receipt.json"
       ],
       "example_mapping": {
         "rules": [
@@ -3734,11 +3745,23 @@
             "text": "Проверяемая граница процесса и явный инфраструктурный отказ"
           }
         ],
-        "examples": [],
+        "examples": [
+          {
+            "id": "PROCESS-069-E01",
+            "rule_id": "PROCESS-069-R01",
+            "title": "Actual clean URP baseline before plugin",
+            "given": "Plugin-free isolated project and standard child Windows environment",
+            "when": "Run real Unity compile probe",
+            "then": "exit0 and readiness marker; guarded trial compile succeeds afterward",
+            "source_ids": [],
+            "check_status": "passed"
+          }
+        ],
         "questions": [],
-        "refinement_status": "needs_examples"
+        "refinement_status": "examples_recorded"
       },
-      "sp": 1
+      "sp": 1,
+      "technical_verification": "actual_clean_URP_compile_pass"
     },
     {
       "id": "YARD-002A",
@@ -3840,7 +3863,7 @@
       "technical_verification": "passed_guard_only"
     }
   ],
-  "next_task": "PROCESS-069",
+  "next_task": null,
   "development_model": {
     "mode": "interactive_incremental",
     "requested": "2026-11-10",

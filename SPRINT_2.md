@@ -26,3 +26,5 @@ LeadS2-01:Unity/tools engineer; supportingQA/sourceanalyst. LeadS2-02:tools engi
 ## CarryoverизSprint1
 
 EXPORT0605SPunfinishedвproductbacklog, не спрятано и не переоценено какDone. Вэтот3SPcommitment не входит полнаяпочинкаUPM. Решениеобусловлено неготовойсредой и приоритетом продуктового результата; подробныйscopeEXPORT060сохранён.
+
+14.11 subsequent completion by user request: carryoverEXPORT060andPROCESS069 nowdone; original3SP commitmentunchanged. See00_Admin/EXPORT_060_COMPLETION.md and supplementalReview/Retro/Forecast. NoSprint3committed.

@@ -1,5 +1,7 @@
 # Допуск к тесту live-sync — PROCESS-069A
 
+Дополнение14.11: PROCESS-069 теперь проверен на реальном чистом URP baseline, exit0; `Evidence/ExportCompletion20261114/baseline-receipt.json`. `unity_environment.py` восстанавливает отсутствующий ALLUSERSPROFILE из PROGRAMDATA только дочернему Unity. В receipt добавлен environment contract: изменённые UPM-настройки также блокируют допуск. `run --preflight` выполняет только компиляцию без сессии. Последующие TriSync manual тесты завершены с частичным техническим результатом и отказом от production-внедрения; это не инфраструктурная ошибка. Историческое состояние ниже относится к первому срезу069A.
+
 Запуск через `Tools/plugin_benchmark_guard.py run`. Сам guard проверен; чистая Unity/UPM-среда ещё не восстановлена (PROCESS-069), TriSync runtime не принят (EXPORT-060).
 
 1. Создать отдельный plugin-free URP baseline с той же версией Unity и зависимостями, что trial. Основную сцену не использовать. Скопировать `Tools/UnityBaselineProbe.cs` в его `Assets/Editor`.
