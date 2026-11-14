@@ -30,6 +30,8 @@ namespace Dorogomilovo.Editor
         public string color_space, material_profile;
         public PbrExportMaterial[] materials;
         public int mesh_count;
+        public int latest_study_object_count;
+        public string latest_study_source, latest_study_sha256;
     }
 
     // Production adoption of the EXPORT-060 fixture's verified URP17 profile.
@@ -208,8 +210,12 @@ namespace Dorogomilovo.Editor
             {
                 var manifest = LoadManifest();
                 receipt.manifest_sha256 = Hash(ManifestPath);
-                if (manifest.materials.Length != ExistingProductionMaterialCount)
-                    throw new InvalidDataException("Expected 49 existing production material records; review scope before changing the count");
+                bool reviewedLatestStudy = manifest.materials.Length == ExistingProductionMaterialCount + 7
+                    && manifest.latest_study_object_count == 44
+                    && manifest.latest_study_source?.Replace('\\','/') == "ArtSource/Blender/District/Berezhkovskaya800SouthServicesCandidate.blend"
+                    && File.Exists(manifest.latest_study_source) && Hash(manifest.latest_study_source) == manifest.latest_study_sha256;
+                if (manifest.materials.Length != ExistingProductionMaterialCount && !reviewedLatestStudy)
+                    throw new InvalidDataException("Expected49 base materials or reviewed44-object source extension with7materials");
                 var brickRecords = ReconstructionMaterialLibrary.Load().materials.ToDictionary(r => r.name, StringComparer.Ordinal);
                 var assets = new Dictionary<string, Material>(StringComparer.Ordinal);
                 var entries = new List<MaterialRefreshReceipt>();

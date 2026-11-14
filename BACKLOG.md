@@ -506,3 +506,10 @@
 - 🔵 **PLAY-071-R01**: Use current saved scene and verified pipeline; preserve source and old builds
 - 🟢 **PLAY-071-E01** (PLAY-071-R01): Дано Current saved scene and review URP. Когда build, run smoke, enable f3 study and select f2. Тогда Visible player stays open; user can click and move Источники: . Проверка: passed.
 
+## PLAY-072 — Удалить остатки старого строения в гаражах и перенести поздние детали торца
+
+Статус: done. Уточнение карты: examples_recorded.
+
+- 🔵 **PLAY-072-R01**: Replacing OSM body must also remove its merged decorations; preserve unrelated world geometry and source masters
+- 🟢 **PLAY-072-E01** (PLAY-072-R01): Дано Old4s2body was deleted but merged decorations remained. Когда remove owner-footprint decorations and roundtrip actual fbx. Тогда Removed2roof+70glass+350framefaces;0old tall remnants;44latest sourceparts imported Источники: . Проверка: passed.
+

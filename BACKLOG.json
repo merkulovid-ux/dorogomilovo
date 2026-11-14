@@ -3898,6 +3898,45 @@
       },
       "technical_verification": "fresh_build_and_runtime_pass_player_observed_running",
       "human_acceptance": "pending"
+    },
+    {
+      "id": "PLAY-072",
+      "priority": "P0",
+      "status": "done",
+      "title": "Удалить остатки старого строения в гаражах и перенести поздние детали торца",
+      "input": "User sees building parts inside garages and missing latest edits",
+      "done_when": "Removed old4s2 decorative remnants;44 late candidate parts imported and visible as provisional; fresh player checked",
+      "evidence": [
+        "Evidence/GarageLatestFix20261114/export-cleanup.json",
+        "Evidence/GarageLatestFix20261114/fbx-roundtrip.json",
+        "Evidence/GarageLatestFix20261114/garage-cleaned-unity.png",
+        "Evidence/GarageLatestFix20261114/player-south-latest.png",
+        "Evidence/GarageLatestFix20261114/runtime-result.txt"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PLAY-072-R01",
+            "text": "Replacing OSM body must also remove its merged decorations; preserve unrelated world geometry and source masters"
+          }
+        ],
+        "examples": [
+          {
+            "id": "PLAY-072-E01",
+            "rule_id": "PLAY-072-R01",
+            "title": "Removed body leaves no floating windows or roof",
+            "given": "Old4s2body was deleted but merged decorations remained",
+            "when": "Remove owner-footprint decorations and roundtrip actual FBX",
+            "then": "Removed2roof+70glass+350framefaces;0old tall remnants;44latest sourceparts imported",
+            "source_ids": [],
+            "check_status": "passed"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      },
+      "technical_verification": "actual_export_cleanup_roundtrip_latest44_and_player_pass",
+      "human_acceptance": "pending"
     }
   ],
   "next_task": null,

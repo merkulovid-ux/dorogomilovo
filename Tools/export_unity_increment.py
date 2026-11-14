@@ -28,8 +28,33 @@ walls=[p for p in body.data.polygons if abs(p.normal.z)<.1]
 inward=[p.index for p in walls if p.normal.dot(p.center-centre)<=0]
 assert len(walls)>=4 and not inward,('House4 inward walls',inward)
 print('HOUSE4_OUTWARD_WALLS_PASS',len(walls),flush=True)
+cleanup_report = None
 for obj in list(scene.objects):
-    if obj.get('osm_id')=='way/1043502499':bpy.data.objects.remove(obj,do_unlink=True)
+    if obj.get('osm_id')=='way/1043502499':
+        from reconstruction_export_cleanup import remove_replaced_building_details
+        cleanup_report=remove_replaced_building_details(scene,obj)
+        bpy.data.objects.remove(obj,do_unlink=True)
+latest_source = ROOT/'ArtSource/Blender/District/Berezhkovskaya800SouthServicesCandidate.blend'
+with bpy.data.libraries.load(str(latest_source),link=False) as (source,target):
+    target.collections=[name for name in source.collections if name.startswith('House4 south services')]
+latest_objects=[]
+latest_name_map={}
+for collection in target.collections:
+    scene.collection.children.link(collection)
+    for obj in collection.all_objects:
+        original_name=obj.name
+        obj.name='Latest source study — '+obj.name
+        latest_name_map[original_name]=obj.name
+        latest_objects.append(obj)
+assert len(latest_objects)==44,('Expected44 source candidate objects',len(latest_objects))
+bpy.ops.object.select_all(action='DESELECT')
+curves=[o for o in latest_objects if o.type=='CURVE']
+for obj in curves:obj.select_set(True)
+if curves:
+    bpy.context.view_layer.objects.active=curves[0]
+    bpy.ops.object.convert(target='MESH')
+cleanup_dir=ROOT/'Evidence/GarageLatestFix20261114';cleanup_dir.mkdir(exist_ok=True)
+(cleanup_dir/'export-cleanup.json').write_text(json.dumps(dict(cleanup=cleanup_report,latest_source=str(latest_source.relative_to(ROOT)),latest_source_sha256=hashlib.sha256(latest_source.read_bytes()).hexdigest(),latest_objects=[o.name for o in latest_objects],latest_name_map=latest_name_map),ensure_ascii=False,indent=2),encoding='utf-8')
 study=ROOT/'ArtSource/Blender/CourtyardStudy/GarageCandidates.blend'
 with bpy.data.libraries.load(str(study),link=False) as (source,target):
     target.objects=[name for name in source.objects if name.startswith(('Garage connected','Boilerhouse4s2','G-N ','G-SW '))]
@@ -90,6 +115,10 @@ manifest.update(schema_version=2,color_space='linear',material_profile='fbx_urp_
   alpha_contract='Surface opacity comes from the separate constant BSDF Alpha socket, not Base Color alpha or material name.',
   source_master_sha256=hashlib.sha256(master.read_bytes()).hexdigest(),
   study_source_sha256=hashlib.sha256(study.read_bytes()).hexdigest(),
+  latest_study_source=latest_source.relative_to(ROOT).as_posix(),
+  latest_study_sha256=hashlib.sha256(latest_source.read_bytes()).hexdigest(),
+  latest_study_object_count=len(latest_objects),
+  replaced_building_cleanup=cleanup_report,
   geometry_sha256=hashlib.sha256((OUT/'Reconstruction.fbx').read_bytes()).hexdigest())
 if MATERIALS_ONLY:
     previous=json.loads((OUT/'manifest.json').read_text(encoding='utf-8'))

@@ -13,7 +13,7 @@ namespace Dorogomilovo.Editor
             Directory.CreateDirectory("Evidence/CurrentWalk20261114");
             try
             {
-                EditorSceneManager.OpenScene("Assets/Game/Scenes/ReconstructionReview.unity");
+                EditorSceneManager.OpenScene(ReconstructionBuild.ScenePath);
                 var walk = UnityEngine.Object.FindFirstObjectByType<ReconstructionWalk>();
                 if (!walk || Mathf.Abs(walk.GetComponent<CharacterController>().height - 1.76f) > .001f)
                     throw new Exception("Expected existing first-person controller height1.76m");

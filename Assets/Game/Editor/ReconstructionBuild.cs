@@ -13,16 +13,16 @@ namespace Dorogomilovo.Editor
     public static class ReconstructionBuild
     {
         const string Art = "Assets/Game/Art/Reconstruction/";
-        const string ScenePath = "Assets/Game/Scenes/ReconstructionReview.unity";
+        public static string ScenePath => Environment.GetCommandLineArgs().Contains("-latest-source-review") || File.Exists("Assets/Game/Scenes/ReconstructionLatestReview.unity") ? "Assets/Game/Scenes/ReconstructionLatestReview.unity" : "Assets/Game/Scenes/ReconstructionReview.unity";
         public static void BuildVisualIncrement() { ReconstructionMaterialReview.Run(); Build(); }
         public static void Build()
         {
             var baseline=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Game/Settings/DistrictURP.asset");
             var graphics=GraphicsSettings.defaultRenderPipeline;var quality=QualitySettings.renderPipeline;
-            try { BuildInternal(); }
+            try { BuildInternal(!Environment.GetCommandLineArgs().Contains("-scene-only")); }
             finally { GraphicsSettings.defaultRenderPipeline=graphics?graphics:baseline;QualitySettings.renderPipeline=quality;AssetDatabase.SaveAssets(); }
         }
-        static void BuildInternal()
+        static void BuildInternal(bool buildPlayer)
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             var importer = (ModelImporter)AssetImporter.GetAtPath(Art + "Reconstruction.fbx");
@@ -97,7 +97,7 @@ namespace Dorogomilovo.Editor
                     throw new Exception("House4 exterior wall absent or inward-facing: "+direction);
             Debug.Log("HOUSE4_FOUR_EXTERIOR_WALL_RAYS_PASS");
             var study=new GameObject("Provisional courtyard study — F3");
-            foreach(var renderer in renderers.Where(r=>r.name.StartsWith("Garage connected")||r.name.StartsWith("Boilerhouse4s2")||r.name.StartsWith("G-N ")||r.name.StartsWith("G-SW ")))
+            foreach(var renderer in renderers.Where(r=>r.name.StartsWith("Garage connected")||r.name.StartsWith("Boilerhouse4s2")||r.name.StartsWith("G-N ")||r.name.StartsWith("G-SW ")||r.name.StartsWith("Latest source study")))
                 renderer.transform.SetParent(study.transform,true);
             study.SetActive(false);
             foreach(var r in renderers.Where(r=>r.name.StartsWith("Export ")).ToArray()) UnityEngine.Object.DestroyImmediate(r.gameObject);
@@ -145,6 +145,7 @@ namespace Dorogomilovo.Editor
             Directory.CreateDirectory("Evidence/UnityReconstruction");
             File.WriteAllText("Evidence/UnityReconstruction/import-result.txt","IMPORT_PASS\nmeshes="+renderers.Length+" triangles="+triangles+" colliders="+colliders+"\nmetre_east="+east+" north="+north+"\nhouse_bounds="+body.bounds+"\nsource_mesh_count="+manifest.mesh_count);
             EditorSceneManager.SaveScene(scene,ScenePath);AssetDatabase.SaveAssets();
+            if(!buildPlayer)return;
             string buildOutput=Environment.GetCommandLineArgs().Contains("-south-gable-build")?"Builds/SouthGableVerified/Berezhki.exe":"Builds/ReconstructionMaterials/Berezhki.exe";
             Directory.CreateDirectory(Path.GetDirectoryName(buildOutput));
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{ScenePath},locationPathName=buildOutput,target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
