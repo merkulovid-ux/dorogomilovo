@@ -499,3 +499,10 @@
 - 🟢 **PROCESS-069A-E02** (PROCESS-069A-R01): Дано Synthetic successful receipt, then changed source/editor/log or age over24h. Когда run guard. Тогда No plugin process starts Источники: . Проверка: passed.
 - 🟢 **PROCESS-069A-E03** (PROCESS-069A-R01): Дано Fresh unchanged synthetic receipt and matching isolated trial dependencies. Когда run with observed test callback. Тогда Exactly one command; not a real Unity or TriSync success Источники: . Проверка: passed.
 
+## PLAY-071 — Запустить текущее состояние Unity для прогулки
+
+Статус: done. Уточнение карты: examples_recorded.
+
+- 🔵 **PLAY-071-R01**: Use current saved scene and verified pipeline; preserve source and old builds
+- 🟢 **PLAY-071-E01** (PLAY-071-R01): Дано Current saved scene and review URP. Когда build, run smoke, enable f3 study and select f2. Тогда Visible player stays open; user can click and move Источники: . Проверка: passed.
+

@@ -3861,6 +3861,43 @@
         "refinement_status": "examples_recorded"
       },
       "technical_verification": "passed_guard_only"
+    },
+    {
+      "id": "PLAY-071",
+      "priority": "P1",
+      "status": "done",
+      "title": "Запустить текущее состояние Unity для прогулки",
+      "input": "Direct user request2026-11-14",
+      "done_when": "Fresh current-scene URP build, actual running player observed and handed to user",
+      "evidence": [
+        "Evidence/CurrentWalk20261114/build.txt",
+        "Evidence/CurrentWalk20261114/runtime-result.txt",
+        "Evidence/CurrentWalk20261114/player-visible.png"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PLAY-071-R01",
+            "text": "Use current saved scene and verified pipeline; preserve source and old builds"
+          }
+        ],
+        "examples": [
+          {
+            "id": "PLAY-071-E01",
+            "rule_id": "PLAY-071-R01",
+            "title": "Fresh player left for user",
+            "given": "Current saved scene and review URP",
+            "when": "Build, run smoke, enable F3 study and select F2",
+            "then": "Visible player stays open; user can click and move",
+            "source_ids": [],
+            "check_status": "passed"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      },
+      "technical_verification": "fresh_build_and_runtime_pass_player_observed_running",
+      "human_acceptance": "pending"
     }
   ],
   "next_task": null,

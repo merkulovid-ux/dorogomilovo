@@ -67,7 +67,7 @@ namespace Dorogomilovo.Editor
             Debug.Log("HOUSE4_UPWARD_ROOF_RAY_PASS "+roofHit.point);
             try
             {
-                string output=Environment.GetCommandLineArgs().Contains("-south-gable-build")?"Builds/SouthGableVerified/Berezhki.exe":Environment.GetCommandLineArgs().Contains("-bridge-profile-build")?"Builds/BridgeProfileVerified/Berezhki.exe":Environment.GetCommandLineArgs().Contains("-verified-roof-build")?"Builds/ReconstructionVerified/Berezhki.exe":"Builds/ReconstructionMaterials/Berezhki.exe";
+                string output=Environment.GetCommandLineArgs().Contains("-walk-current-build")?"Builds/CurrentWalk/Berezhki.exe":Environment.GetCommandLineArgs().Contains("-south-gable-build")?"Builds/SouthGableVerified/Berezhki.exe":Environment.GetCommandLineArgs().Contains("-bridge-profile-build")?"Builds/BridgeProfileVerified/Berezhki.exe":Environment.GetCommandLineArgs().Contains("-verified-roof-build")?"Builds/ReconstructionVerified/Berezhki.exe":"Builds/ReconstructionMaterials/Berezhki.exe";
                 Directory.CreateDirectory(Path.GetDirectoryName(output));
                 var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{scene.path},locationPathName=output,target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
                 File.WriteAllText("Evidence/UnityMaterials/latest-player-build.txt",report.summary.result+" errors="+report.summary.totalErrors+" bytes="+report.summary.totalSize);
