@@ -3969,7 +3969,14 @@
         "Evidence/Entry5GrilleHeight20261116/receipt.json",
         "Evidence/Entry5GrilleHeight20261116/reopen-check.json",
         "Evidence/Entry5GrilleHeight20261116/v8-door-detail.png",
-        "Evidence/Entry5SourcePlanes20261116/source-plane-check.json"
+        "Evidence/Entry5SourcePlanes20261116/source-plane-check.json",
+        "Evidence/Entry5WholeReview20261116/receipt.json",
+        "Evidence/Entry5WholeReview20261116/reopen-check.json",
+        "Evidence/Entry5FlushPlanter20261116/v11-receipt.json",
+        "Evidence/Entry5FlushPlanter20261116/reopen-check.json",
+        "Evidence/Entry5SubtleWear20261116/receipt.json",
+        "Evidence/Entry5SubtleWear20261116/reopen-check.json",
+        "Evidence/Entry5SubtleWear20261116/v12-overview.png"
       ],
       "example_mapping": {
         "rules": [
@@ -3984,6 +3991,14 @@
           {
             "id": "H4-005A-R05",
             "text": "Ящичек слева и коробка справа только у подъезда1"
+          },
+          {
+            "id": "H4-005A-R07",
+            "text": "Клумба с бортиком не выступает за боковые края экрана"
+          },
+          {
+            "id": "H4-005A-R08",
+            "text": "Лёгкое состаривание привязывать к видимому износу"
           }
         ],
         "examples": [
@@ -4053,6 +4068,32 @@
               "REF-024"
             ],
             "check_status": "fresh_reopen_geometry_pass_actual_renders_viewed_human_pending"
+          },
+          {
+            "id": "H4-005A-E07",
+            "rule_id": "H4-005A-R07",
+            "title": "Клумба с бортиком не выступает за боковые края экрана",
+            "given": "Прямое уточнение пользователя16.11 отменяет прежний вывод по перспективному фото",
+            "when": "Whole-entry review",
+            "then": "V10–V12 наружный Xконтур совпадает с экраном; вылет0м в модели, реальные метры не измерены",
+            "source_ids": [
+              "REF-023",
+              "REF-024"
+            ],
+            "check_status": "reopen_pass_actual_renders_viewed_human_pending"
+          },
+          {
+            "id": "H4-005A-E08",
+            "rule_id": "H4-005A-R08",
+            "title": "Лёгкое состаривание привязывать к видимому износу",
+            "given": "На фото07 видна потёртая краска внизу двери; пользователь просит немного износа",
+            "when": "Whole-entry review",
+            "then": "V12нижняя полоса краски слегка неоднородна по цвету/шероховатости; процедурное распределение оценочное, без вымышленной ржавчины",
+            "source_ids": [
+              "REF-023",
+              "REF-024"
+            ],
+            "check_status": "reopen_pass_actual_renders_viewed_human_pending"
           }
         ],
         "questions": [
@@ -4064,6 +4105,21 @@
           {
             "id": "H4-005A-Q02",
             "text": "Old camera diagnostic invalid for geometry conclusions: exact source corners give negative f_squared under centred square-pixel pinhole assumption; comparison also used2.924m instead of generating2.95m normalization. Independent physical camera/global registration unresolved; do not stretch geometry to fit it.",
+            "status": "open"
+          },
+          {
+            "id": "H4-005A-Q03",
+            "text": "Козырёк продолжается влево над соседним белым объёмом; граница изолированного прототипа не является реальным торцом. Размер/привязка продолжения требуют сверки.",
+            "status": "open"
+          },
+          {
+            "id": "H4-005A-Q04",
+            "text": "Уточнить окрашенный нижний пояс стены и отдельный низкий короб у левого края скамьи по фото06/07.",
+            "status": "open"
+          },
+          {
+            "id": "H4-005A-Q05",
+            "text": "Остаётся тёмная горизонтальная щель у левого стыка экрана/клумбы. Boolean снял скрытое наложение, но визуальное замечание не закрыто. Raycast4точек попадает в перфорированный экран, не в клумбу; проверить видимый проём/стык по источнику перед изменением экрана.",
             "status": "open"
           }
         ],
