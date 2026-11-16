@@ -4,7 +4,7 @@ Planning16.11.2026 после Review/Retro/Forecast2 и фактического
 
 |Sprint ID|Backlog ID|SP|Ожидаемый результат|Статус|
 |---|---|---:|---|---|
-|S3-01|H4-005A|3|Один исправленный прототип входа5: повторный разбор фото06/07, source-plane контроль двери, нижняя клумба и экран, свежие рендеры/геометрическая проверка, источники/размеры/неопределённости|needs_review|
+|S3-01|H4-005A|3|Один исправленный прототип входа5: повторный разбор фото06/07, source-plane контроль двери, нижняя клумба и экран, свежие рендеры/геометрическая проверка, источники/размеры/неопределённости|done|
 
 Новый срез касается ещё невыполненной проверки/доработки, а не повторного учёта готовогоV2. РодительH4-005, все6подъездов, пожарные лестницы и точная мировая привязка этим срезом не закрываются. ВариантHouse8V8 и текущая игровая сборка сохраняются. Интерьеры исключены.
 
@@ -15,3 +15,6 @@ Lead: architecturalartist/sourceanalyst; затем QA→Product/User. RC01/02/0
 16.11 increment review performed; prototypeV4 and new geometric checks ready, source07division gate unresolved. NoDoneSP/fullsprintclosure orUnitypromotion.
 
 16.11 STOP BEFORE REVIEW per user. FinalV14 source prototype technicalQA passed, actual joined render viewed; blackjoint fixed by solidunion+regeneratedUV, notnormalchangealone. H4-005Aneeds_review WIP0; Sprint3awaitingReview, humanpending; noSPclosure/Review/Retro/Forecast. Evidence/Sprint3PreReview20261116 and00_Admin/SPRINT_3_PRE_REVIEW.md. NoUnitytransfer; originalSprint3scope isolatedBlend. Do not resume development or holdReview without newuserinstruction.
+
+
+16.11 finalReview held: H4-005Aimplementation3/3SP; userpositive_visual_feedback_only. NextRetrospective; noSprint4Planning.

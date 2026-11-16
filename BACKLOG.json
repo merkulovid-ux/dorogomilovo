@@ -3943,12 +3943,12 @@
       "id": "H4-005A",
       "parent_id": "H4-005",
       "priority": "P1",
-      "status": "needs_review",
+      "status": "done",
       "title": "Доработать правильный вход5: фото-плоскость двери, экран и нижняя клумба",
       "sp": 3,
       "input": "Usercontinue2026-11-16 after explicit entry incompletion",
       "done_when": "One preserved-source prototype, source-plane control, planter, actual checked renders and uncertainty register; not all6entries",
-      "human_acceptance": "pending",
+      "human_acceptance": "positive_visual_feedback_only",
       "evidence": [
         "Evidence/Entry5Sprint3/v4-receipt.json",
         "Evidence/Entry5Sprint3/v4-reopen-check.json",
@@ -4129,10 +4129,50 @@
         ],
         "refinement_status": "open_questions"
       },
-      "technical_verification": "FinalV14 reopened: closed joined masonry, finite geometry, rod/bolt counts, no sideboxes, planter bounds PASS; actual render viewed. Source-relative prototype only; metric camera/Unity not verified."
+      "technical_verification": "FinalV14 reopened: closed joined masonry, finite geometry, rod/bolt counts, no sideboxes, planter bounds PASS; actual render viewed. Source-relative prototype only; metric camera/Unity not verified.",
+      "user_feedback": "16.11: визуально мне нравится, проведи обзор спринта",
+      "release_decision": "not_requested"
+    },
+    {
+      "id": "H4-005B",
+      "parent_id": "H4-005",
+      "priority": "P1",
+      "status": "queued",
+      "title": "Перенести принятый по виду прототип входа5 в контрольный фрагмент Unity",
+      "sp": 3,
+      "human_acceptance": "pending",
+      "done_when": "Actual import: explicit PBR/procedural bake or verified equivalent, transparent panes with rear bars, neutral/day/dusk views,1.76m walkthrough and preserved world scene; source hashes and rollback",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-005B-R01",
+            "text": "Сохранить внешний вид и прозрачность V14; не использовать flatmanifest как доказательство переноса"
+          }
+        ],
+        "examples": [
+          {
+            "id": "H4-005B-E01",
+            "rule_id": "H4-005B-R01",
+            "given": "V14положительно оценён на рендере",
+            "when": "Импортировать контрольный фрагмент вURP",
+            "then": "За стеклом видны решётки; при обходе нет пропадания стен; день/вечер проверены реальными кадрами",
+            "source_ids": [],
+            "check_status": "not_run",
+            "title": "Внешний вид сохраняется при обходе вUnity"
+          }
+        ],
+        "questions": [
+          {
+            "id": "H4-005B-Q01",
+            "text": "Какие карты/эквивалентные узлы обеспечат сохранение связанного материала и transmission?",
+            "status": "open"
+          }
+        ],
+        "refinement_status": "open_questions"
+      }
     }
   ],
-  "next_task": "H4-005A",
+  "next_task": "H4-005B",
   "development_model": {
     "mode": "interactive_incremental",
     "requested": "2026-11-10",
