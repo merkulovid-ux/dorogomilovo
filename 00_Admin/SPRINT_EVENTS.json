@@ -48,7 +48,7 @@
       "human_acceptance": "pending"
     },
     "3": {
-      "status": "active",
+      "status": "closed",
       "capacity_sp": 3,
       "capacity_basis": "conservative_two_cycle_implementation_hypothesis",
       "committed": [
@@ -59,7 +59,7 @@
         }
       ],
       "stretch": [],
-      "phase": "awaiting_retrospective",
+      "phase": "awaiting_next_planning",
       "pre_review_artifact": "00_Admin/SPRINT_3_PRE_REVIEW.md"
     }
   },
@@ -212,6 +212,24 @@
       "at": "2026-11-16T14:47:20.286588+00:00",
       "artifact": "SPRINT_3_REVIEW.md",
       "result": "H4-005Aimplementation3SP; positive visual feedback scoped to prototype; UnityqueuedH4-005B; nextRetro"
+    },
+    {
+      "sprint": 3,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "evidence_based_process_analysis_not_team_interview",
+      "at": "2026-11-16T14:50:23.111612+00:00",
+      "artifact": "SPRINT_3_RETROSPECTIVE.md",
+      "result": "Two queued process experiments073/074; effects unmeasured; next forecast"
+    },
+    {
+      "sprint": 3,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated_after_retrospective",
+      "at": "2026-11-16T14:50:23.119340+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "rolling3SP/3cycles; capacityproposal3SP; focused_daysnot_estimated; noSprint4commitment"
     }
   ]
 }

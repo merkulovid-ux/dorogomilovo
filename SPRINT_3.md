@@ -18,3 +18,5 @@ Lead: architecturalartist/sourceanalyst; затем QA→Product/User. RC01/02/0
 
 
 16.11 finalReview held: H4-005Aimplementation3/3SP; userpositive_visual_feedback_only. NextRetrospective; noSprint4Planning.
+
+16.11 Sprint3Retro and subsequentForecast performed; closed cycle3SPimplementation, visualfeedbackpositive scoped, noUnityrelease. PROCESS073/074queued1SPeach,effectsnot_measured. Capacityproposal3SP; focused-daysnot_estimated. NoSprint4plan created; noautomaticdevelopment.

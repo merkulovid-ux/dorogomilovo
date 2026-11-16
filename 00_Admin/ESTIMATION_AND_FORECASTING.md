@@ -51,3 +51,9 @@ Committed3SP: YARD-002A2SP и PROCESS-069A1SP implementation done; stretch0, eme
 Срезы Sprint2 остаются3/3SP; исходный Review1 остаётся3/8 на момент закрытия. Теперь EXPORT0605SP технически завершён после переноса; это отдельный факт, не увеличение velocity Sprint2. PROCESS069doneпо чистому baseline, без повторного счёта guardchild. Rolling по исходнымзакрытиям3SP/цикл на2наблюдениях, humanaccepted0подтверждённыхSP, release/effectnot_evaluated. Полный остатокбэклога не оценён, focused-daysnot_estimated. Capacity3SPтолько будущаягипотеза; новыйспринт не планируется.
 
 FORECAST_UPDATED_AFTER_SPRINT_2
+
+
+## После Sprint3 Review/Retro —16.11.2026
+Committed3SP/implementationDone3; stretch0; emergentunestimated. Rolling последних3исходныхзакрытий(3+3+3)/3=3SP/цикл,3неоднородныхнаблюдения. Positivevisualfeedback3SP scope=прототип; fullaccepted/releasedSP not_confirmed, effectnot_measured. Capacityproposal3SP, неcommitment. Очередь ближайшихоценённых H4-005B3SP+PROCESS0731SP+PROCESS0741SP=5SP; это не весь остаток. НаPlanning выбрать/разделить срез и максимум1небольшойprocessitem вcapacity; parent/children не дублировать. Рабочиедниnot_estimated: focused-daysнеизмерены, стоимостьPBRпереносанеизвестна. По сравнению сForecast2 появилась положительная визуальная оценка и третий технический срез; Unityreleaseнепоявился.
+
+FORECAST_UPDATED_AFTER_SPRINT_3

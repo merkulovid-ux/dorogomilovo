@@ -4170,6 +4170,78 @@
         ],
         "refinement_status": "open_questions"
       }
+    },
+    {
+      "id": "PROCESS-073",
+      "priority": "P1",
+      "status": "queued",
+      "tags": [
+        "process"
+      ],
+      "sp": 1,
+      "title": "Проверять гипотезу причины визуального дефекта до полной правки",
+      "owner": "tools_release_engineer + quality_lead",
+      "done_when": "Первые3дефекта имеют observation/hypothesis/малый дифференциальный тест/ретест того же ракурса; причина не объявлена до теста",
+      "measured_effect": "not_measured",
+      "human_acceptance": "pending",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PROCESS-073-R01",
+            "text": "Первые3дефекта имеют observation/hypothesis/малый дифференциальный тест/ретест того же ракурса; причина не объявлена до теста"
+          }
+        ],
+        "examples": [
+          {
+            "id": "PROCESS-073-E01",
+            "rule_id": "PROCESS-073-R01",
+            "title": "Проверять гипотезу причины визуального дефекта до полной правки",
+            "given": "Новый дефект или передача результата",
+            "when": "Проверить до заявления готовности",
+            "then": "Первые3дефекта имеют observation/hypothesis/малый дифференциальный тест/ретест того же ракурса; причина не объявлена до теста",
+            "source_ids": [],
+            "check_status": "not_run"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      }
+    },
+    {
+      "id": "PROCESS-074",
+      "priority": "P1",
+      "status": "queued",
+      "tags": [
+        "process"
+      ],
+      "sp": 1,
+      "title": "Проверять актуальность демонстрационного кадра по версии и SHA",
+      "owner": "tools_release_engineer + quality_lead",
+      "done_when": "Manifest sourceSHA/version/render/camera mode; совпадающая пара проходит, изменённыйSHA помечает кадрstale",
+      "measured_effect": "not_measured",
+      "human_acceptance": "pending",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "PROCESS-074-R01",
+            "text": "Manifest sourceSHA/version/render/camera mode; совпадающая пара проходит, изменённыйSHA помечает кадрstale"
+          }
+        ],
+        "examples": [
+          {
+            "id": "PROCESS-074-E01",
+            "rule_id": "PROCESS-074-R01",
+            "title": "Проверять актуальность демонстрационного кадра по версии и SHA",
+            "given": "Новый дефект или передача результата",
+            "when": "Проверить до заявления готовности",
+            "then": "Manifest sourceSHA/version/render/camera mode; совпадающая пара проходит, изменённыйSHA помечает кадрstale",
+            "source_ids": [],
+            "check_status": "not_run"
+          }
+        ],
+        "questions": [],
+        "refinement_status": "examples_recorded"
+      }
     }
   ],
   "next_task": "H4-005B",
