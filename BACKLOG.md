@@ -526,5 +526,5 @@
 - 🟢 **H4-005A-E04** (H4-005A-R04): Дано Пользователь16.11 уточнил порядок слоёв и крепление. Когда refine isolated entrance5. Тогда V6/V7: реальный проём, стекло снаружи прутьев, болты сзади; размеры и число креплений — prior Источники: . Проверка: reopen_geometry_pass_human_acceptance_pending.
 - 🟢 **H4-005A-E05** (H4-005A-R05): Дано Пользователь16.11 исключил эти объекты у остальных подъездов. Когда refine isolated entrance5. Тогда V7подъезда5: удалить4части; сохранить отдельно Entry1OnlyBoxesUnregistered.blend; не копировать на2–6 Источники: . Проверка: reopen_geometry_pass_human_acceptance_pending.
 - 🔴 **H4-005A-Q01**: Exact metric screen depth and global facade anchor remain uncalibrated
-- 🔴 **H4-005A-Q02**: Source07camera corner fit2.51px but door divisions6to10px: revise correspondences/priors before promotion
+- 🔴 **H4-005A-Q02**: Source07 3D-camera fit still fails internal divisions6–10px; planar horizontal-band coherence within2.49px. Free-aspect camera reached width bound1.3 and failed to resolve error. Validate camera/intrinsics/control planes before changing geometry; not proof of incorrect physical door proportions.
 

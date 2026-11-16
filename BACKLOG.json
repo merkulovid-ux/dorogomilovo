@@ -3964,7 +3964,8 @@
         "Evidence/Entry5RearGrilles20261116/v6-rear-bolt-inspection.png",
         "Evidence/Entry5RearGrilles20261116/v7-receipt.json",
         "Evidence/Entry5RearGrilles20261116/v7-reopen-check.json",
-        "Evidence/Entry5RearGrilles20261116/v7-overview.png"
+        "Evidence/Entry5RearGrilles20261116/v7-overview.png",
+        "Evidence/Entry5CameraCoherence20261116/audit.json"
       ],
       "example_mapping": {
         "rules": [
@@ -4046,13 +4047,13 @@
           },
           {
             "id": "H4-005A-Q02",
-            "text": "Source07camera corner fit2.51px but door divisions6to10px: revise correspondences/priors before promotion",
+            "text": "Source07 3D-camera fit still fails internal divisions6–10px; planar horizontal-band coherence within2.49px. Free-aspect camera reached width bound1.3 and failed to resolve error. Validate camera/intrinsics/control planes before changing geometry; not proof of incorrect physical door proportions.",
             "status": "open"
           }
         ],
         "refinement_status": "open_questions"
       },
-      "technical_verification": "geometry_reopen_pass_source07_division_target_not_met"
+      "technical_verification": "V7 geometry_reopen_pass; camera_metric_registration_unresolved; source-plane coherence diagnostic only"
     }
   ],
   "next_task": "H4-005A",
