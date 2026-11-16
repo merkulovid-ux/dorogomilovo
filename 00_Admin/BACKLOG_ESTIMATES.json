@@ -34,6 +34,18 @@
       "sp": 3,
       "basis": "Prospective new source-plane check/planter and validation; existingV2 not scored again",
       "estimated_before_work": true
+    },
+    "H4-005B1": {
+      "sp": 2,
+      "basis": "Prospective bounded door-only slice at Sprint4Planning; parent remains3SP"
+    },
+    "PROCESS-074": {
+      "sp": 1,
+      "basis": "Prospective provenance checker including negative tests"
+    },
+    "H4-003A": {
+      "sp": 8,
+      "basis": "Prospective detailed full-height single rear field including source control/geometry/materials/QA; high uncertainty; user chose detailed outcome"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

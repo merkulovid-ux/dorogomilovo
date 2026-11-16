@@ -4169,7 +4169,8 @@
           }
         ],
         "refinement_status": "open_questions"
-      }
+      },
+      "sprint4_disposition": "deferred_by_user_Unity_not_in_scope"
     },
     {
       "id": "PROCESS-073",
@@ -4242,9 +4243,114 @@
         "questions": [],
         "refinement_status": "examples_recorded"
       }
+    },
+    {
+      "id": "H4-005B1",
+      "parent_id": "H4-005B",
+      "priority": "P1",
+      "status": "queued",
+      "title": "Контрольный импорт двери V14: стекло, задняя решётка и износ краски",
+      "sp": 2,
+      "human_acceptance": "pending",
+      "done_when": "Isolated Unity fixture of two door leaves/glass/grilles: explicit baked or verified URP equivalent, finite bounds/axes and actual neutral front/oblique render with visible rear bars; source/render manifest; no full entrance/world placement",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-005B1-R01",
+            "text": "Сохранить прозрачность и связанный материал дверного модуля V14 в изолированномUnityфрагменте"
+          }
+        ],
+        "examples": [
+          {
+            "id": "H4-005B1-E01",
+            "rule_id": "H4-005B1-R01",
+            "title": "Решётка видна за стеклом",
+            "given": "ДверноймодульV14",
+            "when": "Импортировать вURP",
+            "then": "Реальные фронтальный и косой кадры показывают решётку за стеклом и материалкраски; bounds/оси проверены",
+            "source_ids": [],
+            "check_status": "not_run"
+          }
+        ],
+        "questions": [
+          {
+            "id": "H4-005B1-Q01",
+            "text": "Bakedmaps или проверенныйURPэквивалент связанной краски?",
+            "status": "open"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "sprint4_disposition": "deferred_by_user_Unity_not_in_scope"
+    },
+    {
+      "id": "H4-003A",
+      "parent_id": "H4-003",
+      "related_tasks": [
+        "H4-005"
+      ],
+      "priority": "P1",
+      "status": "queued",
+      "title": "Детальная дворовая секция над подъездом5: окна, балконные двери и пожарная лестница",
+      "sp": 8,
+      "human_acceptance": "pending",
+      "done_when": "SPRINT_4.md DoD: detailed source-backed section, two-view comparison, preserved master/V14, measured/prior dimensions registered, fresh reopened geometry and actual versioned renders",
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-003A-R01",
+            "text": "Ритм/ширины окон и балконные двери/лестница определяются источником выбранной секции, не периодическим генератором"
+          },
+          {
+            "id": "H4-003A-R02",
+            "text": "Скрытые части и оценочные метры отделены от подтверждённых признаков"
+          }
+        ],
+        "examples": [
+          {
+            "id": "H4-003A-E01",
+            "rule_id": "H4-003A-R01",
+            "title": "Группы окон имеют разные типы",
+            "given": "Фото содержит узкие двухчастные и широкие трёхчастные окна",
+            "when": "Разметить оси и строить детальный фрагмент",
+            "then": "Типы/порядок и относительные интервалы проверены по двум видам, не назначены по j%3",
+            "source_ids": [
+              "REF-019",
+              "REF-023"
+            ],
+            "check_status": "not_run"
+          },
+          {
+            "id": "H4-003A-E02",
+            "rule_id": "H4-003A-R01",
+            "title": "Балконная дверь и площадка лестницы связаны",
+            "given": "На фото видны дверь, ограждение и наружный путь",
+            "when": "Детализировать узел",
+            "then": "Положение и соединение соответствуют наблюдению; скрытый крепёж остаётся вопросом",
+            "source_ids": [
+              "REF-019",
+              "REF-023"
+            ],
+            "check_status": "not_run"
+          }
+        ],
+        "questions": [
+          {
+            "id": "H4-003A-Q01",
+            "text": "Границы одного поля и соответствие двум видам требуют проверки по ориентирам",
+            "status": "open"
+          },
+          {
+            "id": "H4-003A-Q02",
+            "text": "Какие верхние двери/площадки/крепления закрыты или не разрешаются исходниками?",
+            "status": "open"
+          }
+        ],
+        "refinement_status": "open_questions"
+      }
     }
   ],
-  "next_task": "H4-005B",
+  "next_task": "H4-003A",
   "development_model": {
     "mode": "interactive_incremental",
     "requested": "2026-11-10",

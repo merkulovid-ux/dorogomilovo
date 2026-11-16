@@ -86,3 +86,7 @@ Next Scrum event: Sprint 3 Development
 16.11 Sprint3Retro and subsequentForecast performed; closed cycle3SPimplementation, visualfeedbackpositive scoped, noUnityrelease. PROCESS073/074queued1SPeach,effectsnot_measured. Capacityproposal3SP; focused-daysnot_estimated. NoSprint4plan created; noautomaticdevelopment.
 
 Next Scrum event: Sprint 4 Planning
+
+16.11 user-directed fullSprint4Planningcompleted aftergoal/scope/capacity/timeboxdialogue. GoalBlenderdetailedrearsectoraboveentry5, windowrhythm/widths+balconydoors+fireladder. 16–30NovEuropeMoscow;9SPexplicituserincrease(highcarryoverrisk) H4-003A8+PROCESS0741. Unitydraftsuperseded, noUnitycommitment. WIP0, developmentready; nextH4-003Asource-readiness, no geometrychanged byPlanning. Earlyrender_provenance.py remains unverifieddraft, notDone074. CurrentplanSPRINT_4.md.
+
+Next Scrum event: Sprint 4 Development

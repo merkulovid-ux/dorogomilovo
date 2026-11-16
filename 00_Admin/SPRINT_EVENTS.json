@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 3,
+  "current_sprint": 4,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -61,6 +61,28 @@
       "stretch": [],
       "phase": "awaiting_next_planning",
       "pre_review_artifact": "00_Admin/SPRINT_3_PRE_REVIEW.md"
+    },
+    "4": {
+      "status": "active",
+      "phase": "development_ready",
+      "capacity_sp": 9,
+      "committed": [
+        {
+          "sprint_id": "S4-01",
+          "backlog_id": "H4-003A",
+          "sp": 8
+        },
+        {
+          "sprint_id": "S4-02",
+          "backlog_id": "PROCESS-074",
+          "sp": 1
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "explicit_user_selection_above_historical3SP_high_carryover_risk",
+      "start_date": "2026-11-16",
+      "end_date": "2026-11-30",
+      "timezone": "Europe/Moscow"
     }
   },
   "events": [
@@ -230,6 +252,24 @@
       "at": "2026-11-16T14:50:23.119340+00:00",
       "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
       "result": "rolling3SP/3cycles; capacityproposal3SP; focused_daysnot_estimated; noSprint4commitment"
+    },
+    {
+      "sprint": 4,
+      "kind": "planning",
+      "status": "superseded_draft",
+      "execution": "prospective_bounded_commitment_under_user_start_instruction",
+      "at": "2026-11-16T14:59:15.445271+00:00",
+      "artifact": "SPRINT_4.md",
+      "result": "Premature technical plan superseded by user: goal Blender fidelity, Unity deferred; full Planning pending"
+    },
+    {
+      "sprint": 4,
+      "kind": "planning",
+      "status": "completed",
+      "execution": "interactive_user_selected_goal_detailed_scope_9SP_and_two_week_timebox",
+      "at": "2026-11-16T15:06:21.963756+00:00",
+      "artifact": "SPRINT_4.md",
+      "result": "Blender rearsection5detailed8SP+provenance1SP;16–30Nov;Unitydeferred;draftsuperseded"
     }
   ]
 }
