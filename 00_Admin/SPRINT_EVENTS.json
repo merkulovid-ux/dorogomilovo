@@ -58,7 +58,9 @@
           "sp": 3
         }
       ],
-      "stretch": []
+      "stretch": [],
+      "phase": "awaiting_review_user_requested_stop",
+      "pre_review_artifact": "00_Admin/SPRINT_3_PRE_REVIEW.md"
     }
   },
   "events": [

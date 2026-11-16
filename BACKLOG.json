@@ -3976,7 +3976,10 @@
         "Evidence/Entry5FlushPlanter20261116/reopen-check.json",
         "Evidence/Entry5SubtleWear20261116/receipt.json",
         "Evidence/Entry5SubtleWear20261116/reopen-check.json",
-        "Evidence/Entry5SubtleWear20261116/v12-overview.png"
+        "Evidence/Entry5SubtleWear20261116/v12-overview.png",
+        "Evidence/Sprint3PreReview20261116/final-qa.json",
+        "Evidence/Sprint3PreReview20261116/entry5-final-joined.png",
+        "00_Admin/SPRINT_3_PRE_REVIEW.md"
       ],
       "example_mapping": {
         "rules": [
@@ -4120,12 +4123,13 @@
           {
             "id": "H4-005A-Q05",
             "text": "Остаётся тёмная горизонтальная щель у левого стыка экрана/клумбы. Boolean снял скрытое наложение, но визуальное замечание не закрыто. Raycast4точек попадает в перфорированный экран, не в клумбу; проверить видимый проём/стык по источнику перед изменением экрана.",
-            "status": "open"
+            "status": "resolved",
+            "resolution": "V13 normal map correction alone insufficient; V14solid union and regenerated metre UV removed black joints. Fresh render viewed, joinedmesh nonmanifold0."
           }
         ],
         "refinement_status": "open_questions"
       },
-      "technical_verification": "V7 geometry_reopen_pass; camera_metric_registration_unresolved; source-plane coherence diagnostic only"
+      "technical_verification": "FinalV14 reopened: closed joined masonry, finite geometry, rod/bolt counts, no sideboxes, planter bounds PASS; actual render viewed. Source-relative prototype only; metric camera/Unity not verified."
     }
   ],
   "next_task": "H4-005A",
