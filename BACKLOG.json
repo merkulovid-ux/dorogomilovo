@@ -3965,7 +3965,11 @@
         "Evidence/Entry5RearGrilles20261116/v7-receipt.json",
         "Evidence/Entry5RearGrilles20261116/v7-reopen-check.json",
         "Evidence/Entry5RearGrilles20261116/v7-overview.png",
-        "Evidence/Entry5CameraCoherence20261116/audit.json"
+        "Evidence/Entry5CameraCoherence20261116/audit.json",
+        "Evidence/Entry5GrilleHeight20261116/receipt.json",
+        "Evidence/Entry5GrilleHeight20261116/reopen-check.json",
+        "Evidence/Entry5GrilleHeight20261116/v8-door-detail.png",
+        "Evidence/Entry5SourcePlanes20261116/source-plane-check.json"
       ],
       "example_mapping": {
         "rules": [
@@ -4037,6 +4041,18 @@
             "then": "V7подъезда5: удалить4части; сохранить отдельно Entry1OnlyBoxesUnregistered.blend; не копировать на2–6",
             "source_ids": [],
             "check_status": "reopen_geometry_pass_human_acceptance_pending"
+          },
+          {
+            "id": "H4-005A-E06",
+            "rule_id": "H4-005A-R04",
+            "title": "Свободное стекло над решёткой",
+            "given": "На фото07 поперечина решётки начинается ниже верхней кромки стекла, около y379/382px",
+            "when": "Сравнить высоту решёток V7 с источником",
+            "then": "V8укоротить прутья и опустить верхнее крепление; сохранить стекло и положение сзади; ручная точка ±4px, масштаб оценочный",
+            "source_ids": [
+              "REF-024"
+            ],
+            "check_status": "fresh_reopen_geometry_pass_actual_renders_viewed_human_pending"
           }
         ],
         "questions": [
@@ -4047,7 +4063,7 @@
           },
           {
             "id": "H4-005A-Q02",
-            "text": "Source07 3D-camera fit still fails internal divisions6–10px; planar horizontal-band coherence within2.49px. Free-aspect camera reached width bound1.3 and failed to resolve error. Validate camera/intrinsics/control planes before changing geometry; not proof of incorrect physical door proportions.",
+            "text": "Old camera diagnostic invalid for geometry conclusions: exact source corners give negative f_squared under centred square-pixel pinhole assumption; comparison also used2.924m instead of generating2.95m normalization. Independent physical camera/global registration unresolved; do not stretch geometry to fit it.",
             "status": "open"
           }
         ],
