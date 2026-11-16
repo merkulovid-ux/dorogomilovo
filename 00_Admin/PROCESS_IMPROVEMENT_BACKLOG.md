@@ -26,3 +26,6 @@ PROCESS-069A done implementation: автоматический допуск `Too
 |---|---|---|---|---|
 |PROCESS-073|process|queued,1SP|QA/tools|Малый тест причины до полной правки;3/3следующихдефекта; эффектnot_measured|
 |PROCESS-074|process|queued,1SP|tools/QA|Связь sourceSHA↔кадр; positive/negative stalecheck; эффектnot_measured|
+
+
+16.11 Sprint4checkpoint PROCESS074doneimplementation: Tools/render_provenance.py;5positive/negativechecks and3realRearCandidateV2pairs current. Effectonstalehandofffrequency not_measured. PROCESS073notimplemented/ascribedSP.

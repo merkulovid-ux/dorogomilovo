@@ -4211,7 +4211,7 @@
     {
       "id": "PROCESS-074",
       "priority": "P1",
-      "status": "queued",
+      "status": "done",
       "tags": [
         "process"
       ],
@@ -4242,7 +4242,12 @@
         ],
         "questions": [],
         "refinement_status": "examples_recorded"
-      }
+      },
+      "technical_verification": "5tests plus3actualnewsection render/source pair verifications passed",
+      "evidence": [
+        "Evidence/Sprint4Provenance20261116/checks.json",
+        "Evidence/Sprint4RearSection20261116/render-manifests.json"
+      ]
     },
     {
       "id": "H4-005B1",
@@ -4290,7 +4295,7 @@
         "H4-005"
       ],
       "priority": "P1",
-      "status": "queued",
+      "status": "needs_review",
       "title": "Детальная дворовая секция над подъездом5: окна, балконные двери и пожарная лестница",
       "sp": 8,
       "human_acceptance": "pending",
@@ -4318,7 +4323,7 @@
               "REF-019",
               "REF-023"
             ],
-            "check_status": "not_run"
+            "check_status": "candidate_geometry_checked_source_likeness_pending"
           },
           {
             "id": "H4-003A-E02",
@@ -4331,13 +4336,13 @@
               "REF-019",
               "REF-023"
             ],
-            "check_status": "not_run"
+            "check_status": "candidate_geometry_checked_source_likeness_pending"
           }
         ],
         "questions": [
           {
             "id": "H4-003A-Q01",
-            "text": "Границы одного поля и соответствие двум видам требуют проверки по ориентирам",
+            "text": "Photo06 userconfirmed entrance5; photo01 entrance1excluded. Field limits chosen locally; global coordinates and second upper view not verified.",
             "status": "open"
           },
           {
@@ -4347,7 +4352,20 @@
           }
         ],
         "refinement_status": "open_questions"
-      }
+      },
+      "source_identity_correction": "16.11user:photo01=entrance1, photo06=entrance5; use06primary. Prior01columns excluded from5; secondview notyetregistered.",
+      "technical_verification": "GeometryPASS728meshes32apertures90rungs; source comparison NOTpassed; independent upperview notregistered; no fullDoD/DoneSP claim",
+      "evidence": [
+        "Evidence/Sprint4RearSection20261116/final-receipt.json",
+        "Evidence/Sprint4RearSection20261116/final-qa.json",
+        "Evidence/Sprint4RearSection20261116/render-manifests.json",
+        "Evidence/Sprint4SourceReadiness20261116/readiness.json",
+        "00_Admin/SPRINT_4_PRE_REVIEW.md"
+      ],
+      "remaining_required_work": [
+        "Independent source/camera validation and correction of candidate proportions",
+        "Resolve occluded upper access details or explicitly agree reduced fidelity criterion with user; not inferred from silence"
+      ]
     }
   ],
   "next_task": "H4-003A",

@@ -90,3 +90,9 @@ Next Scrum event: Sprint 4 Planning
 16.11 user-directed fullSprint4Planningcompleted aftergoal/scope/capacity/timeboxdialogue. GoalBlenderdetailedrearsectoraboveentry5, windowrhythm/widths+balconydoors+fireladder. 16–30NovEuropeMoscow;9SPexplicituserincrease(highcarryoverrisk) H4-003A8+PROCESS0741. Unitydraftsuperseded, noUnitycommitment. WIP0, developmentready; nextH4-003Asource-readiness, no geometrychanged byPlanning. Earlyrender_provenance.py remains unverifieddraft, notDone074. CurrentplanSPRINT_4.md.
 
 Next Scrum event: Sprint 4 Development
+
+16.11 H4-003Aactive WIP1 sourceintake: usercorrectedidentity photo01=entrance1(cornerlandmark), photo06=entrance5. Previous01to5mapping superseded; retain oldcolumns asentrance1only. Gallery02/03frontfacade,04sportarea,05samefrontasdrive-linked: notsecondviewof5. Source-readiness partial; primary06, door07, secondrearviewunregistered. Modelselectionauthorized byuser; mainchatselfswitch tool unavailable, no switchclaimed. Continue onlysource-grounded5section.
+
+16.11 Sprint4STOPbeforeReview per user. DetailedRearCandidateV2geometryPASS728newmeshes32apertures90rungs,3finalrendersviewed/sourcepairverified. H4-003Aneeds_review8SPnotDone: independentupperviewmissing, sourcecameraRMSE5.34/max14.95pxnotpass. PROCESS074Done1SP5tests+3realpairs. WIP0, noReview/Retro/Forecastheld. Originalmaster/V14SHApreserved. Sources01=entry1excluded,06=entry5primary. Skills/rolehandoffs documented00_Admin/SPRINT_4_PRE_REVIEW.md. OmniRouteup20128/catalog438, taskdryrunprepared, inferenceNOTRUN—eligiblefreeconnectionnotverified. Do notautomaticallycontinuework/holdReview.
+
+Next Scrum event: Sprint 4 Review (await user instruction)

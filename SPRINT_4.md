@@ -13,8 +13,8 @@
 ## Что — Sprint Backlog
 |Sprint ID|Backlog ID|SP|Ожидаемый результат|Статус|
 |---|---|---:|---|---|
-|S4-01|H4-003A|8|Детальная дворовая секция: схема источников/осей, окна/балконные двери, пожарная лестница/площадки, материалы, source-проверка и QA|queued|
-|S4-02|PROCESS-074|1|Версионная связь sourceSHA↔кадр и отклонение устаревшего кадра; positive/negativeпроверки на артефактахсекци|queued|
+|S4-01|H4-003A|8|Детальная дворовая секция: схема источников/осей, окна/балконные двери, пожарная лестница/площадки, материалы, source-проверка и QA|needs_review|
+|S4-02|PROCESS-074|1|Версионная связь sourceSHA↔кадр и отклонение устаревшего кадра; positive/negativeпроверки на артефактахсекци|done|
 
 H4-003A — дочерний срез H4-003, со ссылкой на H4-005 для дверей/лестниц. Родители не закрываются/не суммируются с дочернимSP. H4-005B/B1Unityqueued/deferred_by_user, не committed. PROCESS073 остаётся queued; его урок «наблюдение→гипотеза→тест» применим как дисциплина, но отдельная реализация карточки не засчитывается.
 
@@ -67,3 +67,6 @@ WIP≤1. Первый приоритет — source/intake H4-003A; прежде
 Planningфактическизавершён после ответов пользователя. При каждомрабочемвозобновлении Daily: что приблизилоGoal, препятствие, следующийпроверяемыйрезультат; это проектнаялёгкаяадаптация, не фиктивная встреча несколькихлюдей. Refinementподдерживает выбранные детали/риски и нерасширяетscopeсамостоятельно. Reviewвконцетаймбокса показывает реальныйрезультат/неготовое и обратнуюсвязь; затемRetro→собственныйforecast→следующееPlanningтолькочерезgate. Окончание16–30ноября не означаетавтоматическийзапусксобытияпланировщиком. Никаких9SPDoneдоQA.
 
 ОсноваScrumPlanning(зачем/что/как; фиксированныйтаймбокс, SprintGoalvsплан): https://scrumguides.org/scrum-guide.html . Это адаптация к пользователю+Codex, не заявление о полноценной человеческойScrumTeam. Предыдущаялокальнаягипотезадо5сфокусированныхдней дляэтогоспринта заменена явнымвыбором двухкалендарныхнедель пользователя.
+
+
+16.11 development/QA checkpoint: PROCESS074implementationDone1SP. H4-003A detailedcandidateV2 geometryPASS but sourcegateunmet; needs_review, NOT8SPDone. Actual3finalrenders viewed/sourceSHAverified. User requested stopbeforeReview: noReview/Retro/Forecast held, original16–30Novtimebox retained. Reviewreadinesspacket00_Admin/SPRINT_4_PRE_REVIEW.md; noautomaticdevelopment.

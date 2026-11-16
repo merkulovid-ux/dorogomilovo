@@ -1,0 +1,378 @@
+{
+  "artifacts": [
+    {
+      "path": "Assets/Game",
+      "source_ids": [
+        "user-game-001",
+        "original-spec",
+        "yandex-house4"
+      ],
+      "validation": "reference_compile_passed_runtime_not_run"
+    },
+    {
+      "path": "Assets/ThirdParty/KenneyIndustrial",
+      "source_ids": [
+        "kenney-industrial"
+      ],
+      "validation": "archive_extracted_license_preserved"
+    },
+    {
+      "path": "Evidence/domain-checks.txt",
+      "source_ids": [
+        "user-game-001"
+      ],
+      "validation": "61 assertions passed"
+    },
+    {
+      "path": "Assets/Game/Art/House4",
+      "source_ids": [
+        "yandex-house4-materials-2026",
+        "user-game-001"
+      ],
+      "method": "Tools/create_house4.py; original geometry and texture pixels",
+      "validation": "Unity import, Windows build, Blender render and FBX roundtrip passed; built player screenshots visually inspected"
+    },
+    {
+      "path": "ArtSource/Blender/District/Berezhkovskaya800.blend",
+      "source_ids": [
+        "osm-district800",
+        "yandex-house4-materials-2026"
+      ],
+      "validation": "Blender generation and FBX export completed; overview and street renders inspected",
+      "limitations": "50 estimated heights; procedural facades; flat land elevation"
+    },
+    {
+      "path": "Evidence/CourtyardPlan/index.html",
+      "source_ids": [
+        "osm-district",
+        "user-berezhki-photos"
+      ],
+      "validation": "four_layer_toggles_passed_six_photo_links_200_png_visually_reviewed; metric_garage_registration_pending"
+    },
+    {
+      "path": "Evidence/CourtyardStudy/photo-camera-validation.json",
+      "source_ids": [
+        "osm-district",
+        "user-berezhki-photos"
+      ],
+      "validation": "diagnostic_candidate_rejected_for_master; independent manual roof-corner hypotheses disagree; no claim of accepted calibration"
+    },
+    {
+      "path": "ArtSource/Blender/CourtyardStudy/GarageCameraCandidate.blend",
+      "source_ids": [
+        "osm-district",
+        "user-berezhki-photos"
+      ],
+      "validation": "diagnostic_candidate_rejected_for_master; independent manual roof-corner hypotheses disagree; no claim of accepted calibration"
+    },
+    {
+      "path": "Evidence/DistrictFidelity/entrance-transom-increment.json",
+      "source_ids": [
+        "entrance-reference-review-20261110"
+      ],
+      "validation": "Blender review and export geometry passed; render inspected; six-entrance mapping incomplete; Unity not_run"
+    },
+    {
+      "path": "Evidence/UnityReconstruction/stage-result.json",
+      "source_ids": [
+        "entrance-reference-review-20261110"
+      ],
+      "validation": "Unity import, build and player smoke passed; actual window inspected; fidelity incomplete"
+    },
+    {
+      "path": "References/PanoramaAudit20261110/index.html",
+      "source_ids": [
+        "yandex-panorama-audit-20261110"
+      ],
+      "validation": "see References/PanoramaAudit20261110/validation.json; no model acceptance inferred"
+    },
+    {
+      "path": "References/PanoramaAudit20261110/coverage.svg",
+      "source_ids": [
+        "yandex-panorama-audit-20261110"
+      ],
+      "validation": "see References/PanoramaAudit20261110/validation.json; no model acceptance inferred"
+    },
+    {
+      "path": "References/PanoramaAudit20261110/coverage.json",
+      "source_ids": [
+        "yandex-panorama-audit-20261110"
+      ],
+      "validation": "see References/PanoramaAudit20261110/validation.json; no model acceptance inferred"
+    },
+    {
+      "path": "References/Courtyard/DogArea/index.html",
+      "source_ids": [
+        "yandex-panorama-audit-20261110",
+        "user-berezhki-photos"
+      ],
+      "validation": "8 source views re-opened; browser images/links passed; bilateral relative placement confirmed; no metric geometry acceptance"
+    },
+    {
+      "id": "process061-local-adoption",
+      "path": ".ai-workspace/ProcessAdoptionDogapp/ADOPTION.md",
+      "source_ids": [
+        "dogapp-process-source-20261111",
+        "user-game-001"
+      ],
+      "validation": "snapshot/current-state/tests verified; final QA/browser and handoff recorded in Evidence/ProcessAdoptionDogapp/validation.json",
+      "runtime_change": false
+    },
+    {
+      "path": "Evidence/FacadeCorrespondence20261111/actual-entrance-instances.json",
+      "source_ids": [
+        "facade-master-readonly-20261111",
+        "facade-map-labels-REF052"
+      ],
+      "validation": "actual_master_readonly_hash_preserved_6groups_order_opposite_UI; real_ordinal_correspondence_pending",
+      "sha256": "3911549afdc769b114a6c6d26a284ed778e520f1b3c1f6f897cb287dcec15821"
+    },
+    {
+      "path": "Evidence/FacadeCorrespondence20261111/entrance-identity-review.png",
+      "source_ids": [
+        "facade-master-readonly-20261111",
+        "facade-map-labels-REF052"
+      ],
+      "validation": "actual_master_readonly_hash_preserved_6groups_order_opposite_UI; real_ordinal_correspondence_pending",
+      "sha256": "c056438d0f5d208551aa68509f363dab92f298a2a20a89de695b613c02aef886"
+    },
+    {
+      "path": "References/Facade/correspondence.json",
+      "source_ids": [
+        "facade-master-readonly-20261111",
+        "facade-map-labels-REF052",
+        "house4-south-gable-master-20261111"
+      ],
+      "validation": "actual_master_readonly_hash_preserved_6groups_order_opposite_UI; real_ordinal_correspondence_pending",
+      "sha256": "1dee30f4e0a66760b1eba4a05a0c572d59bc28fb5960469e54c02be21ca50460"
+    },
+    {
+      "path": "Evidence/SouthGableIncrement20261111/master-patch.json",
+      "source_ids": [
+        "house4-south-gable-master-20261111"
+      ],
+      "sha256": "6ad0e081031aa17c5974b37e8d0d6a3a2bd129c8e8c9804e9d2efbc5cb886ee6",
+      "validation": "source_preserved_plus5objects_current_export_and_fresh_runtimePASS_partial_fidelity"
+    },
+    {
+      "path": "Evidence/SouthGableIncrement20261111/increment-checkpoint.json",
+      "source_ids": [
+        "house4-south-gable-master-20261111"
+      ],
+      "sha256": "c884726a522c89414cb098f4ee94f0117872ab3cb451203a4b75067644fd21a5",
+      "validation": "source_preserved_plus5objects_current_export_and_fresh_runtimePASS_partial_fidelity"
+    },
+    {
+      "path": "Evidence/SouthGableIncrement20261111/focus-player-south-gable.png",
+      "source_ids": [
+        "house4-south-gable-master-20261111"
+      ],
+      "sha256": "fa1b45d150d04cd7619197823f58705a18b30b1eb1e54d36b31c6afb6411be0f",
+      "validation": "source_preserved_plus5objects_current_export_and_fresh_runtimePASS_partial_fidelity"
+    },
+    {
+      "path": "Evidence/SouthGableIncrement20261111/focus-runtime-result.txt",
+      "source_ids": [
+        "house4-south-gable-master-20261111"
+      ],
+      "sha256": "937288ed8fdd6944e5cdcd0f2076256cee3d1a1eac3dd0f2732b7e5b19f3bdb1",
+      "validation": "source_preserved_plus5objects_current_export_and_fresh_runtimePASS_partial_fidelity"
+    },
+    {
+      "path": "References/DriveIntake20261112/07_slice_screenshots_berezhkovskaya4.py.docx",
+      "source_ids": [
+        "drive-1uXWsePrZwIU5rrOUaGiumBANw0GdQqtSzUrxtpmUlbI"
+      ],
+      "sha256": "948c155bfb8eab6cd6b47b4ddee6a5342c997e06ead48c63e5f02aa19f250acb",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/07_slice_screenshots_berezhkovskaya4.py.txt",
+      "source_ids": [
+        "drive-1uXWsePrZwIU5rrOUaGiumBANw0GdQqtSzUrxtpmUlbI"
+      ],
+      "sha256": "265706385a43eb996248dfa5f7d64ad4bed7f41c38b8d5ffcae0ec6d0ffc1089",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/06_Модули_8_12_Процедурные_Шейдеры_Инженерия_Велосипеды_Плитняк_и_Авторендер_QA.md.docx",
+      "source_ids": [
+        "drive-1_I-Gg9X_q9loSlY4S6TK1Ioy_OIVemy17EOlrsGHT0E"
+      ],
+      "sha256": "912490ca10746ddbf88d86fa830085be4d0959cbb16e7cf27f0027fceab5c13d",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/06_Модули_8_12_Процедурные_Шейдеры_Инженерия_Велосипеды_Плитняк_и_Авторендер_QA.md.txt",
+      "source_ids": [
+        "drive-1_I-Gg9X_q9loSlY4S6TK1Ioy_OIVemy17EOlrsGHT0E"
+      ],
+      "sha256": "fbcfeb663fd102b7e548ff098d3443612b1e79f2afd893037342583e2c7fc7a1",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/06_Визуальная_Таблица_Всех_Скриншотов_из_Видео_Бережковская_4.docx",
+      "source_ids": [
+        "drive-12ATpk1036n8ZNb_zIjE2LDqBI1rAYLNb4m6c1Gm8v_4"
+      ],
+      "sha256": "36715eace38f771ea0c20611fb15a8bf3351b99c4c0b60f28067ab9e72b74fa1",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/06_Визуальная_Таблица_Всех_Скриншотов_из_Видео_Бережковская_4.txt",
+      "source_ids": [
+        "drive-12ATpk1036n8ZNb_zIjE2LDqBI1rAYLNb4m6c1Gm8v_4"
+      ],
+      "sha256": "79e8911a0da9c2f021374ea64cb9c025230f28a6cb863f876afda8d40a379db0",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/06_full_scene_berezhkovskaya4_bpy.py",
+      "source_ids": [
+        "drive-1jwdfrYHSmmobRzJvlDgNG2DHbDDgobWf"
+      ],
+      "sha256": "b4efbf9b6d0e473f3d3efe6fb863045950b99eafd0512d23b1e0ba0b91a55f67",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/05_courtyard_generator_bpy.py",
+      "source_ids": [
+        "drive-1gi9DwDQWuleLi2WdoD__nCV6eOjv0jMX"
+      ],
+      "sha256": "3d5e7b142114ade69049bb5e73df6e6d1c33d95e62cfa34bdc6ff62b6ff750f8",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/05_Полный_Python_Код_bpy_Всех_Объектов_с_Фото_и_Скриншотами_Бережковская_4.md.docx",
+      "source_ids": [
+        "drive-18cizbttNgPaCW7OBSFQrJr98G4teSQ8-y3pNkfB178c"
+      ],
+      "sha256": "c25b4c237a57edf396b72a2835d84526a2f1d5e5daccdaa5b2fb9feaf456f7a7",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/05_Полный_Python_Код_bpy_Всех_Объектов_с_Фото_и_Скриншотами_Бережковская_4.md.txt",
+      "source_ids": [
+        "drive-18cizbttNgPaCW7OBSFQrJr98G4teSQ8-y3pNkfB178c"
+      ],
+      "sha256": "b7c2d32896e3b31cd71201f813bc49db5b2c46d057114e04aa2564fc15bcd7e6",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/04_Углубленное_ТЗ_Внутренний_Двор_и_Код_Бережковская_4.md.docx",
+      "source_ids": [
+        "drive-1PSky-JdhOvFLKNYqqvUFLvtahqq0OChEvuXbmQ6vmJM"
+      ],
+      "sha256": "ea8cf474ac7b5287a09d0252ae150186a43e54ddb4a24a9c0ab559900852491c",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/04_Углубленное_ТЗ_Внутренний_Двор_и_Код_Бережковская_4.md.txt",
+      "source_ids": [
+        "drive-1PSky-JdhOvFLKNYqqvUFLvtahqq0OChEvuXbmQ6vmJM"
+      ],
+      "sha256": "3936190c85c239a57d14a09449362ed7ec020975e5ced5814164731252de980e",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/03_Реестр_фото_скриншотов_и_ссылок_Бережковская_4.xlsx",
+      "source_ids": [
+        "drive-1gN6epIZKCNZMwoRB76P3h4MOS3DRonUz5Cs0JH8MI-k"
+      ],
+      "sha256": "5146195e2e2287767f8967cc3559be1118225cc9680c41b8bdb11addbde101a9",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/02_Подробное_ТЗ_для_Codex_Blender_MCP_Бережковская_4.md.docx",
+      "source_ids": [
+        "drive-1i1tfIdMSmtO8y5LiwBj2Er9blh8gtfZ-AnMt-omV7KY"
+      ],
+      "sha256": "0fb5696b16881e86e84d8ddbcd0b6c064b7de0ab5cd68f00f10a38762c458978",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/02_Подробное_ТЗ_для_Codex_Blender_MCP_Бережковская_4.md.txt",
+      "source_ids": [
+        "drive-1i1tfIdMSmtO8y5LiwBj2Er9blh8gtfZ-AnMt-omV7KY"
+      ],
+      "sha256": "3c88abd8988241c26324550c7a20f756f28c409a4fabc1cd7af93dcb4af1bd27",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/01_Ссылки_на_видео_фото_и_раскадровка_Бережковская_4.md.docx",
+      "source_ids": [
+        "drive-1xlp64VAvJ2We6T1ZGvWk5JMu1rKh7Tb2NjTnDTYlBF4"
+      ],
+      "sha256": "7c253ebabb1fc40aaf2d7a353c9d0f02d627b0c5dab4e0c06b97ffce844fb3c4",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/DriveIntake20261112/01_Ссылки_на_видео_фото_и_раскадровка_Бережковская_4.md.txt",
+      "source_ids": [
+        "drive-1xlp64VAvJ2We6T1ZGvWk5JMu1rKh7Tb2NjTnDTYlBF4"
+      ],
+      "sha256": "4c8294ad3b98e9a5a6fb29dbf042b565b63b4df9e4143555cd23346882c32903",
+      "validation": "local_size_sha256_and_container_crc_passed; source_not_executed"
+    },
+    {
+      "path": "References/GooglePanoramas20261113/REVIEW.md",
+      "source_ids": [
+        "google-panoramas-user-20261113"
+      ],
+      "validation": "12originals copied and SHA-verified; visual observations, no metric measurements"
+    },
+    {
+      "path": "Evidence/HiggsfieldDorogomilovo20261113/R8/geometry-validation.json",
+      "source_ids": [
+        "google-panoramas-user-20261113"
+      ],
+      "validation": "Actual downloadedGLB imported in Blender5.2.3; four source contours pass; garage1component/nonmanifold0 after seam weld; photographic accuracy pending"
+    },
+    {
+      "path": "ArtSource/Blender/Studies/GP09PipeRefinedCandidate.blend",
+      "source_ids": [
+        "google-panoramas-user-20261113"
+      ],
+      "validation": "Blender actual render reviewed;44other meshes unchanged;source preserved; no metric or placement acceptance"
+    },
+    {
+      "path": "Assets/Game/Art/Studies/GP09Pipe/manifest.json",
+      "source_ids": [
+        "google-panoramas-user-20261113"
+      ],
+      "validation": "FBX roundtrip + actual Unity9mesh/3mat/boundsPASS and actualsource-facingPNG reviewed; unregistered candidate only"
+    },
+    {
+      "path": "ArtSource/Blender/Studies/House4Entry5RearDetailedCandidateV2.blend",
+      "source_ids": [
+        "source06-entry5-usercorrected-20261116"
+      ],
+      "sha256": "5e7f5008d091e0d25eec89ccde7c674ecf99b7debcb0fea79b791c6a2ec0517e",
+      "validation": "GeometryPASS; sourcecameraNOTPASS,secondviewunregistered; no fullDoD/Unity/humanacceptance"
+    },
+    {
+      "path": "Evidence/Sprint4RearSection20261116/final-qa.json",
+      "source_ids": [
+        "source06-entry5-usercorrected-20261116"
+      ],
+      "sha256": "244f313320d7dd0a31eefac641cbce030f3aa1e6675ef87d21eb7a9613e5bdb6",
+      "validation": "GeometryPASS; sourcecameraNOTPASS,secondviewunregistered; no fullDoD/Unity/humanacceptance"
+    },
+    {
+      "path": "Evidence/Sprint4RearSection20261116/render-manifests.json",
+      "source_ids": [
+        "source06-entry5-usercorrected-20261116"
+      ],
+      "sha256": "ac3cbc264e445ccd9ac5efebc9386d18aacf57c7cf52e71e9a330c579aeeb8c4",
+      "validation": "GeometryPASS; sourcecameraNOTPASS,secondviewunregistered; no fullDoD/Unity/humanacceptance"
+    },
+    {
+      "path": "00_Admin/SPRINT_4_PRE_REVIEW.md",
+      "source_ids": [
+        "source06-entry5-usercorrected-20261116"
+      ],
+      "sha256": "bceb27f9ca1c5c030328081d73557071ac7818053e92c407e7a0647afce57a44",
+      "validation": "GeometryPASS; sourcecameraNOTPASS,secondviewunregistered; no fullDoD/Unity/humanacceptance"
+    }
+  ]
+}

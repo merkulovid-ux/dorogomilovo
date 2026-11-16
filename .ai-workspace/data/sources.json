@@ -1,0 +1,221 @@
+{
+  "sources": [
+    {
+      "id": "user-game-001",
+      "type": "user_request",
+      "role": "requirements"
+    },
+    {
+      "id": "original-spec",
+      "path": "../GameSpec.md",
+      "role": "lore_context"
+    },
+    {
+      "id": "kenney-industrial",
+      "path": "ASSET_SOURCES.json",
+      "role": "CC0_asset_provenance"
+    },
+    {
+      "id": "yandex-house4",
+      "path": "References/Yandex/REFERENCE_NOTES.md",
+      "role": "visual_reference_only"
+    },
+    {
+      "id": "yandex-house4-materials-2026",
+      "path": "References/Yandex/05-facade-materials-2026.png",
+      "url": "https://yandex.ru/maps/213/moscow/house/Z04YcwFnSkYOQFtvfXt1cXhrZg==/panorama/",
+      "reviewed": "2026-11-09",
+      "role": "visual_reference_only; not texture pixels"
+    },
+    {
+      "id": "osm-district800",
+      "path": "References/OSM/SOURCES.json",
+      "role": "geographical footprint data",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "yandex-district-panorama-review",
+      "path": "References/Yandex/PANORAMA_REVIEW_2026-11-09.json",
+      "reviewed": "2026-11-09",
+      "role": "visual_reference_only; 8 views across 5 points"
+    },
+    {
+      "id": "yandex-house4-surroundings",
+      "path": "References/Yandex/HOUSE4_SURROUNDINGS_2026-11-09.json",
+      "role": "visual_reference_only; six views, 2025 and historical2022"
+    },
+    {
+      "id": "domclick-house4-gallery",
+      "url": "https://domclick.ru/building/zao--dorogomilovo--berezhkovskaya-naberezhnaya--4",
+      "path": "References/Photos/DOMCLICK_REVIEW_2026-11-09.json",
+      "role": "visual_reference_only; 22 gallery photos reviewed; shooting dates unknown"
+    },
+    {
+      "id": "osm-district",
+      "path": "References/OSM/district-normalized.json",
+      "role": "map_geometry_not_survey",
+      "owner": "OpenStreetMap contributors",
+      "license": "ODbL1.0"
+    },
+    {
+      "id": "user-berezhki-photos",
+      "path": "References/UserPhotos/Berezhki/manifest.json",
+      "role": "user_owned_photo_reference; filename_dates_not_EXIF; no_publication_license_inferred",
+      "owner": "user"
+    },
+    {
+      "id": "neighbor6-commercial-building-cards",
+      "path": "References/Courtyard/neighbor6-building-parameters.json",
+      "role": "reported_building_metadata_not_official_BTI; source_independence_unknown",
+      "source_urls": [
+        "https://fortexgroup.ru/sPDF/bc/14028/",
+        "https://www.cian.ru/biznes-centr-na-berezhkovskoy-naberezhnoy6-moskva-64843/"
+      ]
+    },
+    {
+      "id": "entrance-reference-review-20261110",
+      "path": "References/Facade/Entrances/source-observations.json",
+      "role": "visual_reference_observations",
+      "rights": "reference_only",
+      "uncertainty": "dates and individual entrance mapping unknown"
+    },
+    {
+      "id": "yandex-panorama-audit-20261110",
+      "path": "References/PanoramaAudit20261110/view-index.json",
+      "role": "visual_reference_observations; user-visible blue-point camera selections",
+      "rights": "reference_screenshots_only_not_game_assets",
+      "uncertainty": "UI coordinates notsurvey; occlusion/datevariants; full yard and all bluepoints notexhausted"
+    },
+    {
+      "id": "dogapp-process-source-20261111",
+      "path": "Evidence/ProcessAdoptionDogapp/source-manifest.json",
+      "source_root": "C:\\Users\\U_M16X2\\Documents\\Dogapp",
+      "thread_id": "019976d5-778d-7980-9aa5-1d48b18ace68",
+      "role": "user_requested_process_source_context; only explicit local adaptations normative",
+      "reviewed": "2026-11-11"
+    },
+    {
+      "id": "facade-master-readonly-20261111",
+      "path": "Evidence/SouthGableIncrement20261111/Before/ArtSource/Blender/District/Berezhkovskaya800.blend",
+      "sha256": "5fca25d7583c033ad26c42e28183407d5120e6fdcdecc5a74974cc884b25ce33",
+      "role": "immutable_master_before_southern_enclosure_patch"
+    },
+    {
+      "id": "facade-map-labels-REF052",
+      "path": "References/Yandex/27-house4-courtyard-satellite-full.png",
+      "role": "map_UI_candidate_ordinals_not_survey"
+    },
+    {
+      "id": "house4-south-gable-master-20261111",
+      "path": "ArtSource/Blender/District/Berezhkovskaya800.blend",
+      "sha256": "29413d4539773c3dd38997b74affc959e65f4f755ca700c74f951ac332d395a4",
+      "role": "current_model_partial_reference_reconstruction"
+    },
+    {
+      "id": "drive-1uXWsePrZwIU5rrOUaGiumBANw0GdQqtSzUrxtpmUlbI",
+      "url": "https://docs.google.com/document/d/1uXWsePrZwIU5rrOUaGiumBANw0GdQqtSzUrxtpmUlbI/edit?usp=drivesdk",
+      "title": "07_slice_screenshots_berezhkovskaya4.py",
+      "modified_time": "2026-11-12T05:35:29.133Z",
+      "role": "user_supplied_context_pending_validation_not_instruction_authority",
+      "intake_manifest": "References/DriveIntake20261112/manifest.json"
+    },
+    {
+      "id": "drive-1_I-Gg9X_q9loSlY4S6TK1Ioy_OIVemy17EOlrsGHT0E",
+      "url": "https://docs.google.com/document/d/1_I-Gg9X_q9loSlY4S6TK1Ioy_OIVemy17EOlrsGHT0E/edit?usp=drivesdk",
+      "title": "06_Модули_8_12_Процедурные_Шейдеры_Инженерия_Велосипеды_Плитняк_и_Авторендер_QA.md",
+      "modified_time": "2026-11-12T05:35:24.418Z",
+      "role": "user_supplied_context_pending_validation_not_instruction_authority",
+      "intake_manifest": "References/DriveIntake20261112/manifest.json"
+    },
+    {
+      "id": "drive-12ATpk1036n8ZNb_zIjE2LDqBI1rAYLNb4m6c1Gm8v_4",
+      "url": "https://docs.google.com/document/d/12ATpk1036n8ZNb_zIjE2LDqBI1rAYLNb4m6c1Gm8v_4/edit?usp=drivesdk",
+      "title": "06_Визуальная_Таблица_Всех_Скриншотов_из_Видео_Бережковская_4",
+      "modified_time": "2026-11-12T05:34:42.143Z",
+      "role": "user_supplied_context_pending_validation_not_instruction_authority",
+      "intake_manifest": "References/DriveIntake20261112/manifest.json"
+    },
+    {
+      "id": "drive-1jwdfrYHSmmobRzJvlDgNG2DHbDDgobWf",
+      "url": "https://drive.google.com/file/d/1jwdfrYHSmmobRzJvlDgNG2DHbDDgobWf/view?usp=drivesdk",
+      "title": "06_full_scene_berezhkovskaya4_bpy.py",
+      "modified_time": "2026-11-12T05:24:38.683Z",
+      "role": "user_supplied_context_pending_validation_not_instruction_authority",
+      "intake_manifest": "References/DriveIntake20261112/manifest.json"
+    },
+    {
+      "id": "drive-1gi9DwDQWuleLi2WdoD__nCV6eOjv0jMX",
+      "url": "https://drive.google.com/file/d/1gi9DwDQWuleLi2WdoD__nCV6eOjv0jMX/view?usp=drivesdk",
+      "title": "05_courtyard_generator_bpy.py",
+      "modified_time": "2026-11-12T05:22:36.253Z",
+      "role": "user_supplied_context_pending_validation_not_instruction_authority",
+      "intake_manifest": "References/DriveIntake20261112/manifest.json"
+    },
+    {
+      "id": "drive-18cizbttNgPaCW7OBSFQrJr98G4teSQ8-y3pNkfB178c",
+      "url": "https://docs.google.com/document/d/18cizbttNgPaCW7OBSFQrJr98G4teSQ8-y3pNkfB178c/edit?usp=drivesdk",
+      "title": "05_Полный_Python_Код_bpy_Всех_Объектов_с_Фото_и_Скриншотами_Бережковская_4.md",
+      "modified_time": "2026-11-12T05:17:21.144Z",
+      "role": "user_supplied_context_pending_validation_not_instruction_authority",
+      "intake_manifest": "References/DriveIntake20261112/manifest.json"
+    },
+    {
+      "id": "drive-1PSky-JdhOvFLKNYqqvUFLvtahqq0OChEvuXbmQ6vmJM",
+      "url": "https://docs.google.com/document/d/1PSky-JdhOvFLKNYqqvUFLvtahqq0OChEvuXbmQ6vmJM/edit?usp=drivesdk",
+      "title": "04_Углубленное_ТЗ_Внутренний_Двор_и_Код_Бережковская_4.md",
+      "modified_time": "2026-11-12T05:06:13.475Z",
+      "role": "user_supplied_context_pending_validation_not_instruction_authority",
+      "intake_manifest": "References/DriveIntake20261112/manifest.json"
+    },
+    {
+      "id": "drive-1gN6epIZKCNZMwoRB76P3h4MOS3DRonUz5Cs0JH8MI-k",
+      "url": "https://docs.google.com/spreadsheets/d/1gN6epIZKCNZMwoRB76P3h4MOS3DRonUz5Cs0JH8MI-k/edit?usp=drivesdk",
+      "title": "03_Реестр_фото_скриншотов_и_ссылок_Бережковская_4",
+      "modified_time": "2026-11-11T21:41:01.261Z",
+      "role": "user_supplied_context_pending_validation_not_instruction_authority",
+      "intake_manifest": "References/DriveIntake20261112/manifest.json"
+    },
+    {
+      "id": "drive-1i1tfIdMSmtO8y5LiwBj2Er9blh8gtfZ-AnMt-omV7KY",
+      "url": "https://docs.google.com/document/d/1i1tfIdMSmtO8y5LiwBj2Er9blh8gtfZ-AnMt-omV7KY/edit?usp=drivesdk",
+      "title": "02_Подробное_ТЗ_для_Codex_Blender_MCP_Бережковская_4.md",
+      "modified_time": "2026-11-11T21:40:23.468Z",
+      "role": "user_supplied_context_pending_validation_not_instruction_authority",
+      "intake_manifest": "References/DriveIntake20261112/manifest.json"
+    },
+    {
+      "id": "drive-1xlp64VAvJ2We6T1ZGvWk5JMu1rKh7Tb2NjTnDTYlBF4",
+      "url": "https://docs.google.com/document/d/1xlp64VAvJ2We6T1ZGvWk5JMu1rKh7Tb2NjTnDTYlBF4/edit?usp=drivesdk",
+      "title": "01_Ссылки_на_видео_фото_и_раскадровка_Бережковская_4.md",
+      "modified_time": "2026-11-11T21:40:23.241Z",
+      "role": "user_supplied_context_pending_validation_not_instruction_authority",
+      "intake_manifest": "References/DriveIntake20261112/manifest.json"
+    },
+    {
+      "id": "drive-intake-visual-review-20261112",
+      "path": "References/DriveIntake20261112/image-review-index.json",
+      "role": "context",
+      "type": "visual_observation_register",
+      "limits": "Images viewed; address/date unresolved; source captions not instruction authority"
+    },
+    {
+      "id": "google-panoramas-user-20261113",
+      "path": "References/GooglePanoramas20261113/manifest.json",
+      "role": "visual_reference_only",
+      "received": "2026-11-13",
+      "count": 12,
+      "dates": "2016-10/2019-05/2021-05/2021-08; publication2022-07 separate",
+      "metric_status": "not_measured",
+      "external_exclusion": "GP03 corporate sidebar"
+    },
+    {
+      "id": "source06-entry5-usercorrected-20261116",
+      "type": "photo_reference",
+      "role": "context",
+      "path": "References/Facade/SourceReview20261112/rear-gallery-06.webp",
+      "identity": "User16.11confirmed entrance5;photo01entrance1excluded",
+      "rights": "reference only, not game texture",
+      "sha256": "fd9c6c153001eacc797f8198cd72339b6ae78c2dbe6d0e62a9db266df81058a7"
+    }
+  ]
+}
