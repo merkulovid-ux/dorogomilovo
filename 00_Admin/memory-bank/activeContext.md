@@ -70,3 +70,5 @@ Next Scrum event: Sprint 3 Development
 Next Scrum event: Sprint 3 Development
 
 16.11 userfeedback applied in preservedEntry5V5: widerplanter/rim, straight20mmverticalrods;340dimensionrecords, geometry/reopenPASS; stillneeds_review and noUnitypromotion.
+
+16.11 V6/V7 H4-005A: grille behind actual transmissive glazing, rear bolt mounts; user says side boxes only at entrance1. V7 removes4parts at entrance5 and preserves Entry1OnlyBoxesUnregistered.blend. Fresh reopenPASS and actual front/rear renders viewed. Bolt counts/measurements are priors. SourceV5/V6 preserved, no Unity/master change. H4-005Aneeds_review, WIP0; Sprint3active, camera/registration questions remain. Architect/artist discipline adopted in00_Admin/ARCHITECT_ARTIST_WORKFLOW.md. Hourly rule-recall heartbeat automation id=automation ACTIVE; read-only audit plus local log, not autonomous modeling.

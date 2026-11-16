@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-14",
+  "updated": "2026-11-16",
   "wip_limit": 1,
   "active_task": null,
   "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
@@ -768,7 +768,8 @@
         "exact_position": "not_registered"
       },
       "progress_note": "V3 isolated context adds ground proxy, bench origin aligned to approach. Actual PNGopened and read-only check4verticallegs contactgroundPASS; first selector included diagonal backrest braces, corrected using cylinder axis before pass. Current FBX is olderV2, V3 not exported; userexplicitly defers UnityPersonal activation. Mainhouse untouched.",
-      "unity_gate": "user will activate license later; do not restart until user update"
+      "unity_gate": "user will activate license later; do not restart until user update",
+      "user_variant_correction_20261116": "Only entrance1 has left/right boxes. Entrances2-6 must omit them; V7 fixes isolated5 only, other scene instances not verified."
     },
     {
       "id": "H4-006",
@@ -3958,13 +3959,26 @@
         "Evidence/Entry5UserCorrections20261116/v5-receipt.json",
         "Evidence/Entry5UserCorrections20261116/reopen-check.json",
         "Evidence/Entry5UserCorrections20261116/v5-overview.png",
-        "Evidence/Entry5UserCorrections20261116/v5-door-bars.png"
+        "Evidence/Entry5UserCorrections20261116/v5-door-bars.png",
+        "Evidence/Entry5RearGrilles20261116/v6-receipt.json",
+        "Evidence/Entry5RearGrilles20261116/v6-rear-bolt-inspection.png",
+        "Evidence/Entry5RearGrilles20261116/v7-receipt.json",
+        "Evidence/Entry5RearGrilles20261116/v7-reopen-check.json",
+        "Evidence/Entry5RearGrilles20261116/v7-overview.png"
       ],
       "example_mapping": {
         "rules": [
           {
             "id": "H4-005A-R01",
             "text": "Photo07 plaque identifies entrance5; source-photo planes, estimated dimensions and global placement stay distinct"
+          },
+          {
+            "id": "H4-005A-R04",
+            "text": "Решётка за стеклом; болтовое крепление с обратной стороны двери"
+          },
+          {
+            "id": "H4-005A-R05",
+            "text": "Ящичек слева и коробка справа только у подъезда1"
           }
         ],
         "examples": [
@@ -4002,6 +4016,26 @@
             "then": "Planterbody1.60x.76x.32m prior;8straight20mm rods;65othermeshesunchanged; exact count/metres not userconfirmed",
             "source_ids": [],
             "check_status": "reopen_geometry_pass_user_acceptance_pending"
+          },
+          {
+            "id": "H4-005A-E04",
+            "rule_id": "H4-005A-R04",
+            "title": "Решётка за стеклом; болтовое крепление с обратной стороны двери",
+            "given": "Пользователь16.11 уточнил порядок слоёв и крепление",
+            "when": "Refine isolated entrance5",
+            "then": "V6/V7: реальный проём, стекло снаружи прутьев, болты сзади; размеры и число креплений — prior",
+            "source_ids": [],
+            "check_status": "reopen_geometry_pass_human_acceptance_pending"
+          },
+          {
+            "id": "H4-005A-E05",
+            "rule_id": "H4-005A-R05",
+            "title": "Ящичек слева и коробка справа только у подъезда1",
+            "given": "Пользователь16.11 исключил эти объекты у остальных подъездов",
+            "when": "Refine isolated entrance5",
+            "then": "V7подъезда5: удалить4части; сохранить отдельно Entry1OnlyBoxesUnregistered.blend; не копировать на2–6",
+            "source_ids": [],
+            "check_status": "reopen_geometry_pass_human_acceptance_pending"
           }
         ],
         "questions": [

@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-11-16T13:52:54.186289+00:00",
+  "automation_id": "automation",
+  "scope": "Applicable project rules and current settings; historical sources are context",
+  "active_task": null,
+  "review_task": "H4-005A",
+  "current_sprint": 3,
+  "next_event": "Sprint3 Development; camera/source validation pending",
+  "wip": 0,
+  "roles": "architectural artist -> QA -> user pending",
+  "rule_hashes": {
+    "AGENTS.md": "9d8519f826aa92561c5426197398b2bdbe1bea0fb532ecdcd20dce219617c72c",
+    ".ai-workspace/rules/MASTER_INDEX.md": "4d4617e45d5cf8f9d34387dd8f937b19feac03c43b0f9931b032dadf49a5f6c2",
+    ".ai-workspace/rules/PRECEDENCE_AND_ROUTING.md": "1f811e57bd092676384e83bcc7d297f86e3b6f0f60353ebce0468b4a3521e6a8",
+    ".ai-workspace/rules/HOW_TO_USE.md": "3abaf382362090ba3d61fa6dfbe90cfc0722ed3f889eee7906fd77660fc5a43d",
+    ".ai-workspace/PROJECT_CONTEXT.md": "b555d60375f2a9c692b60dea38ce3fc1822b5e8cc11d961c1a25cb041640bba8",
+    ".ai-workspace/CURRENT_STATE.md": "165e29135cc0dc665367b311efdae976420e1979eb1984e68c0f6a2926df4fbb",
+    ".ai-workspace/HANDOFF.md": "535ecceb1e7b5e3df49183add12daf50a0ae7278dc31aba89b9ede685a73f19c",
+    ".ai-workspace/supplemental-standards/README.md": "afee04ea3fb84924ea6b72b06c8e581dd0695d6092625e03b0cae74ee0decb88",
+    "00_Admin/TEAM_RULES.md": "b2f607eb8017d80a43029dba50455199c76fab7c057add2bfb448e42f65d6aa4",
+    "00_Admin/AI_DEVELOPMENT_WORKFLOW.md": "24c950d62ce30cb0466ee2d491aed166858b9870df77ea390aa6d75a09dbe18c",
+    "00_Admin/EXTERNAL_AI_CURRENT_POLICY.md": "2e6c2ca6b1e417ca3adc5b86f10bfa2b18b676a7ded7dcc9e77a9137d778e9e4",
+    "00_Admin/AI_CONSULTANTS.md": "cacc8490dd1a280d12c62eea912de99a363940a70b54ceb9c6655a60174f3c61",
+    "00_Admin/memory-bank/activeContext.md": "8407281ef31b896b1717b1b128cb7df42020f5780b34f7d7acd1263ad3b46ffa",
+    ".ai-workspace/RECONSTRUCTION_WORKFLOW.md": "565e3e113db9bc10f8f42c75a8d6565c17067c039b4aa6e072f3bb63ff161177",
+    "00_Admin/ARCHITECT_ARTIST_WORKFLOW.md": "cbb1c573f9ab0f65088b8ff161d76f44af3b69a7bf91d591158e58587063b489",
+    "SPRINT_3.md": "4d7774b739bb50a4445984b6186afc09252aea5afd3560ea42eb9ea9c83866b1",
+    "00_Admin/SPRINT_EVENTS.json": "226739534387f742952de8aac5e6c15568a73749d7d44c4a8f6bee1737ffae5f",
+    "BACKLOG.json": "9447bd7c7610b9ace8c06b489b4f858f979156413ddf5ebe977f01c4117c9950",
+    ".agents/skills/grill-me/SKILL.md": "dea738a43e1f0626e2e3b079efb22cef4424c7629fee974d56c0d56dfa5a4381",
+    ".agents/skills/grilling/SKILL.md": "43d4d4d294901cb5ac4d10e3f6568d2a25c06f57f800b90fea92e2850e3660a9"
+  },
+  "conflicts_resolved": [
+    "TEAM_RULES stale no-Git text corrected after actual git inspection",
+    "Antigravity legacy references explicitly subordinate to OmniRoute-only policy"
+  ],
+  "automation_verified": "Actual automation.toml ACTIVE hourly target=current thread",
+  "limits": [
+    "Hourly execution depends on scheduler availability; quotas not bypassed",
+    "Human acceptance pending",
+    "No Unity promotion",
+    "Architecture discipline effect not yet measured"
+  ]
+}

@@ -36,3 +36,9 @@ H4-005A → needs_review; следующая работа: пересмотре�
 
 ## Userfeedback16.11 — V5
 User asked wider planter/rim and plain vertical slightly thicker rods. V5 widensbody1.32→1.60m and depth.52→.76m; rimouter1.64x.80m, all modelpriors. Old ornamental grille30parts replaced by8straightvertical20mm rods (4/window is chosen source-shapedcount, not explicituserconfirmation).65protectedmeshesunchanged; actual2rendersopened and freshBlenderreopenPASS. OriginalV4preserved. Samecamera06 projectedplanterwidth54.96→67.57px, not a new metriccalibration. Library340recordsPASS,10newpriors. MainUnityscene unchanged; parent/childneeds_review, noDoneSP. Evidence/Entry5UserCorrections20261116.
+
+## Userfeedback16.11 — V6/V7
+
+16.11 V6/V7 H4-005A: grille behind actual transmissive glazing, rear bolt mounts; user says side boxes only at entrance1. V7 removes4parts at entrance5 and preserves Entry1OnlyBoxesUnregistered.blend. Fresh reopenPASS and actual front/rear renders viewed. Bolt counts/measurements are priors. SourceV5/V6 preserved, no Unity/master change. H4-005Aneeds_review, WIP0; Sprint3active, camera/registration questions remain. Architect/artist discipline adopted in00_Admin/ARCHITECT_ARTIST_WORKFLOW.md. Hourly rule-recall heartbeat automation id=automation ACTIVE; read-only audit plus local log, not autonomous modeling.
+
+QA:8straight rods behind2glass panes;8rear bolt heads;2door leaves manifold.81other meshes protected atV6; V7only4boxparts removed. User confirms layerorder/boltedattachment and entryexception, not metric sizes or bolt count. This is an increment addendum, no formal Sprint3closure/DoneSP. Next source-camera and world-anchor verification before Unity placement.

@@ -47,3 +47,6 @@ Current user selection overrides provider choice: read `00_Admin/EXTERNAL_AI_CUR
 
 ## Token economy and offline checks — user preference 2026-11-13
 Use targeted reads and bounded output; brief updates only on meaningful findings. Avoid repeated catalogue scans and cosmetic variants. Offline Blender verification uses --factory-startup --python-exit-code 1; opening a study for verification should not load user startup add-ons or start their services. Preserve source variants and run snapshot gates for material binary changes.
+
+## Архитектурный разбор — пользователь16.11.2026
+Перед изменением геометрии применять `00_Admin/ARCHITECT_ARTIST_WORKFLOW.md`: конструкция/плоскости, пропорции/ритм, видимые стыки/крепления, индивидуальные исключения, затем детали. Проверять порядок слоёв на реальной геометрии. Ежечасная сверка правил через heartbeat `automation` сохраняет журнал в `00_Admin/RulesRecall/`; это не разрешение начинать новые задачи или игнорировать паузу.
