@@ -29,6 +29,11 @@
       "sp": 1,
       "basis": "Prospective new verification/guard slice; parentconstruction/UPMfixnotcounted",
       "estimated_before_work": true
+    },
+    "H4-005A": {
+      "sp": 3,
+      "basis": "Prospective new source-plane check/planter and validation; existingV2 not scored again",
+      "estimated_before_work": true
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

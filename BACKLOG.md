@@ -513,3 +513,13 @@
 - 🔵 **PLAY-072-R01**: Replacing OSM body must also remove its merged decorations; preserve unrelated world geometry and source masters
 - 🟢 **PLAY-072-E01** (PLAY-072-R01): Дано Old4s2body was deleted but merged decorations remained. Когда remove owner-footprint decorations and roundtrip actual fbx. Тогда Removed2roof+70glass+350framefaces;0old tall remnants;44latest sourceparts imported Источники: . Проверка: passed.
 
+## H4-005A — Доработать правильный вход5: фото-плоскость двери, экран и нижняя клумба
+
+Статус: needs_review. Уточнение карты: open_questions.
+
+- 🔵 **H4-005A-R01**: Photo07 plaque identifies entrance5; source-photo planes, estimated dimensions and global placement stay distinct
+- 🟢 **H4-005A-E01** (H4-005A-R01): Дано Photo06 shows the front planter. Когда model the base and fit source controls. Тогда Do not use the planter corner as the hidden wall foot; preserve screen openings and solid return Источники: [REF-023](References/Photos/domclick-06-entrance-facade.png). Проверка: geometry_pass_calibration_pending.
+- 🟢 **H4-005A-E02** (H4-005A-R01): Дано Source07insideboard face solid; source06outside perforation. Когда compare inline and l-plane hypotheses on same6controls. Тогда L1p1m fit1.56px versusinline4.55px; keep metric uncertainty and independent door residual failure Источники: [REF-023](References/Photos/domclick-06-entrance-facade.png), [REF-024](References/Photos/domclick-07-entrance.png). Проверка: candidate_compared_not_accepted.
+- 🔴 **H4-005A-Q01**: Exact metric screen depth and global facade anchor remain uncalibrated
+- 🔴 **H4-005A-Q02**: Source07camera corner fit2.51px but door divisions6to10px: revise correspondences/priors before promotion
+

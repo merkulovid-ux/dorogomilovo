@@ -3937,9 +3937,77 @@
       },
       "technical_verification": "actual_export_cleanup_roundtrip_latest44_and_player_pass",
       "human_acceptance": "pending"
+    },
+    {
+      "id": "H4-005A",
+      "parent_id": "H4-005",
+      "priority": "P1",
+      "status": "needs_review",
+      "title": "Доработать правильный вход5: фото-плоскость двери, экран и нижняя клумба",
+      "sp": 3,
+      "input": "Usercontinue2026-11-16 after explicit entry incompletion",
+      "done_when": "One preserved-source prototype, source-plane control, planter, actual checked renders and uncertainty register; not all6entries",
+      "human_acceptance": "pending",
+      "evidence": [
+        "Evidence/Entry5Sprint3/v4-receipt.json",
+        "Evidence/Entry5Sprint3/v4-reopen-check.json",
+        "Evidence/Entry5Sprint3/screen-plane-comparison.json",
+        "Evidence/Entry5Sprint3/door-plane-camera.json",
+        "Evidence/Entry5Sprint3/v4-overview.png",
+        "SPRINT_3_REVIEW.md"
+      ],
+      "example_mapping": {
+        "rules": [
+          {
+            "id": "H4-005A-R01",
+            "text": "Photo07 plaque identifies entrance5; source-photo planes, estimated dimensions and global placement stay distinct"
+          }
+        ],
+        "examples": [
+          {
+            "id": "H4-005A-E01",
+            "rule_id": "H4-005A-R01",
+            "title": "Planter occludes wall foot",
+            "given": "Photo06 shows the front planter",
+            "when": "Model the base and fit source controls",
+            "then": "Do not use the planter corner as the hidden wall foot; preserve screen openings and solid return",
+            "source_ids": [
+              "REF-023"
+            ],
+            "check_status": "geometry_pass_calibration_pending"
+          },
+          {
+            "id": "H4-005A-E02",
+            "rule_id": "H4-005A-R01",
+            "title": "Solid board face differs from front screen",
+            "given": "Source07insideboard face solid; source06outside perforation",
+            "when": "Compare inline and L-plane hypotheses on same6controls",
+            "then": "L1p1m fit1.56px versusinline4.55px; keep metric uncertainty and independent door residual failure",
+            "source_ids": [
+              "REF-023",
+              "REF-024"
+            ],
+            "check_status": "candidate_compared_not_accepted"
+          }
+        ],
+        "questions": [
+          {
+            "id": "H4-005A-Q01",
+            "text": "Exact metric screen depth and global facade anchor remain uncalibrated",
+            "status": "open"
+          },
+          {
+            "id": "H4-005A-Q02",
+            "text": "Source07camera corner fit2.51px but door divisions6to10px: revise correspondences/priors before promotion",
+            "status": "open"
+          }
+        ],
+        "refinement_status": "open_questions"
+      },
+      "technical_verification": "geometry_reopen_pass_source07_division_target_not_met"
     }
   ],
-  "next_task": null,
+  "next_task": "H4-005A",
   "development_model": {
     "mode": "interactive_incremental",
     "requested": "2026-11-10",
@@ -3968,6 +4036,6 @@
     "H4-002",
     "VIS-001"
   ],
-  "current_sprint": 2,
-  "sprint_plan": "SPRINT_2.md"
+  "current_sprint": 3,
+  "sprint_plan": "SPRINT_3.md"
 }
