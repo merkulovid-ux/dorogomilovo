@@ -3954,7 +3954,11 @@
         "Evidence/Entry5Sprint3/screen-plane-comparison.json",
         "Evidence/Entry5Sprint3/door-plane-camera.json",
         "Evidence/Entry5Sprint3/v4-overview.png",
-        "SPRINT_3_REVIEW.md"
+        "SPRINT_3_REVIEW.md",
+        "Evidence/Entry5UserCorrections20261116/v5-receipt.json",
+        "Evidence/Entry5UserCorrections20261116/reopen-check.json",
+        "Evidence/Entry5UserCorrections20261116/v5-overview.png",
+        "Evidence/Entry5UserCorrections20261116/v5-door-bars.png"
       ],
       "example_mapping": {
         "rules": [
@@ -3988,6 +3992,16 @@
               "REF-024"
             ],
             "check_status": "candidate_compared_not_accepted"
+          },
+          {
+            "id": "H4-005A-E03",
+            "rule_id": "H4-005A-R01",
+            "title": "User wider planter and straight thicker bars",
+            "given": "User2026-11-16: planter wider, grille bars straight vertical and thicker",
+            "when": "Revise V4 into preserved V5",
+            "then": "Planterbody1.60x.76x.32m prior;8straight20mm rods;65othermeshesunchanged; exact count/metres not userconfirmed",
+            "source_ids": [],
+            "check_status": "reopen_geometry_pass_user_acceptance_pending"
           }
         ],
         "questions": [

@@ -520,6 +520,7 @@
 - 🔵 **H4-005A-R01**: Photo07 plaque identifies entrance5; source-photo planes, estimated dimensions and global placement stay distinct
 - 🟢 **H4-005A-E01** (H4-005A-R01): Дано Photo06 shows the front planter. Когда model the base and fit source controls. Тогда Do not use the planter corner as the hidden wall foot; preserve screen openings and solid return Источники: [REF-023](References/Photos/domclick-06-entrance-facade.png). Проверка: geometry_pass_calibration_pending.
 - 🟢 **H4-005A-E02** (H4-005A-R01): Дано Source07insideboard face solid; source06outside perforation. Когда compare inline and l-plane hypotheses on same6controls. Тогда L1p1m fit1.56px versusinline4.55px; keep metric uncertainty and independent door residual failure Источники: [REF-023](References/Photos/domclick-06-entrance-facade.png), [REF-024](References/Photos/domclick-07-entrance.png). Проверка: candidate_compared_not_accepted.
+- 🟢 **H4-005A-E03** (H4-005A-R01): Дано User2026-11-16: planter wider, grille bars straight vertical and thicker. Когда revise v4 into preserved v5. Тогда Planterbody1.60x.76x.32m prior;8straight20mm rods;65othermeshesunchanged; exact count/metres not userconfirmed Источники: . Проверка: reopen_geometry_pass_user_acceptance_pending.
 - 🔴 **H4-005A-Q01**: Exact metric screen depth and global facade anchor remain uncalibrated
 - 🔴 **H4-005A-Q02**: Source07camera corner fit2.51px but door divisions6to10px: revise correspondences/priors before promotion
 
