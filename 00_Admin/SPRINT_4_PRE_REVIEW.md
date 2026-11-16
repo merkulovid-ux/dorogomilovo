@@ -30,3 +30,5 @@
 
 ## Следующий шаг
 По указаниюпользователя —остановка передобзором. НикакихReview/Retro/Sprint5Planningавтоматически. Наобзоре показатьреальныйкандидат/непройденныеDoDивместес пользователемрешитькоррекции/перенос. Не оформлять8SPDoneдоснятиянепройденныхкритериев. Таймбоксспринтаизначальный,сейчас толькоcheckpoint пораннемупользовательскомупоручению.
+
+16.11 user rejected balcony/access windows. V3correction after source06crop review: Cnearestladder regularwindows; Dfarther-right narrow access leaves, unsupported equal double-door mullion removed. SourceV2preserved. Actualfreshreopen geometryPASS735meshes33unblockedopenings; landingthresholds24.55/27.8; actualaccess/overviewPNGviewed.3versionpairsverified. Exactwidths/hiddenparts/camera/secondviewstillunverified; correctionreadyforuserretest, NOThumanaccepted. LatestHouse4Entry5RearDetailedCandidateV3.blend SHAab59dd7c...; noUnity/masterchange. WIP0 needs_review; stopbeforeReview remains.

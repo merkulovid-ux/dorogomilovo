@@ -4360,12 +4360,23 @@
         "Evidence/Sprint4RearSection20261116/final-qa.json",
         "Evidence/Sprint4RearSection20261116/render-manifests.json",
         "Evidence/Sprint4SourceReadiness20261116/readiness.json",
-        "00_Admin/SPRINT_4_PRE_REVIEW.md"
+        "00_Admin/SPRINT_4_PRE_REVIEW.md",
+        "Evidence/Sprint4RearSection20261116/access-correction-qa.json",
+        "Evidence/Sprint4RearSection20261116/access-correction-receipt.json",
+        "Evidence/Sprint4RearSection20261116/access-correction-render-manifests.json"
       ],
       "remaining_required_work": [
         "Independent source/camera validation and correction of candidate proportions",
         "Resolve occluded upper access details or explicitly agree reduced fidelity criterion with user; not inferred from silence"
-      ]
+      ],
+      "latest_user_rejection": "16.11: balcony windows beside ladder incorrect; correcting C regular windows and farther-right D accesses; no acceptance implied",
+      "user_defect_access_windows": {
+        "original": "Балконные окна там где лестница неверно сделаны",
+        "correction": "V3: nearest ladder column C stays regular windows; narrow access leaves farther right D, not symmetric double doors",
+        "state": "implemented_ready_for_user_retest",
+        "evidence": "Evidence/Sprint4RearSection20261116/access-correction-qa.json",
+        "limits": "Exact access widths/hidden leaves and source camera remain unverified"
+      }
     }
   ],
   "next_task": "H4-003A",
