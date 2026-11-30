@@ -111,6 +111,11 @@
       "sp": 5,
       "basis": "Two-level granite embankment + Kievsky facade + Economika house 6 (to be sliced into <=3 SP before sprint commitment)",
       "estimated_before_work": true
+    },
+    "PROCESS-080": {
+      "sp": 2,
+      "basis": "Audit and adopt relevant standards/practices from AI workplace (ADR, policy-as-code CI checks, role handoffs, outcome roadmap, signal/evidence, dogapp-derived practices) via sanctioned inheritance",
+      "estimated_before_work": true
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."
