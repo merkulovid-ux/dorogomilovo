@@ -63,8 +63,8 @@
       "pre_review_artifact": "00_Admin/SPRINT_3_PRE_REVIEW.md"
     },
     "4": {
-      "status": "active",
-      "phase": "stopped_before_review_user_requested",
+      "status": "closed_with_carryover",
+      "phase": "awaiting_next_planning",
       "capacity_sp": 9,
       "committed": [
         {
@@ -79,11 +79,17 @@
         }
       ],
       "stretch": [],
+      "implementation_done_sp": 1,
+      "carryover_sp": 8,
+      "human_acceptance": "pending",
       "capacity_basis": "explicit_user_selection_above_historical3SP_high_carryover_risk",
       "start_date": "2026-11-16",
       "end_date": "2026-11-30",
       "timezone": "Europe/Moscow",
-      "pre_review_artifact": "00_Admin/SPRINT_4_PRE_REVIEW.md"
+      "pre_review_artifact": "00_Admin/SPRINT_4_PRE_REVIEW.md",
+      "development_checkpoint": "Evidence/Sprint4UnifiedV41Mount20261130/qa-verification.json",
+      "source_validation_checkpoint": "Evidence/Sprint4FrameDirections20261117/ANALYSIS.md",
+      "external_route_checkpoint": "Evidence/OmniDebug20261117/DEBUG_STATUS.json"
     }
   },
   "events": [
@@ -271,6 +277,46 @@
       "at": "2026-11-16T15:06:21.963756+00:00",
       "artifact": "SPRINT_4.md",
       "result": "Blender rearsection5detailed8SP+provenance1SP;16–30Nov;Unitydeferred;draftsuperseded"
+    },
+    {
+      "id": "sprint4-daily-20261117-source-registration",
+      "sprint": 4,
+      "kind": "daily",
+      "status": "completed",
+      "execution": "actual_agent_work_checkin_not_human_team_meeting",
+      "at": "2026-11-17T20:11:39+00:00",
+      "artifact": "Evidence/Sprint4TwoView20261117/REVIEW.md",
+      "result": "Source12wall registration completed;equalheightassumptionunverified;nextindependenthorizontalcontrols;nohumanacceptance"
+    },
+    {
+      "id": "sprint4-review-20261130",
+      "sprint": 4,
+      "kind": "review",
+      "status": "completed",
+      "execution": "actual_artifact_review_with_simulated_4persona_panel_and_6_blender_renders",
+      "at": "2026-11-30T07:13:00+00:00",
+      "artifact": "SPRINT_4_REVIEW.md",
+      "result": "PROCESS-074 1SP done; H4-003A 8SP needs_review carryover (technical V41 unified mount PASS 342/342 rays, 0 coplanar; human_acceptance pending)"
+    },
+    {
+      "id": "sprint4-retrospective-20261130",
+      "sprint": 4,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "evidence_based_process_retrospective_incorporated_into_team_rules",
+      "at": "2026-11-30T07:14:00+00:00",
+      "artifact": "SPRINT_4_RETROSPECTIVE.md",
+      "result": "Added PROCESS-075 unified mount contract and PROCESS-076 story slicing into TEAM_RULES.md and PROCESS_IMPROVEMENT_BACKLOG.md"
+    },
+    {
+      "id": "sprint4-forecast-20261130",
+      "sprint": 4,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated_after_retrospective",
+      "at": "2026-11-30T07:15:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 1/9SP, carryover 8SP; rolling 2.33SP over 3 cycles; conservative capacity hypothesis 3SP; focused_days not_estimated"
     }
   ]
 }

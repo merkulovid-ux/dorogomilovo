@@ -57,3 +57,12 @@ FORECAST_UPDATED_AFTER_SPRINT_2
 Committed3SP/implementationDone3; stretch0; emergentunestimated. Rolling последних3исходныхзакрытий(3+3+3)/3=3SP/цикл,3неоднородныхнаблюдения. Positivevisualfeedback3SP scope=прототип; fullaccepted/releasedSP not_confirmed, effectnot_measured. Capacityproposal3SP, неcommitment. Очередь ближайшихоценённых H4-005B3SP+PROCESS0731SP+PROCESS0741SP=5SP; это не весь остаток. НаPlanning выбрать/разделить срез и максимум1небольшойprocessitem вcapacity; parent/children не дублировать. Рабочиедниnot_estimated: focused-daysнеизмерены, стоимостьPBRпереносанеизвестна. По сравнению сForecast2 появилась положительная визуальная оценка и третий технический срез; Unityreleaseнепоявился.
 
 FORECAST_UPDATED_AFTER_SPRINT_3
+
+## После Sprint 4 Review/Retro — 30.11.2026
+Committed `9 SP` (`H4-003A` `8 SP` + `PROCESS-074` `1 SP`), stretch `0`. Фактически закрыто в спринте: `implementation_done = 1 SP` (`PROCESS-074`); `H4-003A` (`8 SP`) переходит в `needs_review` / carryover (техническая врезка `V41` в `DorogomilovoUnified.blend` прошла `342/342` лучей и `0` копланарных дублей, но пользовательская приёмка `pending` и открыты `Q02`, `Q07`/`E12`, `Q08`). Parent `H4-003` / `H4-005` не суммируются.
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 2/3/4):** `(3 + 3 + 1) / 3 = 2.33 SP/цикл` (по всем 4 циклам `(3 + 3 + 3 + 1) / 4 = 2.5 SP/цикл`, выборка неоднородная из-за крупной неделимой карточки `8 SP`).
+- **Human-accepted / release throughput:** `0` новых принятых SP за Sprint 4 (`human_acceptance: pending`, `release_decision: not_requested`, `measured_effect: not_measured`).
+- **Консервативная гипотеза capacity на Sprint 5:** `3 SP` (продуктовый срез `2 SP` после декомпозиции остатка `H4-003A` + максимум `1 SP` процессной задачи из `PROCESS-073`/`PROCESS-075`/`PROCESS-076`), без автоматического commitment до Sprint 5 Planning.
+- **Оценённый ближайший остаток:** `H4-003A` carryover (`8 SP`, подлежит декомпозиции) + `H4-005B` (`3 SP`) + `H4-005B1` (`2 SP`) + `PROCESS-073` (`1 SP`) + `PROCESS-075`/`076` (`queued`, не оценены в `BACKLOG_ESTIMATES.json`); полный бэклог дома и двора остаётся неоценённым, прогноз в сфокусированных рабочих днях `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_4
