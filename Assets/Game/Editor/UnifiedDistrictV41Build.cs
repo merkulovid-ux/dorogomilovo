@@ -7,6 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityMeshSimplifier;
 
 namespace Dorogomilovo.Editor
 {
@@ -35,7 +36,8 @@ namespace Dorogomilovo.Editor
             {
                 GraphicsSettings.defaultRenderPipeline = prevGraphics ? prevGraphics : baseline;
                 QualitySettings.renderPipeline = prevQuality;
-                AssetDatabase.SaveAssets();
+                // Do not call AssetDatabase.SaveAssets() again here: assets & scene are already saved prior to BuildPlayer,
+                // and a redundant reload on batchmode shutdown can trigger native OOM on large FBX scenes.
             }
         }
 
@@ -102,12 +104,16 @@ namespace Dorogomilovo.Editor
                 {
                     ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
                 }
+                mat.enableInstancing = true;
                 EditorUtility.SetDirty(mat);
                 return mat;
             }, StringComparer.Ordinal);
 
             int triangles = 0;
             int colliders = 0;
+            int lodGroups = 0;
+            var staticFlags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic;
+
             foreach (var renderer in renderers)
             {
                 if (renderer.name.StartsWith("Export ", StringComparison.Ordinal))
@@ -123,18 +129,71 @@ namespace Dorogomilovo.Editor
 
                 var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
                 if (!mesh) continue;
-                triangles += mesh.triangles.Length / 3;
+                int triCount = mesh.triangles.Length / 3;
+                triangles += triCount;
 
-                bool isDetail = renderer.name.Contains("Leaves") || renderer.name.Contains("Bark") ||
-                    renderer.name.Contains("Glass") || renderer.name.Contains("glazing") ||
-                    renderer.name.Contains("Curtain") || renderer.name.Contains("AC fan") ||
-                    renderer.name.Contains("bolt");
-                if (!isDetail)
+                // PERF-001: Enable Static Batching & Occlusion Culling on all static world geometry
+                GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, staticFlags);
+
+                // PERF-001: Generate automatic LODGroups via Whinarn/UnityMeshSimplifier (MIT) for heavy trees & CC0 props
+                bool isVegetationOrCar = renderer.name.Contains("Maple") || renderer.name.Contains("Birch") ||
+                    renderer.name.Contains("Tree") || renderer.name.StartsWith("CC0 :: Shrub", StringComparison.Ordinal) ||
+                    renderer.name.StartsWith("CC0 :: ParkedCar", StringComparison.Ordinal) ||
+                    renderer.name.StartsWith("CC0 :: StreetLamp", StringComparison.Ordinal);
+                bool isSmallProp = renderer.name.StartsWith("CC0 :: TrashCan", StringComparison.Ordinal) ||
+                    renderer.name.StartsWith("CC0 :: SecurityCam", StringComparison.Ordinal) ||
+                    renderer.name.StartsWith("CC0 :: ManholeCover", StringComparison.Ordinal) ||
+                    renderer.name.StartsWith("CC0 :: UtilityBox", StringComparison.Ordinal);
+
+                if (isVegetationOrCar && triCount > 1200)
+                {
+                    try
+                    {
+                        var lodLevels = new[]
+                        {
+                            new LODLevel(0.35f, 1.0f),
+                            new LODLevel(0.14f, 0.40f),
+                            new LODLevel(0.03f, 0.15f)
+                        };
+                        LODGenerator.GenerateLODs(renderer.gameObject, lodLevels, false, SimplificationOptions.Default);
+                        lodGroups++;
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogWarning("LODGenerator skipped " + renderer.name + ": " + ex.Message);
+                    }
+                }
+                else if (isSmallProp)
+                {
+                    var lg = renderer.gameObject.AddComponent<LODGroup>();
+                    lg.SetLODs(new[] { new LOD(0.015f, new Renderer[] { renderer }) });
+                    lg.RecalculateBounds();
+                    lodGroups++;
+                }
+
+                // PERF-001: Attach MeshColliders strictly to walkable ground, walls, doors/screens and major obstacles
+                bool isGroundSurface = renderer.name == "District Ground" || renderer.name == "District Asphalt" ||
+                    renderer.name == "District Paving" || renderer.name == "District Grass";
+                bool needsCollider = isGroundSurface ||
+                    renderer.name == "Бережковская набережная 4" ||
+                    renderer.name.Contains("Ground proxy") ||
+                    renderer.name.Contains("Q07 lawn border") ||
+                    renderer.name.Contains("Stone base") ||
+                    renderer.name.Contains("Door") ||
+                    renderer.name.Contains("screen") ||
+                    renderer.name.Contains("Building") ||
+                    renderer.name.Contains("Бережковская набережная") ||
+                    renderer.name.Contains("Киевский вокзал") ||
+                    renderer.name.Contains("Garage") ||
+                    renderer.name.Contains("Boilerhouse") ||
+                    renderer.name.Contains("ParkedCar") ||
+                    renderer.name.Contains("curb");
+
+                if (needsCollider)
                 {
                     var collider = renderer.gameObject.AddComponent<MeshCollider>();
                     collider.sharedMesh = mesh;
-                    if (renderer.name == "District Ground" || renderer.name == "District Asphalt"
-                        || renderer.name == "District Paving" || renderer.name == "District Grass")
+                    if (isGroundSurface)
                     {
                         var collisionMesh = UnityEngine.Object.Instantiate(mesh);
                         var original = mesh.triangles;
@@ -308,9 +367,10 @@ namespace Dorogomilovo.Editor
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",
-                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
+                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nlod_groups={lodGroups}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
+            EditorUtility.UnloadUnusedAssetsImmediate();
 
             if (!buildPlayer) return;
             Directory.CreateDirectory(Path.GetDirectoryName(PlayerPath));

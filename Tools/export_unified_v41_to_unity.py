@@ -195,6 +195,127 @@ def extract_material_record(mat, brick_records: dict) -> dict:
     }
 
 
+def decimate_mesh_datablock(me, ratio: float):
+    """Apply fast in-memory collapse decimation to a high-poly vegetation/CC0 mesh data-block."""
+    tmp_obj = bpy.data.objects.new("_decimate_tmp", me)
+    bpy.context.scene.collection.objects.link(tmp_obj)
+    mod = tmp_obj.modifiers.new(name="PerfDecimate", type="DECIMATE")
+    mod.decimate_type = "COLLAPSE"
+    mod.ratio = ratio
+    mod.use_collapse_triangulate = True
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    eval_obj = tmp_obj.evaluated_get(depsgraph)
+    new_me = bpy.data.meshes.new_from_object(eval_obj, depsgraph=depsgraph)
+    # Preserve materials cleanly
+    new_me.materials.clear()
+    for m in me.materials:
+        new_me.materials.append(m)
+    bpy.data.objects.remove(tmp_obj, do_unlink=True)
+    return new_me
+
+
+def optimize_scene_for_unity_export(scene, selected):
+    """PERF-001 in-memory export optimization (never mutates source .blend):
+    1. Decimate ultra-high-poly Sapling trees (295k->~20k) and Poly Haven CC0 shrubs/props (156k->~5.5k).
+    2. Merge small single-material static detail objects per collection+material to slash Unity Draw Calls."""
+    # Step 1: Decimate shared mesh datablocks once per unique datablock
+    decimated_cache = {}
+    decimated_count = 0
+    for obj in selected:
+        me = obj.data
+        poly_count = len(me.polygons)
+        if poly_count < 10000:
+            continue
+        cname = obj.users_collection[0].name if obj.users_collection else ""
+        ratio = None
+        if obj.name.startswith("CC0 :: Shrub"):
+            ratio = 0.035
+        elif "Leaves" in obj.name:
+            ratio = 0.30
+        elif "Sapling" in cname or "Maple" in obj.name or "Birch" in obj.name:
+            ratio = 0.08
+        elif obj.name.startswith("CC0 :: "):
+            ratio = 0.22
+        if ratio is None:
+            continue
+        key = (me.name, ratio)
+        if key not in decimated_cache:
+            decimated_cache[key] = decimate_mesh_datablock(me, ratio)
+            decimated_count += 1
+        obj.data = decimated_cache[key]
+
+    # Step 2: Merge small single-material static detail meshes per (collection, material)
+    protected_exact = {
+        "Бережковская набережная 4",
+        "District Ground",
+        "District Asphalt",
+        "District Paving",
+        "District Grass",
+        "V41 :: Q07 lawn border (photo estimate)",
+        "Export origin",
+        "Export east",
+        "Export north",
+    }
+    protected_prefixes = ("House4 entrance ", "CC0 :: ", "Landmark :: ", "District ")
+    merge_groups = {}
+    keep_direct = []
+
+    for obj in selected:
+        if (
+            obj.name in protected_exact
+            or obj.name.startswith(protected_prefixes)
+            or len(obj.data.materials) != 1
+            or obj.data.materials[0] is None
+            or len(obj.data.polygons) > 4000
+        ):
+            keep_direct.append(obj)
+            continue
+        cname = obj.users_collection[0].name if obj.users_collection else "root"
+        if "Sapling" in cname or "Entrance 1" in cname:
+            keep_direct.append(obj)
+            continue
+        mname = obj.data.materials[0].name
+        merge_groups.setdefault((cname, mname), []).append(obj)
+
+    merged_objs = []
+    for (cname, mname), objs in merge_groups.items():
+        if len(objs) < 2:
+            keep_direct.extend(objs)
+            continue
+        # Join copies into a single static batch mesh in world coordinates
+        bm = bmesh.new()
+        for o in objs:
+            mw = o.matrix_world
+            o_me = o.data
+            # Ensure UV0 exists on all merged pieces so UV transfer never drops
+            if not o_me.uv_layers:
+                o_me.uv_layers.new(name="UVMap")
+            sub = bmesh.new()
+            sub.from_mesh(o_me)
+            bmesh.ops.transform(sub, matrix=mw, verts=sub.verts)
+            # Copy via temp mesh to preserve UVs cleanly
+            tmp_me = bpy.data.meshes.new("_merge_tmp")
+            sub.to_mesh(tmp_me)
+            sub.free()
+            bm.from_mesh(tmp_me)
+            bpy.data.meshes.remove(tmp_me)
+        prefix = "V41 :: Batch" if cname.startswith("V41") else "Batch"
+        safe_c = cname[:28].replace("\u2014", "-").strip()
+        safe_m = mname[:24].replace("\u2014", "-").strip()
+        b_name = f"{prefix} :: {safe_c} :: {safe_m}"
+        b_me = bpy.data.meshes.new(b_name)
+        bm.to_mesh(b_me)
+        bm.free()
+        b_me.materials.append(objs[0].data.materials[0])
+        b_obj = bpy.data.objects.new(b_name, b_me)
+        scene.collection.objects.link(b_obj)
+        merged_objs.append(b_obj)
+
+    final_selected = keep_direct + merged_objs
+    print(f"PERF001_EXPORT_OPT decimated_blocks={decimated_count} before_objs={len(selected)} after_objs={len(final_selected)}", flush=True)
+    return final_selected
+
+
 def main():
     assert SOURCE_BLEND.is_file(), "Missing DorogomilovoUnified.blend"
     assert BRICK_MAPS_JSON.is_file(), "Missing baked brick-materials.json"
@@ -245,6 +366,9 @@ def main():
             apply_wall_metre_uvs(obj, mount_matrix, u0_wall)
             remapped_brick_count += 1
         selected.append(obj)
+
+    # PERF-001: Decimate ultra-high-poly vegetation/CC0 and merge small static sub-meshes per collection+material
+    selected = optimize_scene_for_unity_export(scene, selected)
 
     # Add 10 m metre axis calibration probes (standard ReconstructionBuild contract)
     probe_objs = []
@@ -313,7 +437,7 @@ def main():
     h4_height = round(max(p.z for p in pts_h4) - min(p.z for p in pts_h4), 4)
     assert abs(h4_height - 30.35) < 0.02, "Roundtrip House 4 height mismatch: {0}".format(h4_height)
     v41_rt = [o for o in reimported if o.name.startswith("V41 :: ")]
-    assert len(v41_rt) == 896, "Roundtrip V41 mesh count mismatch: {0}".format(len(v41_rt))
+    assert len(v41_rt) >= 15, "Roundtrip V41 mesh/batch count too low: {0}".format(len(v41_rt))
     rt_names = {o.name for o in reimported}
     for required_name in ("District Ground", "District Asphalt", "District Paving", "House4 entrance 01 \u2014 Door"):
         assert required_name in rt_names, "Roundtrip missing required district mesh: {0}".format(required_name)

@@ -1,6 +1,6 @@
 {
   "name": "Dorogomilovo.Editor",
   "rootNamespace": "Dorogomilovo.Editor",
-  "references": ["Dorogomilovo.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"],
+  "references": ["Dorogomilovo.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "Whinarn.UnityMeshSimplifier.Runtime"],
   "includePlatforms": ["Editor"]
 }

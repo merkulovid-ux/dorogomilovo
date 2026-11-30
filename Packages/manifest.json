@@ -11,6 +11,7 @@
     "com.coplaydev.unity-mcp": "file:../Tools/ThirdParty/workflow/unity-mcp/MCPForUnity",
     "org.khronos.unitygltf": "file:../Tools/ThirdParty/workflow/UnityGLTF",
     "com.unity.probuilder": "6.1.4",
-    "com.unity.memoryprofiler": "1.2.0"
+    "com.unity.memoryprofiler": "1.2.0",
+    "com.whinarn.unitymeshsimplifier": "https://github.com/Whinarn/UnityMeshSimplifier.git"
   }
 }

@@ -75,3 +75,11 @@ Committed `6 SP` (`GITHUB-001` `2 SP` + `UNITY-011` `3 SP` + `RES-001` `1 SP`), 
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated` (полный остаток квартала и двора уточняется в `H4-008`).
 
 FORECAST_UPDATED_AFTER_SPRINT_5
+
+## После Sprint 6 Review/Retro — 30.11.2026
+Committed `9 SP` (`H4-007` `3 SP` + `ASSET-001` `2 SP` + `H4-008` `2 SP` + `GITHUB-002` `2 SP`), stretch `0`. Фактически закрыто: `implementation_done = 9 SP`, `carryover = 0 SP`.
+- **Rolling implementation velocity (последние 3 цикла — Sprint 4/5/6):** `(1 + 6 + 9) / 3 = 5.33 SP/цикл` (по 6 циклам `4.17 SP/цикл`).
+- **Консервативная гипотеза capacity на Sprint 7:** `8 SP` (`PERF-001` `3 SP` + `YARD-010A` `3 SP` + `YARD-010B` `2 SP`, все карточки ≤ 3 SP по `PROCESS-076`, фокус: оптимизация FPS и детализация двора дома №4).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_6

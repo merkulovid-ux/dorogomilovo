@@ -10,7 +10,9 @@
 
 Sprint 5 (`30.11.2026`, `6 SP`) официально закрыт (`SPRINT_5_REVIEW.md` с реальным фидбэком пользователя по `Berezhki.exe` и симулированной панелью 4 персон, `SPRINT_5_RETROSPECTIVE.md` с `PROCESS-077`/`PROCESS-078`, пересчёт `FORECAST_UPDATED_AFTER_SPRINT_5`). Итог: `6/6 SP` выполнены (`GITHUB-001`, `UNITY-011`, `RES-001` `done`), два замечания пользователя (обновить подъезды 1–4/6 и исправить направление кирпичной кладки у лавки `Q07`) и расширенные задачи (повторный аудит фото → Example Mapping, GitHub на 100% как в Dogapp, подключение 3D-объектов в Blender-first порядке) вынесены в Sprint 6.
 
-Next Scrum event: Sprint 6 Planning.
+Next Scrum event: Sprint 6 Planning
+
+Next Scrum event: Sprint 7 Planning.
 
 ## Sprint 5 — Unity Unified V41, GitHub и исследование 3D-материалов · 30.11.2026
 
@@ -225,3 +227,5 @@ Sprint 4 · H4-003A, WIP 1. V26 остаётся базой для сверки 
 Next Scrum event: Sprint 5 Planning
 
 Next Scrum event: Sprint 6 Planning
+
+Next Scrum event: Sprint 7 Planning

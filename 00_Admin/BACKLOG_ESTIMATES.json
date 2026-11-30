@@ -81,6 +81,36 @@
       "sp": 2,
       "basis": "Configure GitHub repo and Project #5 to 100% Dogapp parity (5-column Status, Priority, Size, Iteration, Estimate, labels, Milestones, CI workflow, Issue/PR templates, README, sync script + test)",
       "estimated_before_work": true
+    },
+    "PERF-001": {
+      "sp": 3,
+      "basis": "Decimate Sapling vegetation and Poly Haven CC0 meshes on export, merge static sub-meshes by material, integrate Whinarn/UnityMeshSimplifier MIT LODGroups, enable GPU Instancing + Static Batching, prune decorative MeshColliders",
+      "estimated_before_work": true
+    },
+    "YARD-010A": {
+      "sp": 3,
+      "basis": "Model Ballerinas sculpture on pink pedestal + paved path + dog park (REF-008 pink fence, green mesh, gate, bench, bin) in DorogomilovoUnified.blend and export to Unity",
+      "estimated_before_work": true
+    },
+    "YARD-010B": {
+      "sp": 2,
+      "basis": "Refine boilerhouse 4s2, connected garage rows and courtyard playground/workout zones in DorogomilovoUnified.blend and export to Unity",
+      "estimated_before_work": true
+    },
+    "H4-009": {
+      "sp": 3,
+      "basis": "Individual entrance 1-4/6 details (PH-025/026 channels, rails, plaques, grated ground windows) refined in PBR before Sprint 7",
+      "estimated_before_work": true
+    },
+    "H4-010": {
+      "sp": 5,
+      "basis": "River commercial ground floor + north/south gables (to be sliced into <=3 SP before sprint commitment per PROCESS-076)",
+      "estimated_before_work": true
+    },
+    "ENV-003": {
+      "sp": 5,
+      "basis": "Two-level granite embankment + Kievsky facade + Economika house 6 (to be sliced into <=3 SP before sprint commitment)",
+      "estimated_before_work": true
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."
