@@ -80,22 +80,26 @@ class SprintGateTests(unittest.TestCase):
         self.assertTrue(sequence_errors(self.root, 1))
 
     def test_wip_and_status_mismatch_are_rejected(self):
-        self.write("BACKLOG.json", {"active_task": "A", "wip_limit": 1, "tasks": [
-            {"id": "A", "status": "in_progress"}, {"id": "B", "status": "in_progress"}]})
+        (self.root / "BACKLOG.md").write_text(
+            "Активная задача: `A-01`.\n\n## A-01 — First\nСтатус: in_progress.\n"
+            "\n## B-01 — Second\nСтатус: in_progress.\n", encoding="utf-8"
+        )
         self.write("00_Admin/SPRINT_EVENTS.json", {"current_sprint": 1, "sprints": {"1": {
-            "capacity_sp": 3, "committed": [{"sprint_id": "S1-01", "backlog_id": "A", "sp": 3}]}}, "events": []})
-        self.write("00_Admin/BACKLOG_ESTIMATES.json", {"estimates": {"A": {"sp": 3}}})
-        (self.root / "SPRINT_1.md").write_text("| `S1-01` | `A` | queued |", encoding="utf-8")
+            "capacity_sp": 3, "committed": [{"sprint_id": "S1-01", "backlog_id": "A-01", "sp": 3}]}}, "events": []})
+        self.write("00_Admin/BACKLOG_ESTIMATES.json", {"estimates": {"A-01": {"sp": 3}}})
+        (self.root / "SPRINT_1.md").write_text("| `S1-01` | `A-01` | queued |", encoding="utf-8")
         errors = current_errors(self.root)
         self.assertTrue(any("WIP" in error for error in errors))
         self.assertTrue(any("row/status" in error for error in errors))
 
     def test_status_in_description_is_not_actual_status(self):
-        self.write("BACKLOG.json", {"active_task": None, "wip_limit": 1, "tasks": [{"id": "A", "status": "done"}]})
+        (self.root / "BACKLOG.md").write_text(
+            "Активная задача: `none`.\n\n## A-01 — First\nСтатус: done.\n", encoding="utf-8"
+        )
         self.write("00_Admin/SPRINT_EVENTS.json", {"current_sprint": 1, "sprints": {"1": {
-            "capacity_sp": 3, "committed": [{"sprint_id": "S1-01", "backlog_id": "A", "sp": 3}]}}, "events": []})
-        self.write("00_Admin/BACKLOG_ESTIMATES.json", {"estimates": {"A": {"sp": 3}}})
-        (self.root / "SPRINT_1.md").write_text("| `S1-01` | `A` | 3 | done after QA | queued |", encoding="utf-8")
+            "capacity_sp": 3, "committed": [{"sprint_id": "S1-01", "backlog_id": "A-01", "sp": 3}]}}, "events": []})
+        self.write("00_Admin/BACKLOG_ESTIMATES.json", {"estimates": {"A-01": {"sp": 3}}})
+        (self.root / "SPRINT_1.md").write_text("| `S1-01` | `A-01` | 3 | done after QA | queued |", encoding="utf-8")
         self.assertTrue(any("row/status" in error for error in current_errors(self.root)))
 
 

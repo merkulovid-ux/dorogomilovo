@@ -46,6 +46,21 @@
     "H4-003A": {
       "sp": 8,
       "basis": "Prospective detailed full-height single rear field including source control/geometry/materials/QA; high uncertainty; user chose detailed outcome"
+    },
+    "GITHUB-001": {
+      "sp": 2,
+      "basis": "Adopt Dogapp GitHub sprint rules, tighten .gitignore, port sync script + fake-API test, push to merkulovid-ux/dorogomilovo and sync Project",
+      "estimated_before_work": true
+    },
+    "UNITY-011": {
+      "sp": 3,
+      "basis": "Export unified V41 district FBX + PBR v2 manifest, roundtrip QA, C# URP scene builder, and run Unity import/build if editor installed",
+      "estimated_before_work": true
+    },
+    "RES-001": {
+      "sp": 1,
+      "basis": "Audit 8 user-supplied 3D asset sources for price, license, URP compatibility, exterior scope, and Dorogomilovo fit",
+      "estimated_before_work": true
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

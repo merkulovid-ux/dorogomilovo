@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "color_space": "linear",
+  "material_profile": "fbx_urp_explicit_pbr_v2",
+  "materials": [
+    {
+      "name": "MAT_STUDY_gas_yellow_painted_metal",
+      "color": [
+        0.9200000166893005,
+        0.7200000286102295,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.550000011920929,
+      "metallic": 0.15000000596046448,
+      "alpha": 1,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "MAT_STUDY_gas_lower_riser_black",
+      "color": [
+        0.09000000357627869,
+        0.09000000357627869,
+        0.09000000357627869,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "MAT_STUDY_clamp_galvanised",
+      "color": [
+        0.47999998927116394,
+        0.5,
+        0.5199999809265137,
+        1.0
+      ],
+      "roughness": 0.6000000238418579,
+      "metallic": 0.30000001192092896,
+      "alpha": 1,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    }
+  ],
+  "mesh_count": 9,
+  "bounds_min": [
+    0.30000001192092896,
+    -0.1920013427734375,
+    -2.622683181741081e-09
+  ],
+  "bounds_max": [
+    5.900000095367432,
+    0.0,
+    3.28853178024292
+  ],
+  "source": "ArtSource/Blender/Studies/GP09PipeRefinedCandidate.blend",
+  "source_sha256": "b1d3a36426b1cb7dfaa59869408719c66a4d35af9e34b143c5b13bb7a89147ee",
+  "study_origin_removed_m": [
+    0,
+    100,
+    0
+  ],
+  "limits": "Unregistered pipe-only source candidate. No metric survey, no production placement. Wall and basement cover intentionally excluded."
+}

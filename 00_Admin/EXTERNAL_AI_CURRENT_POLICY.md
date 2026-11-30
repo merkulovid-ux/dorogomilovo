@@ -5,3 +5,18 @@ Use only OmniRoute for future external-AI requests. Do not call Antigravity or H
 OmniRoute requests still require a permitted free route, sanitized minimal context and actual response evidence. A model catalogue is not inference proof. Do not purchase credits, start trials, bypass regional/auth/terms restrictions or route automatically to an unknown-price provider.
 
 The last explicit Antigravity invocation used the requested concrete model Gemini3.8FlashLow via CLI (agy--print through MCP), not a separate API key. It failed with unsupported-location upstreamAPI error and supplied no advice. No retry through another Antigravity model is authorized by this current policy.
+
+## Уточнение пользователя16.11.2026
+Пользователь явно разрешил передачу материалов текущего проекта через OmniRoute («передавай все данные без ограничений»,«разрешаю»). Референсы и необходимый контекст можно передавать для проектных заданий. Ключи/cookies и не относящиеся к задаче корпоративные материалы не нужны. Это не отменяет бесплатность, условия провайдеров и запрет обхода доступа. РеальныйQAзапросAIHordeвернул404; успешного ответа нет.
+
+## Явное подтверждение получателя —17.11.2026
+Пользователь ответил «Да, разрешаю AI Horde» на запрос о передаче краткого проектного QA-текста через OmniRoute. Согласованные границы: без фото, физического адреса, ключей и cookies. Параметр project_data_consent в OMNI_ROUTE_POLICY.json теперь explicit_AI_Horde_approved. Новые согласования того же получателя/объёма не требуются; модельный ответ остаётся консультативным, бесплатность обязательна.
+
+17.11 PROJECT_QA_LIVE: после подтверждения реально выполнен проектный QA-запрос через OmniRoute/AIHorde/Qwen3-14B (run f1a35325-c0a1-43eb-9ca6-e0f67434f6b4,616токенов,HTTP200,finish=stop). Предыдущие404 и ожидание согласия — история, не текущее состояние маршрута. Фото/адрес/ключи/cookies не отправлялись.
+
+## Распределение задач через OmniRoute — 18.11.2026
+Пользователь попросил по максимуму поручать задачи OmniRoute. В каждом рабочем инкременте выделять пригодные независимые поручения через разрешённый бесплатный маршрут: сверка гипотез, критерии QA, разбор ошибок и небольшие черновики. Вести фактический журнал модели, результата и решения по нему. Учитывать границы согласия на передачу данных. При недоступности маршрута фиксировать причину и продолжать локальную работу.
+
+23.11. Для короткой проверки формулировок перед Review задавай точный формат и предел объёма ответа в самом поручении. На том же лимите 600 запрос с четырьмя короткими пунктами дал два ответа с finishReason=stop, тогда как предыдущая свободная формулировка дала два length. При length сверяй только завершённые наблюдения. Результат проверен на V26, сходство моделей фасада оценивается по фото. Запуск e7e4c6f3-05dd-45dc-b606-b90f2f7ae939 в Evidence/OmniDebug20261117/consultations.
+
+25.11. При недоступности локального OmniRoute проверить слушателя 127.0.0.1:20128. Если слушателя и процесса запуска нет, запустить установленный экземпляр из Documents/OmniRoute командой node scripts/dev/run-next.mjs start с PORT=20128 и HOSTNAME=127.0.0.1. Дождаться HTTP 200 на /api/health. Если preflight сообщает, что Qwen3-14B отсутствует в живом каталоге, для одиночной консультации указать --model aihorde/koboldcpp/gemma-4-E4B-it. Парная проверка возможна, когда доступны две разные разрешённые модели. Gemma ответила штатно в запуске 5c4d48d9-640a-499e-bb2f-9702b4597210. Доступность обеих моделей проверяется перед каждым вызовом.

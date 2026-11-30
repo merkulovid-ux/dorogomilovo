@@ -15,6 +15,15 @@
 /ArtSource/
 /Evidence/
 /Tools/district_vendor/
+/Tools/open3d_vendor/
+/Tools/ThirdParty/
+/Tools/.venv*/
+/00_Admin/RulesRecall/
+/.ai-workspace/checkpoints/
+.env
+.env.*
+*.log
+*.exr
 **/__pycache__/
 *.pyc
 *.blend

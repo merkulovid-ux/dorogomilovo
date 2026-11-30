@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-16",
+  "updated": "2026-11-18",
   "wip_limit": 1,
-  "active_task": null,
+  "active_task": "H4-003A",
   "scope": "Exterior house4 and courtyard; interiors excluded; free tools/assets only",
   "tasks": [
     {
@@ -3614,14 +3614,15 @@
     {
       "id": "PROCESS-066",
       "priority": "P0",
-      "status": "needs_review",
-      "title": "Интеграция Antigravity и OmniRoute с проверкой бесплатного маршрута",
+      "status": "done",
+      "title": "Отладить и использовать OmniRoute для проектных поручений",
       "input": "Dogapp MCP docs; AI Workspace OmniRoute; user 2026-11-13",
       "done_when": "Правила адаптированы, происхождение сохранено, локальный router проверен; доступность и ошибки моделей отражены без ложного pass.",
       "evidence": [
         "00_Admin/AI_CONSULTANTS.md",
         ".ai-workspace/ConsultantAdoption20261113/manifest.json",
-        "Evidence/AIConsultants20261113/status.json"
+        "Evidence/AIConsultants20261113/status.json",
+        "Evidence/OmniDebug20261117/DEBUG_STATUS.json"
       ],
       "example_mapping": {
         "rules": [
@@ -3630,10 +3631,49 @@
             "text": "Минимальные очищенные выдержки; только подтверждённо бесплатные маршруты; ответ дословно, решения и проверки отдельно."
           }
         ],
-        "examples": [],
+        "examples": [
+          {
+            "id": "PROCESS-066-E01",
+            "rule_id": "PROCESS-066-R01",
+            "title": "Реальный проектный ответ",
+            "given": "Пользователь подтвердил AIHorde для краткого QAтекста без фото/адреса/секретов",
+            "when": "Передать выбранной бесплатной Qwen3-14B через OmniRoute",
+            "then": "Сохранены реальный HTTP200/finishstop/616токенов и дословный ответ; полезные советы сопоставлены с решениями",
+            "check_status": "passed_bounded_text_route",
+            "evidence": "Evidence/OmniDebug20261117/consultations/f1a35325-c0a1-43eb-9ca6-e0f67434f6b4.json",
+            "source_ids": []
+          },
+          {
+            "id": "PROCESS-066-E02",
+            "rule_id": "PROCESS-066-R01",
+            "title": "Вторая модель не ответила",
+            "given": "Первый ответ получен, второй ревьюер Phi3.5 превысил120s",
+            "when": "Завершить pair",
+            "then": "Сохраняется partial с первым ответом; второго совета и успешной парной проверки не выдумывать",
+            "check_status": "timeout_and_partial_preservation_verified",
+            "evidence": "Evidence/OmniDebug20261117/consultations/4ece92ce-365a-4778-a7af-b779d5770d4f.json",
+            "source_ids": []
+          }
+        ],
         "questions": [],
-        "refinement_status": "needs_examples"
-      }
+        "refinement_status": "examples_recorded"
+      },
+      "title_history": [
+        "Интеграция Antigravity и OmniRoute с проверкой бесплатного маршрута"
+      ],
+      "current_scope": "Useractivegoal17Nov:actualfreeinference,diagnostics,routepolicy; noAntigravity/Higgsfield",
+      "technical_verification": "14shared+5projectguardtests passed; real Qwen HTTP200 generic and project responses. Project QA runf1a35325,616tokens,finishstop. Error-body diagnostics and partial-pair preservation verified. Phi3.5secondreview timeout retained.",
+      "human_acceptance": "pending",
+      "remaining_required_work": [],
+      "implementation_scope": "Bounded route/client debugging and actual permitted free text consultation; not certification of all advertised models",
+      "known_limits": [
+        "Second-model complete pair not confirmed",
+        "Historical first generic response rejected as incorrect",
+        "Model roster volatile; preflight and free allowlist remain mandatory"
+      ],
+      "release_decision": "internal_permitted_free_text_use_enabled",
+      "measured_effect": "not_measured",
+      "completed_at": "2026-11-17T21:00:00.316981+00:00"
     },
     {
       "id": "H8-001",
@@ -4237,7 +4277,7 @@
             "when": "Проверить до заявления готовности",
             "then": "Manifest sourceSHA/version/render/camera mode; совпадающая пара проходит, изменённыйSHA помечает кадрstale",
             "source_ids": [],
-            "check_status": "not_run"
+            "check_status": "five_positive_negative_checks_passed_and_three_V8_pairs_current"
           }
         ],
         "questions": [],
@@ -4295,7 +4335,7 @@
         "H4-005"
       ],
       "priority": "P1",
-      "status": "needs_review",
+      "status": "in_progress",
       "title": "Детальная дворовая секция над подъездом5: окна, балконные двери и пожарная лестница",
       "sp": 8,
       "human_acceptance": "pending",
@@ -4309,6 +4349,14 @@
           {
             "id": "H4-003A-R02",
             "text": "Скрытые части и оценочные метры отделены от подтверждённых признаков"
+          },
+          {
+            "id": "H4-003A-R03",
+            "text": "У квартирных окон одного этажа общая высотная отметка. Лестничные окна этого этажа чуть ниже."
+          },
+          {
+            "id": "H4-003A-R04",
+            "text": "Справа от лестничного пролёта пятого подъезда в одном уровне квартирная группа из трёх проёмов: широкое тройное окно, более узкое окно, затем проём у балкона с пожарной лестницей."
           }
         ],
         "examples": [
@@ -4320,10 +4368,13 @@
             "when": "Разметить оси и строить детальный фрагмент",
             "then": "Типы/порядок и относительные интервалы проверены по двум видам, не назначены по j%3",
             "source_ids": [
-              "REF-019",
               "REF-023"
             ],
-            "check_status": "candidate_geometry_checked_source_likeness_pending"
+            "check_status": "candidate_geometry_checked_source_likeness_pending",
+            "historical_source_ids": [
+              "REF-019",
+              "REF-023"
+            ]
           },
           {
             "id": "H4-003A-E02",
@@ -4333,28 +4384,180 @@
             "when": "Детализировать узел",
             "then": "Положение и соединение соответствуют наблюдению; скрытый крепёж остаётся вопросом",
             "source_ids": [
+              "REF-023"
+            ],
+            "check_status": "candidate_geometry_checked_source_likeness_pending",
+            "historical_source_ids": [
+              "REF-019",
+              "REF-023"
+            ]
+          },
+          {
+            "id": "H4-003A-E03",
+            "rule_id": "H4-003A-R01",
+            "title": "Другой торец не подменяет секцию пятого подъезда",
+            "given": "Есть панорамы двух торцов и фото01 первого подъезда",
+            "when": "Разбирать оконно-дверные блоки пятой секции",
+            "then": "Панорамы используются для общей схемы переходов; заполнение и положение проёмов остаются привязаны к фото выбранной секции;01 исключён",
+            "source_ids": [
               "REF-019",
               "REF-023"
             ],
-            "check_status": "candidate_geometry_checked_source_likeness_pending"
+            "check_status": "source_review_completed_geometry_not_changed",
+            "panorama_evidence": "Evidence/Sprint4SourceReadiness20261116/additional-pano-photo-review.json"
+          },
+          {
+            "id": "H4-003A-E04",
+            "rule_id": "H4-003A-R01",
+            "title": "Шесть балконов, а не семь",
+            "given": "Фото06 и12: коричневый,два открытых,синий,два светлых",
+            "when": "Сверить верх стопки с козырьком",
+            "then": "Шесть уровней; козырёк над06, выше остаётся кирпичная полоса",
+            "source_ids": [
+              "REF-023"
+            ],
+            "check_status": "source_count_and_geometry_checked_human_acceptance_pending"
+          },
+          {
+            "id": "H4-003A-E05",
+            "rule_id": "H4-003A-R01",
+            "title": "Малая ошибка центров не подтверждает этажную сетку",
+            "given": "Два ряда центров допускают малую ошибку гомографии, но высоты между колонками не подтверждены",
+            "when": "Сравнить направление горизонтали с независимо отмеченными кромками рам",
+            "then": "Невязка9/9ясных кромок сохраняет схему неподтверждённой; кровля и спорные проёмы не растягиваются ради подгонки",
+            "source_ids": [
+              "REF-023"
+            ],
+            "check_status": "diagnostic_completed_geometry_not_changed",
+            "evidence": "Evidence/Sprint4FrameDirections20261117/direction-check.json"
+          },
+          {
+            "id": "H4-003A-E06",
+            "rule_id": "H4-003A-R01",
+            "title": "Белые листы закрывают окна первого этажа",
+            "given": "Фото 06 и 12 показывают светлые зашивки слева от пятого подъезда. Пользователь подтвердил их назначение.",
+            "when": "Воссоздать фасад слева от входа",
+            "then": "На месте окон видны жёсткие матовые непрозрачные листы. Стыки и узкая вставка переданы по фото. Скрытая раскладка проёмов остаётся оценочной.",
+            "source_ids": [
+              "REF-023"
+            ],
+            "check_status": "source_observations_recorded",
+            "evidence": "Evidence/Sprint4GroundWindows20261118/observations.json"
+          },
+          {
+            "id": "H4-003A-E07",
+            "rule_id": "H4-003A-R01",
+            "title": "Персиковый уступ под окнами первого этажа",
+            "given": "Пользователь указал на персиковый уступ под окнами первого этажа.",
+            "when": "Моделировать нижнюю часть дворового фасада у пятого подъезда",
+            "then": "На фасаде читается уступ с персиковой отделкой. Профиль и протяжённость сверяются по видимым границам.",
+            "source_ids": [
+              "REF-023"
+            ],
+            "check_status": "user_observation_recorded",
+            "evidence": "Evidence/Sprint4GroundWindows20261118/peach-ledge.json"
+          },
+          {
+            "id": "H4-003A-E08",
+            "rule_id": "H4-003A-R01",
+            "title": "Зашивки различаются по подъездам",
+            "given": "У пятого подъезда на фото 06 и 12 видны светлые зашивки. PH-025 и PH-026 показывают остеклённые окна с решётками у другого входа.",
+            "when": "Разносить варианты первого этажа по фасаду",
+            "then": "Зашивки назначаются только видимым секциям с установленной привязкой. Для неразличимых участков статус остаётся открытым.",
+            "source_ids": [
+              "REF-023"
+            ],
+            "check_status": "source_comparison_completed_other_numbers_pending",
+            "evidence": "Evidence/Sprint4GroundWindows20261118/entrance-comparison.json"
+          },
+          {
+            "id": "H4-003A-E09",
+            "rule_id": "H4-003A-R03",
+            "title": "Квартирные окна выровнены по этажу",
+            "given": "Пользователь уточнил фактические уровни квартирных и лестничных окон.",
+            "when": "После проверки фото сопоставить проёмы по этажам и типам",
+            "then": "В пределах этажа у квартирных окон совпадает высотная отметка, лестничные немного ниже. Перепад остаётся оценочным до подтверждения источниками.",
+            "source_ids": [
+              "REF-023"
+            ],
+            "check_status": "user_rule_recorded_window_mapping_open",
+            "evidence": "Evidence/Sprint4WindowLayoutRejection20261118/floor-datum.json"
+          },
+          {
+            "id": "H4-003A-E10",
+            "rule_id": "H4-003A-R04",
+            "title": "Три разных проёма одной квартиры",
+            "given": "Пользователь уточнил назначение и порядок трёх проёмов пятого подъезда",
+            "when": "Сверить фасад по фото 06 и 12 и править квартирную группу",
+            "then": "Сохраняются порядок, общий этажный уровень и различия ширины. Тип и геометрия третьего проёма уточняются по балкону, видимому на исходнике.",
+            "source_ids": [
+              "REF-023"
+            ],
+            "check_status": "user_rule_recorded_third_opening_mapping_pending",
+            "evidence": "Evidence/Sprint4FloorPairs20261118/apartment-triad.json"
+          },
+          {
+            "id": "H4-003A-E11",
+            "rule_id": "H4-003A-R04",
+            "title": "Тройки и пожарные переходы сверяются по секциям",
+            "given": "У первого подъезда и на соседней секции рядом с пятым видны переходы вдоль нескольких проёмов и балконные стопки.",
+            "when": "Уточнять третье окно квартирной группы",
+            "then": "По фото определяются положение настила и связь с конкретным балконом. У скрытых створок и ненадёжно привязанных секций остаётся открытый статус.",
+            "source_ids": [
+              "REF-023"
+            ],
+            "check_status": "cross_entrance_comparison_completed_opening_roles_pending",
+            "evidence": "Evidence/Sprint4OtherEntranceWindows20261118/observations.json"
           }
         ],
         "questions": [
           {
             "id": "H4-003A-Q01",
             "text": "Photo06 userconfirmed entrance5; photo01 entrance1excluded. Field limits chosen locally; global coordinates and second upper view not verified.",
-            "status": "open"
+            "status": "open",
+            "partial_resolution": "Photo12 visualmatch/plane registration recorded17Nov; metric/globalregistration and camera remain open"
           },
           {
             "id": "H4-003A-Q02",
-            "text": "Какие верхние двери/площадки/крепления закрыты или не разрешаются исходниками?",
+            "text": "Как соединены два верхних балкона с вертикальной лестницей и где проходят пороги? Фото 06 показывает видимые левые края настилов правее лестницы. В V23 настилы подходят к лестнице. V24 — отдельная проверка силуэта с укороченными настилами. В V26 справа показан короткий фрагмент перед одним проёмом. На фото 06 ограждения идут дальше вправо, торцы обрезаны. На фото 12 слева от центральной стопки лучше виден соседний переход вдоль нескольких проёмов, справа мешает листва. Соседний переход даёт аналог конструкции, перенос его размеров и торцов на участок V26 пока не подтверждён. Форма соединения, полная длина настилов и пороги открыты.",
+            "status": "open"
+          },
+          {
+            "id": "H4-003A-Q03",
+            "text": "Как устроено оконно-дверное заполнение соседних балконных блоков у окончаний переходов? Фото12 даёт общий контекст, скрытые створки пока не установлены.",
+            "status": "open"
+          },
+          {
+            "id": "H4-003A-Q04",
+            "text": "Контрольные центры имеют максимум4.50px при ручной неопределённости4px; требуется независимая разметка/вторая плоскость и фото12, а не растяжение модели.",
+            "status": "open"
+          },
+          {
+            "id": "H4-003A-Q05",
+            "text": "Равные NN в колонках A/B не доказывают одинаковую физическую высоту. Нужны независимые горизонтальные линии стены и проверка относительного сдвига колонок; точная величина/лестничная функция неизвестны.",
+            "status": "open",
+            "partial_resolution": "Фото06/12 независимо поддерживают чередование B2/B3. При оценке по горизонтальным лучам фото12 порядок устойчив в 984/1000 пробах, полная поправка на перспективу чувствительна. Точный сдвиг и шкала по-прежнему открыты."
+          },
+          {
+            "id": "H4-003A-Q06",
+            "text": "Где заканчиваются зашитые окна слева и какой вид у проёмов первого этажа справа? Левый край обрезан, справа мешает листва. Точный листовой материал и крепёж пока не определены.",
+            "status": "open"
+          },
+          {
+            "id": "H4-003A-Q07",
+            "text": "Каковы сечение и границы персикового уступа у зашитых окон и входа?",
+            "status": "open"
+          },
+          {
+            "id": "H4-003A-Q08",
+            "text": "Какие окна относятся к лестничной клетке и как они сопоставляются с квартирными по этажам? У D1 на фото 06 видны левый косяк, верх и низ, правый край обрезан. Фото 12 перекрыто листвой. Прогноз по соседним D2–D5 на фото 06 даёт правый край x≈511 px, у границы кадра. Это оценка в пикселях. В V26 ширина 1,26 м и высота 1,58 м скопированы из D2. Для проверки нужен полный контур D1 на новом ракурсе. Расчёт: Evidence/Sprint4D1Prediction20261123/ANALYSIS.md.",
             "status": "open"
           }
         ],
         "refinement_status": "open_questions"
       },
-      "source_identity_correction": "16.11user:photo01=entrance1, photo06=entrance5; use06primary. Prior01columns excluded from5; secondview notyetregistered.",
-      "technical_verification": "GeometryPASS728meshes32apertures90rungs; source comparison NOTpassed; independent upperview notregistered; no fullDoD/DoneSP claim",
+      "source_identity_correction": "photo01=entrance1 excluded; photo06=entrance5 confirmed; photo12strong visual same-section correspondence, two-viewwall registration done, number12notread",
+      "technical_verification": "V8 fresh reopen:856meshes finite; no reconstruction manifold/normal/degenerate findings;33apertures clear;4glass/soffit contacts;2open bays preserved;3current render pairs; protected master/V14/V7 SHA pass. One preexisting zero-area entry face retained. Full likeness NOTpassed.;17Novtwo-viewwall registration and six projective-method tests passed computational checks, not camera/sourceDoD; equal-height A/B assumption flaggedunverified. Frame-direction5numeric tests passed; source/model hashes match; aspect-correct diagnostics viewed; full camera/likeness not passed.",
       "evidence": [
         "Evidence/Sprint4RearSection20261116/final-receipt.json",
         "Evidence/Sprint4RearSection20261116/final-qa.json",
@@ -4363,19 +4566,87 @@
         "00_Admin/SPRINT_4_PRE_REVIEW.md",
         "Evidence/Sprint4RearSection20261116/access-correction-qa.json",
         "Evidence/Sprint4RearSection20261116/access-correction-receipt.json",
-        "Evidence/Sprint4RearSection20261116/access-correction-render-manifests.json"
+        "Evidence/Sprint4RearSection20261116/access-correction-render-manifests.json",
+        "References/Sprint4SourceIntake20261116/OTHER_VIEWS_REVIEW.md",
+        "Evidence/Sprint4SourceReadiness20261116/additional-pano-photo-review.json",
+        "Evidence/Sprint4SurfaceMaterials20261116/receipt.json",
+        "Evidence/Sprint4SurfaceMaterials20261116/render-manifests.json",
+        "Evidence/Sprint4BalconyHeight20261116/receipt.json",
+        "Evidence/Sprint4BalconyHeight20261116/v7-receipt.json",
+        "Evidence/Sprint4BalconyHeight20261116/v7-qa.json",
+        "Evidence/Sprint4SourceReadiness20261116/user-upper-corner-review.json",
+        "Evidence/Sprint4Final20261116/receipt.json",
+        "Evidence/Sprint4Final20261116/qa.json",
+        "Evidence/Sprint4Final20261116/render-manifests.json",
+        "Evidence/Sprint4WallPlane20261117/diagnostic.json",
+        "Evidence/Sprint4WallPlane20261117/source06-wall-plane-overlay.png",
+        "Evidence/Sprint4TwoView20261117/registration.json",
+        "Evidence/Sprint4TwoView20261117/HEIGHT_PAIRING_REVIEW.json",
+        "Evidence/Sprint4FrameDirections20261117/direction-check.json",
+        "Evidence/Sprint4FrameDirections20261117/ANALYSIS.md",
+        "Evidence/Sprint4FrameDirections20261117/level-guide.json",
+        "Evidence/Sprint4BalconyPlane20261117/registration.json",
+        "Evidence/Sprint4JambDirections20261118/report.json",
+        "Evidence/Sprint4JambDirections20261118/ANALYSIS.md",
+        "Evidence/Sprint4Source12Directions20261118/report.json",
+        "Evidence/Sprint4Source12Directions20261118/ANALYSIS.md",
+        "Evidence/Sprint4WindowContinuity20261118/ANALYSIS.md",
+        "Evidence/Sprint4StaggerCandidate20261118/ANALYSIS.md",
+        "Evidence/Sprint4WindowTerminations20261118/ANALYSIS.md",
+        "Evidence/Sprint4WindowFrames20261118/ANALYSIS.md",
+        "Evidence/Sprint4FrameCorners20261118/ANALYSIS.md",
+        "Evidence/Sprint4Equipment20261118/ANALYSIS.md",
+        "Evidence/Sprint4BoardedWindows20261118/ANALYSIS.md",
+        "Evidence/Sprint4PeachEntry20261118/ANALYSIS.md",
+        "Evidence/Sprint4PeachReturn20261118/ANALYSIS.md",
+        "Evidence/Sprint4DoorJoints20261118/ANALYSIS.md",
+        "Evidence/Sprint4BarredWindow20261118/ANALYSIS.md",
+        "Evidence/Sprint4FacadeCheckpoint20261118/ANALYSIS.md",
+        "Evidence/Sprint4LowerWindowControls20261118/ANALYSIS.md",
+        "Evidence/Sprint4WindowLayoutRejection20261118/observations.json",
+        "Evidence/Sprint4FloorPairs20261118/ANALYSIS.md",
+        "Evidence/Sprint4WalkwayClearance20261118/ANALYSIS.md",
+        "Evidence/Sprint4AlignedWindows20261118/ANALYSIS.md",
+        "Evidence/Sprint4ApartmentTriads20261118/ANALYSIS.md",
+        "Evidence/Sprint4RightWindowDetails20261118/ANALYSIS.md",
+        "Evidence/Sprint4OtherEntranceWindows20261118/observations.json",
+        "Evidence/Sprint4C4Sash20261118/ANALYSIS.md",
+        "Evidence/Sprint4PlatformEnds20261118/ANALYSIS.md",
+        "Evidence/Sprint4PlatformEndStudy20261118/ANALYSIS.md",
+        "Evidence/Sprint4D1Prediction20261123/ANALYSIS.md",
+        "Evidence/Sprint4D1Study20261123/ANALYSIS.md",
+        "Evidence/Sprint4CombinedStudy/ANALYSIS.md"
       ],
       "remaining_required_work": [
-        "Independent source/camera validation and correction of candidate proportions",
-        "Resolve occluded upper access details or explicitly agree reduced fidelity criterion with user; not inferred from silence"
+        "User-deferred ladder-side windows/doors stay open; no speculative geometry edits",
+        "Determine source-supported relative A/B levels and compatible camera axes; current equal-height H fails independent directions; no exact metric offset yet",
+        "Balcony plane and camera intrinsics/pose/scale remain unvalidated",
+        "Canopy geometry and upper frame divisions retain model-prior uncertainty"
       ],
-      "latest_user_rejection": "16.11: balcony windows beside ladder incorrect; correcting C regular windows and farther-right D accesses; no acceptance implied",
+      "latest_user_rejection": "V3 rejected again: user requests other photos; source review06/12/21, no new geometry",
       "user_defect_access_windows": {
         "original": "Балконные окна там где лестница неверно сделаны",
         "correction": "V3: nearest ladder column C stays regular windows; narrow access leaves farther right D, not symmetric double doors",
-        "state": "implemented_ready_for_user_retest",
+        "state": "deferred_open_by_user_20261116",
         "evidence": "Evidence/Sprint4RearSection20261116/access-correction-qa.json",
-        "limits": "Exact access widths/hidden leaves and source camera remain unverified"
+        "limits": "V3 D doors unsupported; verify balcony-stack/catwalk connections using06 and12 before changing geometry",
+        "additional_source_review": "Evidence/Sprint4SourceReadiness20261116/additional-pano-photo-review.json",
+        "instruction": "ок, оставь эти окна в бэклоге и продолжай спринт",
+        "acceptance": "not_accepted; not_removed_from_sprint_goal"
+      },
+      "window_layout_user_feedback": {
+        "status": "window_layout_rejected_by_user",
+        "evidence": "Evidence/Sprint4WindowLayoutRejection20261118/observations.json",
+        "quote": "Тут вообще не так все по окнам"
+      },
+      "current_increment": "V26 combines the D1 candidate and the upper platform study. Reopen and scene check cover 38 apertures. User plans to send better photos. Exact D1 contour, platform connector and thresholds await source comparison.",
+      "balcony_height_defect": {
+        "quote": "а почему там нет верхнего козырька на балконах? Перепроверь, там окна идут от этажа до этажа",
+        "state": "six_bay_source_count_corrected_pending_user_review",
+        "cause_in_model": "Constant1.42m glazing height disconnected from3.25m floor pitch; top canopy omitted",
+        "limits": "source12/06 plus user structural correction; metric dimensions remain priors",
+        "correction": "Source06/12 show six, not seven. Removed fabricated07 and roof-level canopy. Existing06 canopy below brick band retained;06light siding corrected. No roof stretch.",
+        "new_observation": "V7 upper glass height1.475m versus2.025m in full lower enclosed bays:0.55m shorter, caused by independently set roof30.35 and floorpitch3.25. These are inconsistent model priors; neither dimension is a source measurement."
       }
     }
   ],
@@ -4408,6 +4679,13 @@
     "H4-002",
     "VIS-001"
   ],
-  "current_sprint": 3,
-  "sprint_plan": "SPRINT_3.md"
+  "current_sprint": 4,
+  "sprint_plan": "SPRINT_4.md",
+  "priority_queue_before_omni_goal": [
+    "TOOLS-063",
+    "EXPORT-060",
+    "H4-002",
+    "VIS-001"
+  ],
+  "execution_priority_note": "PROCESS066 bounded implementation done; explicit AI Horde consent and live project response recorded. H4-003A source validation active in Sprint4, 16-30 November."
 }

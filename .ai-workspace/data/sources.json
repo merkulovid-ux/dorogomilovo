@@ -216,6 +216,15 @@
       "identity": "User16.11confirmed entrance5;photo01entrance1excluded",
       "rights": "reference only, not game texture",
       "sha256": "fd9c6c153001eacc797f8198cd72339b6ae78c2dbe6d0e62a9db266df81058a7"
+    },
+    {
+      "id": "sprint4-source12-wall-registration-20261117",
+      "type": "photo_reference",
+      "role": "context",
+      "path": "References/Sprint4SourceIntake20261116/gallery12.webp",
+      "sha256": "f634dae919471611dab4b55464e37c41f888b10ef1bcd644ce5eea033eac7eca",
+      "identity": "Strongvisualmatch tosource06entry5; numbernotindependentlyread",
+      "rights": "referenceonly,notgametexture"
     }
   ]
 }

@@ -54,14 +54,23 @@ def sequence_errors(root, next_sprint):
 
 
 def current_errors(root):
-    backlog = read_json(root, "BACKLOG.json")
-    tasks = backlog["tasks"]
-    active = [t["id"] for t in tasks if t["status"] in ("in_progress", "in-progress")]
+    backlog = (root / "BACKLOG.md").read_text(encoding="utf-8-sig")
+    task_blocks = re.split(r"^## ([A-Z0-9]+(?:-[A-Z0-9]+)+) — .*?$", backlog, flags=re.MULTILINE)
+    tasks = []
     errors = []
-    if len(active) > backlog.get("wip_limit", 1):
+    for task_id, block in zip(task_blocks[1::2], task_blocks[2::2]):
+        status = re.search(r"^Статус: ([\w-]+)\.", block, re.MULTILINE)
+        if status is None:
+            errors.append(f"Missing backlog status: {task_id}")
+            continue
+        tasks.append({"id": task_id, "status": status.group(1)})
+    active = [t["id"] for t in tasks if t["status"] in ("in_progress", "in-progress")]
+    if len(active) > 1:
         errors.append(f"WIP exceeded: {active}")
-    if active != ([backlog["active_task"]] if backlog.get("active_task") else []):
-        errors.append("active_task differs from actual in-progress tasks")
+    declared_active = re.findall(r"Активная задача: `([A-Z0-9-]+|none)`\.", task_blocks[0])
+    expected_active = [declared_active[0]] if declared_active and declared_active[0] != "none" else []
+    if len(declared_active) != 1 or active != expected_active:
+        errors.append("Active task in BACKLOG.md differs from actual in-progress tasks")
     if len({t["id"] for t in tasks}) != len(tasks):
         errors.append("Duplicate backlog IDs")
     events = read_json(root, "00_Admin/SPRINT_EVENTS.json")

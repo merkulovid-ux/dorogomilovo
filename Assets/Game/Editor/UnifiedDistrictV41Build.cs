@@ -1,0 +1,304 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+namespace Dorogomilovo.Editor
+{
+    public static class UnifiedDistrictV41Build
+    {
+        const string ArtDir = "Assets/Game/Art/UnifiedV41/";
+        const string FbxPath = ArtDir + "DorogomilovoUnifiedV41.fbx";
+        const string ManifestPath = ArtDir + "manifest.json";
+        const string MatDir = "Assets/Game/Generated/UnifiedV41Materials/";
+        public const string ScenePath = "Assets/Game/Scenes/DistrictUnifiedV41.unity";
+        const string PlayerPath = "Builds/DistrictUnifiedV41/Berezhki.exe";
+
+        [MenuItem("Dorogomilovo/Build Unified V41 District Scene")]
+        public static void RunMenu() => Run();
+
+        public static void Run()
+        {
+            var baseline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Game/Settings/DistrictURP.asset");
+            var prevGraphics = GraphicsSettings.defaultRenderPipeline;
+            var prevQuality = QualitySettings.renderPipeline;
+            try
+            {
+                BuildInternal(!Environment.GetCommandLineArgs().Contains("-scene-only"));
+            }
+            finally
+            {
+                GraphicsSettings.defaultRenderPipeline = prevGraphics ? prevGraphics : baseline;
+                QualitySettings.renderPipeline = prevQuality;
+                AssetDatabase.SaveAssets();
+            }
+        }
+
+        static void BuildInternal(bool buildPlayer)
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            var importer = (ModelImporter)AssetImporter.GetAtPath(FbxPath);
+            if (!importer) throw new InvalidOperationException("Missing FBX: " + FbxPath);
+            importer.isReadable = true;
+            importer.importCameras = false;
+            importer.importLights = false;
+            importer.globalScale = 1f;
+            importer.useFileScale = true;
+            importer.SaveAndReimport();
+
+            var manifest = ReconstructionPbrTransfer.LoadManifest(ManifestPath);
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Game/Art/Lighting/ReconstructionReviewURP.asset");
+            if (!pipeline)
+            {
+                pipeline = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Game/Settings/DistrictURP.asset"));
+                AssetDatabase.CreateAsset(pipeline, "Assets/Game/Art/Lighting/ReconstructionReviewURP.asset");
+            }
+            GraphicsSettings.defaultRenderPipeline = pipeline;
+            QualitySettings.renderPipeline = pipeline;
+            new GameObject("Review scene rendering profile").AddComponent<ReconstructionReviewPipeline>().pipeline = pipeline;
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(FbxPath);
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            PrefabUtility.UnpackPrefabInstance(model, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            model.name = "Dorogomilovo — Unified V41 District";
+
+            var renderers = model.GetComponentsInChildren<MeshRenderer>();
+            Vector3 Probe(string name) => renderers.Single(r => r.name == name).bounds.center;
+            Vector3 origin = Probe("Export origin");
+            Vector3 east = (Probe("Export east") - origin) / 10f;
+            Vector3 north = (Probe("Export north") - origin) / 10f;
+            if (Mathf.Abs(east.magnitude - 1f) > 0.002f || Mathf.Abs(north.magnitude - 1f) > 0.002f || Mathf.Abs(Vector3.Dot(east, north)) > 0.002f)
+                throw new InvalidOperationException("Unified V41 FBX metre/axes validation failed");
+
+            Vector3 Map(float x, float y, float z) => origin - Vector3.up * 0.5f + east * x + north * y + Vector3.up * z;
+
+            Directory.CreateDirectory(MatDir);
+            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (!shader) throw new InvalidOperationException("URP Lit shader missing");
+
+            var brickRecords = ReconstructionMaterialLibrary.Load().materials.ToDictionary(m => m.name, StringComparer.Ordinal);
+            var mats = manifest.materials.ToDictionary(m => m.name, m =>
+            {
+                string safe = string.Concat(m.name.Select(c => char.IsLetterOrDigit(c) ? c : '_'));
+                string path = MatDir + safe + ".mat";
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (!mat)
+                {
+                    mat = new Material(shader);
+                    AssetDatabase.CreateAsset(mat, path);
+                }
+                if (m.original_brick && brickRecords.TryGetValue(m.name, out var brick))
+                {
+                    ReconstructionMaterialLibrary.Apply(mat, brick);
+                }
+                else
+                {
+                    ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
+                }
+                EditorUtility.SetDirty(mat);
+                return mat;
+            }, StringComparer.Ordinal);
+
+            int triangles = 0;
+            int colliders = 0;
+            foreach (var renderer in renderers)
+            {
+                if (renderer.name.StartsWith("Export ", StringComparison.Ordinal))
+                {
+                    renderer.gameObject.SetActive(false);
+                    continue;
+                }
+                renderer.sharedMaterials = renderer.sharedMaterials.Select(m =>
+                {
+                    if (m && mats.TryGetValue(m.name, out var replacement)) return replacement;
+                    throw new InvalidOperationException("Unmapped material on " + renderer.name + ": " + (m ? m.name : "null"));
+                }).ToArray();
+
+                var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
+                if (!mesh) continue;
+                triangles += mesh.triangles.Length / 3;
+
+                bool isDetail = renderer.name.Contains("Leaves") || renderer.name.Contains("Bark") ||
+                    renderer.name.Contains("Glass") || renderer.name.Contains("glazing") ||
+                    renderer.name.Contains("Curtain") || renderer.name.Contains("AC fan") ||
+                    renderer.name.Contains("bolt");
+                if (!isDetail)
+                {
+                    var collider = renderer.gameObject.AddComponent<MeshCollider>();
+                    collider.sharedMesh = mesh;
+                    if (renderer.name == "District Ground" || renderer.name == "District Asphalt"
+                        || renderer.name == "District Paving" || renderer.name == "District Grass")
+                    {
+                        var collisionMesh = UnityEngine.Object.Instantiate(mesh);
+                        var original = mesh.triangles;
+                        var both = new int[original.Length * 2];
+                        Array.Copy(original, both, original.Length);
+                        for (int i = 0; i < original.Length; i += 3)
+                        {
+                            both[original.Length + i] = original[i];
+                            both[original.Length + i + 1] = original[i + 2];
+                            both[original.Length + i + 2] = original[i + 1];
+                        }
+                        collisionMesh.triangles = both;
+                        string cPath = MatDir + renderer.name.Replace(' ', '_') + "_Collision.asset";
+                        AssetDatabase.DeleteAsset(cPath);
+                        AssetDatabase.CreateAsset(collisionMesh, cPath);
+                        collider.sharedMesh = collisionMesh;
+                        foreach (var mat in renderer.sharedMaterials)
+                        {
+                            mat.SetFloat("_Cull", 0);
+                            EditorUtility.SetDirty(mat);
+                        }
+                    }
+                    colliders++;
+                }
+            }
+
+            foreach (var r in renderers.Where(r => r.name.StartsWith("Export ", StringComparison.Ordinal)).ToArray())
+                UnityEngine.Object.DestroyImmediate(r.gameObject);
+            renderers = renderers.Where(r => r).ToArray();
+
+            var body = renderers.Single(r => r.name == "Бережковская набережная 4");
+            if (Mathf.Abs(body.bounds.size.y - 30.35f) > 0.05f)
+                throw new InvalidOperationException("House 4 height mismatch: " + body.bounds.size);
+
+            var light = new GameObject("Daylight").AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = 1.25f;
+            light.shadows = LightShadows.Soft;
+            light.shadowStrength = 0.8f;
+            light.shadowBias = 0.05f;
+            light.shadowNormalBias = 0.2f;
+            light.transform.rotation = Quaternion.LookRotation(new Vector3(0.6f, -1f, -0.3f));
+            RenderSettings.sun = light;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.65f, 0.72f, 0.85f);
+            RenderSettings.ambientEquatorColor = new Color(0.55f, 0.56f, 0.57f);
+            RenderSettings.ambientGroundColor = new Color(0.30f, 0.29f, 0.27f);
+            RenderSettings.fog = true;
+            RenderSettings.fogColor = new Color(0.67f, 0.75f, 0.82f);
+            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogDensity = 0.0008f;
+
+            var actor = new GameObject("Player — reconstruction walk");
+            var controller = actor.AddComponent<CharacterController>();
+            controller.height = 1.76f;
+            controller.radius = 0.3f;
+            controller.center = new Vector3(0f, 0.88f, 0f);
+            controller.stepOffset = 0.3f;
+
+            var cameraObject = new GameObject("Main Camera");
+            cameraObject.tag = "MainCamera";
+            cameraObject.transform.SetParent(actor.transform);
+            cameraObject.transform.localPosition = Vector3.up * 1.64f;
+            var camera = cameraObject.AddComponent<Camera>();
+            camera.nearClipPlane = 0.08f;
+            camera.farClipPlane = 2000f;
+            camera.fieldOfView = 65f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color(0.57f, 0.70f, 0.82f);
+            cameraObject.AddComponent<AudioListener>();
+
+            var v41Renderers = renderers.Where(r => r.name.StartsWith("V41 :: ", StringComparison.Ordinal)).ToArray();
+            if (v41Renderers.Length == 0)
+                throw new InvalidOperationException("Missing V41 courtyard facade meshes in Unified V41 FBX");
+            var v41Bounds = v41Renderers[0].bounds;
+            for (int i = 1; i < v41Renderers.Length; i++) v41Bounds.Encapsulate(v41Renderers[i].bounds);
+
+            var doors = renderers
+                .Where(r => r.name.IndexOf("entrance", StringComparison.OrdinalIgnoreCase) >= 0
+                    && r.name.IndexOf("Door", StringComparison.OrdinalIgnoreCase) >= 0)
+                .OrderBy(r => r.name, StringComparer.Ordinal)
+                .ToArray();
+            Vector3 along;
+            Vector3 outward;
+            if (doors.Length >= 2)
+            {
+                along = doors[doors.Length - 1].bounds.center - doors[0].bounds.center;
+                along.y = 0f;
+                along.Normalize();
+                outward = Vector3.Cross(along, Vector3.up).normalized;
+                if (Vector3.Dot(outward, doors[0].bounds.center - body.bounds.center) < 0f) outward = -outward;
+            }
+            else
+            {
+                // Fallback: derive courtyard normal from V41 section vs House 4 center
+                outward = v41Bounds.center - body.bounds.center;
+                outward.y = 0f;
+                outward = outward.sqrMagnitude > 0.01f ? outward.normalized : -east;
+                along = Vector3.Cross(Vector3.up, outward).normalized;
+            }
+            Debug.Log($"UNIFIED_V41_FRAME doors={doors.Length} along={along} outward={outward} v41={v41Bounds}");
+
+            var entry5Parts = v41Renderers.Where(r => r.name.IndexOf("Entry5", StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+            var entry5Bounds = entry5Parts.Length > 0 ? entry5Parts[0].bounds : v41Bounds;
+            for (int i = 1; i < entry5Parts.Length; i++) entry5Bounds.Encapsulate(entry5Parts[i].bounds);
+            var entry5Anchor = new Vector3(entry5Bounds.center.x, Mathf.Max(0f, entry5Bounds.min.y), entry5Bounds.center.z);
+
+            var walk = actor.AddComponent<ReconstructionWalk>();
+            walk.evidenceDirectory = Path.GetFullPath("Evidence/UnityUnifiedV41");
+            walk.courtyardSpawn = Map(-12f, 7f, 0.4f);
+            walk.riverSpawn = Map(28f, -24f, 0.4f);
+            walk.houseTarget = v41Bounds.center;
+
+            Physics.SyncTransforms();
+            Vector3 Ground(Vector3 pt)
+            {
+                if (!Physics.Raycast(pt + Vector3.up * 40f, Vector3.down, out var hit, 80f))
+                    throw new InvalidOperationException("No ground at spawn " + pt);
+                return hit.point + Vector3.up * 0.1f;
+            }
+            walk.courtyardSpawn = Ground(walk.courtyardSpawn);
+            walk.riverSpawn = Ground(walk.riverSpawn);
+            actor.transform.position = walk.courtyardSpawn;
+
+            Directory.CreateDirectory("Evidence/UnityUnifiedV41");
+            var qaCam = new GameObject("Unified V41 QA Camera").AddComponent<Camera>();
+            qaCam.clearFlags = CameraClearFlags.SolidColor;
+            qaCam.backgroundColor = new Color(0.57f, 0.70f, 0.82f);
+            qaCam.nearClipPlane = 0.08f;
+            qaCam.farClipPlane = 2000f;
+
+            // 1. Oblique overview of mounted V41 facade + House 4 seamless brick join
+            qaCam.transform.position = entry5Anchor + outward * 24f - along * 11f + Vector3.up * 9.0f;
+            qaCam.transform.LookAt(v41Bounds.center);
+            qaCam.fieldOfView = 52f;
+            ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-v41-oblique-first.png", 1200, 960);
+            ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-v41-oblique.png", 1200, 960);
+
+            // 2. Close-up of Entry 5 vestibule, perforated screen, visor, glass & grille
+            qaCam.transform.position = entry5Anchor + outward * 9.5f - along * 2.4f + Vector3.up * 2.2f;
+            qaCam.transform.LookAt(entry5Anchor + Vector3.up * 2.0f);
+            qaCam.fieldOfView = 48f;
+            ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-v41-entry5.png", 1200, 960);
+            UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
+
+            File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",
+                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AssetDatabase.SaveAssets();
+
+            if (!buildPlayer) return;
+            Directory.CreateDirectory(Path.GetDirectoryName(PlayerPath));
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath },
+                locationPathName = PlayerPath,
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.None
+            });
+            File.WriteAllText("Evidence/UnityUnifiedV41/build-result.txt",
+                $"{report.summary.result}\nerrors={report.summary.totalErrors}\nbytes={report.summary.totalSize}\n");
+            if (report.summary.result != BuildResult.Succeeded)
+                throw new InvalidOperationException("Unified V41 Windows build failed");
+            Debug.Log("UNIFIED_V41_BUILD_PASS " + report.summary.totalSize);
+        }
+    }
+}

@@ -1,0 +1,471 @@
+{
+  "center": "C:\\Users\\U_M16X2\\Documents\\AI workplace",
+  "created_utc": "20261126T160250Z",
+  "files": [
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\DOROGOMILOVO_GPT62_WORKING_PROFILE.md",
+      "target": ".ai-workspace/supplemental-standards/workspace_standards/DOROGOMILOVO_GPT62_WORKING_PROFILE.md",
+      "sha256": "7c020234c9b0d1e407bced32c178f43dfc17c0edce461a7c410e8cf4de5afdfc",
+      "scope": "Профиль GPT-6.2 для DorogomilovoUnity, рабочие соглашения и промпты ролей."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\PROCESS_MODEL.md",
+      "target": ".ai-workspace/supplemental-standards/workspace_standards/PROCESS_MODEL.md",
+      "sha256": "1c21788290b77d877e1043fa728fd01827be0e9c6e1612a498d9f706d24064a3",
+      "scope": "Task contract, backlog, vertical delivery and actual validation."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SKILL_ROUTER.md",
+      "target": ".ai-workspace/supplemental-standards/workspace_standards/SKILL_ROUTER.md",
+      "sha256": "3cd2baca695676a92a2e2da597cb17405bc71b73b7b213a5d5c428608c83c41a",
+      "scope": "Choose applicable skills; ranking does not grant authority."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\CODEX_MEMORY_AND_DEVELOPMENT_WORKFLOW_STANDARD_2026-07-22.md",
+      "target": ".ai-workspace/supplemental-standards/workspace_standards/CODEX_MEMORY_AND_DEVELOPMENT_WORKFLOW_STANDARD_2026-07-22.md",
+      "sha256": "974137f7cab9a887f9e18b4ed937e6bf9b8c1ef7ac74baf072dbcf0cfcbfa182",
+      "scope": "Current sources, scoped context, diagnostics and Windows execution."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GRILL_ME_ADOPTION_2026-10-14.md",
+      "target": ".ai-workspace/supplemental-standards/workspace_standards/GRILL_ME_ADOPTION_2026-10-14.md",
+      "sha256": "386da4afe53ec7101d4181a94b3595f8d5e4f1339263248d440bc380e72576ea",
+      "scope": "Proportional goal/assumption/decision check; no repeated approvals."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\PERSONA_REVIEW_AND_HUMAN_ACCEPTANCE_STANDARD_2026-10-16.md",
+      "target": ".ai-workspace/supplemental-standards/workspace_standards/PERSONA_REVIEW_AND_HUMAN_ACCEPTANCE_STANDARD_2026-10-16.md",
+      "sha256": "5e643029c7ecd3dd6c12c4e97f31e33ec20d0d4717d483fc3ece64e1d1ea4aa7",
+      "scope": "Technical checks and actual user acceptance are distinct; no mandatory role council."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SKILL_CANONICAL_REGISTRY_2026-07-22.md",
+      "target": ".ai-workspace/supplemental-standards/workspace_standards/SKILL_CANONICAL_REGISTRY_2026-07-22.md",
+      "sha256": "f5f3ad5b3f9499630a042f211d45b7af8887aec5a8ef633cae881db9b57cdcbf",
+      "scope": "Canonical skill lookup only; other-project expert lists are not project requirements."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\UI_DESIGN_SKILLS_ADOPTION_2026-10-14.md",
+      "target": ".ai-workspace/supplemental-standards/workspace_standards/UI_DESIGN_SKILLS_ADOPTION_2026-10-14.md",
+      "sha256": "2ce549bb67a4e2e3dbad256a48efc971d404028af488d47541891ab6dc665795",
+      "scope": "Conditional: game UI or review-plan interfaces; no automatic engines or redesign."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\OMNIROUTE_DEVELOPMENT_WORKFLOW.md",
+      "target": ".ai-workspace/supplemental-standards/workspace_standards/OMNIROUTE_DEVELOPMENT_WORKFLOW.md",
+      "sha256": "aa0dcf0f1ace03e89d18dd380d0a6856efbea30e9e0f4cfee78d5ecad4e53808",
+      "scope": "Conditional reference for authorized second opinions; no external calls enabled by copying."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\ACTION_DECISION_EVIDENCE_LOOP_STANDARD_2026-07-22.md",
+      "target": ".ai-workspace/supplemental-standards/workspace_standards/ACTION_DECISION_EVIDENCE_LOOP_STANDARD_2026-07-22.md",
+      "sha256": "d8cfad9f8fbd8a2ec864d113cadeffe2aebbc446990a04687d257e4fdb8696fc",
+      "scope": "Apply inspect/adapt and source/decision/evidence distinction; corporate event fields do not become game requirements."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\skills\\domain-experts\\grill-me\\LICENSE",
+      "target": ".agents/skills/grill-me/LICENSE",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "scope": "Development-only skill mirror; excluded from Unity Assets and runtime."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\skills\\domain-experts\\grill-me\\SKILL.md",
+      "target": ".agents/skills/grill-me/SKILL.md",
+      "sha256": "dea738a43e1f0626e2e3b079efb22cef4424c7629fee974d56c0d56dfa5a4381",
+      "scope": "Development-only skill mirror; excluded from Unity Assets and runtime."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\skills\\domain-experts\\grill-me\\agents\\openai.yaml",
+      "target": ".agents/skills/grill-me/agents/openai.yaml",
+      "sha256": "4dfa7ae10828b74efb68a66ac6151ced82a94328c91bd6281b2f79958cdc567f",
+      "scope": "Development-only skill mirror; excluded from Unity Assets and runtime."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\skills\\domain-experts\\grilling\\LICENSE",
+      "target": ".agents/skills/grilling/LICENSE",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "scope": "Development-only skill mirror; excluded from Unity Assets and runtime."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\skills\\domain-experts\\grilling\\SKILL.md",
+      "target": ".agents/skills/grilling/SKILL.md",
+      "sha256": "43d4d4d294901cb5ac4d10e3f6568d2a25c06f57f800b90fea92e2850e3660a9",
+      "scope": "Development-only skill mirror; excluded from Unity Assets and runtime."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\skills\\domain-experts\\grilling\\agents\\openai.yaml",
+      "target": ".agents/skills/grilling/agents/openai.yaml",
+      "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b",
+      "scope": "Development-only skill mirror; excluded from Unity Assets and runtime."
+    }
+  ],
+  "inventory": [
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\ACTION_DECISION_EVIDENCE_LOOP_STANDARD_2026-07-22.md",
+      "sha256": "d8cfad9f8fbd8a2ec864d113cadeffe2aebbc446990a04687d257e4fdb8696fc",
+      "disposition": "supplement",
+      "reason": "Apply inspect/adapt and source/decision/evidence distinction; corporate event fields do not become game requirements."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\artifact_registry.json",
+      "sha256": "7561066b71dfe4a10c63ab5c91050cd0efa37305c063d7de5e663f00953e3f25",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\ATOMIC_ANALYTICS_SOURCE_SET_STANDARD_2026-07-22.md",
+      "sha256": "b66a8aca6dd24a4bc5e15c7a8ce9d83bff934afcee7b205be8e3cda970211aca",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\BROWSER_EXTENSION_AND_PAGE_PARSER_STANDARD_2026-07-22.md",
+      "sha256": "e44bdec0aab0b93c6d8c7b9ade573711594bdd31a1bd128ec7acb737e6d2872a",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\CENTER_GOVERNANCE_STANDARD_2026-08-11.md",
+      "sha256": "67dbbaaf8a9a0fde7652ade91bc975f4fe081c56f281ab7769c57f5f0d48d9f1",
+      "disposition": "baseline",
+      "reason": "Managed baseline"
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\CENTER_IMPROVEMENT_BACKLOG.md",
+      "sha256": "d27bdfceac4242d3f5dee81d8da8782a0c739bdef5f46f38730f0cfd0d08eb94",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\CENTER_STORAGE_IMPROVEMENT_BACKLOG_2026-07-22.md",
+      "sha256": "5d46020e84600d27930bcfc23d2dd68342b6582edcb8f1aef18890e4004b5dfc",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\CODEX_MEMORY_AND_DEVELOPMENT_WORKFLOW_STANDARD_2026-07-22.md",
+      "sha256": "974137f7cab9a887f9e18b4ed937e6bf9b8c1ef7ac74baf072dbcf0cfcbfa182",
+      "disposition": "supplement",
+      "reason": "Current sources, scoped context, diagnostics and Windows execution."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\codex_source_relocations_2026-07-22.json",
+      "sha256": "b46ddb9bd36647aa6b737d3bde284d7a1a6886e9d9e73713ac41a82b4bdfe761",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\CROSS_PROJECT_KNOWLEDGE_INTAKE_STANDARD_2026-07-22.md",
+      "sha256": "5bfae5de63618f5346086345c1a1b939e3531b919f3e34869974bc4863a8132a",
+      "disposition": "baseline",
+      "reason": "Managed baseline"
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\CROSS_PROJECT_PRINCIPLES_SYNC_2026-02-27.md",
+      "sha256": "9184132f98ce53fb078360bb576f3f3ccfb86bb55411a8c15df9c447597d9272",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\document_parity_pairs.json",
+      "sha256": "8177d7847fa01bcac8102451ccf4d2e2b3253a916f9341b54d8bb7e64ef11a7c",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\DOGAPP_VISUAL_LAYOUT_INTEGRATION_PLAYBOOK_2026-02-28.md",
+      "sha256": "cc7c080ea0783aa47c6e30b0676cf868d81ad0df69b7234f3495b07fed96b5b2",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\DOROGOMILOVO_GPT62_WORKING_PROFILE.md",
+      "sha256": "7c020234c9b0d1e407bced32c178f43dfc17c0edce461a7c410e8cf4de5afdfc",
+      "disposition": "supplement",
+      "reason": "Профиль GPT-6.2 для DorogomilovoUnity, рабочие соглашения и промпты ролей."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\EVIDENCE_DRIVEN_DELIVERY_STANDARD_2026-07-20.md",
+      "sha256": "d6f28684fbc5cc5b08a97d0cc7e2f71d2545881df0d276f86da0d18fb4fedc37",
+      "disposition": "baseline",
+      "reason": "Managed baseline"
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\EXECUTION_PRINCIPLES_FOR_DATA_AND_ANALYTICS_2026-04-15.md",
+      "sha256": "51835854fa80609fe8f5453cfdb10b805bbfe42ec54727254657ed54d5940c7d",
+      "disposition": "baseline",
+      "reason": "Managed baseline"
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GLOBAL_DEFAULTS_SYNC_REPORT_2026-02-27.md",
+      "sha256": "900e02dfc5b716221d9f62d71c81af015bf82056c4fd53396ba114afee54cade",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GLOBAL_DEFAULTS_SYNC_REPORT_2026-07-20.md",
+      "sha256": "153e2ccf8a85ccb4326726ae0ce03bc99b09237fc8bfbc91967c0de25b680933",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GLOBAL_DEFAULTS_SYNC_REPORT_2026-07-22.md",
+      "sha256": "c70bf321c5aa7114140ecc77c9f1e11a017f13c7d2be0f7c01113b02c1c7ffa7",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GLOBAL_DEFAULTS_SYNC_REPORT_2026-07-24.md",
+      "sha256": "5f7ddb76be01fe57b1c24a68771d6ea2656e16b21d623ff30527ca11d9b8c8af",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GLOBAL_DEFAULTS_SYNC_REPORT_2026-08-11.md",
+      "sha256": "eb2e8263f02d3af110065f009570cf805178976de146407a60dfe40f7a682cce",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GLOBAL_DEFAULTS_SYNC_REPORT_2026-08-17.md",
+      "sha256": "dff60f918e60f772c322b13708779afcd1f7c5ab520e761a6fc2bf88675761b9",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GLOBAL_DEFAULTS_SYNC_REPORT_2026-10-01.md",
+      "sha256": "b79ac86804660ae6a758674bb1aeefd6c262b5ecf6cd801d52f2074ff786c433",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GPT6_ADOPTION_BACKLOG_2026-09-07.md",
+      "sha256": "8f103bb3609f30f9a85195ba16b66d7a564da4eea52a08178945b5371202017f",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GPT6_OPERATING_PACK_2026-09-08.md",
+      "sha256": "ae1e5254560fc129b1fa1ae62bdb1847989e898ab497bdbb74cd5bdd916619b5",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GPT6_PILOT_DECISION_TEMPLATE.md",
+      "sha256": "5614e49b5ad861ae5d6a20bc0e5af0b46df058185bb58564f2f9ef767f91377b",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GPT6_PROFILE.json",
+      "sha256": "7f7644f97d50943ae7bf4a468ef7882446de63367e41810146a1f969fbf68e39",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\GRILL_ME_ADOPTION_2026-10-14.md",
+      "sha256": "386da4afe53ec7101d4181a94b3595f8d5e4f1339263248d440bc380e72576ea",
+      "disposition": "supplement",
+      "reason": "Proportional goal/assumption/decision check; no repeated approvals."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\HOW_TO_USE.md",
+      "sha256": "3abaf382362090ba3d61fa6dfbe90cfc0722ed3f889eee7906fd77660fc5a43d",
+      "disposition": "baseline",
+      "reason": "Managed baseline"
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\LLM_CONTRACT_DEBUGGING_AND_OFFLINE_REPLAY_STANDARD_2026-10-16.md",
+      "sha256": "741906bfbde0250628d5821571302c7ea1a9c89c62aa6c83e8a33828474aeb3e",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\MASTER_INDEX.md",
+      "sha256": "4d4617e45d5cf8f9d34387dd8f937b19feac03c43b0f9931b032dadf49a5f6c2",
+      "disposition": "baseline",
+      "reason": "Managed baseline"
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\OMNIROUTE_DEVELOPMENT_WORKFLOW.md",
+      "sha256": "aa0dcf0f1ace03e89d18dd380d0a6856efbea30e9e0f4cfee78d5ecad4e53808",
+      "disposition": "supplement",
+      "reason": "Conditional reference for authorized second opinions; no external calls enabled by copying."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\OUTCOME_ROADMAP_AND_PROCESS_CHANGE_STANDARD_2026-07-22.md",
+      "sha256": "eadf5c84d7182c519c8ce033e8cff6adc52f0d3cdc42112acb94fe543743581e",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\path_contracts.json",
+      "sha256": "ac80d0ba0d582d9355b8742f573c3f40cb77ffaf09ec979e8c31cf7ed320673b",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\PERSONA_REVIEW_AND_HUMAN_ACCEPTANCE_STANDARD_2026-10-16.md",
+      "sha256": "5e643029c7ecd3dd6c12c4e97f31e33ec20d0d4717d483fc3ece64e1d1ea4aa7",
+      "disposition": "supplement",
+      "reason": "Technical checks and actual user acceptance are distinct; no mandatory role council."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\PRECEDENCE_AND_ROUTING.md",
+      "sha256": "1f811e57bd092676384e83bcc7d297f86e3b6f0f60353ebce0468b4a3521e6a8",
+      "disposition": "baseline",
+      "reason": "Managed baseline"
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\PRESENTATION_AUTOMATION_STANDARD_2026-07-22.md",
+      "sha256": "b26c92e9f7721b04e21418375d8409fbd29198497945a0275d8a5c74e9b8e28c",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\PROCESS_MODEL.md",
+      "sha256": "1c21788290b77d877e1043fa728fd01827be0e9c6e1612a498d9f706d24064a3",
+      "disposition": "supplement",
+      "reason": "Task contract, backlog, vertical delivery and actual validation."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\project_inheritance_profile.json",
+      "sha256": "32cd0e8d6a2c56911eedbdee5a691bb236fa1fd8c41b2688de9655f2ebd31edc",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\PROJECT_KNOWLEDGE_INHERITANCE_STANDARD_2026-08-11.md",
+      "sha256": "653d86cf63ba3f7b5824a04a5e00b23070dd54161509786fd62f996a02fca813",
+      "disposition": "baseline",
+      "reason": "Managed baseline"
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\project_registry.json",
+      "sha256": "b99517910232f0d1cd9e2bb765101074f8c387ffc3e9a08afd763eb36ce4975a",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\prompt_contracts.json",
+      "sha256": "168b34259390abaf63d1b8b1360b86680e81eb8ceecdfa3f23c25379c9a94e74",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\PROMPT_SCHEMA.md",
+      "sha256": "92cac841b0f4ddd56122f2e4a3e43d7db3c2626b1882611fa65506d0611c0952",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\PROMPT_SKILL_MATRIX.md",
+      "sha256": "4f872080a2ddc37be4cceb8c32c39f396f4ff63d1e9f643def4c0ec33756a679",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\RETRIEVAL_FIRST.md",
+      "sha256": "2fdc5f4ffc4e4c3259318959900dc675da3cd092213e77fe33c6c5dc226a90a9",
+      "disposition": "baseline",
+      "reason": "Managed baseline"
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\ROLE_SKILL_MATRIX.md",
+      "sha256": "095c8fa3a0baf0ada45692b9281fa83a4207fd6e850836dc67eabe07aae67b3a",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\ROUTER_CHANGELOG.md",
+      "sha256": "19277d11b97329bd766c614a2050cdc341fd20790fa8924b5a39be97d7087d21",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\rule_consistency_contract.json",
+      "sha256": "d604414e913f17c6a92e1281461c357a6884d273ba7e78d39772e688c4ccb6aa",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SIGNAL_CASE_AND_EVIDENCE_STANDARD_2026-07-22.md",
+      "sha256": "3f3ab3b01aaefcbdddabbeed939e723f7654d1c850ea9fa82ba22087b4b7e31a",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SKILL_CANONICAL_REGISTRY_2026-07-22.md",
+      "sha256": "f5f3ad5b3f9499630a042f211d45b7af8887aec5a8ef633cae881db9b57cdcbf",
+      "disposition": "supplement",
+      "reason": "Canonical skill lookup only; other-project expert lists are not project requirements."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SKILL_ROUTER.md",
+      "sha256": "3cd2baca695676a92a2e2da597cb17405bc71b73b7b213a5d5c428608c83c41a",
+      "disposition": "supplement",
+      "reason": "Choose applicable skills; ranking does not grant authority."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\skill_router_keywords.json",
+      "sha256": "e9a4f26c55234e4e0872deac48b522a80e55584f5175566a2fbf80208d5bbec8",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SKILL_SYNC_REPORT_2026-02-25.md",
+      "sha256": "1eff2513228b0c4376ee3c48fe420a7de573e51a2794f498b7e3735ab6a5181f",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SKILL_SYNC_REPORT_2026-02-26.md",
+      "sha256": "d0c53aead0c34e9fb392d8c4d53ec08123f9b5fd119b8c24dc95af5f20567535",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SKILL_SYNC_REPORT_2026-02-27.md",
+      "sha256": "065c8e6ce16ca6f2e739dd390dbaa2126bf9dbedb2013a4b6743a330b7b6e53d",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SKILL_SYNC_REPORT_2026-03-04.md",
+      "sha256": "6fc0b319e54ae58e203c94378afa23cd3f6d3d14cc90bee1758fd3d0e3eab081",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\source_lifecycle.json",
+      "sha256": "9d394260aaf0e0c3f1c768a316f5d2641293b2309e6a166ee2d033fb64481399",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SOURCES_REGISTRY.md",
+      "sha256": "16c132adf1c29dd7df14c054c57ae2441c5c24839ac42a78ec064599392a4777",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\SYNTHETIC_LLM_SANDBOX_STANDARD_2026-10-16.md",
+      "sha256": "eb2a05d531aff9289fc4864bf0a8bb41499a50571b9489c6cc091b392c20d31b",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\UI_DESIGN_SKILLS_ADOPTION_2026-10-14.md",
+      "sha256": "2ce549bb67a4e2e3dbad256a48efc971d404028af488d47541891ab6dc665795",
+      "disposition": "supplement",
+      "reason": "Conditional: game UI or review-plan interfaces; no automatic engines or redesign."
+    },
+    {
+      "source": "C:\\Users\\U_M16X2\\Documents\\AI workplace\\workspace_standards\\ZETTELKASTEN_OBSIDIAN_BACKLOG_2026-07-22.md",
+      "sha256": "69b36f3cd5150aa8abc89da99d58191657045b5e2abded57878ceb14b17e7fef",
+      "disposition": "not_imported",
+      "reason": "Not selected: historical/report, central configuration, other domain, or conditional capability outside current project increment."
+    }
+  ],
+  "relative_reference_resolution": "Supplement documents are byte-identical mirrors; resolve upstream relative dependencies against original source in center, not project mirror. Only selected documents are copied."
+}

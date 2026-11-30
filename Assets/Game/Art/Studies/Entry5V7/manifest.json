@@ -1,0 +1,231 @@
+{
+  "schema_version": 2,
+  "color_space": "linear",
+  "material_profile": "fbx_urp_explicit_pbr_v2",
+  "materials": [
+    {
+      "name": "Concrete",
+      "color": [
+        0.5,
+        0.47999998927116394,
+        0.4399999976158142,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Light brick",
+      "color": [
+        0.6200000047683716,
+        0.5099999904632568,
+        0.33000001311302185,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Metal.001",
+      "color": [
+        0.11999999731779099,
+        0.11999999731779099,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Signboard",
+      "color": [
+        0.07999999821186066,
+        0.09000000357627869,
+        0.09000000357627869,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Curtain",
+      "color": [
+        0.75,
+        0.75,
+        0.699999988079071,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Bark",
+      "color": [
+        0.1899999976158142,
+        0.10000000149011612,
+        0.04500000178813934,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Paving",
+      "color": [
+        0.3499999940395355,
+        0.3400000035762787,
+        0.3199999928474426,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Painted courtyard wall study",
+      "color": [
+        0.6200000047683716,
+        0.5099999904632568,
+        0.36000001430511475,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Neutral backing",
+      "color": [
+        0.4000000059604645,
+        0.38999998569488525,
+        0.36000001430511475,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "White stone",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.75,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Door",
+      "color": [
+        0.23000000417232513,
+        0.04500000178813934,
+        0.02500000037252903,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Glass dark",
+      "color": [
+        0.05999999865889549,
+        0.10000000149011612,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Brown frame",
+      "color": [
+        0.14000000059604645,
+        0.03500000014901161,
+        0.02199999988079071,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Glass pale",
+      "color": [
+        0.3199999928474426,
+        0.4000000059604645,
+        0.4399999976158142,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    },
+    {
+      "name": "Frame white",
+      "color": [
+        0.75,
+        0.75,
+        0.7300000190734863,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "original_brick": false
+    }
+  ],
+  "mesh_count": 147,
+  "bounds_min": [
+    -4.199999809265137,
+    -4.0,
+    0.0
+  ],
+  "bounds_max": [
+    2.799999952316284,
+    1.0,
+    3.6999998092651367
+  ],
+  "source": "ArtSource/Blender/Studies/Entry5ConsolidatedV7.blend",
+  "source_sha256": "69983f2472c1861ac3ffe396c7143acaf1816755e3a33abb4f9570a3c314c0f7",
+  "limits": "Isolated candidate geometry and flat study materials; no house placement or survey acceptance"
+}

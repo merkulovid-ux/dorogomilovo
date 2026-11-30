@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "provider": "aihorde",
+  "base_url": "http://127.0.0.1:20128/api/v1",
+  "discovery_url": "https://oai.aihorde.net/v1/models",
+  "free_api_evidence": [
+    "https://haidra.net/ai-horde/",
+    "https://github.com/Haidra-org/AI-Horde"
+  ],
+  "verified_date": "2026-11-17",
+  "project_data_consent": "explicit_AI_Horde_approved",
+  "allowed_models": [
+    "aihorde/koboldcpp/Qwen3-14B",
+    "aihorde/koboldcpp/Llama-3.2-3B-Instruct",
+    "aihorde/koboldcpp/Phi-3.5-mini-instruct",
+    "aihorde/koboldcpp/gemma-4-E4B-it"
+  ],
+  "primary": "aihorde/koboldcpp/Qwen3-14B",
+  "verifier": "aihorde/koboldcpp/gemma-4-E4B-it",
+  "inference_verified": [
+    "aihorde/koboldcpp/Qwen3-14B",
+    "aihorde/koboldcpp/gemma-4-E4B-it"
+  ],
+  "no_paid_fallback": true,
+  "unavailable_at_last_preflight": [
+    "aihorde/koboldcpp/Llama-3.2-3B-Instruct",
+    "aihorde/koboldcpp/Phi-3.5-mini-instruct"
+  ],
+  "consent_source": "Direct UI answer17Nov2026: Да, разрешаю AI Horde",
+  "consent_scope": "Concise project QA text; no photos, physical address, keys or cookies"
+}

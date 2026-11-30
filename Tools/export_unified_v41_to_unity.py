@@ -1,0 +1,342 @@
+"""Export scene '01 District unified' (with mounted V41 facade) from DorogomilovoUnified.blend
+into Unity 6 URP format (FBX + explicit PBR v2 manifest) without modifying the source .blend.
+
+Outputs:
+- Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx
+- Assets/Game/Art/UnifiedV41/manifest.json (schema_version 2, fbx_urp_explicit_pbr_v2)
+- Evidence/UnityUnifiedV41/export-receipt.json (includes independent FBX roundtrip check)
+"""
+from pathlib import Path
+import hashlib
+import json
+import math
+import sys
+import bpy
+import bmesh
+from mathutils import Matrix, Vector
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "Tools"))
+from blender_export import export_fbx  # noqa: E402
+
+SOURCE_BLEND = ROOT / "ArtSource" / "Blender" / "District" / "DorogomilovoUnified.blend"
+BRICK_MAPS_JSON = ROOT / "Assets" / "Game" / "Art" / "Reconstruction" / "BrickMaps" / "brick-materials.json"
+OUT_DIR = ROOT / "Assets" / "Game" / "Art" / "UnifiedV41"
+EVIDENCE_DIR = ROOT / "Evidence" / "UnityUnifiedV41"
+
+SCENE_DISTRICT = "01 District unified"
+ARCHIVE_COLLECTION_NAME = "Archive \u2014 replaced district geometry"
+PLINTH_SPLIT_Z = 0.88
+
+PEACH_PLINTH_SOURCE_MATS = (
+    "Rear lower wall right peach plinth (unified)",
+    "Entry5 peach painted base below visible transition",
+)
+UNIFIED_LIGHT_BRICK_MATS = (
+    "Rear06 single buff brick palette \u2014 lighting uncalibrated (unified)",
+)
+
+
+def sha256_file(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def bbox_center_world(obj) -> Vector:
+    pts = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
+    return sum(pts, Vector((0.0, 0.0, 0.0))) / 8.0
+
+
+def get_mount_frame(scene):
+    house = next(o for o in scene.objects if o.get("osm_id") == "way/35815252")
+    doors = {
+        i: bpy.data.objects["House4 entrance {0:02d} \u2014 Door".format(i)]
+        for i in range(1, 7)
+    }
+    axis = bbox_center_world(doors[6]) - bbox_center_world(doors[1])
+    axis.z = 0.0
+    axis.normalize()
+    rear = Vector((-axis.y, axis.x, 0.0))
+    if rear.dot(bbox_center_world(doors[5]) - bbox_center_world(house)) < 0.0:
+        rear = -rear
+    right = Vector((-rear.y, rear.x, 0.0))
+    rear_poly = next(
+        p for p in house.data.polygons
+        if (house.matrix_world.to_3x3() @ p.normal).normalized().dot(rear) > 0.999
+    )
+    d5_c = bbox_center_world(doors[5])
+    f_pt = house.matrix_world @ house.data.vertices[rear_poly.vertices[0]].co
+    origin = Vector((d5_c.x, d5_c.y, 0.0)) + rear * (f_pt - d5_c).dot(rear)
+    origin.z = 0.0
+    rot = Matrix((right, -rear, Vector((0.0, 0.0, 1.0)))).transposed().to_4x4()
+    mount_matrix = Matrix.Translation(origin) @ rot
+
+    # Read UV u0 offset from house rear wall so baked Light brick tiles phase-lock seamlessly
+    m_inv = mount_matrix.inverted()
+    uv_layer = house.data.uv_layers.active
+    u0_wall = 33.53594
+    if uv_layer is not None:
+        l0 = rear_poly.loop_indices[0]
+        p0 = m_inv @ (house.matrix_world @ house.data.vertices[house.data.loops[l0].vertex_index].co)
+        u0_wall = float(uv_layer.data[l0].uv.x + p0.x)
+    return mount_matrix, u0_wall
+
+
+def apply_wall_metre_uvs(obj, mount_matrix: Matrix, u0_wall: float):
+    """Assign metre-calibrated wall UVs u = u0_wall - x_local, v = z_local (and y for side returns)."""
+    m_inv = mount_matrix.inverted()
+    mw = obj.matrix_world
+    me = obj.data
+    if not me.uv_layers:
+        me.uv_layers.new(name="UVMap")
+    uv_data = me.uv_layers.active.data
+    rot_m = m_inv.to_3x3() @ mw.to_3x3()
+    for poly in me.polygons:
+        n_loc = (rot_m @ poly.normal).normalized()
+        use_y_horiz = abs(n_loc.x) > abs(n_loc.y)
+        for li in poly.loop_indices:
+            vi = me.loops[li].vertex_index
+            p = m_inv @ (mw @ me.vertices[vi].co)
+            u_val = p.y if use_y_horiz else (u0_wall - p.x)
+            uv_data[li].uv = (u_val, p.z)
+    me.update()
+
+
+def split_peach_plinth_geometry(obj, peach_mat, brick_mat, mount_matrix: Matrix, u0_wall: float):
+    """Split mesh cleanly at world Z = 0.88 m so Unity URP gets peach plinth below and baked Light brick above."""
+    mw = obj.matrix_world
+    mw_inv = mw.inverted()
+    me = obj.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+    plane_co_local = mw_inv @ Vector((0.0, 0.0, PLINTH_SPLIT_Z))
+    plane_no_local = (mw_inv.to_3x3() @ Vector((0.0, 0.0, 1.0))).normalized()
+    bmesh.ops.bisect_plane(bm, geom=geom, plane_co=plane_co_local, plane_no=plane_no_local)
+    bm.faces.ensure_lookup_table()
+
+    me.materials.clear()
+    me.materials.append(brick_mat)
+    me.materials.append(peach_mat)
+
+    for f in bm.faces:
+        cz = sum((mw @ v.co).z for v in f.verts) / len(f.verts)
+        f.material_index = 1 if cz < PLINTH_SPLIT_Z else 0
+
+    bm.to_mesh(me)
+    bm.free()
+    apply_wall_metre_uvs(obj, mount_matrix, u0_wall)
+
+
+def make_constant_material(name: str, rgb_linear, roughness=0.82, metallic=0.0, alpha=1.0):
+    mat = bpy.data.materials.get(name)
+    if mat is None:
+        mat = bpy.data.materials.new(name)
+    if mat.node_tree is None:
+        mat.use_nodes = True
+    bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (rgb_linear[0], rgb_linear[1], rgb_linear[2], 1.0)
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = metallic
+    bsdf.inputs["Alpha"].default_value = alpha
+    return mat
+
+
+def extract_material_record(mat, brick_records: dict) -> dict:
+    if mat.name in brick_records:
+        rec = dict(brick_records[mat.name])
+        rec.update(alpha=1.0, alpha_mode="OPAQUE", alpha_source="baked opaque brick profile")
+        return rec
+
+    bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if mat.node_tree else None
+    if bsdf is not None:
+        color = [float(x) for x in bsdf.inputs["Base Color"].default_value]
+        roughness = float(bsdf.inputs["Roughness"].default_value)
+        metallic = float(bsdf.inputs["Metallic"].default_value)
+        alpha = float(bsdf.inputs["Alpha"].default_value)
+        trans = float(bsdf.inputs["Transmission Weight"].default_value) if "Transmission Weight" in bsdf.inputs else 0.0
+        # Preserve glass transparency for Unity URP (e.g. rear-bolted door grilles behind glass)
+        if trans > 0.35 and alpha > 0.9:
+            alpha = round(max(0.22, 1.0 - trans * 0.85), 4)
+        # Sample procedural color ramp/mix fallback for known V41 linked nodes
+        if bsdf.inputs["Base Color"].is_linked:
+            lname = mat.name.lower()
+            if "q07 peach" in lname:
+                color = [0.76, 0.49, 0.31, 1.0]
+            elif "subtle lower door paint wear" in lname:
+                color = [0.24, 0.055, 0.04, 1.0]
+            elif "uniform painted masonry" in lname:
+                color = [0.62, 0.51, 0.36, 1.0]
+            elif "blue-grey parapet" in lname:
+                color = [0.20, 0.26, 0.29, 1.0]
+            elif "concrete slab" in lname:
+                color = [0.33, 0.31, 0.25, 1.0]
+    else:
+        color = [float(x) for x in mat.diffuse_color]
+        roughness = 0.8
+        metallic = 0.0
+        alpha = float(mat.diffuse_color[3])
+
+    color = [min(1.0, max(0.0, c if math.isfinite(c) else 0.5)) for c in color[:4]]
+    roughness = min(1.0, max(0.0, roughness if math.isfinite(roughness) else 0.8))
+    metallic = min(1.0, max(0.0, metallic if math.isfinite(metallic) else 0.0))
+    alpha = min(1.0, max(0.0, alpha if math.isfinite(alpha) else 1.0))
+
+    return {
+        "name": mat.name,
+        "color": color,
+        "roughness": roughness,
+        "metallic": metallic,
+        "alpha": alpha,
+        "alpha_mode": "BLEND" if alpha < 0.9999 else "OPAQUE",
+        "alpha_source": "Principled BSDF Alpha/Transmission profile",
+        "original_brick": False,
+    }
+
+
+def main():
+    assert SOURCE_BLEND.is_file(), "Missing DorogomilovoUnified.blend"
+    assert BRICK_MAPS_JSON.is_file(), "Missing baked brick-materials.json"
+    source_sha = sha256_file(SOURCE_BLEND)
+    brick_data = json.loads(BRICK_MAPS_JSON.read_text(encoding="utf-8"))
+    brick_records = {r["name"]: r for r in brick_data["materials"]}
+    assert {"Ochre brick", "Light brick", "Warm brick"}.issubset(brick_records)
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+
+    bpy.ops.wm.open_mainfile(filepath=str(SOURCE_BLEND))
+    scene = bpy.data.scenes[SCENE_DISTRICT]
+    bpy.context.window.scene = scene
+    bpy.context.view_layer.update()
+
+    mount_matrix, u0_wall = get_mount_frame(scene)
+    excluded_objs = set()
+    for coll in scene.collection.children_recursive:
+        if coll.hide_viewport or coll.hide_render or coll.name == ARCHIVE_COLLECTION_NAME:
+            excluded_objs.update(coll.all_objects)
+
+    light_brick = bpy.data.materials["Light brick"]
+    peach_urp = make_constant_material("V41 Peach Plinth URP", (0.78, 0.49, 0.31), roughness=0.83, metallic=0.0, alpha=1.0)
+
+    selected = []
+    split_plinth_count = 0
+    remapped_brick_count = 0
+
+    for obj in list(scene.objects):
+        if obj.type != "MESH" or obj in excluded_objs or obj.hide_viewport:
+            continue
+        if len(obj.data.polygons) == 0:
+            continue
+        obj.hide_set(False)
+        obj.hide_render = False
+        # Convert procedural V41 brick / peach plinth meshes cleanly for Unity URP (in-memory only!)
+        mat_names = {m.name for m in obj.data.materials if m}
+        if any(nm in PEACH_PLINTH_SOURCE_MATS for nm in mat_names):
+            obj.data = obj.data.copy()
+            split_peach_plinth_geometry(obj, peach_urp, light_brick, mount_matrix, u0_wall)
+            split_plinth_count += 1
+        elif any(nm in UNIFIED_LIGHT_BRICK_MATS for nm in mat_names):
+            obj.data = obj.data.copy()
+            for slot in obj.material_slots:
+                if slot.material and slot.material.name in UNIFIED_LIGHT_BRICK_MATS:
+                    slot.material = light_brick
+            apply_wall_metre_uvs(obj, mount_matrix, u0_wall)
+            remapped_brick_count += 1
+        selected.append(obj)
+
+    # Add 10 m metre axis calibration probes (standard ReconstructionBuild contract)
+    probe_objs = []
+    for pname, loc in (("Export origin", (0.0, 0.0, 0.5)), ("Export east", (10.0, 0.0, 0.5)), ("Export north", (0.0, 10.0, 0.5))):
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc)
+        p_obj = bpy.context.object
+        p_obj.name = pname
+        p_obj.data.materials.append(bpy.data.materials["Concrete"])
+        selected.append(p_obj)
+        probe_objs.append(p_obj)
+
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in selected:
+        obj.select_set(True)
+
+    # Build deduplicated material manifest (preventing safe-path collisions)
+    materials_by_name = {}
+    safe_paths_seen = set()
+    for obj in selected:
+        for slot in obj.material_slots:
+            mat = slot.material
+            if mat is None:
+                continue
+            safe = "".join(c if c.isalnum() else "_" for c in mat.name)
+            if mat.name not in materials_by_name:
+                if safe.lower() in safe_paths_seen:
+                    # Deduplicate rare safe-name collision in-memory for clean Unity .mat paths
+                    idx = 2
+                    while "{0}_{1}".format(safe, idx).lower() in safe_paths_seen:
+                        idx += 1
+                    mat.name = "{0} {1}".format(mat.name, idx)
+                    safe = "".join(c if c.isalnum() else "_" for c in mat.name)
+                safe_paths_seen.add(safe.lower())
+                materials_by_name[mat.name] = extract_material_record(mat, brick_records)
+
+    fbx_path = OUT_DIR / "DorogomilovoUnifiedV41.fbx"
+    export_fbx(fbx_path)
+    fbx_sha = sha256_file(fbx_path)
+
+    manifest = {
+        "schema_version": 2,
+        "color_space": "linear",
+        "material_profile": "fbx_urp_explicit_pbr_v2",
+        "source_master": str(SOURCE_BLEND.relative_to(ROOT)).replace("\\", "/"),
+        "source_master_sha256": source_sha,
+        "fbx_file": str(fbx_path.relative_to(ROOT)).replace("\\", "/"),
+        "geometry_sha256": fbx_sha,
+        "mesh_count": len(selected),
+        "split_plinth_meshes": split_plinth_count,
+        "remapped_light_brick_meshes": remapped_brick_count,
+        "brick_materials_source": str(BRICK_MAPS_JSON.relative_to(ROOT)).replace("\\", "/"),
+        "brick_materials_sha256": sha256_file(BRICK_MAPS_JSON),
+        "axis_probes": ["Export origin", "Export east", "Export north"],
+        "materials": list(materials_by_name.values()),
+    }
+    manifest_path = OUT_DIR / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Independent FBX roundtrip check in a clean empty scene
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.fbx(filepath=str(fbx_path))
+    reimported = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+    house_rt = next((o for o in reimported if o.name == "Бережковская набережная 4"), None)
+    assert house_rt is not None, "Roundtrip missing House 4"
+    pts_h4 = [house_rt.matrix_world @ Vector(c) for c in house_rt.bound_box]
+    h4_height = round(max(p.z for p in pts_h4) - min(p.z for p in pts_h4), 4)
+    assert abs(h4_height - 30.35) < 0.02, "Roundtrip House 4 height mismatch: {0}".format(h4_height)
+    v41_rt = [o for o in reimported if o.name.startswith("V41 :: ")]
+    assert len(v41_rt) == 896, "Roundtrip V41 mesh count mismatch: {0}".format(len(v41_rt))
+    rt_names = {o.name for o in reimported}
+    for required_name in ("District Ground", "District Asphalt", "District Paving", "House4 entrance 01 \u2014 Door"):
+        assert required_name in rt_names, "Roundtrip missing required district mesh: {0}".format(required_name)
+    assert sha256_file(SOURCE_BLEND) == source_sha, "Source DorogomilovoUnified.blend was modified!"
+
+    receipt = {
+        "task": "UNITY-011",
+        "source_blend": str(SOURCE_BLEND.relative_to(ROOT)).replace("\\", "/"),
+        "source_sha256": source_sha,
+        "fbx_path": str(fbx_path.relative_to(ROOT)).replace("\\", "/"),
+        "fbx_sha256": fbx_sha,
+        "fbx_bytes": fbx_path.stat().st_size,
+        "manifest_sha256": sha256_file(manifest_path),
+        "exported_meshes": len(selected),
+        "reimported_meshes": len(reimported),
+        "reimported_v41_meshes": len(v41_rt),
+        "roundtrip_house4_height_m": h4_height,
+        "material_count": len(materials_by_name),
+        "source_unchanged": True,
+    }
+    (EVIDENCE_DIR / "export-receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("UNIFIED_UNITY_EXPORT_PASS", json.dumps({"meshes": len(reimported), "v41": len(v41_rt), "materials": len(materials_by_name), "h4_height": h4_height}), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,8 @@
+certifi==2026.10.23
+networkx==3.7
+numpy==2.5.4
+opencv-python-headless==5.0.0.93
+pillow==13.0.0
+pycolmap==4.2.1
+pyproj==3.8.0
+trimesh==5.2.0

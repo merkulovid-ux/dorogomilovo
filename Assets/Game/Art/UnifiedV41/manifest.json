@@ -1,0 +1,1617 @@
+{
+  "schema_version": 2,
+  "color_space": "linear",
+  "material_profile": "fbx_urp_explicit_pbr_v2",
+  "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
+  "source_master_sha256": "69504019f1040e345f4bf5b1f5fb109900b40b36ff357ca6e1c82d24f843dd99",
+  "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
+  "geometry_sha256": "3e1ab0200c0caeb59bc3a5fe5d056313db2a48224ddfc0465e1c4723ce69b92b",
+  "mesh_count": 1335,
+  "split_plinth_meshes": 5,
+  "remapped_light_brick_meshes": 2,
+  "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
+  "brick_materials_sha256": "24b3bd8599c249e840746c695080aea04e037813499515f7b4b1a6a0641c1273",
+  "axis_probes": [
+    "Export origin",
+    "Export east",
+    "Export north"
+  ],
+  "materials": [
+    {
+      "name": "Pale stone",
+      "color": [
+        0.6399999856948853,
+        0.6000000238418579,
+        0.49000000953674316,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Plaster",
+      "color": [
+        0.5199999809265137,
+        0.49000000953674316,
+        0.4099999964237213,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Ochre brick",
+      "original_brick": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "base_color_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Ochre_brick_BaseColor.png",
+      "normal_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Ochre_brick_Normal.png",
+      "roughness_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Ochre_brick_Roughness.png",
+      "file_hashes": {
+        "base_color_texture": "a5d55e0e35a970472e991918c1eadcb2a20c6b8c942a95a6cc2c85af9327f5ac",
+        "normal_texture": "580063faee841eff2b88e9097108dac0591948abb71161418ec92bfa5302b732",
+        "roughness_texture": "fd9853d18f6017c0f6a6e392ef8744115c6f74a480755f3f858ea3e4702aaccd"
+      },
+      "texture_scale": [
+        1.0,
+        1.111111066959524
+      ],
+      "tile_metres": [
+        1.0,
+        0.9000000357627869
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0,
+      "source_parameters": {
+        "brick_inputs": {
+          "Color1": [
+            0.5899999737739563,
+            0.4099999964237213,
+            0.20000000298023224,
+            1.0
+          ],
+          "Color2": [
+            0.46000000834465027,
+            0.3199999928474426,
+            0.1599999964237213,
+            1.0
+          ],
+          "Mortar": [
+            0.33000001311302185,
+            0.3100000023841858,
+            0.25,
+            1.0
+          ],
+          "Scale": 1.0,
+          "Mortar Size": 0.004000000189989805,
+          "Mortar Smooth": 0.10000000149011612,
+          "Bias": 0.0,
+          "Brick Width": 0.25,
+          "Row Height": 0.07500000298023224
+        },
+        "brick_attributes": {
+          "offset": 0.5,
+          "offset_frequency": 2,
+          "squash": 1.0,
+          "squash_frequency": 2
+        },
+        "bump": {
+          "strength": 0.2199999988079071,
+          "distance": 0.008999999612569809,
+          "invert": true,
+          "height_source": "Factor"
+        },
+        "roughness": {
+          "linked": false,
+          "constant": 0.8600000143051147
+        },
+        "metallic": 0.0,
+        "coordinates": "Source UV values are metres; bake-copy multiplies normalized tile UV by tile metres."
+      },
+      "normal_convention": "Tangent +X/+Y/+Z (OpenGL); Unity import flipGreenChannel=false.",
+      "texture_color_spaces": {
+        "base_color_texture": "sRGB",
+        "normal_texture": "linear",
+        "roughness_texture": "linear"
+      },
+      "normal_nonflat_check": true,
+      "metric_status": "Existing model parameters, not physically measured brick dimensions.",
+      "color_status": "Actual master procedural palette preserved; not photometrically calibrated against photos.",
+      "tile_limits": "Finite procedural tile repeats; infinite procedural per-brick color randomness is not preserved beyond the sampled tile. Inspect wrap seams visually.",
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "baked opaque brick profile"
+    },
+    {
+      "name": "Modern facade",
+      "color": [
+        0.25,
+        0.2800000011920929,
+        0.30000001192092896,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Warm brick",
+      "original_brick": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "base_color_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Warm_brick_BaseColor.png",
+      "normal_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Warm_brick_Normal.png",
+      "roughness_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Warm_brick_Roughness.png",
+      "file_hashes": {
+        "base_color_texture": "8f9acc896f58c2463cfe44488cfc2d7d020a15f9bd49ec42c5b15b19ce501cae",
+        "normal_texture": "580063faee841eff2b88e9097108dac0591948abb71161418ec92bfa5302b732",
+        "roughness_texture": "fd9853d18f6017c0f6a6e392ef8744115c6f74a480755f3f858ea3e4702aaccd"
+      },
+      "texture_scale": [
+        1.0,
+        1.111111066959524
+      ],
+      "tile_metres": [
+        1.0,
+        0.9000000357627869
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0,
+      "source_parameters": {
+        "brick_inputs": {
+          "Color1": [
+            0.6100000143051147,
+            0.3700000047683716,
+            0.20000000298023224,
+            1.0
+          ],
+          "Color2": [
+            0.49000000953674316,
+            0.2800000011920929,
+            0.14000000059604645,
+            1.0
+          ],
+          "Mortar": [
+            0.33000001311302185,
+            0.3100000023841858,
+            0.25,
+            1.0
+          ],
+          "Scale": 1.0,
+          "Mortar Size": 0.004000000189989805,
+          "Mortar Smooth": 0.10000000149011612,
+          "Bias": 0.0,
+          "Brick Width": 0.25,
+          "Row Height": 0.07500000298023224
+        },
+        "brick_attributes": {
+          "offset": 0.5,
+          "offset_frequency": 2,
+          "squash": 1.0,
+          "squash_frequency": 2
+        },
+        "bump": {
+          "strength": 0.2199999988079071,
+          "distance": 0.008999999612569809,
+          "invert": true,
+          "height_source": "Factor"
+        },
+        "roughness": {
+          "linked": false,
+          "constant": 0.8600000143051147
+        },
+        "metallic": 0.0,
+        "coordinates": "Source UV values are metres; bake-copy multiplies normalized tile UV by tile metres."
+      },
+      "normal_convention": "Tangent +X/+Y/+Z (OpenGL); Unity import flipGreenChannel=false.",
+      "texture_color_spaces": {
+        "base_color_texture": "sRGB",
+        "normal_texture": "linear",
+        "roughness_texture": "linear"
+      },
+      "normal_nonflat_check": true,
+      "metric_status": "Existing model parameters, not physically measured brick dimensions.",
+      "color_status": "Actual master procedural palette preserved; not photometrically calibrated against photos.",
+      "tile_limits": "Finite procedural tile repeats; infinite procedural per-brick color randomness is not preserved beyond the sampled tile. Inspect wrap seams visually.",
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "baked opaque brick profile"
+    },
+    {
+      "name": "Light brick",
+      "original_brick": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "base_color_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Light_brick_BaseColor.png",
+      "normal_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Light_brick_Normal.png",
+      "roughness_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Light_brick_Roughness.png",
+      "file_hashes": {
+        "base_color_texture": "85e0894d1f9d425e74cf54f7447388e04838e17183713e6cbd608e0c5724bfaf",
+        "normal_texture": "580063faee841eff2b88e9097108dac0591948abb71161418ec92bfa5302b732",
+        "roughness_texture": "fd9853d18f6017c0f6a6e392ef8744115c6f74a480755f3f858ea3e4702aaccd"
+      },
+      "texture_scale": [
+        1.0,
+        1.111111066959524
+      ],
+      "tile_metres": [
+        1.0,
+        0.9000000357627869
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0,
+      "source_parameters": {
+        "brick_inputs": {
+          "Color1": [
+            0.6100000143051147,
+            0.5199999809265137,
+            0.36000001430511475,
+            1.0
+          ],
+          "Color2": [
+            0.49000000953674316,
+            0.4300000071525574,
+            0.30000001192092896,
+            1.0
+          ],
+          "Mortar": [
+            0.33000001311302185,
+            0.3100000023841858,
+            0.25,
+            1.0
+          ],
+          "Scale": 1.0,
+          "Mortar Size": 0.004000000189989805,
+          "Mortar Smooth": 0.10000000149011612,
+          "Bias": 0.0,
+          "Brick Width": 0.25,
+          "Row Height": 0.07500000298023224
+        },
+        "brick_attributes": {
+          "offset": 0.5,
+          "offset_frequency": 2,
+          "squash": 1.0,
+          "squash_frequency": 2
+        },
+        "bump": {
+          "strength": 0.2199999988079071,
+          "distance": 0.008999999612569809,
+          "invert": true,
+          "height_source": "Factor"
+        },
+        "roughness": {
+          "linked": false,
+          "constant": 0.8600000143051147
+        },
+        "metallic": 0.0,
+        "coordinates": "Source UV values are metres; bake-copy multiplies normalized tile UV by tile metres."
+      },
+      "normal_convention": "Tangent +X/+Y/+Z (OpenGL); Unity import flipGreenChannel=false.",
+      "texture_color_spaces": {
+        "base_color_texture": "sRGB",
+        "normal_texture": "linear",
+        "roughness_texture": "linear"
+      },
+      "normal_nonflat_check": true,
+      "metric_status": "Existing model parameters, not physically measured brick dimensions.",
+      "color_status": "Actual master procedural palette preserved; not photometrically calibrated against photos.",
+      "tile_limits": "Finite procedural tile repeats; infinite procedural per-brick color randomness is not preserved beyond the sampled tile. Inspect wrap seams visually.",
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "baked opaque brick profile"
+    },
+    {
+      "name": "Leaves",
+      "color": [
+        0.11999999731779099,
+        0.20000000298023224,
+        0.054999999701976776,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Water",
+      "color": [
+        0.07999999821186066,
+        0.1899999976158142,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.20000000298023224,
+      "metallic": 0.3499999940395355,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "White stone",
+      "color": [
+        0.6499999761581421,
+        0.6499999761581421,
+        0.5899999737739563,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Metal",
+      "color": [
+        0.20999999344348907,
+        0.1899999976158142,
+        0.12999999523162842,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.550000011920929,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Roof",
+      "color": [
+        0.11999999731779099,
+        0.14000000059604645,
+        0.15000000596046448,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Glass",
+      "color": [
+        0.10000000149011612,
+        0.18000000715255737,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.2199999988079071,
+      "metallic": 0.4000000059604645,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Brown frame",
+      "color": [
+        0.14000000059604645,
+        0.11500000208616257,
+        0.09000000357627869,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Frame",
+      "color": [
+        0.6000000238418579,
+        0.5799999833106995,
+        0.5099999904632568,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Stone base",
+      "color": [
+        0.3400000035762787,
+        0.3100000023841858,
+        0.25,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Red roof",
+      "color": [
+        0.30000001192092896,
+        0.07500000298023224,
+        0.03500000014901161,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Grass",
+      "color": [
+        0.15000000596046448,
+        0.2199999988079071,
+        0.07999999821186066,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Recess",
+      "color": [
+        0.03500000014901161,
+        0.03200000151991844,
+        0.02800000086426735,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Glass pale",
+      "color": [
+        0.27000001072883606,
+        0.3400000035762787,
+        0.36000001430511475,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Curtain",
+      "color": [
+        0.5299999713897705,
+        0.5099999904632568,
+        0.4399999976158142,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Glass dark",
+      "color": [
+        0.054999999701976776,
+        0.0949999988079071,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Frame white",
+      "color": [
+        0.75,
+        0.7400000095367432,
+        0.6800000071525574,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Concrete",
+      "color": [
+        0.3100000023841858,
+        0.30000001192092896,
+        0.2750000059604645,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Pipe",
+      "color": [
+        0.6299999952316284,
+        0.4399999976158142,
+        0.054999999701976776,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Door",
+      "color": [
+        0.23999999463558197,
+        0.03500000014901161,
+        0.02800000086426735,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Signboard",
+      "color": [
+        0.054999999701976776,
+        0.06499999761581421,
+        0.07000000029802322,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Bark",
+      "color": [
+        0.14000000059604645,
+        0.09000000357627869,
+        0.05000000074505806,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Paving",
+      "color": [
+        0.3199999928474426,
+        0.3100000023841858,
+        0.2800000011920929,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Ground",
+      "color": [
+        0.25999999046325684,
+        0.25,
+        0.20000000298023224,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rail",
+      "color": [
+        0.2199999988079071,
+        0.23000000417232513,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.30000001192092896,
+      "metallic": 0.699999988079071,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Markings",
+      "color": [
+        0.7200000286102295,
+        0.7099999785423279,
+        0.6200000047683716,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Gold",
+      "color": [
+        0.5600000023841858,
+        0.38999998569488525,
+        0.06499999761581421,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Asphalt",
+      "color": [
+        0.07000000029802322,
+        0.07500000298023224,
+        0.07999999821186066,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Template Maple Bark",
+      "color": [
+        0.17000000178813934,
+        0.11999999731779099,
+        0.07500000298023224,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Sapling Leaf",
+      "color": [
+        0.10999999940395355,
+        0.25,
+        0.03500000014901161,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Template Birch Bark",
+      "color": [
+        0.6800000071525574,
+        0.6700000166893005,
+        0.6000000238418579,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Sapling Leaf.001",
+      "color": [
+        0.10999999940395355,
+        0.25,
+        0.03500000014901161,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Balcony weathered brown",
+      "color": [
+        0.2199999988079071,
+        0.1899999976158142,
+        0.1599999964237213,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Balcony faded grey",
+      "color": [
+        0.3400000035762787,
+        0.33000001311302185,
+        0.28999999165534973,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Corner blue parapet",
+      "color": [
+        0.23999999463558197,
+        0.27000001072883606,
+        0.36000001430511475,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Blue fence",
+      "color": [
+        0.04500000178813934,
+        0.11999999731779099,
+        0.25,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Green utility",
+      "color": [
+        0.03999999910593033,
+        0.23000000417232513,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rubber",
+      "color": [
+        0.30000001192092896,
+        0.06499999761581421,
+        0.07500000298023224,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Play timber",
+      "color": [
+        0.3799999952316284,
+        0.23000000417232513,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Leaf dark",
+      "color": [
+        0.06499999761581421,
+        0.15000000596046448,
+        0.03500000014901161,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "South basement painted masonry",
+      "color": [
+        0.5699999928474426,
+        0.30000001192092896,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "South basement metal cover",
+      "color": [
+        0.3199999928474426,
+        0.3400000035762787,
+        0.3400000035762787,
+        1.0
+      ],
+      "roughness": 0.75,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "South services black riser",
+      "color": [
+        0.03500000014901161,
+        0.03500000014901161,
+        0.029999999329447746,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "South ground window dark glass",
+      "color": [
+        0.07500000298023224,
+        0.10999999940395355,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.30000001192092896,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "South ground window pale frame",
+      "color": [
+        0.6800000071525574,
+        0.6800000071525574,
+        0.6200000047683716,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Roof with ribbed surface",
+      "color": [
+        0.5,
+        0.5099999904632568,
+        0.46000000834465027,
+        1.0
+      ],
+      "roughness": 0.8500000238418579,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Photo-inspired faded grey metal",
+      "color": [
+        0.4699999988079071,
+        0.49000000953674316,
+        0.4699999988079071,
+        1.0
+      ],
+      "roughness": 0.75,
+      "metallic": 0.20000000298023224,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Dark metal seam",
+      "color": [
+        0.18000000715255737,
+        0.20000000298023224,
+        0.1899999976158142,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.30000001192092896,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Neighbour footprint masses",
+      "color": [
+        0.47999998927116394,
+        0.5099999904632568,
+        0.5199999809265137,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Signboard.001",
+      "color": [
+        0.07999999821186066,
+        0.09000000357627869,
+        0.09000000357627869,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Metal.002",
+      "color": [
+        0.11999999731779099,
+        0.11999999731779099,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Curtain.001",
+      "color": [
+        0.75,
+        0.75,
+        0.699999988079071,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "MAT_STUDY_gas_yellow_painted_metal",
+      "color": [
+        0.9200000166893005,
+        0.7200000286102295,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.550000011920929,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "MAT_STUDY_clamp_galvanised",
+      "color": [
+        0.47999998927116394,
+        0.5,
+        0.5199999809265137,
+        1.0
+      ],
+      "roughness": 0.6000000238418579,
+      "metallic": 0.30000001192092896,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "MAT_STUDY_gas_lower_riser_black",
+      "color": [
+        0.09000000357627869,
+        0.09000000357627869,
+        0.09000000357627869,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Concrete.002",
+      "color": [
+        0.5,
+        0.47999998927116394,
+        0.4399999976158142,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Bark.002",
+      "color": [
+        0.1899999976158142,
+        0.10000000149011612,
+        0.04500000178813934,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Metal.003",
+      "color": [
+        0.11999999731779099,
+        0.11999999731779099,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "V41 Peach Plinth URP",
+      "color": [
+        0.7799999713897705,
+        0.49000000953674316,
+        0.3100000023841858,
+        1.0
+      ],
+      "roughness": 0.8299999833106995,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "House4 entry uniform painted masonry — prior.001",
+      "color": [
+        0.62,
+        0.51,
+        0.36,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "White stone.002",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.75,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Entry5 subtle lower door paint wear — source07 candidate.001",
+      "color": [
+        0.24,
+        0.055,
+        0.04,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Entry5 exterior glass — grille behind pane.001",
+      "color": [
+        0.8799999952316284,
+        0.9300000071525574,
+        0.9599999785423279,
+        1.0
+      ],
+      "roughness": 0.07999999821186066,
+      "metallic": 0.0,
+      "alpha": 0.22,
+      "alpha_mode": "BLEND",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Door.002",
+      "color": [
+        0.23000000417232513,
+        0.04500000178813934,
+        0.02500000037252903,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Brown frame.002",
+      "color": [
+        0.14000000059604645,
+        0.03500000014901161,
+        0.02199999988079071,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Glass pale.002",
+      "color": [
+        0.3199999928474426,
+        0.4000000059604645,
+        0.4399999976158142,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Frame white.002",
+      "color": [
+        0.75,
+        0.75,
+        0.7300000190734863,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "House4 planter dark soil.001",
+      "color": [
+        0.054999999701976776,
+        0.03799999877810478,
+        0.019999999552965164,
+        1.0
+      ],
+      "roughness": 0.8500000238418579,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "House4 planter foliage proxy.001",
+      "color": [
+        0.08500000089406967,
+        0.1599999964237213,
+        0.04500000178813934,
+        1.0
+      ],
+      "roughness": 0.8500000238418579,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rear06 aged white frame",
+      "color": [
+        0.6800000071525574,
+        0.699999988079071,
+        0.6700000166893005,
+        1.0
+      ],
+      "roughness": 0.47999998927116394,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rear06 exterior glass",
+      "color": [
+        0.2199999988079071,
+        0.30000001192092896,
+        0.3400000035762787,
+        1.0
+      ],
+      "roughness": 0.18000000715255737,
+      "metallic": 0.0,
+      "alpha": 0.337,
+      "alpha_mode": "BLEND",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rear06 occlusion backing no interior",
+      "color": [
+        0.02500000037252903,
+        0.03200000151991844,
+        0.029999999329447746,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rear06 concrete slab",
+      "color": [
+        0.33,
+        0.31,
+        0.25,
+        1.0
+      ],
+      "roughness": 0.8500000238418579,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Q07 peach masonry courses",
+      "color": [
+        0.76,
+        0.49,
+        0.31,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Q07 light border top",
+      "color": [
+        0.5699999928474426,
+        0.4399999976158142,
+        0.28999999165534973,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Muted lawn proxy",
+      "color": [
+        0.10000000149011612,
+        0.1899999976158142,
+        0.04500000178813934,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rear06 dark painted fire steel",
+      "color": [
+        0.06499999761581421,
+        0.07500000298023224,
+        0.06499999761581421,
+        1.0
+      ],
+      "roughness": 0.6299999952316284,
+      "metallic": 0.5,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Entry5 canopy grey metal — source06 appearance prior.001",
+      "color": [
+        0.3100000023841858,
+        0.3400000035762787,
+        0.3499999940395355,
+        1.0
+      ],
+      "roughness": 0.550000011920929,
+      "metallic": 0.5,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rear06 pale glazing backing — appearance proxy.001",
+      "color": [
+        0.41999998688697815,
+        0.4399999976158142,
+        0.4000000059604645,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rear06 blue-grey parapet",
+      "color": [
+        0.2,
+        0.26,
+        0.29,
+        1.0
+      ],
+      "roughness": 0.6800000071525574,
+      "metallic": 0.25,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rear06 brown replacement balcony frame",
+      "color": [
+        0.1599999964237213,
+        0.10000000149011612,
+        0.05999999865889549,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rear06 equipment warm white",
+      "color": [
+        0.550000011920929,
+        0.5600000023841858,
+        0.5099999904632568,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Rear06 gas pipe muted yellow",
+      "color": [
+        0.4300000071525574,
+        0.3199999928474426,
+        0.07999999821186066,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Entry5 boarding edge detail",
+      "color": [
+        0.6299999952316284,
+        0.6240000128746033,
+        0.5879999995231628,
+        1.0
+      ],
+      "roughness": 0.8299999833106995,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Entry5 rigid opaque painted sheet",
+      "color": [
+        0.7300000190734863,
+        0.7260000109672546,
+        0.6859999895095825,
+        1.0
+      ],
+      "roughness": 0.8500000238418579,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Entry5 dark louvre backing",
+      "color": [
+        0.024000000208616257,
+        0.024000000208616257,
+        0.019999999552965164,
+        1.0
+      ],
+      "roughness": 0.8700000047683716,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Entry5 louvre blades",
+      "color": [
+        0.09399999678134918,
+        0.08699999749660492,
+        0.07400000095367432,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    }
+  ]
+}

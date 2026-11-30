@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 4,
+  "current_sprint": 5,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -90,6 +90,33 @@
       "development_checkpoint": "Evidence/Sprint4UnifiedV41Mount20261130/qa-verification.json",
       "source_validation_checkpoint": "Evidence/Sprint4FrameDirections20261117/ANALYSIS.md",
       "external_route_checkpoint": "Evidence/OmniDebug20261117/DEBUG_STATUS.json"
+    },
+    "5": {
+      "status": "active",
+      "phase": "development",
+      "capacity_sp": 6,
+      "committed": [
+        {
+          "sprint_id": "S5-01",
+          "backlog_id": "GITHUB-001",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S5-02",
+          "backlog_id": "UNITY-011",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S5-03",
+          "backlog_id": "RES-001",
+          "sp": 1
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "explicit_user_three_item_sprint5_selection_sliced_per_PROCESS_076",
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-14",
+      "timezone": "Europe/Moscow"
     }
   },
   "events": [
@@ -317,6 +344,16 @@
       "at": "2026-11-30T07:15:00+00:00",
       "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
       "result": "implementation 1/9SP, carryover 8SP; rolling 2.33SP over 3 cycles; conservative capacity hypothesis 3SP; focused_days not_estimated"
+    },
+    {
+      "id": "sprint5-planning-20261130",
+      "sprint": 5,
+      "kind": "planning",
+      "status": "completed",
+      "execution": "user_directed_sprint5_planning_after_sequence_gate_pass",
+      "at": "2026-11-30T07:25:00+00:00",
+      "artifact": "SPRINT_5.md",
+      "result": "Committed 6SP (GITHUB-001 2SP + UNITY-011 3SP + RES-001 1SP), stretch 0, WIP=1"
     }
   ]
 }

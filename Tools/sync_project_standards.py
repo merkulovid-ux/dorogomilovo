@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CENTER = Path(r'C:\Users\U_M16X2\Documents\AI workplace')
 SUPPLEMENTS = {
+    'DOROGOMILOVO_GPT62_WORKING_PROFILE.md': 'Профиль GPT-6.2 для DorogomilovoUnity, рабочие соглашения и промпты ролей.',
     'PROCESS_MODEL.md': 'Task contract, backlog, vertical delivery and actual validation.',
     'SKILL_ROUTER.md': 'Choose applicable skills; ranking does not grant authority.',
     'CODEX_MEMORY_AND_DEVELOPMENT_WORKFLOW_STANDARD_2026-07-22.md': 'Current sources, scoped context, diagnostics and Windows execution.',
@@ -106,7 +107,7 @@ Center snapshots and other-project examples are context, not automatically proje
     text = agents.read_text(encoding='utf-8')
     if '## Scoped AI Workspace additions' not in text:
         agents.write_text(text.rstrip() + '\n' + block, encoding='utf-8')
-    readme = '# Дополнительные правила AI Workspace\n\nДата проверки: 10.11.2026. Канонический центр: `' + str(CENTER) + '`.\n\n'
+    readme = '# Дополнительные правила AI Workspace\n\nДата проверки: ' + stamp[:8] + '. Канонический центр: `' + str(CENTER) + '`.\n\n'
     readme += 'Девять базовых правил обслуживает штатный project_knowledge_system.py. Дополнения ниже скопированы побайтно отдельным механизмом Tools/sync_project_standards.py; manifest.json содержит SHA-256 и область применения. Относительные ссылки внутри копий разрешать относительно оригинала в центре. Необязательные инструменты и чужие проектные правила не включаются автоматически.\n\n'
     for name, scope in SUPPLEMENTS.items():
         readme += '- [' + name + '](workspace_standards/' + name + '): ' + scope + '\n'
@@ -118,7 +119,14 @@ Center snapshots and other-project examples are context, not automatically proje
         changes.append({'path': rel, 'before': old, 'after': digest(target) if target.exists() else None,
                         'status': 'unchanged' if target.exists() and digest(target) == old else 'changed' if target.exists() else 'missing'})
     assert not any(x['status'] == 'missing' for x in changes)
-    assert all(x['status'] == 'unchanged' for x in changes if x['path'] != 'AGENTS.md')
+    managed_updates = {item['target'] for item in files}
+    managed_updates.update(action['target'] for action in json.loads(logs[1]['stdout'])['rules']
+                           if action['action'] in ('created', 'updated'))
+    generated = {manifest_path.relative_to(ROOT).as_posix(),
+                 (manifest_path.parent / 'README.md').relative_to(ROOT).as_posix(), 'AGENTS.md'}
+    assert all(x['status'] == 'unchanged' for x in changes
+               if x['path'] not in managed_updates | generated)
+
     original_agents = (evidence / 'before/AGENTS.md').read_text(encoding='utf-8')
     assert agents.read_text(encoding='utf-8').startswith(original_agents.rstrip())
     result = {'baseline_rules': len(profile['rules']), 'supplementary_rules': len(SUPPLEMENTS),
@@ -126,7 +134,7 @@ Center snapshots and other-project examples are context, not automatically proje
               'preservation': changes, 'prior_content_preserved': True, 'backlog_unchanged': True,
               'center_files_modified': False, 'runtime_dependencies_added': False}
     (evidence / 'verification.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    (evidence / 'REPORT.md').write_text('# Rules sync\n\n9 baseline rules current; 9 scoped supplements copied; grill-me and grilling mirrored with licenses. All copied hashes match center. Previous rules and backlog unchanged. AGENTS content preserved and routing appended. No center changes, runtime dependencies or external calls.\n\nSee verification.json, baseline-checks.json and .ai-workspace/supplemental-standards/manifest.json. Unselected files are inventoried with scope reasons; no claim of adopting the entire center.\n', encoding='utf-8')
+    (evidence / 'REPORT.md').write_text('# Rules sync\n\nBaseline checked; scoped supplements copied; grill-me and grilling mirrored with licenses. All copied hashes match center. Backlog unchanged; per-file changes recorded in verification.json. AGENTS content preserved and routing appended. No center changes, runtime dependencies or external calls.\n\nSee verification.json, baseline-checks.json and .ai-workspace/supplemental-standards/manifest.json. Unselected files are inventoried with scope reasons; no claim of adopting the entire center.\n', encoding='utf-8')
     print(json.dumps({'evidence': str(evidence), **{k: v for k, v in result.items() if k != 'preservation'}}, ensure_ascii=False, indent=2))
 
 

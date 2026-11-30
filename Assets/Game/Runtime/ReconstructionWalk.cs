@@ -10,6 +10,7 @@ namespace Dorogomilovo
     public sealed class ReconstructionWalk : MonoBehaviour
     {
         public Vector3 courtyardSpawn, riverSpawn, houseTarget;
+        public Vector3 studyYardSpawn, studyFacadeSpawn, studyTarget;
         public string evidenceDirectory;
         public GameObject provisionalStudy;
         CharacterController motor;
@@ -23,10 +24,10 @@ namespace Dorogomilovo
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-south-gable-view") >= 0) FocusSouthGable();
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-reconstruction-smoke") >= 0) StartCoroutine(Smoke());
         }
-        void Teleport(Vector3 position)
+        void Teleport(Vector3 position, Vector3? target = null)
         {
             motor.enabled = false; transform.position = position; motor.enabled = true; fall = 0;
-            var direction = houseTarget - position; yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg; pitch = -10;
+            var direction = (target ?? houseTarget) - position; yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg; pitch = -10;
         }
         void Update()
         {
@@ -35,6 +36,8 @@ namespace Dorogomilovo
             if (Input.GetKeyDown(KeyCode.F1)) Teleport(courtyardSpawn);
             if (Input.GetKeyDown(KeyCode.F2)) Teleport(riverSpawn);
             if (Input.GetKeyDown(KeyCode.F4)) FocusSouthGable();
+            if (studyYardSpawn != Vector3.zero && Input.GetKeyDown(KeyCode.F5)) Teleport(studyYardSpawn, studyTarget);
+            if (studyFacadeSpawn != Vector3.zero && Input.GetKeyDown(KeyCode.F6)) Teleport(studyFacadeSpawn, studyTarget);
             if (Input.GetKeyDown(KeyCode.F3) && provisionalStudy) provisionalStudy.SetActive(!provisionalStudy.activeSelf);
             if (Cursor.lockState == CursorLockMode.Locked)
             {
@@ -76,6 +79,7 @@ namespace Dorogomilovo
         void OnGUI()
         {
             GUI.Box(new Rect(15, 15, 1000, 60), "Бережковская набережная, 4 — осмотр реконструкции\nWASD • мышь после щелчка • Shift — быстрее • F1 — двор • F2 — набережная • F3 — предварительный двор • F4 — южный торец • Esc — курсор");
+            if (studyYardSpawn != Vector3.zero) GUI.Label(new Rect(20, 78, 700, 24), "F5 — новый въезд во двор · F6 — новая секция фасада");
             GUI.Label(new Rect(20, Screen.height - 35, 1100, 30), "Предварительная модель гаражей и котельной: "+(provisionalStudy&&provisionalStudy.activeSelf?"показана":"скрыта")+". Индивидуальные входы и размеры ещё уточняются.");
         }
         IEnumerator Smoke()

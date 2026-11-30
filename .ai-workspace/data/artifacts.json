@@ -373,6 +373,42 @@
       ],
       "sha256": "bceb27f9ca1c5c030328081d73557071ac7818053e92c407e7a0647afce57a44",
       "validation": "GeometryPASS; sourcecameraNOTPASS,secondviewunregistered; no fullDoD/Unity/humanacceptance"
+    },
+    {
+      "path": "Evidence/Sprint4TwoView20261117/registration.json",
+      "sha256": "bcf131d2e66629afb61299a8176a5652da2297f52fe3ffedc2267153f6bcbbef",
+      "source_ids": [
+        "source06-entry5-usercorrected-20261116",
+        "sprint4-source12-wall-registration-20261117"
+      ],
+      "validation": "Image-plane diagnostic viewed; notmetriccamera; modelunchanged; humanacceptancepending"
+    },
+    {
+      "path": "Evidence/Sprint4TwoView20261117/source12-wall-registration.png",
+      "sha256": "1d310786d3b4c9d5d2c79736ca08c5e914ad9ee63ec6d4fadfb7c7e0b580222e",
+      "source_ids": [
+        "source06-entry5-usercorrected-20261116",
+        "sprint4-source12-wall-registration-20261117"
+      ],
+      "validation": "Image-plane diagnostic viewed; notmetriccamera; modelunchanged; humanacceptancepending"
+    },
+    {
+      "path": "Evidence/Sprint4TwoView20261117/HEIGHT_PAIRING_REVIEW.json",
+      "sha256": "1a4c0b0aba01b1b292b9b968cdc7ff222f988b71e16e959fb520ed681cef61f8",
+      "source_ids": [
+        "source06-entry5-usercorrected-20261116",
+        "sprint4-source12-wall-registration-20261117"
+      ],
+      "validation": "Image-plane diagnostic viewed; notmetriccamera; modelunchanged; humanacceptancepending"
+    },
+    {
+      "path": "References/Facade/SourceReview20261112/source12-wall-observations.json",
+      "sha256": "ce1529e7abddbbb37ba5382be486233a1857a1d3ee1e6b3f7f2e580a7653ec5a",
+      "source_ids": [
+        "source06-entry5-usercorrected-20261116",
+        "sprint4-source12-wall-registration-20261117"
+      ],
+      "validation": "Image-plane diagnostic viewed; notmetriccamera; modelunchanged; humanacceptancepending"
     }
   ]
 }

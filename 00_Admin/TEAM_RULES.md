@@ -81,3 +81,8 @@ Consultant contract adopted 2026-11-13: [AI_CONSULTANTS.md](AI_CONSULTANTS.md). 
 ## Уроки ретроспективы Sprint 4 — 30.11.2026
 1. **Декомпозиция крупных карточек (`PROCESS-076`):** на Planning истории оценки `≥ 5 SP` разделять на проверяемые продуктовые срезы по `2–3 SP` (в пределах подтверждённой rolling velocity), чтобы открытые источниковые вопросы в одном узле не блокировали приёмку остальных проверенных узлов.
 2. **Обязательный контракт врезки в `DorogomilovoUnified.blend` (`PROCESS-075`):** перед чтением `matrix_world` объектов из другой сцены в headless Blender обязательно переключать `bpy.context.window.scene` и вызывать `bpy.context.view_layer.update()` с проверкой неединичных матриц; перекрывающиеся процедурные элементы удалять целыми 3D-кластерами (`crossing_faces_unresolved = 0`); после сохранения в чистом `--factory-startup` проверять сквозной `scene.ray_cast` проёмов, отсутствие копланарных дублей и стык кладки/карниза/цоколя/труб на границах секции по парным кадрам двух совпадающих камер.
+
+## Работа с GitHub в спринтах — перенос из Dogapp (`GITHUB-001`, 30.11.2026)
+- Политика трекинга и запрещённых файлов: [GIT_TRACKING_POLICY.md](GIT_TRACKING_POLICY.md).
+- Гигиена закрытия спринта и группировка коммитов по ID: [SPRINT_CLOSE_GIT_HYGIENE.md](SPRINT_CLOSE_GIT_HYGIENE.md).
+- Канонический источник задач — локальный `BACKLOG.md`; зеркалирование статусов и `Estimate` в GitHub Project/Issues выполняется командой `node Tools/sync_github_project.mjs` при старте и завершении каждой нетривиальной карточки и при закрытии спринта. Перед изменением скрипта синхронизации обязательно прогонять `node --test Tools/test_github_project_sync.mjs`.

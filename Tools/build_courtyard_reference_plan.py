@@ -1,12 +1,15 @@
 """Build a north-up, source-separated courtyard review plan, not a new survey."""
 from pathlib import Path
+from re import search
 import hashlib
 import html
 import json
+import math
+from urllib.parse import parse_qs, urlsplit
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'Evidence/CourtyardPlan'
+OUT = ROOT / 'Evidence/CourtyardPlan/increment09'
 OUT.mkdir(parents=True, exist_ok=True)
 data = json.loads((ROOT / 'References/OSM/district-normalized.json').read_text(encoding='utf-8'))
 yard = json.loads((ROOT / 'References/OSM/house4-courtyard.json').read_text(encoding='utf-8'))
@@ -138,7 +141,7 @@ line([(-133, 140), (-133, 156)], '#172c39', 3, 'labels')
 line([(-136, 151), (-133, 156), (-130, 151)], '#172c39', 3, 'labels')
 text((-139, 162), 'С', 18)
 
-text((65, 22), 'Бережковская, 4 — опорный план двора / инкремент 08', 30, screen=True)
+text((65, 22), 'Бережковская, 4 — опорный план двора / инкремент 09', 30, screen=True)
 text((65, 58), 'Балерины: точка Яндекс + привязка пользователя к подъезду5, дороге к гаражам и котельной.', 18, screen=True)
 text((800, 100), 'СЛОИ И ДОСТОВЕРНОСТЬ', 24, screen=True)
 notes = [
@@ -158,8 +161,8 @@ text((800, 390), 'ОБЪЕКТЫ ПО ФОТО', 24, screen=True)
 items = [
     ('G1', 'Гаражи: примыкающие ряды кровель.', '20200808_202936.jpg', 'YARD-002'),
     ('G2', 'Та же группа на повторном верхнем виде.', '20230722_205014.jpg', 'YARD-002'),
-    ('D1', 'Собачья площадка: есть по словам владельца;', '20220530_195712.jpg', 'YARD-003'),
-    ('D2', 'розовая ограда на фото — кандидат, не факт.', '20220530_195712.jpg', 'YARD-003'),
+    ('D1', 'Собачья площадка слева от въезда.', '20220530_195712.jpg', 'YARD-003'),
+    ('D2', 'Розовая ограда опознана; контур открыт.', '20220530_195712.jpg', 'YARD-003'),
     ('S1', 'Баскетбольный щит, дорожка, лавки.', '20201010_103226.jpg', 'YARD-005'),
     ('T1', 'Деревья закрывают часть гаражей и двора.', '20230722_205014.jpg', 'YARD-007'),
 ]
@@ -175,6 +178,47 @@ text((65, 1010), 'Источник плана: OpenStreetMap contributors / ODbL
 text((65, 1040), 'Фото — пользователя. Даты взяты из имён файлов; точность геодезической съёмки не заявляется.', 16, screen=True)
 text((65, 1070), 'Это обзор источников и расхождений, а не утверждённая схема размещения объектов.', 16, screen=True)
 
+camera_record = 'References/PanoramaAudit20261110/P001-sweep.json'
+camera_view = json.loads((ROOT / camera_record).read_text(encoding='utf-8'))['views'][0]
+lon, lat = map(float, parse_qs(urlsplit(camera_view['url']).query)['panorama[point]'][0].split(','))
+east = (lon - 37.567339) * 111320 * math.cos(math.radians(55.740482))
+north = (lat - 55.740482) * 111320
+point((east, north), '#165e82', 7, 'labels')
+text((east - 36, north - 7), 'P001 — камера въезда', 16, '#165e82')
+reverse_record = 'References/PanoramaAudit20261110/P005-round.json'
+reverse_text = (ROOT / reverse_record).read_text(encoding='utf-8')
+reverse_point = search(r'panorama%5Bpoint%5D=([0-9.]+)%2C([0-9.]+)', reverse_text)
+reverse_lon, reverse_lat = map(float, reverse_point.groups())
+reverse_east = (reverse_lon - 37.567339) * 111320 * math.cos(math.radians(55.740482))
+reverse_north = (reverse_lat - 55.740482) * 111320
+point((reverse_east, reverse_north), '#165e82', 7, 'labels')
+text((reverse_east - 20, reverse_north + 8), 'P005 — у дома 6', 16, '#165e82')
+barrier_id = 'node/3719079987'
+barrier = next(feature for feature in yard['features'] if feature['id'] == barrier_id)
+assert barrier['tags']['barrier'] == 'lift_gate'
+barrier_xy = barrier['coordinates']
+barrier_observation = {'id': barrier_id, 'source_tag': 'lift_gate',
+                       'coordinates': barrier_xy, 'status': 'identity_unresolved',
+                       'distance_from_p001_m': round(math.dist(barrier_xy, (east, north)), 1)}
+approach_id, courtyard_road_id = 'way/368047469', 'way/367698718'
+roads = {f['id']: f['geometry']['coordinates'] for f in data['features']
+         if f['id'] in (approach_id, courtyard_road_id)}
+assert all(barrier_xy in road for road in roads.values()) and len(roads) == 2
+barrier_observation['mapped_service_roads_meet_here'] = [approach_id, courtyard_road_id]
+p001_reference = 'References/PanoramaAudit20261110/observations.json'
+observations = (ROOT / p001_reference).read_text(encoding='utf-8')
+yaw = float(search(r'panorama%5Bdirection%5D=([0-9.]+)%2C', observations).group(1))
+bearing = math.degrees(math.atan2(barrier_xy[0] - east, barrier_xy[1] - north)) % 360
+barrier_observation['orientation_check'] = {
+    'source': p001_reference, 'p001_center_yaw_deg': yaw,
+    'bearing_from_p001_deg': round(bearing, 1),
+    'bearing_minus_center_deg': round((bearing - yaw + 180) % 360 - 180, 1),
+    'scope': 'directional consistency only; no pixel ray calibration or identity claim',
+}
+point(barrier_xy, '#b96e21', 5, 'labels')
+text((barrier_xy[0] + 5, barrier_xy[1] + 5), 'OSM: объект не опознан', 14, '#8b5018')
+text((800, 980), 'P001 и P005 — камеры; отметка OSM не опознана.', 16, '#165e82', screen=True)
+
 image.save(OUT / 'courtyard-reference-plan.png')
 svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1120" font-family="Arial,sans-serif"><rect width="1440" height="1120" fill="#f4f6f7"/>'
 svg += '<defs><clipPath id="mapclip"><rect x="60" y="75" width="725" height="890"/></clipPath></defs>'
@@ -183,10 +227,10 @@ for key, fragments in layers.items():
 svg += '</svg>'
 (OUT / 'courtyard-reference-plan.svg').write_text(svg, encoding='utf-8')
 controls = ''.join(f'<label><input type="checkbox" checked data-layer="{k}">{label}</label> ' for k,label in [('map','Карта'),('model','Модель: приблизительно'),('candidates','Кандидаты кровель'),('labels','Подписи'),('grid','Сетка 20 м')])
-links = ''.join(f'<li><a href="../../References/UserPhotos/Berezhki/{source}">{code}: {html.escape(value)}</a> — {task}</li>' for code,value,source,task in items)
-page = '<!doctype html><html lang="ru"><meta charset="utf-8"><title>Двор дома 4 — инкремент 08</title><style>body{font:16px Arial;background:#edf1f4;margin:20px}label{margin-right:20px}svg{width:100%;max-width:1500px}li{margin:12px}</style><h1>Опорный план двора</h1><p>Пользователь уточнил: балерины справа от подъезда5 и дороги к гаражам; котельная за ними. Красная точка — POI Яндекс, а не геодезический обмер. Гаражи физически соединены,4с2 — котельная.</p>' + controls + svg + '<h2>Исходные фотографии — открыть и увеличить</h2><ul>' + links + '</ul><script>document.querySelectorAll("[data-layer]").forEach(x=>x.onchange=()=>document.getElementById(x.dataset.layer).style.display=x.checked?"":"none")</script></html>'
+links = ''.join(f'<li><a href="../../../References/UserPhotos/Berezhki/{source}">{code}: {html.escape(value)}</a> — {task}</li>' for code,value,source,task in items)
+page = '<!doctype html><html lang="ru"><meta charset="utf-8"><title>Двор дома 4 — инкремент 09</title><style>body{font:16px Arial;background:#edf1f4;margin:20px}label{margin-right:20px}svg{width:100%;max-width:1500px}li{margin:12px}</style><h1>Опорный план двора</h1><p>Пользователь уточнил: балерины справа от подъезда5 и дороги к гаражам; котельная за ними. Красная точка — POI Яндекс, а не геодезический обмер. Гаражи физически соединены,4с2 — котельная.</p>' + controls + svg + '<h2>Исходные фотографии — открыть и увеличить</h2><ul>' + links + '</ul><p><a href="../yard-entry-topology.png">Схема въезда</a></p><script>document.querySelectorAll("[data-layer]").forEach(x=>x.onchange=()=>document.getElementById(x.dataset.layer).style.display=x.checked?"":"none")</script></html>'
 (OUT / 'index.html').write_text(page, encoding='utf-8')
-inventory = {'task':'YARD-001','increment':8,'status':'user_topology_correction_applied_metric_geometry_pending','user_confirmed':['Garage rows physically connected','4с2 boilerhouse, not garage','Ballerinas right of entrance5 and garage road, boilerhouse behind them'],'ballerinas_anchor':ballerinas_anchor,'axes':'X east, Y north, metres; existing approximate projection, not survey','mapped_features':mapped,'model_features':model,'satellite_roof_candidates':roof_candidates,'photo_observations':[{'id':code,'observation':value,'source':'References/UserPhotos/Berezhki/'+source,'task':task,'metric_location':None,'status':'photo_observation_not_registered'} for code,value,source,task in items], 'missing':['Exact entrance5 registration','Exact obscured garage junction contour','Validate roof-to-ground footprint registration','Dog area boundaries','Current-state dates','Actual tree and bench positions'], 'house4_footprint_changed':False}
+inventory = {'task':'YARD-001','increment':9,'nearby_osm_barrier':barrier_observation,'camera_p005':{'source':reverse_record,'lon_lat':[reverse_lon,reverse_lat],'kind':'panorama_camera'},'camera_p001':{'source':camera_record,'lon_lat':[lon,lat],'kind':'panorama_camera'},'status':'user_topology_correction_applied_metric_geometry_pending','user_confirmed':['Garage rows physically connected','4с2 boilerhouse, not garage','Ballerinas right of entrance5 and garage road, boilerhouse behind them'],'ballerinas_anchor':ballerinas_anchor,'axes':'X east, Y north, metres; existing approximate projection, not survey','mapped_features':mapped,'model_features':model,'satellite_roof_candidates':roof_candidates,'photo_observations':[{'id':code,'observation':value,'source':'References/UserPhotos/Berezhki/'+source,'task':task,'metric_location':None,'status':'photo_observation_not_registered'} for code,value,source,task in items], 'missing':['Exact entrance5 registration','Exact obscured garage junction contour','Validate roof-to-ground footprint registration','Dog area boundaries','Current-state dates','Actual tree and bench positions'], 'house4_footprint_changed':False}
 (OUT / 'inventory.json').write_text(json.dumps(inventory, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
 for _,_,source,_ in items:
     assert (ROOT / 'References/UserPhotos/Berezhki' / source).is_file(), source

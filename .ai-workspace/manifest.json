@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "profile_version": "2026-08-11",
+  "center": "C:\\Users\\U_M16X2\\Documents\\AI workplace",
+  "synced_at": "2026-11-26T16:02:51+00:00",
+  "files": [
+    {
+      "source": "workspace_standards/MASTER_INDEX.md",
+      "target": ".ai-workspace/rules/MASTER_INDEX.md",
+      "source_sha256": "4d4617e45d5cf8f9d34387dd8f937b19feac03c43b0f9931b032dadf49a5f6c2",
+      "copied_sha256": "4d4617e45d5cf8f9d34387dd8f937b19feac03c43b0f9931b032dadf49a5f6c2"
+    },
+    {
+      "source": "workspace_standards/PRECEDENCE_AND_ROUTING.md",
+      "target": ".ai-workspace/rules/PRECEDENCE_AND_ROUTING.md",
+      "source_sha256": "1f811e57bd092676384e83bcc7d297f86e3b6f0f60353ebce0468b4a3521e6a8",
+      "copied_sha256": "1f811e57bd092676384e83bcc7d297f86e3b6f0f60353ebce0468b4a3521e6a8"
+    },
+    {
+      "source": "workspace_standards/HOW_TO_USE.md",
+      "target": ".ai-workspace/rules/HOW_TO_USE.md",
+      "source_sha256": "3abaf382362090ba3d61fa6dfbe90cfc0722ed3f889eee7906fd77660fc5a43d",
+      "copied_sha256": "3abaf382362090ba3d61fa6dfbe90cfc0722ed3f889eee7906fd77660fc5a43d"
+    },
+    {
+      "source": "workspace_standards/RETRIEVAL_FIRST.md",
+      "target": ".ai-workspace/rules/RETRIEVAL_FIRST.md",
+      "source_sha256": "2fdc5f4ffc4e4c3259318959900dc675da3cd092213e77fe33c6c5dc226a90a9",
+      "copied_sha256": "2fdc5f4ffc4e4c3259318959900dc675da3cd092213e77fe33c6c5dc226a90a9"
+    },
+    {
+      "source": "workspace_standards/EVIDENCE_DRIVEN_DELIVERY_STANDARD_2026-07-20.md",
+      "target": ".ai-workspace/rules/EVIDENCE_DRIVEN_DELIVERY_STANDARD.md",
+      "source_sha256": "d6f28684fbc5cc5b08a97d0cc7e2f71d2545881df0d276f86da0d18fb4fedc37",
+      "copied_sha256": "d6f28684fbc5cc5b08a97d0cc7e2f71d2545881df0d276f86da0d18fb4fedc37"
+    },
+    {
+      "source": "workspace_standards/EXECUTION_PRINCIPLES_FOR_DATA_AND_ANALYTICS_2026-04-15.md",
+      "target": ".ai-workspace/rules/EXECUTION_PRINCIPLES_FOR_DATA_AND_ANALYTICS.md",
+      "source_sha256": "51835854fa80609fe8f5453cfdb10b805bbfe42ec54727254657ed54d5940c7d",
+      "copied_sha256": "51835854fa80609fe8f5453cfdb10b805bbfe42ec54727254657ed54d5940c7d"
+    },
+    {
+      "source": "workspace_standards/CROSS_PROJECT_KNOWLEDGE_INTAKE_STANDARD_2026-07-22.md",
+      "target": ".ai-workspace/rules/CROSS_PROJECT_KNOWLEDGE_INTAKE_STANDARD.md",
+      "source_sha256": "5bfae5de63618f5346086345c1a1b939e3531b919f3e34869974bc4863a8132a",
+      "copied_sha256": "5bfae5de63618f5346086345c1a1b939e3531b919f3e34869974bc4863a8132a"
+    },
+    {
+      "source": "workspace_standards/CENTER_GOVERNANCE_STANDARD_2026-08-11.md",
+      "target": ".ai-workspace/rules/CENTER_GOVERNANCE_STANDARD.md",
+      "source_sha256": "67dbbaaf8a9a0fde7652ade91bc975f4fe081c56f281ab7769c57f5f0d48d9f1",
+      "copied_sha256": "67dbbaaf8a9a0fde7652ade91bc975f4fe081c56f281ab7769c57f5f0d48d9f1"
+    },
+    {
+      "source": "workspace_standards/PROJECT_KNOWLEDGE_INHERITANCE_STANDARD_2026-08-11.md",
+      "target": ".ai-workspace/rules/PROJECT_KNOWLEDGE_INHERITANCE_STANDARD.md",
+      "source_sha256": "653d86cf63ba3f7b5824a04a5e00b23070dd54161509786fd62f996a02fca813",
+      "copied_sha256": "653d86cf63ba3f7b5824a04a5e00b23070dd54161509786fd62f996a02fca813"
+    }
+  ]
+}

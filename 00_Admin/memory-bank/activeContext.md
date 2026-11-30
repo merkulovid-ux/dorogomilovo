@@ -1,3 +1,10 @@
+## Sprint 5 — Unity Unified V41, GitHub и исследование 3D-материалов · 30.11.2026
+
+Активный спринт: Sprint 5 (`30.11.2026 – 14.12.2026`, `6 SP`).
+- `GITHUB-001` (`2 SP`): `done` — перенесены правила Dogapp, выполнен push в `https://github.com/merkulovid-ux/dorogomilovo`, создан и синхронизирован GitHub Project #5 (`https://github.com/users/merkulovid-ux/projects/5`).
+- `UNITY-011` (`3 SP`): `needs_review` — реальная сборка в `Unity 6000.0.73f1` (`DistrictUnifiedV41.unity` + `Builds/DistrictUnifiedV41/Berezhki.exe`, `0` ошибок) и визуальная проверка рендеров `unity-v41-oblique.png` / `unity-v41-entry5.png` пройдены; ожидает приёмки пользователя.
+- `RES-001` (`1 SP`): `done` — матрица рекомендаций по 8 источникам сохранена в `00_Admin/ASSET_SOURCES_RESEARCH_2026-11-30.md`.
+
 ## Закрытие Sprint 4 · 30.11.2026
 
 Sprint 4 (`16–30 ноября 2026`) официально завершён: проведены `SPRINT_4_REVIEW.md` (с симулированной панелью 4 персон и 6 рендерами из Blender `cam1..cam4`), `SPRINT_4_RETROSPECTIVE.md` (выводы `PROCESS-075`/`PROCESS-076` внесены в `00_Admin/TEAM_RULES.md` и `00_Admin/PROCESS_IMPROVEMENT_BACKLOG.md`) и пересчёт прогноза `00_Admin/ESTIMATION_AND_FORECASTING.md` (`FORECAST_UPDATED_AFTER_SPRINT_4`). Итог спринта: `PROCESS-074` (`1 SP`) `done`; `H4-003A` (`8 SP`) → `needs_review` (`technical_verification: passed`, `human_acceptance: pending`), `WIP=0`.

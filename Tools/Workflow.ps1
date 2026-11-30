@@ -12,7 +12,13 @@ switch($Action){
  }
  'Unity' {
   & $PSCommandPath -Action Server
-  Start-Process -FilePath "$env:LOCALAPPDATA\UnityEditors\6000.0.73f1\Editor\Unity.exe" -ArgumentList @('-projectPath',('"'+$projectRoot+'"'),'-executeMethod','WorkflowSetup.OpenProjectForMcp') -WindowStyle Hidden
+  $unityCandidates = @(
+   "$env:LOCALAPPDATA\UnityEditors\6000.0.73f1\Editor\Unity.exe",
+   "$env:LOCALAPPDATA\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\UnityEditors\6000.0.73f1\Editor\Unity.exe"
+  )
+  $unityEditor = $unityCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+  if (!$unityEditor) { throw "Unity 6000.0.73f1 not found" }
+  Start-Process -FilePath $unityEditor -ArgumentList @('-projectPath',('"'+$projectRoot+'"'),'-executeMethod','WorkflowSetup.OpenProjectForMcp') -WindowStyle Hidden
  }
  'Blender' {
   Start-Process -FilePath 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' -WorkingDirectory $projectRoot -WindowStyle Hidden

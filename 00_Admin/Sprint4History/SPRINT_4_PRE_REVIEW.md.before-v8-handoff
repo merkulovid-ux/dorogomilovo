@@ -1,0 +1,42 @@
+# Sprint4 — пакет разработки/QA перед обзором
+
+16.11.2026. По указанию пользователя остановиться доSprintReview. Это передача результата и неполных критериев, НЕпроведённыйReview и не закрытие спринта16–30ноября. СобытияReview/Retro/Forecastнепроводились.
+
+## Фактический результат и оценка
+- PROCESS074 —1SPimplementationDone.5проверок: актуальнаяV14пара; изменённыйsourceSHA; изменённыйrenderSHA; missingfile; pathescape. Дополнительно3реальныхкадра итоговойсекции прошлипроверку. Effectnot_measured.
+- H4-003A —8SPneeds_review, неDone. Построен детальныйкандидат дворовогополя5вBlender; геометрическийQAпройден, но обязательныеsource-gates не выполнены. Цель «соответствуетфотографиям» пока не доказана. Не объявлять спринт9/9.
+
+Итог: ArtSource/Blender/Studies/House4Entry5RearDetailedCandidateV2.blend; SHA5e7f5008d091e0d25eec89ccde7c674ecf99b7debcb0fea79b791c6a2ec0517e. V14вход и districtmaster сохранены поSHA; Unityнеизменён.
+Кадры: Evidence/Sprint4RearSection20261116/final-overview.png, final-access.png, final-balconies.png. Все3реально просмотрены. Render-manifests.json связываеткаждыйкадрсверсией; hashPASSнеозначаетсходство.
+
+## Что сделано
+Разные семействаокон ирам вместоциклическойширины; реальныепроёмы встене; остеклённые/открытыебалконы сразличиями, стеновыедверныеблоки, вертикальнаялестница/верхниеплощадки/ограждения/опоры/крепёж; видимыекандидатыAC инижняягазоваялиния. Нижнийузелвхода скопированизV14безизмененияисходника.728новыхмешей,32проёма,90перекладин. Кандидатопоры иколичества неявляютсяобмером.
+Исправлены QA-дефекты первойверсии: дверьнадсплошнойстеной; пороги неуровнеплощадок; повторныеналоженияугловпарапета. Повторныйфайлпроверен: 0незамкнутыхрёбер вновыхмешах, конечныевершины, все32центрапроёмов не перекрытыстеной; шагперекладин/порогив пределахмодельныхприоров. Это локальнаягеометрия, не сертификатстроительнойбезопасности.
+
+## Не пройдено / ограничения
+Фото01теперьпервыйподъезд по прямомууточнениюпользователя, оноисключено изсекции5. Фото06 —главныйисточник5;07подтверждаетнижнююдверь, неверхнееполе. Новыегалерейные02–05ирядпанорамне дали независимого верхнеговида. Кадр21пока не зарегистрирован какта же секция.
+Подборкамерыпо14ручнымцентрам: координатныйRMSE5.34px,max14.95px при uncertainty4px; фокусупёрсявнижнююграницу. Камера невалидирована. Это не доказательствокакойименноразмерневерен. Точныеметры, верхняяобрезаннаяполоса, нижниечастиверхнихдверей/ихстворкиискрытыекрепленияостаютсякандидатами. Ни одноизэтихограниченийнеполучаетPASSотдетализации.
+
+## Навыки и фактические передачи
+- grill-me/grilling: цель/детальныйscope/9SP/таймбокс выбранны пользователем; ясныеисправлениябезповторногосогласования.
+- game-archviz: source06выделен,типыпроёмов/балконов разделены; редактируемыйфрагментсотдельнымиколлекциями.
+- game-reference-cameras: исходникиповторнооткрыты, вторыевидыисключеныпонесоответствию, камерапротестированаипомеченаfailed; не выданазаобмер.
+- game-survey-control: локальнаясистемаXвдольполя,Yвнутрьстены,Zвверх; безCRS/глобальнойпривязки; размерыpriorсохраненывбиблиотеке, все728meshbounds вmodel-instances.
+- game-environment-art: отдельныегруппысценысемейств/балконов/лестницы/оборудования, исходныефотонеиспользованыкактекстуры.
+Аналитик→художник: sourceкоррекция01/06,реестрнаблюденийинеопределённостей. Художник→tools/QA:кандидатV1,затемисправленныйV2. QA→пользователь:реальныйPASSгеометрии+непройденныесходство/второйвид. Это перспективыCodex, не независимыеэксперты.
+
+## OmniRoute
+По запросу пользователя запущен локальныйrouter, порт20128/modelsдоступен,438advertisedmodels. Конкретноезаданиеподготовлено Evidence/Sprint4Omni20261116/task.txt, dry-runсохранён. Inference=not_run: настроенныепрофилиddgwисключеныдействующимконтрактом, альтернативныйразрешённыйбесплатныймаршрутнеподтверждён. Никакогоответамоделине полученоине выдумано. Пользователь разрешил передавать собственныефотографиидлязадачи; разрешениенеиспользованодляфактическойотправки. Подготовленное заданиемы НЕназываемвыполненнойделегацией.
+
+## Следующий шаг
+По указаниюпользователя —остановка передобзором. НикакихReview/Retro/Sprint5Planningавтоматически. Наобзоре показатьреальныйкандидат/непройденныеDoDивместес пользователемрешитькоррекции/перенос. Не оформлять8SPDoneдоснятиянепройденныхкритериев. Таймбоксспринтаизначальный,сейчас толькоcheckpoint пораннемупользовательскомупоручению.
+
+16.11 user rejected balcony/access windows. V3correction after source06crop review: Cnearestladder regularwindows; Dfarther-right narrow access leaves, unsupported equal double-door mullion removed. SourceV2preserved. Actualfreshreopen geometryPASS735meshes33unblockedopenings; landingthresholds24.55/27.8; actualaccess/overviewPNGviewed.3versionpairsverified. Exactwidths/hiddenparts/camera/secondviewstillunverified; correctionreadyforuserretest, NOThumanaccepted. LatestHouse4Entry5RearDetailedCandidateV3.blend SHAab59dd7c...; noUnity/masterchange. WIP0 needs_review; stopbeforeReview remains.
+
+16.11 V3 rejected again by user. H4-003A reopened/in_progress WIP1. Additional gallery08–22 downloaded with URL/SHA; contact sheet and full12/21/06 visually inspected. Photo12 reveals broader balcony-stack/catwalk context; V3 isolated D doors remain unsupported. See References/Sprint4SourceIntake20261116/OTHER_VIEWS_REVIEW.md. No geometry/export/Unity change; source identity12 candidate, hidden leaf geometry unresolved. Next: evidence-backed whole connection diagram before any further candidate. Review not held.
+
+16.11 additional photo/panorama review H4-003A:29saved panorama views screened,69expansion directory files screened(includes duplicates/interiors/derivatives, not new69refs),19user/selectedphoto contact entries;7fullviews reopened. P001-UP southend andGP02hotelend confirm broader gallery/balcony context, no doorway metric proof. Yandex11/12neighbor10/8 excluded. Stale REF019nested entry5 attribution superseded preserving history;01=1,06=5. Uncapped06/12didnotincrease pixels. BrowserCUAinfrastructureerror, livewalknotrun. Evidence/Sprint4SourceReadiness20261116/additional-pano-photo-review.json. WIP1H4-003A, V3stillrejected, no geometry/Unity/export/Review.
+
+16.11 user leaves disputed windows open in backlog and authorizes continued Sprint4. H4-003A WIP1. Independent V4surface study: ArtSource/Blender/Studies/House4Entry5RearSurfaceStudyV4.blend, restrained procedural parapet paint/concrete variation; no mesh/window changes. Both actual comparison PNG viewed, fresh-process reopen geometrySHA matchesV3, protected master/V14/V3 SHA confirmed, render version pairs current. InitialQA staleScene reference corrected and separatecheckerPASS; no rerender duplicate. Two bump-distance priors registered. Skills game-archviz/game-environment-art; artist→QA handoff completed. Evidence/Sprint4SurfaceMaterials20261116/receipt.json. NoUnity/export/Review, full8SPnotDone; windows remain deferred_open_by_user.
+
+16.11 user balcony defect addressed: prior1.42m glazing left unsupported gap to upper slab. V5extends4enclosed levels to soffit; V6addsupper enclosure/contextsource12+usercorrection; V7joinsupper parapet corners removing visible black seams. LatestArtSource/Blender/Studies/House4Entry5RearBalconyHeightV7.blend. Actualupper-cover-v7.png and midbalcony views inspected, fresh reopen contact/open-balcony checks PASS, allgeometry outside targetedbalconies unchanged fromV4; versionpair verified. Canopy presence userconfirmed, precise dimensions/upper frame divisions remain priors.10dimensions registered. SourceV4/V5/V6preserved; ladder-side disputed accesses remain deferred open. H4-003A WIP1, notDone8SP; noUnity/master change orReview. Skillsgame-archviz/reference-cameras; artist→QA completed. Evidence/Sprint4BalconyHeight20261116/v7-receipt.json andv7-qa.json.
