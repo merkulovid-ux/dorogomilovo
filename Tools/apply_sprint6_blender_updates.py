@@ -123,9 +123,13 @@ def apply_continuous_perimeter_brick_uvs(obj):
     me = obj.data
     mw = obj.matrix_world
     rot = mw.to_3x3()
+    while len(me.uv_layers) > 1:
+        me.uv_layers.remove(me.uv_layers[-1])
     if not me.uv_layers:
         me.uv_layers.new(name="UVMap")
-    uv_data = me.uv_layers.active.data
+    me.uv_layers.active_index = 0
+    me.uv_layers[0].active_render = True
+    uv_data = me.uv_layers[0].data
 
     world_pts = [mw @ v.co for v in me.vertices]
     z_min = min(p.z for p in world_pts)
@@ -198,13 +202,17 @@ def apply_continuous_perimeter_brick_uvs(obj):
 
 
 def apply_box_brick_uvs(obj, axis: Vector, rear: Vector):
-    """Assign metre-calibrated horizontal brick UVs on arbitrary masonry meshes (e.g. perforated screen)."""
+    """Assign metre-calibrated horizontal brick UVs strictly into UV0 (removing stale secondary UV maps)."""
     me = obj.data
     mw = obj.matrix_world
     rot = mw.to_3x3()
+    while len(me.uv_layers) > 1:
+        me.uv_layers.remove(me.uv_layers[-1])
     if not me.uv_layers:
         me.uv_layers.new(name="UVMap")
-    uv_data = me.uv_layers.active.data
+    me.uv_layers.active_index = 0
+    me.uv_layers[0].active_render = True
+    uv_data = me.uv_layers[0].data
     world_pts = [mw @ v.co for v in me.vertices]
     for p in me.polygons:
         wn = (rot @ p.normal).normalized()
@@ -217,6 +225,46 @@ def apply_box_brick_uvs(obj, axis: Vector, rear: Vector):
             else:
                 u_val = wp.dot(axis) if along_rear else wp.dot(rear)
                 uv_data[li].uv = (u_val, wp.z)
+    me.update()
+
+
+def cut_stone_base_doorway(stone_base_obj, door_center: Vector, axis: Vector, rear: Vector, half_width: float = 1.05):
+    """Cut a clean doorway opening in House4 facade — Stone base so cloned entrance doors are never occluded by the plinth."""
+    if stone_base_obj is None:
+        return
+    mw = stone_base_obj.matrix_world
+    mw_inv = mw.inverted()
+    rot_inv = mw_inv.to_3x3()
+    me = stone_base_obj.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+
+    # Bisect along left & right doorway edges (perpendicular to axis)
+    for sign in (-1.0, 1.0):
+        plane_co_w = door_center + axis * (sign * half_width)
+        plane_no_w = axis
+        geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+        bmesh.ops.bisect_plane(
+            bm,
+            geom=geom,
+            plane_co=mw_inv @ plane_co_w,
+            plane_no=(rot_inv @ plane_no_w).normalized(),
+        )
+    bm.faces.ensure_lookup_table()
+
+    # Delete only faces on the rear facade side whose center falls strictly inside the doorway slot
+    to_del = []
+    for f in bm.faces:
+        fc = sum((mw @ v.co for v in f.verts), Vector()) / len(f.verts)
+        rel = fc - door_center
+        u_along = rel.dot(axis)
+        v_rear = rel.dot(rear)
+        if abs(u_along) < half_width - 0.005 and v_rear > -1.2 and fc.z < 0.72:
+            to_del.append(f)
+    if to_del:
+        bmesh.ops.delete(bm, geom=to_del, context="FACES")
+    bm.to_mesh(me)
+    bm.free()
     me.update()
 
 
@@ -266,6 +314,7 @@ def collect_v41_entrance_template(scene):
         "V41 :: Entry5 lamp ",
         "V41 :: Entry5 planter ",
         "V41 :: Entry5V7 ",
+        "V41 :: Ground proxy",
         "V41 :: Q07 lawn border",
         "V41 :: Q07 local lawn proxy",
     )
@@ -531,14 +580,17 @@ def main():
     assert len(template_objs) >= 70, f"Unexpected V41 entrance template count: {len(template_objs)}"
     upgraded_entrances = []
 
+    stone_base = bpy.data.objects.get("House4 facade \u2014 Stone base")
     for i in (1, 2, 3, 4, 6):
         delta = door_centers[i] - door_centers[5]
         delta.z = 0.0
+        # Cut doorway slot in House4 stone plinth so lower door leaves are never occluded
+        cut_stone_base_doorway(stone_base, door_centers[i], axis, rear, half_width=1.05)
+
         old_coll = bpy.data.collections.get(f"House4 entrance {i:02d}")
         if old_coll is not None:
             for o in list(old_coll.objects):
-                if o.name.endswith("Paving"):
-                    continue  # Keep existing ground paving slab
+                # Archive all legacy entrance meshes including old narrow Paving (replaced by full V41 Ground proxy)
                 old_coll.objects.unlink(o)
                 archive_coll.objects.link(o)
                 if o.name == f"House4 entrance {i:02d} \u2014 Door":
@@ -558,7 +610,7 @@ def main():
             else:
                 short = src.name.replace("V41 :: ", "")
                 dup.name = f"E{i:02d} :: {short}"
-            # Apply small wall_clearance to door/transom/lamp/grille so they sit crisp in front of wall; keep bench/screen/Q07 flush
+            # Apply small wall_clearance to door/transom/lamp/grille so they sit crisp in front of wall; keep bench/screen/Q07/Ground proxy flush
             is_wall_mounted = any(k in src.name for k in ("Door", "Frame", "Glass", "Metal", "Brown frame", "continuous frame", "lamp", "vertical bar", "rear "))
             shift_vec = delta + (wall_clearance if is_wall_mounted else Vector((0.0, 0.0, 0.0)))
             dup.matrix_world = Matrix.Translation(shift_vec) @ src.matrix_world
