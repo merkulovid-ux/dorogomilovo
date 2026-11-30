@@ -1,3 +1,10 @@
+## Sprint 7 — PERF-001 завершён, YARD-010A v2 в Blender на приёмке, уборка Game и Codex Handoff · 30.11.2026
+
+- **Sprint 6 (`9/9 SP`)** закрыт, проведён межспринтовый PBR с Example Mapping (`00_Admin/PBR_BEFORE_SPRINT_7_2026-11-30.md`), открыт **Sprint 7** (`SPRINT_7.md`, `8 SP`, `WIP ≤ 1`).
+- **`S7-01` / `PERF-001` (`3 SP`, `done`):** децимация `Sapling`/`CC0`, батчинг статики, `Whinarn/UnityMeshSimplifier` (MIT) `53` `LODGroup`, `Static Batching`, `GPU Instancing`, фильтрация коллайдеров (`5.46M → 1.26M` треуг., `1 815 → 309` мешей, `1 526 → 50` коллайдеров, `Berezhki.exe` `214 MB`).
+- **`S7-02` / `YARD-010A` (`3 SP`, `needs_review`):** пересобрана в v2 **строго в Blender** (`DorogomilovoUnified.blend`, `SHA-256: b218b523...`, `9 956` треуг. ≤ `15 000`) по реальным фото и координатам (`ballerinas-anchor.json`, `PH-001..009`, `image4/5/11.jpg`, `P001/P005`), с прямой 1-в-1 ректифицированной фототекстурой росписи стены и мостиком параллельно дому №4. В Unity v2 ещё не экспортировался (ждёт визуальной приёмки Blender-рендеров).
+- **Процессы и гигиена:** в `AGENTS.md` и плагине закреплены обязательный `grill-me`, Blender-first, Scrum-прозрачность в чате, библиотека размеров SI (`506` записей), разрешение поиска фото в интернете, фикс OmniRoute (`maxOutputTokens=480`). Старые архивы перенесены на Google Drive (`Dorogomilovo_Archive_2026-11-30`), 17 устаревших сборок из `Builds/` удалены (`C:\` свободно `15.51 GB`). Полная передача дел: `00_Admin/CODEX_HANDOFF_2026-11-30.md`.
+
 ## Sprint 6 — Правка кладки Q07 и подъездов 1–6, CC0-объекты в Blender, ревизия Example Mapping и GitHub 100% · 30.11.2026
 
 Sprint 5 (`6/6 SP`) официально закрыт (`SPRINT_5_REVIEW.md`, `SPRINT_5_RETROSPECTIVE.md`, `FORECAST_UPDATED_AFTER_SPRINT_5`).

@@ -1,3 +1,12 @@
+## Передача работы Codex · 30.11.2026 (Sprint 7)
+
+Полный handoff за день собран в [00_Admin/CODEX_HANDOFF_2026-11-30.md](../00_Admin/CODEX_HANDOFF_2026-11-30.md).
+- **Sprint 5 (`6/6 SP`) и Sprint 6 (`9/9 SP`)** закрыты, проведён межспринтовый PBR с Example Mapping, открыт **Sprint 7** (`8 SP`).
+- **`S7-01` / `PERF-001` (`3 SP`):** `done` (`5.46M → 1.26M` треуг., `1 815 → 309` мешей, `1 526 → 50` коллайдеров, `53` авто-`LODGroup`, `Berezhki.exe` `214 MB`, `UNITY_EXIT_CODE=0`, `Leaves=0.30`).
+- **`S7-02` / `YARD-010A` (`3 SP`, `needs_review`):** переделана с нуля в v2 **строго в Blender** (`DorogomilovoUnified.blend`, `SHA-256: b218b523...`, `18` объектов, `9 956` треуг. ≤ `15 000`) по реальным фото и точным координатам плана двора (`ballerinas-anchor.json`, `PH-001..009`, `image4/5/11.jpg`, `20220530_195712.jpg`, `P001/P005`): балерины на розовом граните, угловая стена с **1-в-1 ректифицированной фототекстурой `image11.jpg`** + 2 аиста, каменный мостик из плитняка **параллельно дому №4** с поперечной дорожкой, собачья площадка слева от въезда. **В Unity v2 ещё не переносился** — ждёт визуальной приёмки Blender-рендеров пользователем; при экспорте в Unity добавить передачу `CourtyardMaps/*.png` в `export_unified_v41_to_unity.py`.
+- **Порядок и инструменты:** закреплены обязательный `grill-me`, Blender-first, Scrum-прозрачность в чате, разрешение поиска фото в интернете, фикс OmniRoute (`maxOutputTokens=480`, `127.0.0.1:20128` работает); архив `_Archive_Legacy` перенесён на Google Drive, 17 старых сборок из `Builds/` удалены (`C:\` свободно `15.51 GB`).
+- **Следующий шаг для Codex:** визуальная приёмка `YARD-010A` v2 в Blender → экспорт в Unity (`-batchmode -quit` без `-nographics`) → `S7-03` / `YARD-010B` (`2 SP`) → закрытие Sprint 7.
+
 ## Закрытие Sprint 4 · 30.11.2026
 
 Sprint 4 (`16–30 ноября 2026`) завершён по полному циклу (`SPRINT_4_REVIEW.md` с симулированной панелью 4 персон и 6 рендерами из Blender `cam1..cam4` → `SPRINT_4_RETROSPECTIVE.md` → `FORECAST_UPDATED_AFTER_SPRINT_4` → внедрение `PROCESS-075`/`PROCESS-076` в `TEAM_RULES.md`). `PROCESS-074` (`1 SP`) `done`; `H4-003A` (`8 SP`) `needs_review` (`WIP=0`, `human_acceptance: pending`). Gate `sprint_process.py check --next 5` открыт для `Sprint 5 Planning`.

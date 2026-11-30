@@ -1,15 +1,27 @@
-"""Build Sprint 7 courtyard increment YARD-010A directly in DorogomilovoUnified.blend
-(Blender-first PROCESS-077, low-poly budget <= 15000 tris PROCESS-079, single UV0).
+"""Build Sprint 7 courtyard increment YARD-010A v2 directly in DorogomilovoUnified.blend
+(Blender-first PROCESS-077, low-poly budget <= 15000 tris PROCESS-079, single UV0, real PBR textures).
 
-Scope (confirmed by user & grounded in References/Dimensions/library.json):
-1. Ballerinas sculpture on speckled pink stone pedestal + pale tile curved path
-   (PH-001..009, right of Entrance 5 & garage access road).
-2. Dog park (REF-008, 20220530_195712.jpg, P001): pink vertical-bar metal fence,
-   lower green wire mesh, narrow pedestrian gate + wide double gate, pink tile path,
-   wooden bench and wooden-slat trash bin.
-3. Palisadnik / front garden (DriveIntake20261112, confirmed present in 2026 on 30.11.2026):
-   green arched bridge (1.8 m), flagstone paving, low green post-and-chain flowerbed edging
-   (0.45 m posts), turquoise painted garden wall with water lilies and two heron/bird figures.
+Grounded strictly in real project photos and coordinates:
+1. Ballerinas sculpture at (-12.85, +12.69) [References/Courtyard/ballerinas-anchor.json]:
+   - Polished Karelian pink-granite concave pedestal (PinkGranite_BaseColor.png) directly on lawn,
+     2x2 front holes, thin dark bronze upper disc (PH-001, PH-002, PH-003).
+   - Two smooth bronze ballerina figures in exact PH-001/002 poses: left standing upright with
+     hands on knee & left foot en pointe; right deeply bowing forward adjusting her pointe shoe,
+     both with 36-pleat ruffled tutus.
+2. Painted garage corner wall + two white storks + rockery at (-43.5, +4.5) [image11.jpg, PH-003]:
+   - L-shaped garage corner under corrugated slate roof with Palisadnik_Mural_BaseColor.png
+     (turquoise pond, water lilies, reeds, ducks, olive-green bank).
+   - Two sculpted white storks with black wings/tails, S-curved necks, red beaks and red legs,
+     plus boulder rockery on the left.
+3. Stone flagstone arched bridge with ornate curved green tubular railings + chain-edged palisadnik
+   at (-50.5, -31.5) directly in front of the dog-park pink fence [image5.jpg, image4.jpg]:
+   - Curved stone bridge & path textured with Flagstone_BaseColor.png, intertwined semi-circular
+     green metal railings.
+4. Dog park at (-58.0, -39.0) [dog-fence-visible-segments.png, 20220530_195712.jpg]:
+   - Left of courtyard entry P001, opposite House 6 (Ekonomika, P005).
+   - Pink vertical-bar fence, transparent wire-mesh panels (DogPark_WireMesh_RGBA.png),
+     narrow pedestrian wicket with lock + wide double gate, curved pink paver path
+     (DogPark_PinkPaver_BaseColor.png), curved cast-iron-frame wooden bench & slat trash bin.
 """
 from pathlib import Path
 import hashlib
@@ -23,6 +35,7 @@ from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 BLEND_PATH = ROOT / "ArtSource" / "Blender" / "District" / "DorogomilovoUnified.blend"
+MAPS_DIR = ROOT / "Assets" / "Game" / "Art" / "Reconstruction" / "CourtyardMaps"
 EVIDENCE_DIR = ROOT / "Evidence" / "Sprint7CourtyardYard010A"
 BEFORE_BACKUP = EVIDENCE_DIR / "before" / "DorogomilovoUnified.before-yard010a.blend"
 
@@ -36,21 +49,50 @@ def sha256_file(path: Path) -> str:
         return hashlib.file_digest(fh, "sha256").hexdigest()
 
 
-def ensure_material(name: str, rgb_linear, roughness=0.78, metallic=0.0, alpha=1.0):
-    mat = bpy.data.materials.get(name)
-    if mat is None:
-        mat = bpy.data.materials.new(name)
+def ensure_color_mat(name: str, rgb_linear, roughness=0.75, metallic=0.0, alpha=1.0):
+    mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     mat.use_nodes = True
-    bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.inputs["Base Color"].default_value = (rgb_linear[0], rgb_linear[1], rgb_linear[2], 1.0)
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["Metallic"].default_value = metallic
     bsdf.inputs["Alpha"].default_value = alpha
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return mat
+
+
+def ensure_tex_mat(name: str, tex_file: Path, roughness=0.72, metallic=0.0, use_alpha=False):
+    mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = metallic
+
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    img = bpy.data.images.load(str(tex_file), check_existing=True)
+    img.filepath = str(tex_file)
+    try:
+        img.unpack(method="REMOVE")
+    except Exception:
+        pass
+    img.reload()
+    img.pack()
+    tex.image = img
+
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    if use_alpha:
+        nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     return mat
 
 
 def assign_box_uv0(me, scale=1.0):
-    """Ensure a single clean UVMap (UV0) on every YARD-010A mesh."""
     while len(me.uv_layers) > 1:
         me.uv_layers.remove(me.uv_layers[-1])
     if not me.uv_layers:
@@ -70,186 +112,421 @@ def assign_box_uv0(me, scale=1.0):
     me.update()
 
 
-def finish_bmesh(bm, name: str, mat, coll, world_matrix: Matrix, uv_scale=1.0):
+def finish_bmesh(bm, name: str, mat, coll, world_m: Matrix, uv_scale=1.0, smooth=False, custom_uv=False):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
     me.materials.append(mat)
-    assign_box_uv0(me, scale=uv_scale)
+    if not custom_uv:
+        assign_box_uv0(me, scale=uv_scale)
+    if smooth:
+        for p in me.polygons:
+            p.use_smooth = True
+    me.update()
     obj = bpy.data.objects.new(name, me)
-    obj.matrix_world = world_matrix
+    obj.matrix_world = world_m
     coll.objects.link(obj)
     return obj
 
 
-def add_box(bm, center, size):
-    cx, cy, cz = center
-    sx, sy, sz = size
-    m = Matrix.Translation((cx, cy, cz)) @ Matrix.Diagonal((sx, sy, sz, 1.0))
-    bmesh.ops.create_cube(bm, size=1.0, matrix=m)
-
-
-def add_cyl(bm, center, r1, r2, depth, segs=12, rot_x=0.0, rot_y=0.0, rot_z=0.0):
+def add_box(bm, center, size, rot_x=0.0, rot_y=0.0, rot_z=0.0):
     m = (
         Matrix.Translation(center)
         @ Matrix.Rotation(rot_z, 4, "Z")
         @ Matrix.Rotation(rot_y, 4, "Y")
         @ Matrix.Rotation(rot_x, 4, "X")
+        @ Matrix.Diagonal((size[0], size[1], size[2], 1.0))
     )
-    bmesh.ops.create_cone(
-        bm,
-        cap_ends=True,
-        cap_tris=False,
-        segments=segs,
-        radius1=r1,
-        radius2=r2,
-        depth=depth,
-        matrix=m,
-    )
+    bmesh.ops.create_cube(bm, size=1.0, matrix=m)
 
 
-def add_sphere(bm, center, radius, u_segs=10, v_segs=6, scale=(1.0, 1.0, 1.0)):
-    m = Matrix.Translation(center) @ Matrix.Diagonal((scale[0], scale[1], scale[2], 1.0))
+def add_tube(bm, points, radii, segs=8, cap_ends=True):
+    """Build a smooth swept organic tube using twist-free parallel transport frames."""
+    rings = []
+    n = len(points)
+    prev_t, prev_u = None, None
+    for i, (pt, rad) in enumerate(zip(points, radii)):
+        p = Vector(pt)
+        if i == 0:
+            tangent = (Vector(points[1]) - p).normalized()
+        elif i == n - 1:
+            tangent = (p - Vector(points[i - 1])).normalized()
+        else:
+            tangent = (Vector(points[i + 1]) - Vector(points[i - 1])).normalized()
+        if prev_u is None:
+            ref = Vector((0.0, 0.0, 1.0)) if abs(tangent.z) < 0.92 else Vector((1.0, 0.0, 0.0))
+            u = tangent.cross(ref).normalized()
+        else:
+            q = prev_t.rotation_difference(tangent)
+            u = (q @ prev_u).normalized()
+            u = (u - tangent * u.dot(tangent)).normalized()
+        v = tangent.cross(u).normalized()
+        prev_t, prev_u = tangent, u
+        ring = []
+        for s in range(segs):
+            ang = 2.0 * math.pi * s / segs
+            pos = p + (u * math.cos(ang) + v * math.sin(ang)) * rad
+            ring.append(bm.verts.new(pos))
+        rings.append(ring)
+    for i in range(n - 1):
+        r0, r1 = rings[i], rings[i + 1]
+        for s in range(segs):
+            sn = (s + 1) % segs
+            bm.faces.new((r0[s], r0[sn], r1[sn], r1[s]))
+    if cap_ends:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
+
+
+def add_lathe(bm, profile_rz, segs=28, center=(0.0, 0.0, 0.0), rot_m=None):
+    """Create a smooth surface of revolution from (radius, z) profile pairs."""
+    cx, cy, cz = center
+    rot = rot_m if rot_m is not None else Matrix.Identity(4)
+    rings = []
+    for r, z in profile_rz:
+        ring = []
+        for s in range(segs):
+            ang = 2.0 * math.pi * s / segs
+            local = Vector((r * math.cos(ang), r * math.sin(ang), z))
+            p = (rot @ local) + Vector((cx, cy, cz))
+            ring.append(bm.verts.new(p))
+        rings.append(ring)
+    for i in range(len(rings) - 1):
+        r0, r1 = rings[i], rings[i + 1]
+        for s in range(segs):
+            sn = (s + 1) % segs
+            bm.faces.new((r0[s], r0[sn], r1[sn], r1[s]))
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+
+
+def add_ruffled_tutu(bm, center, normal_dir, inner_r=0.075, outer_r=0.33, pleats=28, wave_amp=0.022):
+    """Build a sculpted radially pleated ballet tutu skirt (as in PH-001/002)."""
+    n_dir = Vector(normal_dir).normalized()
+    ref = Vector((0.0, 0.0, 1.0)) if abs(n_dir.z) < 0.92 else Vector((1.0, 0.0, 0.0))
+    u = n_dir.cross(ref).normalized()
+    v = n_dir.cross(u).normalized()
+    c = Vector(center)
+
+    inner_top, inner_bot, outer_ring = [], [], []
+    segs = pleats * 2
+    for s in range(segs):
+        ang = 2.0 * math.pi * s / segs
+        radial = u * math.cos(ang) + v * math.sin(ang)
+        wave = wave_amp * math.sin(ang * pleats)
+        droop = -0.045
+        inner_top.append(bm.verts.new(c + radial * inner_r + n_dir * 0.025))
+        inner_bot.append(bm.verts.new(c + radial * inner_r - n_dir * 0.025))
+        outer_ring.append(bm.verts.new(c + radial * outer_r + n_dir * (droop + wave)))
+    for s in range(segs):
+        sn = (s + 1) % segs
+        bm.faces.new((inner_top[s], inner_top[sn], outer_ring[sn], outer_ring[s]))
+        bm.faces.new((inner_bot[sn], inner_bot[s], outer_ring[s], outer_ring[sn]))
+
+
+def add_sphere(bm, center, radius, u_segs=10, v_segs=7, scale=(1.0, 1.0, 1.0), rot_m=None):
+    r_m = rot_m if rot_m is not None else Matrix.Identity(4)
+    m = Matrix.Translation(center) @ r_m @ Matrix.Diagonal((scale[0], scale[1], scale[2], 1.0))
     bmesh.ops.create_uvsphere(bm, u_segments=u_segs, v_segments=v_segs, radius=radius, matrix=m)
 
 
-def get_courtyard_frame(scene):
-    d1 = sum(
-        [scene.objects["House4 entrance 01 \u2014 Door"].matrix_world @ Vector(c)
-         for c in scene.objects["House4 entrance 01 \u2014 Door"].bound_box],
-        Vector(),
-    ) / 8.0
-    d2 = sum(
-        [scene.objects["House4 entrance 02 \u2014 Door"].matrix_world @ Vector(c)
-         for c in scene.objects["House4 entrance 02 \u2014 Door"].bound_box],
-        Vector(),
-    ) / 8.0
-    d3 = sum(
-        [scene.objects["House4 entrance 03 \u2014 Door"].matrix_world @ Vector(c)
-         for c in scene.objects["House4 entrance 03 \u2014 Door"].bound_box],
-        Vector(),
-    ) / 8.0
-    d5 = sum(
-        [scene.objects["House4 entrance 05 \u2014 Door"].matrix_world @ Vector(c)
-         for c in scene.objects["House4 entrance 05 \u2014 Door"].bound_box],
-        Vector(),
-    ) / 8.0
-    d6 = sum(
-        [scene.objects["House4 entrance 06 \u2014 Door"].matrix_world @ Vector(c)
-         for c in scene.objects["House4 entrance 06 \u2014 Door"].bound_box],
-        Vector(),
-    ) / 8.0
-    house = sum(
-        [scene.objects["\u0411\u0435\u0440\u0435\u0436\u043a\u043e\u0432\u0441\u043a\u0430\u044f \u043d\u0430\u0431\u0435\u0440\u0435\u0436\u043d\u0430\u044f 4"].matrix_world @ Vector(c)
-         for c in scene.objects["\u0411\u0435\u0440\u0435\u0436\u043a\u043e\u0432\u0441\u043a\u0430\u044f \u043d\u0430\u0431\u0435\u0440\u0435\u0436\u043d\u0430\u044f 4"].bound_box],
-        Vector(),
-    ) / 8.0
-
-    along = d6 - d1
-    along.z = 0.0
-    along.normalize()
-    rear = Vector((-along.y, along.x, 0.0))
-    if rear.dot(d1 - house) < 0.0:
-        rear = -rear
-    up = Vector((0.0, 0.0, 1.0))
-
-    def frame_at(origin: Vector):
-        o = Vector((origin.x, origin.y, 0.0))
-        rot = Matrix((along, rear, up)).transposed().to_4x4()
-        return Matrix.Translation(o) @ rot
-
-    return d2, d3, d5, along, rear, frame_at
-
-
 def build_ballerinas(coll, world_m: Matrix, mats: dict):
-    """1. Ballerinas sculpture on stepped speckled pink stone pedestal + pale tile path."""
-    # Pedestal (stepped base + concave waist + upper torus + thin round top slab)
+    """1. Ballerinas sculpture at (-12.85, +12.69) [PH-001, PH-002, PH-003]:
+    - Broad concave polished pink granite pedestal standing directly in grass (no concrete slab)
+    - Thin dark bronze upper disc + 2x2 front holes
+    - Left ballerina standing upright (hands on knee, left foot en pointe)
+    - Right ballerina deeply bowing forward adjusting her pointe shoe, ruffled tutu angled up."""
+    # Concave polished pink granite pedestal (height ~0.76 m, wide base R=0.82 m)
     bm_ped = bmesh.new()
-    add_cyl(bm_ped, (0.0, 0.0, 0.09), 0.68, 0.66, 0.18, segs=18)
-    add_cyl(bm_ped, (0.0, 0.0, 0.25), 0.56, 0.52, 0.14, segs=18)
-    add_cyl(bm_ped, (0.0, 0.0, 0.52), 0.44, 0.34, 0.40, segs=18)
-    add_cyl(bm_ped, (0.0, 0.0, 0.86), 0.34, 0.45, 0.28, segs=18)
-    add_cyl(bm_ped, (0.0, 0.0, 1.05), 0.49, 0.49, 0.10, segs=18)
-    add_cyl(bm_ped, (0.0, 0.0, 1.14), 0.54, 0.54, 0.08, segs=18)
-    finish_bmesh(bm_ped, "YARD010A :: Ballerinas Pedestal", mats["pink_stone"], coll, world_m, uv_scale=1.5)
+    profile = [
+        (0.82, 0.00),
+        (0.82, 0.08),
+        (0.76, 0.14),
+        (0.64, 0.24),
+        (0.56, 0.40),
+        (0.57, 0.54),
+        (0.68, 0.65),
+        (0.69, 0.72),
+        (0.62, 0.76),
+    ]
+    add_lathe(bm_ped, profile, segs=32)
+    finish_bmesh(bm_ped, "YARD010A :: Ballerinas Pedestal", mats["pink_granite"], coll, world_m, uv_scale=1.2, smooth=True)
 
-    # Two sculpted ballerina figures in dark bronze patina on top of pedestal (z=1.18)
+    # Dark bronze top plate + 2x2 small front recess dots + two sculpted dancers
     bm_fig = bmesh.new()
-    z0 = 1.18
+    z0 = 0.76
+    add_lathe(bm_fig, [(0.59, z0), (0.59, z0 + 0.045), (0.57, z0 + 0.055)], segs=32)
 
-    # Dancer A (left, arabesque pose with raised right arm and extended back leg)
-    ax, ay = -0.22, -0.02
-    add_cyl(bm_fig, (ax, ay, z0 + 0.36), 0.042, 0.036, 0.72, segs=8)  # standing leg
-    add_cyl(bm_fig, (ax - 0.16, ay + 0.14, z0 + 0.62), 0.038, 0.028, 0.54, segs=8, rot_x=0.75, rot_z=0.45)  # extended leg
-    add_cyl(bm_fig, (ax, ay, z0 + 0.88), 0.055, 0.080, 0.34, segs=10)  # tapered torso
-    add_cyl(bm_fig, (ax, ay, z0 + 0.73), 0.27, 0.08, 0.075, segs=16)   # radial tutu skirt
-    add_sphere(bm_fig, (ax, ay, z0 + 1.15), 0.072, u_segs=10, v_segs=6)  # head
-    add_sphere(bm_fig, (ax - 0.03, ay + 0.05, z0 + 1.21), 0.032, u_segs=6, v_segs=4)  # hair bun
-    add_cyl(bm_fig, (ax + 0.12, ay - 0.04, z0 + 1.07), 0.024, 0.018, 0.34, segs=6, rot_x=-0.35, rot_y=-0.65)  # raised arm
-    add_cyl(bm_fig, (ax - 0.16, ay - 0.03, z0 + 0.96), 0.024, 0.018, 0.34, segs=6, rot_y=1.15)  # balance arm
+    # 2x2 front holes on pedestal front face (-Y facing road/House 4)
+    for hx in (-0.055, 0.055):
+        for hz in (0.24, 0.34):
+            add_box(bm_fig, (hx, -0.62, hz), (0.022, 0.04, 0.022))
 
-    # Dancer B (right, graceful turn pose with softly curved arms)
-    bx, by = 0.22, 0.05
-    add_cyl(bm_fig, (bx - 0.05, by, z0 + 0.34), 0.040, 0.034, 0.68, segs=8, rot_y=0.08)
-    add_cyl(bm_fig, (bx + 0.08, by - 0.04, z0 + 0.32), 0.038, 0.032, 0.64, segs=8, rot_y=-0.14)
-    add_cyl(bm_fig, (bx, by, z0 + 0.85), 0.052, 0.078, 0.33, segs=10)
-    add_cyl(bm_fig, (bx, by, z0 + 0.70), 0.26, 0.08, 0.075, segs=16)  # tutu
-    add_sphere(bm_fig, (bx, by, z0 + 1.11), 0.070, u_segs=10, v_segs=6)
-    add_sphere(bm_fig, (bx + 0.02, by + 0.05, z0 + 1.17), 0.032, u_segs=6, v_segs=4)
-    add_cyl(bm_fig, (bx - 0.14, by - 0.02, z0 + 1.01), 0.022, 0.017, 0.32, segs=6, rot_y=0.95)
-    add_cyl(bm_fig, (bx + 0.14, by + 0.02, z0 + 1.05), 0.022, 0.017, 0.34, segs=6, rot_y=-0.72)
+    # --- LEFT DANCER (upright, PH-001/002): standing on right leg, left foot en pointe, hands resting on knee ---
+    z = z0 + 0.055
+    # Right standing leg (from foot to hip)
+    add_tube(bm_fig, [(-0.27, 0.04, z), (-0.25, 0.03, z + 0.32), (-0.22, 0.02, z + 0.62)], [0.042, 0.048, 0.068], segs=8)
+    add_sphere(bm_fig, (-0.27, -0.02, z + 0.025), 0.055, scale=(0.75, 1.45, 0.45))  # right foot flat
+    # Left leg extended slightly forward en pointe
+    add_tube(bm_fig, [(-0.08, -0.14, z + 0.02), (-0.11, -0.10, z + 0.34), (-0.14, -0.01, z + 0.62)], [0.028, 0.046, 0.066], segs=8)
+    # Torso (pelvis -> slim waist -> chest -> shoulders)
+    add_tube(bm_fig, [(-0.18, 0.01, z + 0.60), (-0.17, 0.00, z + 0.78), (-0.15, -0.02, z + 0.98), (-0.14, -0.03, z + 1.09)],
+             [0.088, 0.068, 0.095, 0.052], segs=10)
+    # Neck + tilted head looking down-right at bowing friend + hair bun
+    add_tube(bm_fig, [(-0.14, -0.03, z + 1.07), (-0.11, -0.05, z + 1.16)], [0.036, 0.034], segs=8)
+    add_sphere(bm_fig, (-0.09, -0.07, z + 1.24), 0.078, scale=(0.88, 0.95, 1.12))
+    add_sphere(bm_fig, (-0.12, 0.00, z + 1.29), 0.040)
+    # Both arms curving gracefully down to clasped hands over left knee/thigh
+    add_tube(bm_fig, [(-0.24, -0.01, z + 1.04), (-0.26, -0.08, z + 0.85), (-0.16, -0.14, z + 0.64)], [0.034, 0.028, 0.022], segs=7)
+    add_tube(bm_fig, [(-0.05, -0.03, z + 1.03), (-0.04, -0.10, z + 0.84), (-0.12, -0.14, z + 0.64)], [0.034, 0.028, 0.022], segs=7)
+    # Sculpted 28-pleat ruffled tutu
+    add_ruffled_tutu(bm_fig, (-0.18, 0.00, z + 0.69), (0.08, -0.12, 0.99), inner_r=0.075, outer_r=0.35, pleats=26, wave_amp=0.020)
 
-    finish_bmesh(bm_fig, "YARD010A :: Ballerinas Sculpture", mats["bronze_patina"], coll, world_m, uv_scale=2.0)
+    # --- RIGHT DANCER (deeply bowing forward adjusting pointe shoe, PH-001/002) ---
+    # Back supporting leg
+    add_tube(bm_fig, [(0.26, 0.14, z), (0.25, 0.12, z + 0.31), (0.22, 0.10, z + 0.58)], [0.040, 0.046, 0.066], segs=8)
+    add_sphere(bm_fig, (0.26, 0.10, z + 0.025), 0.052, scale=(0.75, 1.35, 0.45))
+    # Front leg forward on pointe being adjusted
+    add_tube(bm_fig, [(0.14, -0.22, z + 0.02), (0.16, -0.10, z + 0.30), (0.18, 0.06, z + 0.58)], [0.028, 0.045, 0.064], segs=8)
+    # Deeply bowed torso (pelvis at back-top -> curved spine forward-down -> shoulders near front)
+    add_tube(bm_fig, [(0.21, 0.10, z + 0.60), (0.17, -0.02, z + 0.69), (0.12, -0.14, z + 0.67), (0.08, -0.22, z + 0.59)],
+             [0.088, 0.070, 0.088, 0.052], segs=10)
+    # Head bowed down looking at pointe shoe + hair bun
+    add_sphere(bm_fig, (0.04, -0.27, z + 0.52), 0.074, scale=(0.90, 1.05, 0.95))
+    add_sphere(bm_fig, (0.06, -0.22, z + 0.58), 0.038)
+    # Both arms reaching down from bowed shoulders to clasp ankle/pointe of front leg
+    add_tube(bm_fig, [(0.02, -0.19, z + 0.56), (0.04, -0.24, z + 0.36), (0.12, -0.22, z + 0.16)], [0.032, 0.026, 0.020], segs=7)
+    add_tube(bm_fig, [(0.16, -0.19, z + 0.56), (0.20, -0.24, z + 0.36), (0.16, -0.22, z + 0.16)], [0.032, 0.026, 0.020], segs=7)
+    # Wide ruffled tutu tilted upward behind the bowed back (iconic silhouette on PH-001/002!)
+    add_ruffled_tutu(bm_fig, (0.21, 0.12, z + 0.64), (0.22, 0.72, 0.65), inner_r=0.075, outer_r=0.35, pleats=26, wave_amp=0.022)
 
-    # Pale tile plaza ring + curved approach path toward courtyard drive (-Y local)
+    finish_bmesh(bm_fig, "YARD010A :: Ballerinas Sculpture", mats["bronze_patina"], coll, world_m, uv_scale=2.0, smooth=True)
+
+    # Narrow garden tile footpath passing behind/beside lawn (PH-003, not a circular concrete slab under pedestal)
     bm_path = bmesh.new()
-    add_cyl(bm_path, (0.0, 0.0, 0.035), 1.65, 1.65, 0.07, segs=20)
-    # Curved approach tiles leading to drive (-Y = toward House4)
-    for i in range(7):
-        t = i / 6.0
-        px = -0.9 * math.sin(t * 1.1)
-        py = -1.6 - t * 3.6
-        add_box(bm_path, (px, py, 0.032), (1.15, 0.62, 0.064))
-    # Secondary side branch toward entrance 5 (-X local)
-    for i in range(5):
-        px = -1.7 - i * 0.68
-        py = -0.35 - 0.15 * i
-        add_box(bm_path, (px, py, 0.032), (0.64, 1.05, 0.064))
-    finish_bmesh(bm_path, "YARD010A :: Ballerinas Tile Path", mats["pale_tile"], coll, world_m, uv_scale=1.0)
+    for i in range(9):
+        add_box(bm_path, (-3.6 + i * 0.92, 1.85, 0.022), (0.88, 0.82, 0.044))
+    finish_bmesh(bm_path, "YARD010A :: Ballerinas Footpath", mats["pale_tile"], coll, world_m, uv_scale=1.0)
+
+
+def build_painted_garage_and_storks(coll, world_m: Matrix, mats: dict):
+    """2. Painted garage corner wall under slate roof + two white storks with black wings & red legs/beaks
+    + boulder rockery at (-43.5, +4.5) [image11.jpg, PH-003]."""
+    # L-shaped garage corner wall with custom planar UVs so Palisadnik_Mural_BaseColor maps cleanly across both faces
+    bm_wall = bmesh.new()
+    uv_layer = bm_wall.loops.layers.uv.new("UVMap")
+    h = 2.15
+    # Main front wall (x in [-2.6, +2.4], y = 0.0, facing -Y) + angled left return (x in [-4.6, -2.6], y in [0.0, -1.2])
+    def add_mural_quad(p0, p1, u0, u1):
+        v0 = bm_wall.verts.new((p0[0], p0[1], 0.0))
+        v1 = bm_wall.verts.new((p1[0], p1[1], 0.0))
+        v2 = bm_wall.verts.new((p1[0], p1[1], h))
+        v3 = bm_wall.verts.new((p0[0], p0[1], h))
+        f = bm_wall.faces.new((v0, v1, v2, v3))
+        uvs = [(u0, 0.0), (u1, 0.0), (u1, 1.0), (u0, 1.0)]
+        for loop, uv in zip(f.loops, uvs):
+            loop[uv_layer].uv = uv
+
+    add_mural_quad((-4.6, -1.0), (-2.4, 0.0), 0.0, 0.35)
+    add_mural_quad((-2.4, 0.0), (2.4, 0.0), 0.35, 1.0)
+    # Thick solid backing behind mural panels so no paper-thin backfaces
+    add_box(bm_wall, (0.0, 0.14, h * 0.5), (4.85, 0.24, h))
+    add_box(bm_wall, (-3.45, -0.38, h * 0.5), (2.45, 0.24, h), rot_z=math.atan2(1.0, 2.2))
+    finish_bmesh(bm_wall, "YARD010A :: Mural Garage Wall", mats["mural_wall"], coll, world_m, custom_uv=True)
+
+    # Slightly pitched corrugated slate roof over painted garage corner (image11.jpg)
+    bm_roof = bmesh.new()
+    add_box(bm_roof, (-0.8, 0.45, h + 0.08), (7.6, 2.4, 0.12), rot_x=-0.06)
+    finish_bmesh(bm_roof, "YARD010A :: Mural Garage Roof", mats["slate_roof"], coll, world_m, uv_scale=1.0)
+
+    # Two sculpted white storks facing each other (image11.jpg): white body/neck/head, black wings/tail, red legs/beak
+    bm_white = bmesh.new()
+    bm_black = bmesh.new()
+    bm_red = bmesh.new()
+
+    def add_stork(sx, sy, yaw, neck_curve_sign=1.0):
+        rot = Matrix.Rotation(yaw, 4, "Z")
+        def wpt(x, y, z):
+            v = rot @ Vector((x, y, z))
+            return (sx + v.x, sy + v.y, z)
+
+        # Long slender red legs (slightly splayed)
+        add_tube(bm_red, [wpt(-0.04, -0.05, 0.0), wpt(-0.02, -0.04, 0.26), wpt(0.0, -0.04, 0.50)], [0.011, 0.012, 0.015], segs=6)
+        add_tube(bm_red, [wpt(0.04, 0.05, 0.0), wpt(0.02, 0.04, 0.26), wpt(0.0, 0.04, 0.50)], [0.011, 0.012, 0.015], segs=6)
+
+        # Streamlined white bird torso (angled slightly up toward breast, tapering to tail)
+        add_tube(bm_white, [
+            wpt(-0.34, 0.0, 0.44),
+            wpt(-0.18, 0.0, 0.54),
+            wpt(0.00, 0.0, 0.60),
+            wpt(0.18, 0.0, 0.62),
+            wpt(0.28, 0.0, 0.64),
+        ], [0.04, 0.105, 0.135, 0.115, 0.065], segs=10)
+
+        # Black folded wings on both sides + pointed black tail tip (iconic stork coloration in image11.jpg!)
+        for wy in (-0.115, 0.115):
+            add_tube(bm_black, [
+                wpt(-0.36, wy * 0.4, 0.42),
+                wpt(-0.16, wy, 0.55),
+                wpt(0.05, wy * 1.05, 0.60),
+                wpt(0.18, wy * 0.75, 0.58),
+            ], [0.025, 0.062, 0.068, 0.035], segs=8)
+        add_tube(bm_black, [wpt(-0.32, 0.0, 0.44), wpt(-0.46, 0.0, 0.34)], [0.042, 0.014], segs=7)
+
+        # Graceful S-curved slender white neck
+        add_tube(bm_white, [
+            wpt(0.26, 0.0, 0.64),
+            wpt(0.32, 0.0, 0.78),
+            wpt(0.38, 0.0, 0.94),
+            wpt(0.46, 0.0, 1.06),
+            wpt(0.55, 0.0, 1.09),
+            wpt(0.60, 0.0, 1.04),
+        ], [0.055, 0.038, 0.032, 0.030, 0.032, 0.038], segs=8)
+
+        # Head + long pointed red-orange beak angled downward-forward
+        add_sphere(bm_white, wpt(0.61, 0.0, 1.03), 0.048, u_segs=8, v_segs=6)
+        add_tube(bm_red, [wpt(0.64, 0.0, 1.02), wpt(0.75, 0.0, 0.94), wpt(0.84, 0.0, 0.87)], [0.018, 0.011, 0.003], segs=6)
+
+    # Left stork facing right-forward, right stork facing left-forward (exactly like image11.jpg!)
+    add_stork(-1.05, -1.15, 0.25)
+    add_stork(0.85, -1.25, math.pi - 0.30)
+
+    finish_bmesh(bm_white, "YARD010A :: Storks White Body", mats["stork_white"], coll, world_m, smooth=True)
+    finish_bmesh(bm_black, "YARD010A :: Storks Black Wings", mats["stork_black"], coll, world_m, smooth=True)
+    finish_bmesh(bm_red, "YARD010A :: Storks Red Legs Beaks", mats["stork_red"], coll, world_m, smooth=True)
+
+    # Alpine boulder rockery mound left of the storks (image11.jpg)
+    bm_rock = bmesh.new()
+    boulders = [
+        (-2.6, -1.4, 0.34, (1.3, 1.1, 0.75)), (-2.1, -1.6, 0.26, (1.2, 0.9, 0.7)),
+        (-2.9, -1.8, 0.28, (1.1, 1.2, 0.65)), (-2.4, -1.1, 0.25, (1.0, 1.0, 0.8)),
+        (-1.8, -1.3, 0.20, (1.2, 0.8, 0.6)), (-3.2, -1.5, 0.24, (1.3, 1.0, 0.7)),
+    ]
+    for rx, ry, rr, sc in boulders:
+        add_sphere(bm_rock, (rx, ry, rr * 0.45), rr, u_segs=8, v_segs=5, scale=sc)
+    finish_bmesh(bm_rock, "YARD010A :: Palisadnik Rockery", mats["flagstone"], coll, world_m, uv_scale=1.5, smooth=True)
+
+
+def build_flagstone_bridge_and_palisadnik(coll, world_m: Matrix, mats: dict):
+    """3. Stone arched bridge covered in grey flagstone with ornate intertwined semi-circular green
+    tubular railings + flagstone path + low green chain flowerbed edging at (-50.5, -31.5) [image5.jpg, image4.jpg]."""
+    # Green lawn strip for palisadnik
+    bm_lawn = bmesh.new()
+    add_box(bm_lawn, (0.0, 0.0, 0.04), (6.4, 5.2, 0.08))
+    finish_bmesh(bm_lawn, "YARD010A :: Palisadnik Lawn", mats["dogpark_lawn"], coll, world_m, uv_scale=0.5)
+
+    # Arched stone bridge body + flagstone approach path (Flagstone_BaseColor.png!)
+    bm_stone = bmesh.new()
+    span = 1.90
+    width = 1.10
+    arch_h = 0.34
+    # Smooth vaulted stone bridge mesh (12 cross-sections along X)
+    n_seg = 12
+    top_l, top_r, bot_l, bot_r = [], [], [], []
+    for i in range(n_seg + 1):
+        u = -0.5 + i / n_seg
+        px = u * span
+        pz = 0.08 + arch_h * (1.0 - (2.0 * u) ** 2)
+        top_l.append(bm_stone.verts.new((px, -width * 0.5, pz)))
+        top_r.append(bm_stone.verts.new((px, width * 0.5, pz)))
+        bot_l.append(bm_stone.verts.new((px, -width * 0.5 - 0.04, 0.06)))
+        bot_r.append(bm_stone.verts.new((px, width * 0.5 + 0.04, 0.06)))
+    for i in range(n_seg):
+        bm_stone.faces.new((top_l[i], top_l[i + 1], top_r[i + 1], top_r[i]))  # flagstone top deck
+        bm_stone.faces.new((bot_l[i], bot_l[i + 1], top_l[i + 1], top_l[i]))  # left cheek
+        bm_stone.faces.new((top_r[i], top_r[i + 1], bot_r[i + 1], bot_r[i]))  # right cheek
+    # Flagstone path continuing along bridge axis (parallel to House 4, PH-007)
+    add_box(bm_stone, (-2.05, 0.0, 0.088), (2.3, 1.05, 0.03))
+    add_box(bm_stone, (2.05, 0.0, 0.088), (2.3, 1.05, 0.03))
+    # Transverse walkway between the bridge/palisadnik and the pink dog-park fence (image5.jpg)
+    add_box(bm_stone, (0.0, 3.15, 0.088), (7.6, 1.35, 0.03))
+    finish_bmesh(bm_stone, "YARD010A :: Flagstone Arched Bridge", mats["flagstone"], coll, world_m, uv_scale=0.85)
+
+    # Ornate intertwined semi-circular green tubular railings on both sides of bridge (exact image5.jpg!)
+    bm_rail = bmesh.new()
+    for side_y in (-width * 0.48, width * 0.48):
+        # Main large outer semi-circular arch (height ~0.95 m above bridge ends)
+        outer_pts = []
+        for k in range(15):
+            ang = math.pi * k / 14.0
+            px = -math.cos(ang) * (span * 0.48)
+            pz = 0.10 + math.sin(ang) * 0.96
+            outer_pts.append((px, side_y, pz))
+        add_tube(bm_rail, outer_pts, [0.022] * len(outer_pts), segs=6)
+
+        # Two intertwined inner semi-arches (signature decorative pattern visible in image5.jpg!)
+        for offset_x in (-span * 0.22, span * 0.22):
+            inner_pts = []
+            for k in range(11):
+                ang = math.pi * k / 10.0
+                px = offset_x - math.cos(ang) * (span * 0.26)
+                pz = 0.14 + math.sin(ang) * 0.62
+                inner_pts.append((px, side_y, pz))
+            add_tube(bm_rail, inner_pts, [0.017] * len(inner_pts), segs=6)
+
+        # Lower curved chord bar tying the arches
+        chord_pts = []
+        for k in range(9):
+            u = -0.48 + 0.96 * k / 8.0
+            px = u * span
+            pz = 0.12 + arch_h * (1.0 - (2.0 * u) ** 2)
+            chord_pts.append((px, side_y, pz))
+        add_tube(bm_rail, chord_pts, [0.018] * len(chord_pts), segs=6)
+
+    # Low green post-and-chain flowerbed edging (0.45 m posts, image4.jpg)
+    posts = [(-2.8, -2.1), (-1.4, -2.1), (0.0, -2.1), (1.4, -2.1), (2.8, -2.1),
+             (-2.8, 2.1), (-1.4, 2.1), (0.0, 2.1), (1.4, 2.1), (2.8, 2.1)]
+    for px, py in posts:
+        add_tube(bm_rail, [(px, py, 0.06), (px, py, 0.51)], [0.026, 0.026], segs=7)
+    for row_y in (-2.1, 2.1):
+        for x0, x1 in ((-2.8, -1.4), (-1.4, 0.0), (0.0, 1.4), (1.4, 2.8)):
+            c_pts = []
+            for k in range(7):
+                t = k / 6.0
+                c_pts.append((x0 + (x1 - x0) * t, row_y, 0.44 - 0.13 * math.sin(t * math.pi)))
+            add_tube(bm_rail, c_pts, [0.012] * len(c_pts), segs=5)
+
+    finish_bmesh(bm_rail, "YARD010A :: Bridge Ornate Green Railings", mats["bridge_green"], coll, world_m, smooth=True)
 
 
 def build_dog_park(coll, world_m: Matrix, mats: dict):
-    """2. Dog park (REF-008, 20220530_195712.jpg): 12.0 x 9.0 m pink vertical-bar fence,
-    lower green wire mesh, narrow pedestrian gate + wide double gate, pink tile path, bench, bin."""
-    half_x, half_y = 6.0, 4.5
+    """4. Dog park at (-58.0, -39.0) — left of entry P001, opposite House 6 P005 [20220530_195712.jpg]:
+    - 14.0 x 9.5 m pink vertical-bar metal fence, transparent wire mesh (DogPark_WireMesh_RGBA.png),
+      narrow pedestrian wicket with lock + wide double gate, curved pink paver path
+      (DogPark_PinkPaver_BaseColor.png), curved cast-iron bench and wooden-slat trash bin."""
+    half_x, half_y = 7.0, 4.75
     fence_h = 1.85
-    mesh_h = 0.92
+    mesh_h = 0.95
 
-    # Fresh dog-park lawn pad (raised above District Asphalt z~0.05 to avoid bleed-through)
+    # Raised green dog-park lawn (no asphalt bleed-through)
     bm_lawn = bmesh.new()
     add_box(bm_lawn, (0.0, 0.0, 0.055), (half_x * 2.0 - 0.1, half_y * 2.0 - 0.1, 0.09))
     finish_bmesh(bm_lawn, "YARD010A :: DogPark Lawn", mats["dogpark_lawn"], coll, world_m, uv_scale=0.5)
 
-    # Pink tile path curving smoothly inside dog park (visible in 20220530_195712.jpg)
+    # Smooth curved pink interlocking paver path (DogPark_PinkPaver_BaseColor.png)
     bm_path = bmesh.new()
-    for i in range(14):
-        t = i / 13.0
-        px = -3.8 + t * 8.2
-        py = -3.6 + 2.6 * math.sin(t * math.pi * 0.85)
-        dy_dt = 2.6 * math.pi * 0.85 * math.cos(t * math.pi * 0.85)
-        ang = math.atan2(dy_dt, 8.2)
-        m_tile = Matrix.Translation((px, py, 0.112)) @ Matrix.Rotation(ang, 4, "Z") @ Matrix.Diagonal((0.78, 0.96, 0.03, 1.0))
-        bmesh.ops.create_cube(bm_path, size=1.0, matrix=m_tile)
-    finish_bmesh(bm_path, "YARD010A :: DogPark Pink Path", mats["pink_tile"], coll, world_m, uv_scale=1.0)
+    n_seg = 16
+    p_l, p_r = [], []
+    for i in range(n_seg + 1):
+        t = i / n_seg
+        cx = -5.2 + t * 10.4
+        cy = -3.8 + 2.8 * math.sin(t * math.pi * 0.85)
+        dy_dt = 2.8 * math.pi * 0.85 * math.cos(t * math.pi * 0.85)
+        tang = Vector((10.4, dy_dt, 0.0)).normalized()
+        perp = Vector((-tang.y, tang.x, 0.0)) * 0.50
+        p_l.append(bm_path.verts.new((cx - perp.x, cy - perp.y, 0.115)))
+        p_r.append(bm_path.verts.new((cx + perp.x, cy + perp.y, 0.115)))
+    for i in range(n_seg):
+        bm_path.faces.new((p_l[i], p_l[i + 1], p_r[i + 1], p_r[i]))
+    finish_bmesh(bm_path, "YARD010A :: DogPark Pink Paver Path", mats["pink_paver"], coll, world_m, uv_scale=1.2)
 
-    # Pink vertical-bar fence (single clean mesh for high FPS)
-    # Front side (y = -half_y, facing House 4): narrow pedestrian gate at x in [-3.4, -2.4]
-    # East/right side (x = +half_x): wide double service gate at y in [-1.3, +1.3]
+    # Pink vertical-bar fence + transparent wire-mesh panels (DogPark_WireMesh_RGBA.png)
     bm_fence = bmesh.new()
     bm_mesh = bmesh.new()
+    mesh_uv = bm_mesh.loops.layers.uv.new("UVMap")
 
-    def add_fence_segment(p0, p1, is_gate=False):
+    def add_fence_bay(p0, p1, is_gate=False):
         v0 = Vector((p0[0], p0[1], 0.0))
         v1 = Vector((p1[0], p1[1], 0.0))
         seg = v1 - v0
@@ -261,212 +538,108 @@ def build_dog_park(coll, world_m: Matrix, mats: dict):
         ang = math.atan2(d.y, d.x)
         rot = Matrix.Rotation(ang, 4, "Z")
 
-        # End posts
         for pt in (v0, v1):
             add_box(bm_fence, (pt.x, pt.y, fence_h * 0.5), (0.06, 0.06, fence_h))
+        for rz in (0.14, fence_h - 0.05):
+            m_r = Matrix.Translation((mid.x, mid.y, rz)) @ rot @ Matrix.Diagonal((length, 0.035, 0.04, 1.0))
+            bmesh.ops.create_cube(bm_fence, size=1.0, matrix=m_r)
 
-        # Horizontal top & bottom rails
-        for rz in (0.14, fence_h - 0.06):
-            m_rail = Matrix.Translation((mid.x, mid.y, rz)) @ rot @ Matrix.Diagonal((length, 0.035, 0.04, 1.0))
-            bmesh.ops.create_cube(bm_fence, size=1.0, matrix=m_rail)
+        n_bars = max(4, int(round(length / 0.19)))
+        for k in range(1, n_bars):
+            pt = v0.lerp(v1, k / n_bars)
+            m_b = Matrix.Translation((pt.x, pt.y, fence_h * 0.5)) @ rot @ Matrix.Diagonal((0.02, 0.02, fence_h - 0.16, 1.0))
+            bmesh.ops.create_cube(bm_fence, size=1.0, matrix=m_b)
 
-        # Vertical pickets every ~0.22 m (optimized for low poly while preserving signature silhouette)
-        n_pickets = max(3, int(round(length / 0.22)))
-        for k in range(1, n_pickets):
-            pt = v0.lerp(v1, k / n_pickets)
-            m_bar = Matrix.Translation((pt.x, pt.y, fence_h * 0.5)) @ rot @ Matrix.Diagonal((0.022, 0.022, fence_h - 0.16, 1.0))
-            bmesh.ops.create_cube(bm_fence, size=1.0, matrix=m_bar)
-
-        # Lower translucent green wire mesh panel (0.05..0.95 m)
-        m_panel = Matrix.Translation((mid.x, mid.y, mesh_h * 0.5 + 0.04)) @ rot @ Matrix.Diagonal((length - 0.06, 0.012, mesh_h, 1.0))
-        bmesh.ops.create_cube(bm_mesh, size=1.0, matrix=m_panel)
+        # Crisp quad for wire mesh with metric UV tiling (1 tile = 0.44m x 0.80m)
+        mv0 = bm_mesh.verts.new((v0.x, v0.y, 0.08))
+        mv1 = bm_mesh.verts.new((v1.x, v1.y, 0.08))
+        mv2 = bm_mesh.verts.new((v1.x, v1.y, 0.08 + mesh_h))
+        mv3 = bm_mesh.verts.new((v0.x, v0.y, 0.08 + mesh_h))
+        f = bm_mesh.faces.new((mv0, mv1, mv2, mv3))
+        u_rep = length / 0.44
+        v_rep = mesh_h / 0.80
+        for loop, uv in zip(f.loops, [(0.0, 0.0), (u_rep, 0.0), (u_rep, v_rep), (0.0, v_rep)]):
+            loop[mesh_uv].uv = uv
 
         if is_gate:
-            # Gate lock housing box (visible on left wicket in 20220530_195712.jpg)
-            lp = v0.lerp(v1, 0.85)
-            m_lock = Matrix.Translation((lp.x, lp.y, 1.08)) @ rot @ Matrix.Diagonal((0.14, 0.07, 0.18, 1.0))
-            bmesh.ops.create_cube(bm_fence, size=1.0, matrix=m_lock)
+            lp = v0.lerp(v1, 0.86)
+            m_l = Matrix.Translation((lp.x, lp.y, 1.08)) @ rot @ Matrix.Diagonal((0.14, 0.07, 0.18, 1.0))
+            bmesh.ops.create_cube(bm_fence, size=1.0, matrix=m_l)
 
-    # Front side (y = -half_y): 2.5 m bays + narrow 1.0 m wicket
-    add_fence_segment((-6.0, -4.5), (-3.5, -4.5))
-    add_fence_segment((-3.5, -4.5), (-2.5, -4.5), is_gate=True)  # narrow pedestrian wicket
-    add_fence_segment((-2.5, -4.5), (0.0, -4.5))
-    add_fence_segment((0.0, -4.5), (3.0, -4.5))
-    add_fence_segment((3.0, -4.5), (6.0, -4.5))
-
-    # Back side (y = +half_y)
-    for x0, x1 in ((-6.0, -3.0), (-3.0, 0.0), (0.0, 3.0), (3.0, 6.0)):
-        add_fence_segment((x0, 4.5), (x1, 4.5))
-
-    # West/left side (x = -half_x)
-    for y0, y1 in ((-4.5, -1.5), (-1.5, 1.5), (1.5, 4.5)):
-        add_fence_segment((-6.0, y0), (-6.0, y1))
-
-    # East/right side (x = +half_x): wide double gate in center [-1.3, +1.3]
-    add_fence_segment((6.0, -4.5), (6.0, -1.3))
-    add_fence_segment((6.0, -1.3), (6.0, 0.0), is_gate=True)
-    add_fence_segment((6.0, 0.0), (6.0, 1.3), is_gate=True)
-    add_fence_segment((6.0, 1.3), (6.0, 4.5))
+    # Perimeter bays
+    add_fence_bay((-7.0, -4.75), (-4.0, -4.75))
+    add_fence_bay((-4.0, -4.75), (-2.9, -4.75), is_gate=True)  # narrow pedestrian wicket
+    add_fence_bay((-2.9, -4.75), (0.5, -4.75))
+    add_fence_bay((0.5, -4.75), (3.8, -4.75))
+    add_fence_bay((3.8, -4.75), (7.0, -4.75))
+    for x0, x1 in ((-7.0, -3.5), (-3.5, 0.0), (0.0, 3.5), (3.5, 7.0)):
+        add_fence_bay((x0, 4.75), (x1, 4.75))
+    for y0, y1 in ((-4.75, -1.6), (-1.6, 1.6), (1.6, 4.75)):
+        add_fence_bay((-7.0, y0), (-7.0, y1))
+    # East side with wide double gate
+    add_fence_bay((7.0, -4.75), (7.0, -1.3))
+    add_fence_bay((7.0, -1.3), (7.0, 0.0), is_gate=True)
+    add_fence_bay((7.0, 0.0), (7.0, 1.3), is_gate=True)
+    add_fence_bay((7.0, 1.3), (7.0, 4.75))
 
     finish_bmesh(bm_fence, "YARD010A :: DogPark Pink Fence", mats["pink_fence"], coll, world_m, uv_scale=1.0)
-    finish_bmesh(bm_mesh, "YARD010A :: DogPark Green Mesh", mats["green_mesh"], coll, world_m, uv_scale=4.0)
+    finish_bmesh(bm_mesh, "YARD010A :: DogPark Wire Mesh", mats["wire_mesh"], coll, world_m, custom_uv=True)
 
-    # Wooden bench along front pink fence (inside dog park, facing +Y, 1.65 x 0.48 x 0.85 m)
+    # Detailed bench with curved cast-iron side scrolls (exact style of 20220530_195712.jpg!) + wooden slat trash bin
     bm_wood = bmesh.new()
-    bm_metal = bmesh.new()
-    bx, by = 1.6, -3.95
-    # Seat slats
-    for sy in (-0.16, 0.0, 0.16):
-        add_box(bm_wood, (bx, by + sy, 0.45), (1.65, 0.11, 0.035))
-    # Backrest slats
-    for sz in (0.64, 0.77, 0.88):
-        add_box(bm_wood, (bx, by - 0.22, sz), (1.65, 0.035, 0.095))
-    # Metal legs/armrests
-    for lx in (-0.72, 0.72):
-        add_box(bm_metal, (bx + lx, by - 0.16, 0.44), (0.05, 0.05, 0.88))
-        add_box(bm_metal, (bx + lx, by + 0.16, 0.22), (0.05, 0.05, 0.44))
-        add_box(bm_metal, (bx + lx, by, 0.42), (0.045, 0.42, 0.045))
-        add_box(bm_metal, (bx + lx, by - 0.02, 0.62), (0.045, 0.36, 0.035))
+    bm_iron = bmesh.new()
+    bx, by = 1.9, -4.15
+    for sy, sz in ((-0.15, 0.44), (0.0, 0.45), (0.15, 0.46)):
+        add_box(bm_wood, (bx, by + sy, sz), (1.70, 0.11, 0.032))
+    for sz, sy in ((0.61, -0.22), (0.74, -0.25), (0.87, -0.28)):
+        add_box(bm_wood, (bx, by + sy, sz), (1.70, 0.032, 0.095), rot_x=-0.16)
+    for lx in (-0.74, 0.74):
+        # Curved cast-iron leg & scroll armrest profile
+        add_tube(bm_iron, [
+            (bx + lx, by + 0.22, 0.08),
+            (bx + lx, by + 0.18, 0.43),
+            (bx + lx, by + 0.22, 0.62),
+            (bx + lx, by + 0.02, 0.64),
+            (bx + lx, by - 0.22, 0.56),
+            (bx + lx, by - 0.30, 0.90),
+        ], [0.024] * 6, segs=6)
+        add_tube(bm_iron, [
+            (bx + lx, by - 0.24, 0.08),
+            (bx + lx, by - 0.20, 0.44),
+            (bx + lx, by + 0.18, 0.44),
+        ], [0.024] * 3, segs=6)
 
-    # Trash bin with wooden vertical slats & dark metal rim right of bench (20220530_195712.jpg)
-    tx, ty = 3.05, -3.95
-    add_box(bm_wood, (tx, ty, 0.36), (0.38, 0.38, 0.62))
-    add_box(bm_metal, (tx, ty, 0.68), (0.41, 0.41, 0.05))
-    add_box(bm_metal, (tx, ty, 0.04), (0.40, 0.40, 0.08))
+    # Wooden vertical-slat trash bin right of bench (20220530_195712.jpg)
+    tx, ty = 3.25, -4.15
+    for sx, sy in ((-0.17, 0.0), (0.17, 0.0), (0.0, -0.17), (0.0, 0.17)):
+        add_box(bm_wood, (tx + sx, ty + sy, 0.40), (0.04 if sx else 0.34, 0.34 if sx else 0.04, 0.62))
+    add_box(bm_iron, (tx, ty, 0.72), (0.40, 0.40, 0.045))
+    add_box(bm_iron, (tx, ty, 0.10), (0.39, 0.39, 0.05))
 
     finish_bmesh(bm_wood, "YARD010A :: DogPark Bench Wood", mats["bench_wood"], coll, world_m, uv_scale=2.0)
-    finish_bmesh(bm_metal, "YARD010A :: DogPark Bench Metal", mats["dark_metal"], coll, world_m, uv_scale=2.0)
-
-
-def build_palisadnik(coll, world_m: Matrix, mats: dict):
-    """3. Palisadnik (DriveIntake20261112, confirmed in 2026):
-    - Green arched bridge (length 1.80 m, width 0.95 m)
-    - Flagstone paving strip
-    - Low green post-and-chain flowerbed edging (0.45 m posts)
-    - Turquoise painted low wall with water lilies and two white heron/bird figures."""
-    # Green palisadnik lawn bed under bridge, flagstones and flowerbed
-    bm_plawn = bmesh.new()
-    add_box(bm_plawn, (0.0, 0.05, 0.025), (6.0, 3.8, 0.05))
-    finish_bmesh(bm_plawn, "YARD010A :: Palisadnik Lawn", mats["dogpark_lawn"], coll, world_m, uv_scale=0.5)
-
-    # Flagstone paving strip under & around bridge
-    bm_flag = bmesh.new()
-    stones = [
-        (-1.6, -0.3, 0.65, 0.55), (-1.1, 0.25, 0.58, 0.50), (-0.5, -0.15, 0.62, 0.58),
-        (0.0, 0.0, 0.72, 0.65), (0.55, 0.15, 0.60, 0.52), (1.15, -0.18, 0.64, 0.55),
-        (1.65, 0.12, 0.62, 0.50), (2.15, -0.10, 0.58, 0.54), (-2.1, 0.05, 0.60, 0.52),
-    ]
-    for sx, sy, sw, sd in stones:
-        add_cyl(bm_flag, (sx, sy, 0.058), max(sw, sd) * 0.52, max(sw, sd) * 0.48, 0.03, segs=7)
-    finish_bmesh(bm_flag, "YARD010A :: Palisadnik Flagstone", mats["flagstone"], coll, world_m, uv_scale=1.5)
-
-    # Green arched bridge (1.80 m span along X, 0.95 m width along Y)
-    bm_bridge = bmesh.new()
-    span = 1.80
-    width = 0.95
-    arch_h = 0.28
-    # Deck planks following parabolic arch
-    n_planks = 13
-    for i in range(n_planks):
-        u = -0.5 + i / (n_planks - 1)
-        px = u * span
-        pz = 0.06 + arch_h * (1.0 - (2.0 * u) ** 2)
-        slope = -4.0 * arch_h * (2.0 * u) / span
-        ang = math.atan(slope)
-        m_p = Matrix.Translation((px, 0.0, pz)) @ Matrix.Rotation(-ang, 4, "Y") @ Matrix.Diagonal((0.125, width, 0.04, 1.0))
-        bmesh.ops.create_cube(bm_bridge, size=1.0, matrix=m_p)
-
-    # Side arch beams, handrail posts & curved top handrails
-    for side_y in (-width * 0.48, width * 0.48):
-        for i in range(6):
-            u = -0.5 + i / 5.0
-            px = u * span
-            pz = 0.06 + arch_h * (1.0 - (2.0 * u) ** 2)
-            add_box(bm_bridge, (px, side_y, pz + 0.36), (0.045, 0.045, 0.72))
-        for i in range(5):
-            u0 = -0.5 + i / 5.0
-            u1 = -0.5 + (i + 1) / 5.0
-            x0, x1 = u0 * span, u1 * span
-            z0 = 0.78 + arch_h * (1.0 - (2.0 * u0) ** 2)
-            z1 = 0.78 + arch_h * (1.0 - (2.0 * u1) ** 2)
-            seg = Vector((x1 - x0, 0.0, z1 - z0))
-            ang = math.atan2(seg.z, seg.x)
-            m_r = Matrix.Translation(((x0 + x1) * 0.5, side_y, (z0 + z1) * 0.5)) @ Matrix.Rotation(-ang, 4, "Y") @ Matrix.Diagonal((seg.length + 0.03, 0.055, 0.045, 1.0))
-            bmesh.ops.create_cube(bm_bridge, size=1.0, matrix=m_r)
-    finish_bmesh(bm_bridge, "YARD010A :: Palisadnik Green Bridge", mats["bridge_green"], coll, world_m, uv_scale=1.5)
-
-    # Low green post-and-chain flowerbed edging (0.45 m posts around front flowerbed)
-    bm_chain = bmesh.new()
-    posts = [
-        (-2.8, -1.7), (-1.4, -1.7), (0.0, -1.7), (1.4, -1.7), (2.8, -1.7),
-        (2.8, -0.4), (2.8, 1.0), (-2.8, -0.4), (-2.8, 1.0),
-    ]
-    for px, py in posts:
-        add_cyl(bm_chain, (px, py, 0.225), 0.03, 0.03, 0.45, segs=8)
-        add_sphere(bm_chain, (px, py, 0.46), 0.042, u_segs=6, v_segs=4)
-
-    chain_pairs = [
-        ((-2.8, -1.7), (-1.4, -1.7)), ((-1.4, -1.7), (0.0, -1.7)),
-        ((0.0, -1.7), (1.4, -1.7)), ((1.4, -1.7), (2.8, -1.7)),
-        ((2.8, -1.7), (2.8, -0.4)), ((2.8, -0.4), (2.8, 1.0)),
-        ((-2.8, -1.7), (-2.8, -0.4)), ((-2.8, -0.4), (-2.8, 1.0)),
-    ]
-    for a, b in chain_pairs:
-        va, vb = Vector((a[0], a[1], 0.36)), Vector((b[0], b[1], 0.36))
-        for k in range(5):
-            t0, t1 = k / 5.0, (k + 1) / 5.0
-            p0 = va.lerp(vb, t0)
-            p1 = va.lerp(vb, t1)
-            p0.z -= 0.14 * math.sin(t0 * math.pi)
-            p1.z -= 0.14 * math.sin(t1 * math.pi)
-            seg = p1 - p0
-            mid = (p0 + p1) * 0.5
-            yaw = math.atan2(seg.y, seg.x)
-            pitch = math.atan2(seg.z, math.hypot(seg.x, seg.y))
-            m_c = Matrix.Translation(mid) @ Matrix.Rotation(yaw, 4, "Z") @ Matrix.Rotation(-pitch, 4, "Y") @ Matrix.Diagonal((seg.length + 0.01, 0.018, 0.018, 1.0))
-            bmesh.ops.create_cube(bm_chain, size=1.0, matrix=m_c)
-    finish_bmesh(bm_chain, "YARD010A :: Palisadnik Chain Edging", mats["chain_green"], coll, world_m, uv_scale=2.0)
-
-    # Turquoise painted low garden wall (at y = +1.75 local, facing -Y toward bridge & House 4)
-    bm_wall = bmesh.new()
-    add_box(bm_wall, (0.0, 1.75, 0.82), (3.60, 0.18, 1.64))
-    add_box(bm_wall, (0.0, 1.75, 1.67), (3.72, 0.24, 0.08))  # top coping cap
-    finish_bmesh(bm_wall, "YARD010A :: Palisadnik Turquoise Wall", mats["turquoise_wall"], coll, world_m, uv_scale=0.5)
-
-    # Water lilies (green pads + pink/white blossoms) painted/relief along lower front face of turquoise wall
-    bm_pads = bmesh.new()
-    bm_lilies = bmesh.new()
-    for lx, lz, lr in ((-1.15, 0.35, 0.24), (-0.45, 0.42, 0.28), (0.35, 0.34, 0.26), (1.10, 0.40, 0.24)):
-        add_cyl(bm_pads, (lx, 1.64, lz), lr, lr, 0.025, segs=10, rot_x=math.pi * 0.5)
-        add_sphere(bm_lilies, (lx + 0.04, 1.62, lz + 0.06), 0.08, u_segs=8, v_segs=5, scale=(1.2, 0.35, 0.9))
-    finish_bmesh(bm_pads, "YARD010A :: Palisadnik Lily Pads", mats["lily_green"], coll, world_m, uv_scale=2.0)
-    finish_bmesh(bm_lilies, "YARD010A :: Palisadnik Water Lilies", mats["lily_blossom"], coll, world_m, uv_scale=2.0)
-
-    # Two decorative heron / crane bird figures standing in palisadnik near painted wall
-    bm_birds = bmesh.new()
-    for bx, by, scale_h, yaw in ((-1.35, 1.05, 1.0, 0.45), (1.25, 1.15, 0.88, -0.65)):
-        rot_b = Matrix.Rotation(yaw, 4, "Z")
-        def bpt(dx, dy, dz):
-            v = rot_b @ Vector((dx, dy, dz))
-            return (bx + v.x, by + v.y, dz)
-        # Legs
-        add_cyl(bm_birds, bpt(-0.04, 0.0, 0.24 * scale_h), 0.012, 0.012, 0.48 * scale_h, segs=6)
-        add_cyl(bm_birds, bpt(0.04, 0.02, 0.24 * scale_h), 0.012, 0.012, 0.48 * scale_h, segs=6)
-        # Oval body
-        add_sphere(bm_birds, bpt(0.0, 0.0, 0.56 * scale_h), 0.14 * scale_h, u_segs=10, v_segs=6, scale=(1.45, 0.8, 0.85))
-        # Curved neck + head + beak
-        add_cyl(bm_birds, bpt(0.14 * scale_h, 0.0, 0.78 * scale_h), 0.024, 0.020, 0.34 * scale_h, segs=6, rot_y=0.28, rot_z=yaw)
-        add_sphere(bm_birds, bpt(0.19 * scale_h, 0.0, 0.96 * scale_h), 0.052 * scale_h, u_segs=8, v_segs=5)
-        add_cyl(bm_birds, bpt(0.28 * scale_h, 0.0, 0.94 * scale_h), 0.018, 0.004, 0.16 * scale_h, segs=6, rot_y=math.pi * 0.52, rot_z=yaw)
-    finish_bmesh(bm_birds, "YARD010A :: Palisadnik Bird Figures", mats["bird_white"], coll, world_m, uv_scale=2.0)
+    finish_bmesh(bm_iron, "YARD010A :: DogPark Bench Iron", mats["dark_metal"], coll, world_m, smooth=True)
 
 
 def render_qa_views(scene, targets: dict):
-    """Render 3 neutral-daylight Blender QA views for visual inspection via read_file."""
+    """Render 4 clear Blender EEVEE QA views with ground/grass temporarily visible for true context."""
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x = 1280
-    scene.render.resolution_y = 720
+    scene.render.resolution_y = 800
     scene.render.image_settings.file_format = "PNG"
+
+    # Temporarily unhide district ground/grass/asphalt for truthful Blender QA screenshots
+    toggled = []
+    for o in scene.objects:
+        if o.name in ("District Ground", "District Asphalt", "District Paving", "District Grass") and o.hide_render:
+            o.hide_render = False
+            toggled.append(o)
+
+    # Ensure crisp daylight sun if none visible
+    sun_data = bpy.data.lights.new("_QA_SUN", type="SUN")
+    sun_data.energy = 3.2
+    sun_obj = bpy.data.objects.new("_QA_SUN", sun_data)
+    sun_obj.rotation_euler = (math.radians(52), math.radians(15), math.radians(-35))
+    scene.collection.objects.link(sun_obj)
 
     cam_data = bpy.data.cameras.new("_YARD010A_QA_CAM")
     cam_data.lens = 35.0
@@ -480,7 +653,7 @@ def render_qa_views(scene, targets: dict):
         cam_obj.location = Vector(cam_pos)
         direction = Vector(look_at) - Vector(cam_pos)
         cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-        out_path = EVIDENCE_DIR / f"blender-{name}.png"
+        out_path = EVIDENCE_DIR / f"blender-v2-{name}.png"
         scene.render.filepath = str(out_path)
         bpy.ops.render.render(write_still=True)
         rendered.append(str(out_path))
@@ -488,6 +661,10 @@ def render_qa_views(scene, targets: dict):
     scene.camera = prev_cam
     bpy.data.objects.remove(cam_obj, do_unlink=True)
     bpy.data.cameras.remove(cam_data, do_unlink=True)
+    bpy.data.objects.remove(sun_obj, do_unlink=True)
+    bpy.data.lights.remove(sun_data, do_unlink=True)
+    for o in toggled:
+        o.hide_render = True
     return rendered
 
 
@@ -504,7 +681,6 @@ def main():
     bpy.context.window.scene = scene
     bpy.context.view_layer.update()
 
-    # Remove previous YARD-010A collection cleanly (idempotent)
     old_coll = bpy.data.collections.get(COLL_NAME)
     if old_coll is not None:
         for obj in list(old_coll.objects):
@@ -514,36 +690,51 @@ def main():
     coll = bpy.data.collections.new(COLL_NAME)
     scene.collection.children.link(coll)
 
-    # Create linear BSDF materials for YARD-010A
     mats = {
-        "pink_stone": ensure_material("YARD010A :: Pink Stone Pedestal", (0.52, 0.31, 0.30), roughness=0.72),
-        "bronze_patina": ensure_material("YARD010A :: Dark Bronze Patina", (0.07, 0.08, 0.075), roughness=0.42, metallic=0.65),
-        "pale_tile": ensure_material("YARD010A :: Pale Tile Path", (0.58, 0.55, 0.50), roughness=0.86),
-        "dogpark_lawn": ensure_material("YARD010A :: DogPark Lawn", (0.09, 0.24, 0.06), roughness=0.92),
-        "pink_tile": ensure_material("YARD010A :: DogPark Pink Tile", (0.56, 0.38, 0.35), roughness=0.84),
-        "pink_fence": ensure_material("YARD010A :: DogPark Pink Metal", (0.64, 0.36, 0.39), roughness=0.48, metallic=0.35),
-        "green_mesh": ensure_material("YARD010A :: DogPark Green Mesh", (0.10, 0.30, 0.14), roughness=0.60, metallic=0.25, alpha=0.42),
-        "bench_wood": ensure_material("YARD010A :: Bench Timber", (0.20, 0.10, 0.05), roughness=0.76),
-        "dark_metal": ensure_material("YARD010A :: Dark Iron", (0.06, 0.065, 0.07), roughness=0.45, metallic=0.75),
-        "flagstone": ensure_material("YARD010A :: Palisadnik Flagstone", (0.32, 0.31, 0.28), roughness=0.88),
-        "bridge_green": ensure_material("YARD010A :: Palisadnik Bridge Green", (0.08, 0.28, 0.11), roughness=0.62),
-        "chain_green": ensure_material("YARD010A :: Palisadnik Chain Green", (0.06, 0.24, 0.09), roughness=0.50, metallic=0.40),
-        "turquoise_wall": ensure_material("YARD010A :: Palisadnik Turquoise Wall", (0.12, 0.48, 0.50), roughness=0.75),
-        "lily_green": ensure_material("YARD010A :: Palisadnik Lily Pads", (0.07, 0.26, 0.09), roughness=0.68),
-        "lily_blossom": ensure_material("YARD010A :: Palisadnik Water Lilies", (0.85, 0.72, 0.78), roughness=0.55),
-        "bird_white": ensure_material("YARD010A :: Palisadnik Bird White", (0.82, 0.81, 0.77), roughness=0.52),
+        "pink_granite": ensure_tex_mat("YARD010A :: Pink Granite Pedestal", MAPS_DIR / "PinkGranite_BaseColor.png", roughness=0.24),
+        "bronze_patina": ensure_color_mat("YARD010A :: Dark Bronze Patina", (0.055, 0.062, 0.058), roughness=0.44, metallic=0.65),
+        "pale_tile": ensure_color_mat("YARD010A :: Pale Footpath Tile", (0.56, 0.54, 0.49), roughness=0.86),
+        "mural_wall": ensure_tex_mat("YARD010A :: Palisadnik Mural Wall", MAPS_DIR / "Palisadnik_Mural_BaseColor.png", roughness=0.76),
+        "slate_roof": ensure_color_mat("YARD010A :: Garage Slate Roof", (0.22, 0.23, 0.24), roughness=0.88),
+        "stork_white": ensure_color_mat("YARD010A :: Stork White", (0.86, 0.85, 0.82), roughness=0.48),
+        "stork_black": ensure_color_mat("YARD010A :: Stork Black", (0.03, 0.032, 0.035), roughness=0.52),
+        "stork_red": ensure_color_mat("YARD010A :: Stork Red", (0.68, 0.14, 0.05), roughness=0.45),
+        "flagstone": ensure_tex_mat("YARD010A :: Flagstone Paving", MAPS_DIR / "Flagstone_BaseColor.png", roughness=0.84),
+        "bridge_green": ensure_color_mat("YARD010A :: Bridge Green Metal", (0.05, 0.24, 0.09), roughness=0.45, metallic=0.35),
+        "dogpark_lawn": ensure_color_mat("YARD010A :: DogPark Lawn", (0.09, 0.26, 0.06), roughness=0.92),
+        "pink_paver": ensure_tex_mat("YARD010A :: DogPark Pink Paver", MAPS_DIR / "DogPark_PinkPaver_BaseColor.png", roughness=0.82),
+        "pink_fence": ensure_color_mat("YARD010A :: DogPark Pink Metal", (0.66, 0.37, 0.40), roughness=0.46, metallic=0.35),
+        "wire_mesh": ensure_tex_mat("YARD010A :: DogPark Wire Mesh", MAPS_DIR / "DogPark_WireMesh_RGBA.png", roughness=0.55, metallic=0.35, use_alpha=True),
+        "bench_wood": ensure_color_mat("YARD010A :: Bench Timber", (0.18, 0.085, 0.045), roughness=0.72),
+        "dark_metal": ensure_color_mat("YARD010A :: Cast Iron", (0.04, 0.045, 0.05), roughness=0.42, metallic=0.78),
     }
 
-    d2, d3, d5, along, rear, frame_at = get_courtyard_frame(scene)
+    # Exact grounded world anchors from ballerinas-anchor.json, garage-roof-candidates.geojson, inventory.json
+    # House4 along vector = (0.5058, 0.8627), rear into courtyard = (-0.8627, 0.5058)
+    along = Vector((0.5058, 0.8627, 0.0)).normalized()
+    rear = Vector((-0.8627, 0.5058, 0.0)).normalized()
+    up = Vector((0.0, 0.0, 1.0))
 
-    # Anchor positions grounded in courtyard layout (clear of drive, garages, 4s2 and existing props)
-    ballerinas_origin = d5 + rear * 11.5 + along * 6.5
-    dogpark_origin = d2 + rear * 16.5 + along * 3.0
-    palisadnik_origin = d3 + rear * 13.5 + along * 8.5
+    def frame_at(xy, yaw_offset=0.0):
+        rot_base = Matrix((along, rear, up)).transposed().to_4x4()
+        return Matrix.Translation((xy[0], xy[1], 0.0)) @ rot_base @ Matrix.Rotation(yaw_offset, 4, "Z")
 
-    build_ballerinas(coll, frame_at(ballerinas_origin), mats)
-    build_dog_park(coll, frame_at(dogpark_origin), mats)
-    build_palisadnik(coll, frame_at(palisadnik_origin), mats)
+    # 1. Ballerinas at exact ballerinas-anchor.json (-12.85, +12.69), facing House 4 (-rear) with 4s2 behind them
+    ballerinas_xy = (-12.85, 12.69)
+    build_ballerinas(coll, frame_at(ballerinas_xy), mats)
+
+    # 2. Painted garage corner + two white storks at (-41.0, +0.5), clear of 4s2 south corner (y>=3.3)
+    mural_xy = (-41.0, 0.5)
+    build_painted_garage_and_storks(coll, frame_at(mural_xy, yaw_offset=-0.25), mats)
+
+    # 3. Dog park at (-58.0, -39.0) — left of courtyard entry P001, opposite House 6 P005
+    dogpark_xy = (-58.0, -39.0)
+    build_dog_park(coll, frame_at(dogpark_xy), mats)
+
+    # 4. Stone arched flagstone bridge PARALLEL to House 4 (yaw_offset=0.0, along axis)
+    #    with a transverse walkway separating it from the pink dog-park fence (PH-007, image5.jpg)
+    bridge_xy = (-49.0, -34.0)
+    build_flagstone_bridge_and_palisadnik(coll, frame_at(bridge_xy, yaw_offset=0.0), mats)
 
     bpy.context.view_layer.update()
 
@@ -561,30 +752,28 @@ def main():
         me.calc_loop_triangles()
         total_tris += len(me.loop_triangles)
 
-    assert total_tris <= POLY_BUDGET_TRIS, f"YARD-010A exceeded poly budget: {total_tris} > {POLY_BUDGET_TRIS}"
+    assert total_tris <= POLY_BUDGET_TRIS, f"YARD-010A v2 exceeded poly budget: {total_tris} > {POLY_BUDGET_TRIS}"
 
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_PATH))
     after_sha = sha256_file(BLEND_PATH)
 
-    # Render 3 QA views in Blender
+    # Render 4 Blender QA close-up views for user review BEFORE any Unity export
+    b_v = Vector((ballerinas_xy[0], ballerinas_xy[1], 0.0))
+    m_v = Vector((mural_xy[0], mural_xy[1], 0.0))
+    d_v = Vector((dogpark_xy[0], dogpark_xy[1], 0.0))
+    br_v = Vector((bridge_xy[0], bridge_xy[1], 0.0))
+
     targets = {
-        "ballerinas": (
-            ballerinas_origin - rear * 5.2 - along * 2.4 + Vector((0.0, 0.0, 2.2)),
-            ballerinas_origin + Vector((0.0, 0.0, 1.35)),
-        ),
-        "dogpark": (
-            dogpark_origin - rear * 8.5 - along * 5.0 + Vector((0.0, 0.0, 2.8)),
-            dogpark_origin + Vector((0.0, 0.0, 0.9)),
-        ),
-        "palisadnik": (
-            palisadnik_origin - rear * 5.8 - along * 2.2 + Vector((0.0, 0.0, 2.1)),
-            palisadnik_origin + Vector((0.0, 0.0, 0.9)),
-        ),
+        "ballerinas": (b_v - rear * 3.8 - along * 1.1 + Vector((0, 0, 1.55)), b_v + Vector((0, 0, 1.15))),
+        "mural-storks": (m_v - rear * 4.8 + along * 0.4 + Vector((0, 0, 1.45)), m_v + Vector((0, 0, 0.95))),
+        "flagstone-bridge": (br_v - along * 4.2 - rear * 1.2 + Vector((0, 0, 1.55)), br_v + along * 0.6 + Vector((0, 0, 0.45))),
+        "dogpark": (d_v - rear * 9.5 - along * 4.5 + Vector((0, 0, 2.7)), d_v + Vector((0, 0, 0.7))),
+        "courtyard-layout": (Vector((-36.0, -18.0, 26.0)), Vector((-40.0, -12.0, 0.5))),
     }
     rendered = render_qa_views(scene, targets)
 
     receipt = {
-        "task": "YARD-010A",
+        "task": "YARD-010A-v2",
         "blend_path": str(BLEND_PATH),
         "before_sha256": before_sha,
         "after_sha256": after_sha,
@@ -593,15 +782,16 @@ def main():
         "triangles_added": total_tris,
         "poly_budget": POLY_BUDGET_TRIS,
         "anchors": {
-            "ballerinas": [round(ballerinas_origin.x, 2), round(ballerinas_origin.y, 2)],
-            "dogpark": [round(dogpark_origin.x, 2), round(dogpark_origin.y, 2)],
-            "palisadnik": [round(palisadnik_origin.x, 2), round(palisadnik_origin.y, 2)],
+            "ballerinas": list(ballerinas_xy),
+            "mural_storks": list(mural_xy),
+            "flagstone_bridge": list(bridge_xy),
+            "dogpark": list(dogpark_xy),
         },
         "qa_renders": rendered,
-        "status": "technical_pass",
+        "status": "blender_ready_for_user_review",
     }
-    (EVIDENCE_DIR / "build-receipt.json").write_text(json.dumps(receipt, indent=2, ensure_ascii=False), encoding="utf-8")
-    print("YARD010A_BUILD_PASS", json.dumps(receipt, ensure_ascii=False), flush=True)
+    (EVIDENCE_DIR / "build-receipt-v2.json").write_text(json.dumps(receipt, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("YARD010A_V2_BLENDER_PASS", json.dumps(receipt, ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
