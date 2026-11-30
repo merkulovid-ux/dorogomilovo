@@ -109,6 +109,10 @@ namespace Dorogomilovo.Editor
                 return mat;
             }, StringComparer.Ordinal);
 
+            var matsBySanitized = new System.Collections.Generic.Dictionary<string, Material>(StringComparer.Ordinal);
+            foreach (var kv in mats)
+                matsBySanitized[kv.Key.Replace(':', '_')] = kv.Value;
+
             int triangles = 0;
             int colliders = 0;
             int lodGroups = 0;
@@ -124,6 +128,7 @@ namespace Dorogomilovo.Editor
                 renderer.sharedMaterials = renderer.sharedMaterials.Select(m =>
                 {
                     if (m && mats.TryGetValue(m.name, out var replacement)) return replacement;
+                    if (m && matsBySanitized.TryGetValue(m.name.Replace(':', '_'), out var sanitized)) return sanitized;
                     throw new InvalidOperationException("Unmapped material on " + renderer.name + ": " + (m ? m.name : "null"));
                 }).ToArray();
 
@@ -187,7 +192,12 @@ namespace Dorogomilovo.Editor
                     renderer.name.Contains("Garage") ||
                     renderer.name.Contains("Boilerhouse") ||
                     renderer.name.Contains("ParkedCar") ||
-                    renderer.name.Contains("curb");
+                    renderer.name.Contains("curb") ||
+                    renderer.name.Contains("Ballerinas Pedestal") ||
+                    renderer.name.Contains("DogPark Pink Fence") ||
+                    renderer.name.Contains("DogPark Bench Wood") ||
+                    renderer.name.Contains("Palisadnik Green Bridge") ||
+                    renderer.name.Contains("Palisadnik Turquoise Wall");
 
                 if (needsCollider)
                 {
@@ -363,6 +373,34 @@ namespace Dorogomilovo.Editor
                 qaCam.transform.LookAt(entry5Anchor + along * 4.0f + Vector3.up * 2.0f);
                 qaCam.fieldOfView = 50f;
                 ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-entrances-row.png", 1200, 960);
+            }
+            // 5. S7-02 (YARD-010A): Ballerinas, Dog Park, and Palisadnik QA captures
+            var ballerinasObj = renderers.FirstOrDefault(r => r.name.Contains("Ballerinas Pedestal"));
+            if (ballerinasObj != null)
+            {
+                var bc = ballerinasObj.bounds.center;
+                qaCam.transform.position = bc - outward * 5.2f - along * 2.4f + Vector3.up * 1.9f;
+                qaCam.transform.LookAt(bc + Vector3.up * 0.7f);
+                qaCam.fieldOfView = 48f;
+                ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-yard010a-ballerinas.png", 1200, 960);
+            }
+            var dogParkObj = renderers.FirstOrDefault(r => r.name.Contains("DogPark Pink Fence"));
+            if (dogParkObj != null)
+            {
+                var dc = dogParkObj.bounds.center;
+                qaCam.transform.position = dc - outward * 9.0f - along * 5.2f + Vector3.up * 2.6f;
+                qaCam.transform.LookAt(dc + Vector3.up * 0.2f);
+                qaCam.fieldOfView = 52f;
+                ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-yard010a-dogpark.png", 1200, 960);
+            }
+            var palisadnikObj = renderers.FirstOrDefault(r => r.name.Contains("Palisadnik Green Bridge"));
+            if (palisadnikObj != null)
+            {
+                var pc = palisadnikObj.bounds.center;
+                qaCam.transform.position = pc - outward * 5.8f - along * 2.0f + Vector3.up * 1.9f;
+                qaCam.transform.LookAt(pc + Vector3.up * 0.4f);
+                qaCam.fieldOfView = 48f;
+                ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-yard010a-palisadnik.png", 1200, 960);
             }
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 

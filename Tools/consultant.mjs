@@ -38,7 +38,7 @@ export async function main(argv) {
   const policy=JSON.parse(await readFile(root+'/00_Admin/OMNI_ROUTE_POLICY.json','utf8'));
   guard(args,policy,{generic});
   const raw=JSON.parse(await readFile(shared+'/config.json','utf8'));
-  const config={...raw,baseUrl:policy.base_url,timeoutMs:120000,maxOutputTokens:600,profiles:Object.fromEntries(Object.keys(raw.profiles).map(k=>[k,k==='verifier'?[policy.verifier]:[policy.primary]])),pricingUsdPerMillion:{}};
+  const config={...raw,baseUrl:policy.base_url,timeoutMs:120000,maxOutputTokens:480,profiles:Object.fromEntries(Object.keys(raw.profiles).map(k=>[k,k==='verifier'?[policy.verifier]:[policy.primary]])),pricingUsdPerMillion:{}};
   for(const model of policy.allowed_models){config.pricingUsdPerMillion[model]={input:0,output:0};config.pricingUsdPerMillion[model.slice('aihorde/'.length)]={input:0,output:0};}
   const prompts=JSON.parse(await readFile(shared+'/prompts.json','utf8'));
   if (['ask', 'pair'].includes(args.command)) {

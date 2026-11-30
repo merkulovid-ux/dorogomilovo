@@ -256,7 +256,7 @@ def optimize_scene_for_unity_export(scene, selected):
         "Export east",
         "Export north",
     }
-    protected_prefixes = ("House4 entrance ", "CC0 :: ", "Landmark :: ", "District ")
+    protected_prefixes = ("House4 entrance ", "CC0 :: ", "Landmark :: ", "District ", "YARD010A :: ")
     merge_groups = {}
     keep_direct = []
 
