@@ -259,6 +259,90 @@
       "metric_status": "Existing model parameters, not physically measured brick dimensions.",
       "color_status": "Actual master procedural palette preserved; not photometrically calibrated against photos.",
       "tile_limits": "Finite procedural tile repeats; infinite procedural per-brick color randomness is not preserved beyond the sampled tile. Inspect wrap seams visually."
+    },
+    {
+      "name": "Peach brick",
+      "original_brick": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "base_color_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Peach_brick_BaseColor.png",
+      "normal_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Light_brick_Normal.png",
+      "roughness_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Light_brick_Roughness.png",
+      "file_hashes": {
+        "base_color_texture": "baf67c1ed01eea9ccab3b1adcd7eda34f5f643bd6cf4be6b6bd66c7f8df79269",
+        "normal_texture": "580063faee841eff2b88e9097108dac0591948abb71161418ec92bfa5302b732",
+        "roughness_texture": "fd9853d18f6017c0f6a6e392ef8744115c6f74a480755f3f858ea3e4702aaccd"
+      },
+      "texture_scale": [
+        1.0,
+        1.111111066959524
+      ],
+      "tile_metres": [
+        1.0,
+        0.9000000357627869
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0,
+      "source_parameters": {
+        "brick_inputs": {
+          "Color1": [
+            0.6100000143051147,
+            0.5199999809265137,
+            0.36000001430511475,
+            1.0
+          ],
+          "Color2": [
+            0.49000000953674316,
+            0.4300000071525574,
+            0.30000001192092896,
+            1.0
+          ],
+          "Mortar": [
+            0.33000001311302185,
+            0.3100000023841858,
+            0.25,
+            1.0
+          ],
+          "Scale": 1.0,
+          "Mortar Size": 0.004000000189989805,
+          "Mortar Smooth": 0.10000000149011612,
+          "Bias": 0.0,
+          "Brick Width": 0.25,
+          "Row Height": 0.07500000298023224
+        },
+        "brick_attributes": {
+          "offset": 0.5,
+          "offset_frequency": 2,
+          "squash": 1.0,
+          "squash_frequency": 2
+        },
+        "bump": {
+          "strength": 0.2199999988079071,
+          "distance": 0.008999999612569809,
+          "invert": true,
+          "height_source": "Factor"
+        },
+        "roughness": {
+          "linked": false,
+          "constant": 0.8600000143051147
+        },
+        "metallic": 0.0,
+        "coordinates": "Source UV values are metres; bake-copy multiplies normalized tile UV by tile metres."
+      },
+      "normal_convention": "Tangent +X/+Y/+Z (OpenGL); Unity import flipGreenChannel=false.",
+      "texture_color_spaces": {
+        "base_color_texture": "sRGB",
+        "normal_texture": "linear",
+        "roughness_texture": "linear"
+      },
+      "normal_nonflat_check": true,
+      "metric_status": "Existing model parameters, not physically measured brick dimensions.",
+      "color_status": "Warm peach painted masonry derived from Light brick seam geometry for Q07 bench border and entry plinth (gallery18.webp).",
+      "tile_limits": "Finite procedural tile repeats; infinite procedural per-brick color randomness is not preserved beyond the sampled tile. Inspect wrap seams visually."
     }
   ],
   "test_rig": {

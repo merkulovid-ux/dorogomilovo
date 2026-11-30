@@ -1,6 +1,6 @@
 /**
- * Mirror canonical BACKLOG.md and 00_Admin/BACKLOG_ESTIMATES.json to GitHub Issues & Project V2.
- * Adapted from Dogapp scripts/sync-github-project-status.mjs (GITHUB-001).
+ * Mirror canonical BACKLOG.md, 00_Admin/BACKLOG_ESTIMATES.json and 00_Admin/SPRINT_EVENTS.json
+ * to GitHub Issues, Milestones, Labels & Project V2 (100% Dogapp parity — GITHUB-002).
  */
 import { existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -16,14 +16,15 @@ const githubApiUrl = process.env.GITHUB_API_URL ?? "https://api.github.com";
 const githubGraphqlUrl = process.env.GITHUB_GRAPHQL_URL ?? `${githubApiUrl}/graphql`;
 const backlogFile = process.env.BACKLOG_FILE ?? "BACKLOG.md";
 const estimatesFile = process.env.BACKLOG_ESTIMATES_FILE ?? "00_Admin/BACKLOG_ESTIMATES.json";
-const syncScope = (process.env.GITHUB_SYNC_SCOPE ?? "all").toLowerCase(); // "all" or "active_and_open"
+const sprintEventsFile = process.env.SPRINT_EVENTS_FILE ?? "00_Admin/SPRINT_EVENTS.json";
+const syncScope = (process.env.GITHUB_SYNC_SCOPE ?? "all").toLowerCase();
 
 export const projectStatusByBacklogStatus = new Map([
   ["done", "Done"],
+  ["needs_review", "In review"],
   ["in_progress", "In progress"],
   ["in-progress", "In progress"],
   ["now", "In progress"],
-  ["needs_review", "In progress"],
   ["ready", "Ready"],
   ["next", "Ready"],
   ["todo", "Backlog"],
@@ -34,27 +35,21 @@ export const projectStatusByBacklogStatus = new Map([
 
 const issueLabelByProjectStatus = new Map([
   ["Done", "status:done"],
+  ["In review", "status:review"],
   ["In progress", "status:now"],
   ["Ready", "status:next"],
   ["Backlog", "status:later"],
 ]);
 
 const transientHttpStatuses = new Set([408, 429, 500, 502, 503, 504]);
-const wait = (delayMs) => new Promise((resolve) => setTimeout(resolve, delayMs));
+const wait = (delayMs) => new Promise((resolvePromise) => setTimeout(resolvePromise, delayMs));
 
 export function resolveGithubToken() {
   const envToken = process.env.GITHUB_TOKEN?.trim();
-  if (envToken) {
-    return { token: envToken, source: "GITHUB_TOKEN" };
-  }
-  const result = spawnSync("gh", ["auth", "token"], {
-    encoding: "utf8",
-    windowsHide: true,
-  });
+  if (envToken) return { token: envToken, source: "GITHUB_TOKEN" };
+  const result = spawnSync("gh", ["auth", "token"], { encoding: "utf8", windowsHide: true });
   const cliToken = result.stdout?.trim();
-  if (result.status === 0 && cliToken) {
-    return { token: cliToken, source: "gh auth token" };
-  }
+  if (result.status === 0 && cliToken) return { token: cliToken, source: "gh auth token" };
   return {
     token: "",
     source: "unavailable",
@@ -77,7 +72,6 @@ export function parseExampleMappingBacklog(filePath = backlogFile) {
     if (!statusMatch) continue;
     const rawStatus = statusMatch[1].trim();
     const mappedStatus = projectStatusByBacklogStatus.get(rawStatus) ?? "Backlog";
-
     const rules = [...body.matchAll(/^- 🔵 \*\*([^*]+)\*\*:\s*(.+)$/gm)].map((m) => `- **${m[1]}**: ${m[2].trim()}`);
     const type = id.startsWith("PROCESS-") || id.startsWith("GITHUB-") || id.startsWith("TOOLS-") ? "process" : "product";
 
@@ -91,7 +85,6 @@ export function parseExampleMappingBacklog(filePath = backlogFile) {
       acceptanceCriteria: rules.length ? rules.slice(0, 5).join("\n") : "См. правила в BACKLOG.md.",
     });
   }
-
   return { statuses, rawStatuses, cards };
 }
 
@@ -107,6 +100,38 @@ export function parseEstimates(filePath = estimatesFile) {
     estimates.set(id, number);
   }
   return estimates;
+}
+
+export function parseSprintAssignments(filePath = sprintEventsFile) {
+  const sprintByBacklogId = new Map();
+  let currentSprint = null;
+  if (!existsSync(filePath)) return { currentSprint, sprintByBacklogId };
+  const payload = JSON.parse(readFileSync(filePath, "utf8").replace(/^\uFEFF/, ""));
+  currentSprint = payload.current_sprint ? Number(payload.current_sprint) : null;
+  const sprints = payload.sprints ?? {};
+  for (const [numStr, sData] of Object.entries(sprints)) {
+    const num = Number(numStr);
+    for (const item of [...(sData.committed ?? []), ...(sData.stretch ?? [])]) {
+      if (item?.backlog_id) sprintByBacklogId.set(item.backlog_id, num);
+    }
+  }
+  return { currentSprint, sprintByBacklogId };
+}
+
+export function sizeFromSp(sp) {
+  if (!sp || !Number.isFinite(sp)) return null;
+  if (sp <= 1) return "XS";
+  if (sp <= 2) return "S";
+  if (sp <= 3) return "M";
+  if (sp <= 5) return "L";
+  return "XL";
+}
+
+export function derivePriority(card, targetStatus, sprintNum, currentSprint, sp) {
+  if (sprintNum === currentSprint && targetStatus !== "Done") return "P0";
+  if (targetStatus === "In progress" || targetStatus === "In review") return "P0";
+  if (sp || ["H4-009", "H4-010", "YARD-010", "ENV-003"].includes(card.id)) return "P1";
+  return "P2";
 }
 
 export function findBacklogId(title) {
@@ -129,10 +154,7 @@ function stripBacklogIdFromTitle(title, id) {
 function assertIssueMatchesBacklogCard(issue, card, context) {
   const actualTitle = normalizeTitle(issue?.title ?? issue?.content?.title);
   const expectedTitle = normalizeTitle(`${card.id}: ${card.title}`);
-  if (
-    actualTitle === expectedTitle ||
-    stripBacklogIdFromTitle(actualTitle, card.id) === normalizeTitle(card.title)
-  ) {
+  if (actualTitle === expectedTitle || stripBacklogIdFromTitle(actualTitle, card.id) === normalizeTitle(card.title)) {
     return;
   }
   const issueNumber = issue?.number ?? issue?.content?.number ?? "unknown";
@@ -239,6 +261,7 @@ export async function runSync() {
               nodes {
                 ... on ProjectV2Field { id name dataType }
                 ... on ProjectV2SingleSelectField { id name options { id name } }
+                ... on ProjectV2IterationField { id name configuration { iterations { id title } } }
               }
             }
           }
@@ -248,27 +271,34 @@ export async function runSync() {
     );
     const project = data.user?.projectV2;
     if (!project) throw new Error(`Project ${owner}/${projectNumber} was not found.`);
-    const statusField = project.fields.nodes.find((f) => f?.name === "Status");
+    const fields = project.fields.nodes;
+    const statusField = fields.find((f) => f?.name === "Status");
     if (!statusField) throw new Error("Project Status field was not found.");
-    const estimateField = project.fields.nodes.find((f) => f?.name === "Estimate" && f?.dataType === "NUMBER");
-    return { project, statusField, estimateField };
+    const estimateField = fields.find((f) => f?.name === "Estimate" && f?.dataType === "NUMBER");
+    const priorityField = fields.find((f) => f?.name === "Priority" && Array.isArray(f?.options));
+    const sizeField = fields.find((f) => f?.name === "Size" && Array.isArray(f?.options));
+    const iterationField = fields.find((f) => f?.name === "Iteration" && f?.configuration);
+    return { project, statusField, estimateField, priorityField, sizeField, iterationField };
   }
 
-  function pickOptionId(statusField, targetStatus) {
-    const exact = statusField.options.find((o) => o.name.toLowerCase() === targetStatus.toLowerCase());
-    if (exact) return exact.id;
-    const fallbacks = {
-      Backlog: ["Todo", "Backlog"],
-      Ready: ["Ready", "Todo", "Backlog"],
-      "In progress": ["In Progress", "In progress"],
-      Done: ["Done"],
-    };
-    for (const candidate of fallbacks[targetStatus] ?? [targetStatus]) {
-      const found = statusField.options.find((o) => o.name.toLowerCase() === candidate.toLowerCase());
-      if (found) return found.id;
+  function pickOption(field, target, fallbackMap = {}) {
+    if (!field || !target) return null;
+    const exact = field.options.find((o) => o.name.toLowerCase() === target.toLowerCase());
+    if (exact) return exact;
+    for (const candidate of fallbackMap[target] ?? [target]) {
+      const found = field.options.find((o) => o.name.toLowerCase() === candidate.toLowerCase());
+      if (found) return found;
     }
-    throw new Error(`Project status option was not found for ${targetStatus}`);
+    return null;
   }
+
+  const statusFallbacks = {
+    Backlog: ["Backlog", "Todo"],
+    Ready: ["Ready", "Todo", "Backlog"],
+    "In progress": ["In progress", "In Progress"],
+    "In review": ["In review", "In Review", "In progress", "In Progress"],
+    Done: ["Done"],
+  };
 
   async function listProjectItems(projectId) {
     const items = [];
@@ -287,6 +317,7 @@ export async function runSync() {
                       number
                       title
                       state
+                      milestone { number title }
                       labels(first: 30) { nodes { name } }
                     }
                   }
@@ -299,6 +330,11 @@ export async function runSync() {
                       ... on ProjectV2ItemFieldNumberValue {
                         number
                         field { ... on ProjectV2Field { name } }
+                      }
+                      ... on ProjectV2ItemFieldIterationValue {
+                        iterationId
+                        title
+                        field { ... on ProjectV2IterationField { name } }
                       }
                     }
                   }
@@ -327,6 +363,15 @@ export async function runSync() {
     }
   }
 
+  async function listMilestones() {
+    try {
+      const ms = await githubRest(`/repos/${owner}/${repo}/milestones?state=all&per_page=100`);
+      return new Map(ms.map((m) => [m.title, m.number]));
+    } catch {
+      return new Map();
+    }
+  }
+
   async function ensureRepoLabel(name, color, description) {
     try {
       await githubRest(`/repos/${owner}/${repo}/labels/${encodeURIComponent(name)}`);
@@ -345,38 +390,95 @@ export async function runSync() {
     return [];
   }
 
-  function desiredLabels(existingLabels, card, targetStatus) {
-    const next = new Set(existingLabels.filter((l) => !l.startsWith("status:") && l !== "needs-review"));
+  function desiredLabels(existingLabels, card, targetStatus, priority, inSprint) {
+    const next = new Set(
+      existingLabels.filter(
+        (l) => !l.startsWith("status:") && !l.startsWith("priority:") && !l.startsWith("type:") && l !== "needs-review",
+      ),
+    );
     const statusLabel = issueLabelByProjectStatus.get(targetStatus);
     if (statusLabel) next.add(statusLabel);
+    if (priority) next.add(`priority:${priority}`);
+    next.add("source:local-backlog");
+    next.add(inSprint ? "type:sprint" : "type:backlog");
     if (card.type === "process") next.add("process");
     if (card.rawStatus === "needs_review") next.add("needs-review");
     return [...next].sort();
   }
 
-  async function updateIssueMeta(issueNumber, existingLabels, currentState, card, targetStatus) {
-    const nextLabels = desiredLabels(existingLabels, card, targetStatus);
+  async function updateIssueMeta(issueNumber, existingLabels, currentState, currentMilestoneNum, card, targetStatus, priority, inSprint, targetMilestoneNum) {
+    const nextLabels = desiredLabels(existingLabels, card, targetStatus, priority, inSprint);
     const currentSorted = [...new Set(existingLabels)].sort().join("\n");
     const targetState = targetStatus === "Done" ? "closed" : "open";
     const normalizedCurrentState = String(currentState ?? "open").toLowerCase();
-    if (currentSorted === nextLabels.join("\n") && normalizedCurrentState === targetState) {
+    const milestoneMismatch = targetMilestoneNum != null && currentMilestoneNum !== targetMilestoneNum;
+    if (currentSorted === nextLabels.join("\n") && normalizedCurrentState === targetState && !milestoneMismatch) {
       return false;
     }
+    const patchBody = { labels: nextLabels, state: targetState };
+    if (targetMilestoneNum != null) patchBody.milestone = targetMilestoneNum;
     await githubRest(`/repos/${owner}/${repo}/issues/${issueNumber}`, {
       method: "PATCH",
-      body: JSON.stringify({ labels: nextLabels, state: targetState }),
+      body: JSON.stringify(patchBody),
     });
     return true;
   }
 
+  async function setSingleSelect(projectId, itemId, fieldId, optionId) {
+    await github(
+      `mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $optionId: String!) {
+        updateProjectV2ItemFieldValue(input: {
+          projectId: $projectId, itemId: $itemId, fieldId: $fieldId, value: { singleSelectOptionId: $optionId }
+        }) { projectV2Item { id } }
+      }`,
+      { projectId, itemId, fieldId, optionId },
+    );
+  }
+
+  async function setNumber(projectId, itemId, fieldId, number) {
+    await github(
+      `mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $number: Float!) {
+        updateProjectV2ItemFieldValue(input: {
+          projectId: $projectId, itemId: $itemId, fieldId: $fieldId, value: { number: $number }
+        }) { projectV2Item { id } }
+      }`,
+      { projectId, itemId, fieldId, number },
+    );
+  }
+
+  async function setIteration(projectId, itemId, fieldId, iterationId) {
+    await github(
+      `mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $iterationId: String!) {
+        updateProjectV2ItemFieldValue(input: {
+          projectId: $projectId, itemId: $itemId, fieldId: $fieldId, value: { iterationId: $iterationId }
+        }) { projectV2Item { id } }
+      }`,
+      { projectId, itemId, fieldId, iterationId },
+    );
+  }
+
   const { statuses: backlogStatuses, cards: backlogCards } = parseExampleMappingBacklog();
   const backlogEstimates = parseEstimates();
-  const { project, statusField, estimateField } = await getProject();
+  const { currentSprint, sprintByBacklogId } = parseSprintAssignments();
+  const { project, statusField, estimateField, priorityField, sizeField, iterationField } = await getProject();
+  const milestoneByTitle = await listMilestones();
 
-  await ensureRepoLabel("process", "1d76db", "Process and tooling improvement");
-  await ensureRepoLabel("needs-review", "d93f0b", "Technical verification done; awaiting human review");
-  for (const [status, label] of issueLabelByProjectStatus) {
-    await ensureRepoLabel(label, status === "Done" ? "0e8a16" : "fbca04", `Backlog mirror status: ${status}`);
+  for (const [name, color, desc] of [
+    ["process", "1d76db", "Process and tooling improvement"],
+    ["needs-review", "d93f0b", "Technical verification done; awaiting human review"],
+    ["source:local-backlog", "6E7781", "Mirrored from canonical BACKLOG.md"],
+    ["type:sprint", "5319E7", "Committed sprint item"],
+    ["type:backlog", "0969DA", "Product backlog story"],
+    ["priority:P0", "B60205", "Critical priority"],
+    ["priority:P1", "D93F0B", "High priority"],
+    ["priority:P2", "0969DA", "Medium priority"],
+    ["status:done", "238636", "Backlog mirror status: Done"],
+    ["status:review", "D93F0B", "Backlog mirror status: In review"],
+    ["status:now", "A371F7", "Backlog mirror status: In progress"],
+    ["status:next", "FBCA04", "Backlog mirror status: Ready"],
+    ["status:later", "D0D7DE", "Backlog mirror status: Backlog"],
+  ]) {
+    await ensureRepoLabel(name, color, desc);
   }
 
   const items = await listProjectItems(project.id);
@@ -384,7 +486,16 @@ export async function runSync() {
   const repoIssues = await listRepoIssues();
   const repoIssueById = new Map(repoIssues.map((iss) => [findBacklogId(iss.title), iss]).filter(([id]) => id));
 
-  const summary = { created: [], added: [], statusUpdated: [], estimateUpdated: [], labelUpdated: [] };
+  const summary = {
+    created: [],
+    added: [],
+    statusUpdated: [],
+    estimateUpdated: [],
+    priorityUpdated: [],
+    sizeUpdated: [],
+    iterationUpdated: [],
+    labelUpdated: [],
+  };
 
   for (const card of backlogCards.values()) {
     const targetStatus = backlogStatuses.get(card.id);
@@ -392,30 +503,53 @@ export async function runSync() {
       continue;
     }
 
+    const sp = backlogEstimates.get(card.id) ?? null;
+    const sprintNum = sprintByBacklogId.get(card.id) ?? null;
+    const inSprint = sprintNum != null;
+    const targetPriority = derivePriority(card, targetStatus, sprintNum, currentSprint, sp);
+    const targetSize = sizeFromSp(sp);
+    const targetMilestoneNum = sprintNum != null ? (milestoneByTitle.get(`Sprint ${sprintNum}`) ?? null) : null;
+    const targetIteration =
+      iterationField && sprintNum != null
+        ? iterationField.configuration.iterations.find((it) => it.title === `Sprint ${sprintNum}`) ?? null
+        : null;
+
+    const statusOption = pickOption(statusField, targetStatus, statusFallbacks);
+    if (!statusOption) throw new Error(`Project status option was not found for ${targetStatus}`);
+    const priorityOption = pickOption(priorityField, targetPriority);
+    const sizeOption = pickOption(sizeField, targetSize);
+
     if (!projectItemById.has(card.id)) {
       let issue = repoIssueById.get(card.id);
       if (!issue) {
-        const labels = desiredLabels([], card, targetStatus);
+        const labels = desiredLabels([], card, targetStatus, targetPriority, inSprint);
+        const createBody = {
+          title: `${card.id}: ${card.title}`,
+          body: [
+            `## Статус в BACKLOG.md: \`${card.rawStatus}\``,
+            sprintNum ? `**Спринт:** Sprint ${sprintNum}` : "",
+            sp ? `**Оценка:** ${sp} SP (${targetSize})` : "",
+            "",
+            "## Правила / критерии приёмки",
+            card.acceptanceCriteria,
+            "",
+            "Источник истины: `BACKLOG.md`.",
+          ]
+            .filter(Boolean)
+            .join("\n"),
+          labels,
+        };
+        if (targetMilestoneNum != null) createBody.milestone = targetMilestoneNum;
         issue = await githubRest(`/repos/${owner}/${repo}/issues`, {
           method: "POST",
-          body: JSON.stringify({
-            title: `${card.id}: ${card.title}`,
-            body: [
-              `## Статус в BACKLOG.md: \`${card.rawStatus}\``,
-              "",
-              "## Правила / критерии приёмки",
-              card.acceptanceCriteria,
-              "",
-              "Источник истины: `BACKLOG.md`.",
-            ].join("\n"),
-            labels,
-          }),
+          body: JSON.stringify(createBody),
         });
         if (targetStatus === "Done") {
           await githubRest(`/repos/${owner}/${repo}/issues/${issue.number}`, {
             method: "PATCH",
             body: JSON.stringify({ state: "closed" }),
           });
+          issue.state = "closed";
         }
         summary.created.push(`${card.id}: #${issue.number}`);
       } else {
@@ -429,89 +563,108 @@ export async function runSync() {
         { projectId: project.id, contentId: issue.node_id },
       );
       const itemId = addData.addProjectV2ItemById.item.id;
-      const optionId = pickOptionId(statusField, targetStatus);
-      await github(
-        `mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $optionId: String!) {
-          updateProjectV2ItemFieldValue(input: {
-            projectId: $projectId, itemId: $itemId, fieldId: $fieldId, value: { singleSelectOptionId: $optionId }
-          }) { projectV2Item { id } }
-        }`,
-        { projectId: project.id, itemId, fieldId: statusField.id, optionId },
-      );
-
-      const est = backlogEstimates.get(card.id);
-      if (estimateField && est) {
-        await github(
-          `mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $estimate: Float!) {
-            updateProjectV2ItemFieldValue(input: {
-              projectId: $projectId, itemId: $itemId, fieldId: $fieldId, value: { number: $estimate }
-            }) { projectV2Item { id } }
-          }`,
-          { projectId: project.id, itemId, fieldId: estimateField.id, estimate: est },
-        );
-        summary.estimateUpdated.push(`${card.id}: unset -> ${est}`);
+      await setSingleSelect(project.id, itemId, statusField.id, statusOption.id);
+      if (estimateField && sp) {
+        await setNumber(project.id, itemId, estimateField.id, sp);
+        summary.estimateUpdated.push(`${card.id}: unset -> ${sp}`);
       }
-
-      if (await updateIssueMeta(issue.number, getIssueLabelNames(issue), targetStatus === "Done" ? "closed" : issue.state, card, targetStatus)) {
+      if (priorityOption) {
+        await setSingleSelect(project.id, itemId, priorityField.id, priorityOption.id);
+        summary.priorityUpdated.push(`${card.id}: unset -> ${priorityOption.name}`);
+      }
+      if (sizeOption) {
+        await setSingleSelect(project.id, itemId, sizeField.id, sizeOption.id);
+        summary.sizeUpdated.push(`${card.id}: unset -> ${sizeOption.name}`);
+      }
+      if (targetIteration) {
+        await setIteration(project.id, itemId, iterationField.id, targetIteration.id);
+        summary.iterationUpdated.push(`${card.id}: unset -> ${targetIteration.title}`);
+      }
+      if (
+        await updateIssueMeta(
+          issue.number,
+          getIssueLabelNames(issue),
+          issue.state,
+          issue.milestone?.number ?? null,
+          card,
+          targetStatus,
+          targetPriority,
+          inSprint,
+          targetMilestoneNum,
+        )
+      ) {
         summary.labelUpdated.push(`${card.id}: #${issue.number}`);
       }
       projectItemById.set(card.id, { id: itemId, content: issue });
-      summary.added.push(`${card.id}: #${issue.number} -> ${targetStatus}`);
+      summary.added.push(`${card.id}: #${issue.number} -> ${statusOption.name}`);
       continue;
     }
 
     const item = projectItemById.get(card.id);
-    const currentStatus = item.fieldValues?.nodes?.find((v) => v?.field?.name === "Status")?.name;
-    const targetOptionId = pickOptionId(statusField, targetStatus);
-    const targetOptionName = statusField.options.find((o) => o.id === targetOptionId)?.name;
-    const currentEstimate = item.fieldValues?.nodes?.find((v) => v?.field?.name === "Estimate")?.number;
-    const targetEstimate = backlogEstimates.get(card.id);
+    const fvals = item.fieldValues?.nodes ?? [];
+    const currentStatus = fvals.find((v) => v?.field?.name === "Status")?.name;
+    const currentEstimate = fvals.find((v) => v?.field?.name === "Estimate")?.number;
+    const currentPriority = fvals.find((v) => v?.field?.name === "Priority")?.name;
+    const currentSize = fvals.find((v) => v?.field?.name === "Size")?.name;
+    const currentIterationId = fvals.find((v) => v?.field?.name === "Iteration")?.iterationId;
     const existingLabels = getIssueLabelNames(item.content);
-    const nextLabels = desiredLabels(existingLabels, card, targetStatus);
+    const nextLabels = desiredLabels(existingLabels, card, targetStatus, targetPriority, inSprint);
     const targetState = targetStatus === "Done" ? "closed" : "open";
     const currentState = String(item.content?.state ?? "open").toLowerCase();
-    const labelsNeedUpdate = [...new Set(existingLabels)].sort().join("\n") !== nextLabels.join("\n") || currentState !== targetState;
+    const currentMilestoneNum = item.content?.milestone?.number ?? null;
+    const metaNeedsUpdate =
+      [...new Set(existingLabels)].sort().join("\n") !== nextLabels.join("\n") ||
+      currentState !== targetState ||
+      (targetMilestoneNum != null && currentMilestoneNum !== targetMilestoneNum);
 
-    const willMutate =
-      currentStatus !== targetOptionName ||
-      (estimateField && targetEstimate && currentEstimate !== targetEstimate) ||
-      labelsNeedUpdate;
-    if (willMutate) {
+    const statusChanged = currentStatus !== statusOption.name;
+    const estimateChanged = Boolean(estimateField && sp && currentEstimate !== sp);
+    const priorityChanged = Boolean(priorityOption && currentPriority !== priorityOption.name);
+    const sizeChanged = Boolean(sizeOption && currentSize !== sizeOption.name);
+    const iterationChanged = Boolean(targetIteration && currentIterationId !== targetIteration.id);
+
+    if (statusChanged || estimateChanged || priorityChanged || sizeChanged || iterationChanged || metaNeedsUpdate) {
       assertIssueMatchesBacklogCard(item.content, card, "updating existing Project item");
     }
 
-    if (currentStatus !== targetOptionName) {
-      await github(
-        `mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $optionId: String!) {
-          updateProjectV2ItemFieldValue(input: {
-            projectId: $projectId, itemId: $itemId, fieldId: $fieldId, value: { singleSelectOptionId: $optionId }
-          }) { projectV2Item { id } }
-        }`,
-        { projectId: project.id, itemId: item.id, fieldId: statusField.id, optionId: targetOptionId },
-      );
-      summary.statusUpdated.push(`${card.id}: ${currentStatus ?? "unset"} -> ${targetOptionName}`);
+    if (statusChanged) {
+      await setSingleSelect(project.id, item.id, statusField.id, statusOption.id);
+      summary.statusUpdated.push(`${card.id}: ${currentStatus ?? "unset"} -> ${statusOption.name}`);
     }
-
-    if (estimateField && targetEstimate && currentEstimate !== targetEstimate) {
-      await github(
-        `mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $estimate: Float!) {
-          updateProjectV2ItemFieldValue(input: {
-            projectId: $projectId, itemId: $itemId, fieldId: $fieldId, value: { number: $estimate }
-          }) { projectV2Item { id } }
-        }`,
-        { projectId: project.id, itemId: item.id, fieldId: estimateField.id, estimate: targetEstimate },
-      );
-      summary.estimateUpdated.push(`${card.id}: ${currentEstimate ?? "unset"} -> ${targetEstimate}`);
+    if (estimateChanged) {
+      await setNumber(project.id, item.id, estimateField.id, sp);
+      summary.estimateUpdated.push(`${card.id}: ${currentEstimate ?? "unset"} -> ${sp}`);
     }
-
-    if (labelsNeedUpdate) {
-      await updateIssueMeta(item.content.number, existingLabels, item.content.state, card, targetStatus);
+    if (priorityChanged) {
+      await setSingleSelect(project.id, item.id, priorityField.id, priorityOption.id);
+      summary.priorityUpdated.push(`${card.id}: ${currentPriority ?? "unset"} -> ${priorityOption.name}`);
+    }
+    if (sizeChanged) {
+      await setSingleSelect(project.id, item.id, sizeField.id, sizeOption.id);
+      summary.sizeUpdated.push(`${card.id}: ${currentSize ?? "unset"} -> ${sizeOption.name}`);
+    }
+    if (iterationChanged) {
+      await setIteration(project.id, item.id, iterationField.id, targetIteration.id);
+      summary.iterationUpdated.push(`${card.id}: unset -> ${targetIteration.title}`);
+    }
+    if (metaNeedsUpdate) {
+      await updateIssueMeta(
+        item.content.number,
+        existingLabels,
+        item.content.state,
+        currentMilestoneNum,
+        card,
+        targetStatus,
+        targetPriority,
+        inSprint,
+        targetMilestoneNum,
+      );
       summary.labelUpdated.push(`${card.id}: #${item.content.number}`);
     }
   }
 
   console.log(
-    `GitHub Project sync complete. Created ${summary.created.length}, added ${summary.added.length}, statusUpdated ${summary.statusUpdated.length}, estimateUpdated ${summary.estimateUpdated.length}, labelUpdated ${summary.labelUpdated.length}.`,
+    `GitHub Project sync complete. Created ${summary.created.length}, added ${summary.added.length}, statusUpdated ${summary.statusUpdated.length}, estimateUpdated ${summary.estimateUpdated.length}, priorityUpdated ${summary.priorityUpdated.length}, sizeUpdated ${summary.sizeUpdated.length}, iterationUpdated ${summary.iterationUpdated.length}, labelUpdated ${summary.labelUpdated.length}.`,
   );
   return summary;
 }

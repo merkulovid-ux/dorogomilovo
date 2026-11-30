@@ -1,5 +1,5 @@
 /**
- * Fake-API unit & integration test for Tools/sync_github_project.mjs (Dogapp rule: test before real sync).
+ * Fake-API unit & integration test for Tools/sync_github_project.mjs (100% Dogapp parity — GITHUB-002).
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -21,27 +21,28 @@ function runChild(args, env) {
   });
 }
 
-test("sync_github_project creates issues, retries transient 503, sets Estimate/Status, and is idempotent", async () => {
+test("sync_github_project syncs 5-column Status, Priority, Size, Estimate, Iteration, Milestone, retries 503, and is idempotent", async () => {
   const workDir = mkdtempSync(join(tmpdir(), "dorogo-gh-sync-"));
   const backlogPath = join(workDir, "BACKLOG.md");
   const estimatesPath = join(workDir, "BACKLOG_ESTIMATES.json");
+  const eventsPath = join(workDir, "SPRINT_EVENTS.json");
 
   writeFileSync(
     backlogPath,
     [
       "# Бэклог — Example Mapping",
       "",
-      "## GITHUB-001 — Перенести проект в GitHub",
+      "## GITHUB-002 — Настроить GitHub на 100%",
       "",
       "Статус: in_progress. Уточнение карты: examples_recorded.",
       "",
-      "- 🔵 **GITHUB-001-R01**: Репозиторий и Project синхронизированы.",
+      "- 🔵 **GITHUB-002-R01**: Все 17 полей синхронизированы.",
       "",
-      "## H4-003A — Детальная дворовая секция",
+      "## H4-007 — Правка кладки Q07 и подъездов",
       "",
-      "Статус: needs_review. Уточнение карты: open_questions.",
+      "Статус: needs_review. Уточнение карты: examples_recorded.",
       "",
-      "- 🔵 **H4-003A-R01**: 38 проёмов открыты.",
+      "- 🔵 **H4-007-R01**: Горизонтальные швы через угол.",
       "",
       "## PROCESS-074 — Проверка SHA кадров",
       "",
@@ -56,24 +57,42 @@ test("sync_github_project creates issues, retries transient 503, sets Estimate/S
     estimatesPath,
     JSON.stringify({
       estimates: {
-        "GITHUB-001": { sp: 2 },
-        "H4-003A": { sp: 8 },
+        "GITHUB-002": { sp: 2 },
+        "H4-007": { sp: 3 },
         "PROCESS-074": { sp: 1 },
+      },
+    }),
+    "utf8",
+  );
+  writeFileSync(
+    eventsPath,
+    JSON.stringify({
+      current_sprint: 6,
+      sprints: {
+        "4": { committed: [{ backlog_id: "PROCESS-074", sp: 1 }] },
+        "6": { committed: [{ backlog_id: "GITHUB-002", sp: 2 }, { backlog_id: "H4-007", sp: 3 }] },
       },
     }),
     "utf8",
   );
 
   const labels = new Map();
+  const milestones = [
+    { number: 4, title: "Sprint 4", state: "closed" },
+    { number: 6, title: "Sprint 6", state: "open" },
+  ];
   const issues = [];
   const projectItems = [];
   let transient503Count = 0;
+
+  const statusMap = { OPT_BL: "Backlog", OPT_RD: "Ready", OPT_IP: "In progress", OPT_IR: "In review", OPT_DN: "Done" };
+  const prioMap = { OPT_P0: "P0", OPT_P1: "P1", OPT_P2: "P2" };
+  const sizeMap = { OPT_XS: "XS", OPT_S: "S", OPT_M: "M", OPT_L: "L", OPT_XL: "XL" };
 
   const server = http.createServer(async (req, res) => {
     let raw = "";
     for await (const chunk of req) raw += chunk;
     const body = raw ? JSON.parse(raw) : {};
-
     const send = (status, data) => {
       res.writeHead(status, { "Content-Type": "application/json" });
       res.end(JSON.stringify(data));
@@ -96,13 +115,24 @@ test("sync_github_project creates issues, retries transient 503, sets Estimate/S
                     {
                       id: "FLD_STATUS",
                       name: "Status",
-                      options: [
-                        { id: "OPT_TODO", name: "Todo" },
-                        { id: "OPT_IP", name: "In Progress" },
-                        { id: "OPT_DONE", name: "Done" },
-                      ],
+                      options: Object.entries(statusMap).map(([id, name]) => ({ id, name })),
                     },
                     { id: "FLD_EST", name: "Estimate", dataType: "NUMBER" },
+                    {
+                      id: "FLD_PRIO",
+                      name: "Priority",
+                      options: Object.entries(prioMap).map(([id, name]) => ({ id, name })),
+                    },
+                    {
+                      id: "FLD_SIZE",
+                      name: "Size",
+                      options: Object.entries(sizeMap).map(([id, name]) => ({ id, name })),
+                    },
+                    {
+                      id: "FLD_ITER",
+                      name: "Iteration",
+                      configuration: { iterations: [{ id: "ITER_S6", title: "Sprint 6" }] },
+                    },
                   ],
                 },
               },
@@ -112,14 +142,7 @@ test("sync_github_project creates issues, retries transient 503, sets Estimate/S
       }
       if (q.includes("items(first: 100")) {
         return send(200, {
-          data: {
-            node: {
-              items: {
-                pageInfo: { hasNextPage: false, endCursor: null },
-                nodes: projectItems,
-              },
-            },
-          },
+          data: { node: { items: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: projectItems } } },
         });
       }
       if (q.includes("addProjectV2ItemById")) {
@@ -130,6 +153,7 @@ test("sync_github_project creates issues, retries transient 503, sets Estimate/S
             number: issue.number,
             title: issue.title,
             state: issue.state,
+            milestone: issue.milestone,
             labels: { nodes: issue.labels.map((name) => ({ name })) },
           },
           fieldValues: { nodes: [] },
@@ -139,16 +163,29 @@ test("sync_github_project creates issues, retries transient 503, sets Estimate/S
       }
       if (q.includes("updateProjectV2ItemFieldValue")) {
         const item = projectItems.find((it) => it.id === body.variables.itemId);
-        if (body.variables.fieldId === "FLD_STATUS") {
-          const map = { OPT_TODO: "Todo", OPT_IP: "In Progress", OPT_DONE: "Done" };
+        const fid = body.variables.fieldId;
+        if (fid === "FLD_STATUS") {
           item.fieldValues.nodes = item.fieldValues.nodes.filter((n) => n.field?.name !== "Status");
-          item.fieldValues.nodes.push({ name: map[body.variables.optionId], field: { name: "Status" } });
-        } else if (body.variables.fieldId === "FLD_EST") {
+          item.fieldValues.nodes.push({ name: statusMap[body.variables.optionId], field: { name: "Status" } });
+        } else if (fid === "FLD_EST") {
           item.fieldValues.nodes = item.fieldValues.nodes.filter((n) => n.field?.name !== "Estimate");
-          item.fieldValues.nodes.push({ number: body.variables.estimate, field: { name: "Estimate" } });
+          item.fieldValues.nodes.push({ number: body.variables.number, field: { name: "Estimate" } });
+        } else if (fid === "FLD_PRIO") {
+          item.fieldValues.nodes = item.fieldValues.nodes.filter((n) => n.field?.name !== "Priority");
+          item.fieldValues.nodes.push({ name: prioMap[body.variables.optionId], field: { name: "Priority" } });
+        } else if (fid === "FLD_SIZE") {
+          item.fieldValues.nodes = item.fieldValues.nodes.filter((n) => n.field?.name !== "Size");
+          item.fieldValues.nodes.push({ name: sizeMap[body.variables.optionId], field: { name: "Size" } });
+        } else if (fid === "FLD_ITER") {
+          item.fieldValues.nodes = item.fieldValues.nodes.filter((n) => n.field?.name !== "Iteration");
+          item.fieldValues.nodes.push({ iterationId: body.variables.iterationId, title: "Sprint 6", field: { name: "Iteration" } });
         }
         return send(200, { data: { updateProjectV2ItemFieldValue: { projectV2Item: { id: item.id } } } });
       }
+    }
+
+    if (req.url.startsWith("/repos/merkulovid-ux/dorogomilovo/milestones")) {
+      return send(200, milestones);
     }
 
     if (req.url.startsWith("/repos/merkulovid-ux/dorogomilovo/labels")) {
@@ -163,16 +200,16 @@ test("sync_github_project creates issues, retries transient 503, sets Estimate/S
     }
 
     if (req.url.startsWith("/repos/merkulovid-ux/dorogomilovo/issues")) {
-      if (req.method === "GET") {
-        return send(200, issues);
-      }
+      if (req.method === "GET") return send(200, issues);
       if (req.method === "POST") {
+        const ms = milestones.find((m) => m.number === body.milestone) ?? null;
         const issue = {
           number: issues.length + 1,
           node_id: `NODE_${issues.length + 1}`,
           title: body.title,
           body: body.body,
           labels: body.labels ?? [],
+          milestone: ms,
           state: "open",
         };
         issues.push(issue);
@@ -183,18 +220,20 @@ test("sync_github_project creates issues, retries transient 503, sets Estimate/S
         const issue = issues.find((i) => i.number === num);
         if (body.labels) issue.labels = body.labels;
         if (body.state) issue.state = body.state;
+        if (body.milestone != null) issue.milestone = milestones.find((m) => m.number === body.milestone) ?? null;
         const pItem = projectItems.find((it) => it.content.number === num);
-        if (pItem && body.labels) {
-          pItem.content.labels = { nodes: body.labels.map((name) => ({ name })) };
+        if (pItem) {
+          if (body.labels) pItem.content.labels = { nodes: body.labels.map((name) => ({ name })) };
+          if (body.state) pItem.content.state = body.state;
+          if (body.milestone != null) pItem.content.milestone = issue.milestone;
         }
         return send(200, issue);
       }
     }
-
     return send(404, { message: `Unhandled ${req.method} ${req.url}` });
   });
 
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  await new Promise((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
   const { port } = server.address();
   const env = {
     ...process.env,
@@ -206,6 +245,7 @@ test("sync_github_project creates issues, retries transient 503, sets Estimate/S
     GITHUB_SYNC_RETRY_BASE_DELAY_MS: "10",
     BACKLOG_FILE: backlogPath,
     BACKLOG_ESTIMATES_FILE: estimatesPath,
+    SPRINT_EVENTS_FILE: eventsPath,
   };
 
   try {
@@ -215,21 +255,28 @@ test("sync_github_project creates issues, retries transient 503, sets Estimate/S
     assert.equal(projectItems.length, 3);
     assert.equal(transient503Count, 1);
 
-    const ghItem = projectItems.find((it) => it.content.title.startsWith("GITHUB-001:"));
-    assert.equal(ghItem.fieldValues.nodes.find((n) => n.field.name === "Status")?.name, "In Progress");
-    assert.equal(ghItem.fieldValues.nodes.find((n) => n.field.name === "Estimate")?.number, 2);
-
-    const h4Item = projectItems.find((it) => it.content.title.startsWith("H4-003A:"));
+    const h4Item = projectItems.find((it) => it.content.title.startsWith("H4-007:"));
+    assert.equal(h4Item.fieldValues.nodes.find((n) => n.field.name === "Status")?.name, "In review");
+    assert.equal(h4Item.fieldValues.nodes.find((n) => n.field.name === "Priority")?.name, "P0");
+    assert.equal(h4Item.fieldValues.nodes.find((n) => n.field.name === "Size")?.name, "M");
+    assert.equal(h4Item.fieldValues.nodes.find((n) => n.field.name === "Estimate")?.number, 3);
+    assert.equal(h4Item.fieldValues.nodes.find((n) => n.field.name === "Iteration")?.iterationId, "ITER_S6");
+    assert.equal(h4Item.content.milestone?.number, 6);
+    assert.ok(h4Item.content.labels.nodes.some((l) => l.name === "status:review"));
     assert.ok(h4Item.content.labels.nodes.some((l) => l.name === "needs-review"));
-    assert.equal(h4Item.fieldValues.nodes.find((n) => n.field.name === "Estimate")?.number, 8);
+    assert.ok(h4Item.content.labels.nodes.some((l) => l.name === "type:sprint"));
 
     const procIssue = issues.find((i) => i.title.startsWith("PROCESS-074:"));
     assert.equal(procIssue.state, "closed");
+    assert.equal(procIssue.milestone?.number, 4);
 
-    // Second run must be completely idempotent
+    // Second run must be 100% idempotent across all fields
     const run2 = await runChild(["Tools/sync_github_project.mjs"], env);
     assert.equal(run2.status, 0, run2.stderr + run2.stdout);
-    assert.match(run2.stdout, /Created 0, added 0, statusUpdated 0, estimateUpdated 0, labelUpdated 0/);
+    assert.match(
+      run2.stdout,
+      /Created 0, added 0, statusUpdated 0, estimateUpdated 0, priorityUpdated 0, sizeUpdated 0, iterationUpdated 0, labelUpdated 0/,
+    );
   } finally {
     server.closeAllConnections?.();
     await new Promise((resolveClose) => server.close(resolveClose));

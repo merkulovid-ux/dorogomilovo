@@ -1,3 +1,17 @@
+## Sprint 6 — Правка кладки Q07 и подъездов 1–6, CC0-объекты, Example Mapping и GitHub 100% · 30.11.2026
+
+Активный спринт: Sprint 6 (`30.11.2026 – 14.12.2026`, `9 SP`).
+- `H4-007` (`3 SP`): `needs_review` — исправлена кладка `Q07` (запечённая карта `Peach brick` + периметральные UV) и обновлены подъезды 1–4, 6 в `DorogomilovoUnified.blend` и `Builds/DistrictUnifiedV41/Berezhki.exe` (`0` ошибок); свежие рендеры из Blender и Unity проверены глазами, ожидают приёмки пользователя.
+- `ASSET-001` (`2 SP`): `needs_review` — 7 бесплатных CC0-моделей Poly Haven (`36` экземпляров) и силуэты Киевского вокзала / моста Богдана Хмельницкого подключены в Blender и собраны в Unity (`ATTRIBUTIONS.md`).
+- `H4-008` (`2 SP`): `done` — ревизия 572 фото (`00_Admin/PHOTO_REAUDIT_2026-11-30.md`) и обновление `BACKLOG.md` (`H4-009`, `H4-010`, `YARD-010`, `ENV-003`).
+- `GITHUB-002` (`2 SP`): `done` — 100% Dogapp GitHub setup (`.github/workflows/ci.yml`, Issue/PR templates, `README.md`, 15 labels, 6 Milestones, 17 полей Project #5, `sync_github_project.mjs` + fake-API test PASS).
+
+## Закрытие Sprint 5 · 30.11.2026
+
+Sprint 5 (`30.11.2026`, `6 SP`) официально закрыт (`SPRINT_5_REVIEW.md` с реальным фидбэком пользователя по `Berezhki.exe` и симулированной панелью 4 персон, `SPRINT_5_RETROSPECTIVE.md` с `PROCESS-077`/`PROCESS-078`, пересчёт `FORECAST_UPDATED_AFTER_SPRINT_5`). Итог: `6/6 SP` выполнены (`GITHUB-001`, `UNITY-011`, `RES-001` `done`), два замечания пользователя (обновить подъезды 1–4/6 и исправить направление кирпичной кладки у лавки `Q07`) и расширенные задачи (повторный аудит фото → Example Mapping, GitHub на 100% как в Dogapp, подключение 3D-объектов в Blender-first порядке) вынесены в Sprint 6.
+
+Next Scrum event: Sprint 6 Planning.
+
 ## Sprint 5 — Unity Unified V41, GitHub и исследование 3D-материалов · 30.11.2026
 
 Активный спринт: Sprint 5 (`30.11.2026 – 14.12.2026`, `6 SP`).
@@ -209,3 +223,5 @@ Sprint 4 · H4-003A, WIP 1. V26 остаётся базой для сверки 
 
 30.11.2026: Sprint 4 Review, Retrospective и Forecast выполнены (`SPRINT_4_REVIEW.md`, `SPRINT_4_RETROSPECTIVE.md`, `FORECAST_UPDATED_AFTER_SPRINT_4`). `PROCESS-074` `1 SP` `done`; `H4-003A` `8 SP` `needs_review` (`human_acceptance: pending`, `WIP=0`).
 Next Scrum event: Sprint 5 Planning
+
+Next Scrum event: Sprint 6 Planning

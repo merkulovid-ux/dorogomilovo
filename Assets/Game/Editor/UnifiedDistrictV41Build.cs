@@ -278,6 +278,33 @@ namespace Dorogomilovo.Editor
             qaCam.transform.LookAt(entry5Anchor + Vector3.up * 2.0f);
             qaCam.fieldOfView = 48f;
             ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-v41-entry5.png", 1200, 960);
+
+            // 3. Close-up of Q07 bench lawn border masonry corner in Unity URP
+            var q07Obj = renderers.FirstOrDefault(r => r.name.Contains("Q07 lawn border"));
+            if (q07Obj != null)
+            {
+                var qC = q07Obj.bounds.center;
+                qaCam.transform.position = qC + outward * 2.15f + along * 0.75f + Vector3.up * 0.85f;
+                qaCam.transform.LookAt(qC + Vector3.up * 0.05f);
+                qaCam.fieldOfView = 45f;
+                ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-q07-closeup.png", 1200, 960);
+            }
+
+            // 4. Upgraded Entrance 04 close-up + courtyard row with CC0 props
+            var door4 = renderers.FirstOrDefault(r => r.name == "House4 entrance 04 — Door");
+            if (door4 != null)
+            {
+                var d4c = door4.bounds.center;
+                qaCam.transform.position = d4c + outward * 8.5f + along * 2.4f + Vector3.up * 1.4f;
+                qaCam.transform.LookAt(d4c + Vector3.up * 0.6f);
+                qaCam.fieldOfView = 48f;
+                ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-entry4-check.png", 1200, 960);
+
+                qaCam.transform.position = d4c - along * 7.5f + outward * 16.5f + Vector3.up * 3.8f;
+                qaCam.transform.LookAt(entry5Anchor + along * 4.0f + Vector3.up * 2.0f);
+                qaCam.fieldOfView = 50f;
+                ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-entrances-row.png", 1200, 960);
+            }
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",

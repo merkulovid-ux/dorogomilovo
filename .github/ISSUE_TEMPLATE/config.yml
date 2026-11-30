@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Project #5 (Доска спринтов и бэклога)
+    url: https://github.com/users/merkulovid-ux/projects/5
+    about: Единая доска задач, статусов, приоритетов, Size и Estimate (SP).
+  - name: Канонический BACKLOG.md (Example Mapping)
+    url: https://github.com/merkulovid-ux/dorogomilovo/blob/master/BACKLOG.md
+    about: Единственный источник истины по задачам, правилам, примерам и открытым вопросам.

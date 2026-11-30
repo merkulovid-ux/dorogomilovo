@@ -1,0 +1,23 @@
+name: "Улучшение процесса / автоматизации (PROCESS)"
+description: "Процессная карточка по итогам ретроспективы или аудита инструментов"
+labels: ["process", "source:local-backlog"]
+body:
+  - type: input
+    id: process_id
+    attributes:
+      label: "ID процессной карточки"
+      placeholder: "Например: PROCESS-079"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Корневая причина / проблема"
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: "Проверяемый критерий (тест / скрипт / gate)"
+    validations:
+      required: true

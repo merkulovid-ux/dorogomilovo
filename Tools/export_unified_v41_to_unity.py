@@ -201,7 +201,7 @@ def main():
     source_sha = sha256_file(SOURCE_BLEND)
     brick_data = json.loads(BRICK_MAPS_JSON.read_text(encoding="utf-8"))
     brick_records = {r["name"]: r for r in brick_data["materials"]}
-    assert {"Ochre brick", "Light brick", "Warm brick"}.issubset(brick_records)
+    assert {"Ochre brick", "Light brick", "Warm brick", "Peach brick"}.issubset(brick_records)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
@@ -218,7 +218,7 @@ def main():
             excluded_objs.update(coll.all_objects)
 
     light_brick = bpy.data.materials["Light brick"]
-    peach_urp = make_constant_material("V41 Peach Plinth URP", (0.78, 0.49, 0.31), roughness=0.83, metallic=0.0, alpha=1.0)
+    peach_urp = bpy.data.materials.get("Peach brick") or make_constant_material("V41 Peach Plinth URP", (0.78, 0.49, 0.31), roughness=0.83, metallic=0.0, alpha=1.0)
 
     selected = []
     split_plinth_count = 0

@@ -1,0 +1,32 @@
+name: "Визуальный дефект / QA-находка (VQA)"
+description: "Замечание по геометрии, материалам, UV-кладке или сборке Blender/Unity"
+labels: ["type:vqa", "bug"]
+body:
+  - type: input
+    id: zone
+    attributes:
+      label: "Зона / объект реконструкции"
+      placeholder: "Например: Подъезд 5, бортик газона Q07 у лавки"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: "Где воспроизведено"
+      options: ["Blender (DorogomilovoUnified.blend)", "Unity Editor (DistrictUnifiedV41.unity)", "Windows Build (Berezhki.exe)"]
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: "Факт vs Референс (указать источник/фото)"
+      placeholder: "Что видно в модели/сборке и чем отличается от фотореференса..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules_check
+    attributes:
+      label: "Подтверждение границ"
+      options:
+        - label: "Только экстерьер (интерьеры исключены)"
+        - label: "Исправление вносится сначала в Blender-мастер (PROCESS-077)"

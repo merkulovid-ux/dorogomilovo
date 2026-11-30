@@ -1,0 +1,49 @@
+name: Dorogomilovo CI & Process Gate
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  process-and-hygiene:
+    name: Scrum Gate, Sync Tests & Public Repo Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Sprint Process Gate (current)
+        run: python3 Tools/sprint_process.py current
+
+      - name: Run Sprint Process Unit Tests
+        run: python3 Tools/test_sprint_process.py
+
+      - name: Run GitHub Project Sync Fake-API Tests
+        run: node --test Tools/test_github_project_sync.mjs
+
+      - name: Verify Public Repo Hygiene (No Forbidden Binaries or Private References)
+        run: |
+          set -euo pipefail
+          forbidden=$(git ls-files | grep -E '^(References|ArtSource|Evidence|Builds)/|\.(blend|fbx|png|exe|dll|env)$' || true)
+          if [ -n "$forbidden" ]; then
+            echo "ERROR: Forbidden files tracked in public repo:"
+            echo "$forbidden"
+            exit 1
+          fi
+          echo "Public repo hygiene check PASSED (0 forbidden tracked files)."

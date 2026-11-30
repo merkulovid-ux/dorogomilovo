@@ -1,3 +1,12 @@
+## Sprint 6 — Правка кладки Q07 и подъездов 1–6, CC0-объекты в Blender, ревизия Example Mapping и GitHub 100% · 30.11.2026
+
+Sprint 5 (`6/6 SP`) официально закрыт (`SPRINT_5_REVIEW.md`, `SPRINT_5_RETROSPECTIVE.md`, `FORECAST_UPDATED_AFTER_SPRINT_5`).
+Sprint 6 (`30.11.2026 – 14.12.2026`, `9 SP`) выполнен технически:
+- `H4-007` (`3 SP`, `needs_review`): в `DorogomilovoUnified.blend` (`SHA 71ba60366ec6`, backup `before-sprint6.blend` сохранён) исправлена ориентация кирпичной кладки у лавки (`V41 :: Q07 lawn border` — непрерывная периметральная UV-развёртка + запечённая карта `Peach_brick_BaseColor.png` + `Normal/Roughness` для Blender и Unity URP), обновлены подъезды `01, 02, 03, 04, 06` до детальной входной группы (сохранены исключения: 4 ящика только у входа 1, белые зашивки только у входа 5).
+- `ASSET-001` (`2 SP`, `needs_review`): сначала в `DorogomilovoUnified.blend` (`PROCESS-077`) подключены 7 бесплатных CC0 3D-моделей Poly Haven (`36` экземпляров: урны, фонари, камеры, люки, коммунальные шкафы, кустарники, параллельно припаркованные машины `covered_car`, всё в `ATTRIBUTIONS.md`), добавлены силуэты дебаркадера/часовой башни Киевского вокзала и 4 каменных пилонов моста Богдана Хмельницкого по панорамам 2025/2026 (Sketchfab API подтвердил `0` бесплатных моделей). Пересобраны `DorogomilovoUnifiedV41.fbx` (`1818` мешей, `107` мат.), сцена `DistrictUnifiedV41.unity` (`1815` мешей, `1526` коллайдеров) и `Builds/DistrictUnifiedV41/Berezhki.exe` (`446.1 MB`, `0` ошибок); 8 свежих рендеров из Blender и Unity 6 URP проверены глазами.
+- `H4-008` (`2 SP`, `done`): повторно сведены все 572 фото в 13 каталогах `References/` (`00_Admin/PHOTO_REAUDIT_2026-11-30.md`), обновлены Example Mapping карточки `BACKLOG.md` (`H4-009`, `H4-010`, `YARD-010`, `ENV-003`).
+- `GITHUB-002` (`2 SP`, `done`): настроены 100% возможностей GitHub по стандарту Dogapp (`.github/workflows/ci.yml`, 3 Issue templates, PR template, `README.md`, 15 labels, Milestones `Sprint 1..6`, 17 полей Project #5 с 5-колоночным `Status` + `Priority`/`Size`/`Estimate`/`Iteration`, обновлённый `Tools/sync_github_project.mjs` + fake-API тест `1/1 PASS` и идемпотентный sync).
+
 ## Sprint 5 — Unity Unified V41, GitHub и исследование 3D-материалов · 30.11.2026
 
 Sprint 5 (`30.11.2026 – 14.12.2026`, `6 SP`):

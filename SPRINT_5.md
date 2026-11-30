@@ -15,7 +15,7 @@
 | Sprint ID | Backlog ID | SP | Ожидаемый результат | Статус |
 |---|---|---:|---|---|
 | S5-01 | GITHUB-001 | 2 | Перенос правил GitHub из Dogapp (`GIT_TRACKING_POLICY.md`, `SPRINT_CLOSE_GIT_HYGIENE.md`), очистка `.gitignore`, `Tools/sync_github_project.mjs` + тест, push в `merkulovid-ux/dorogomilovo` и синхронизация GitHub Project #5 | done |
-| S5-02 | UNITY-011 | 3 | Экспорт актуального `DorogomilovoUnified.blend` (с секцией `V41`) в `FBX + PBR v2`, roundtrip-проверка, C# сборщик `UnifiedDistrictV41Build.cs`, реальная сборка сцены `DistrictUnifiedV41.unity`, QA-кадры и `Builds/DistrictUnifiedV41/Berezhki.exe` | needs_review |
+| S5-02 | UNITY-011 | 3 | Экспорт актуального `DorogomilovoUnified.blend` (с секцией `V41`) в `FBX + PBR v2`, roundtrip-проверка, C# сборщик `UnifiedDistrictV41Build.cs`, реальная сборка сцены `DistrictUnifiedV41.unity`, QA-кадры и `Builds/DistrictUnifiedV41/Berezhki.exe` | done |
 | S5-03 | RES-001 | 1 | Исследование 8 предложенных источников 3D-моделей (Asset Store, Sketchfab, CGTrader, TurboSquid, UNITYHUB.PRO) с матрицей «цена / лицензия / URP / экстерьер / применимость» | done |
 
 ## Definition of Done

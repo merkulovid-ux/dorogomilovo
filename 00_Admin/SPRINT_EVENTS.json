@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 5,
+  "current_sprint": 6,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -92,8 +92,8 @@
       "external_route_checkpoint": "Evidence/OmniDebug20261117/DEBUG_STATUS.json"
     },
     "5": {
-      "status": "active",
-      "phase": "development",
+      "status": "closed",
+      "phase": "awaiting_next_planning",
       "capacity_sp": 6,
       "committed": [
         {
@@ -113,7 +113,42 @@
         }
       ],
       "stretch": [],
+      "implementation_done_sp": 6,
+      "carryover_sp": 0,
+      "human_acceptance": "accepted_with_sprint6_followups",
       "capacity_basis": "explicit_user_three_item_sprint5_selection_sliced_per_PROCESS_076",
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-14",
+      "timezone": "Europe/Moscow"
+    },
+    "6": {
+      "status": "active",
+      "phase": "development",
+      "capacity_sp": 9,
+      "committed": [
+        {
+          "sprint_id": "S6-01",
+          "backlog_id": "H4-007",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S6-02",
+          "backlog_id": "ASSET-001",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S6-03",
+          "backlog_id": "H4-008",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S6-04",
+          "backlog_id": "GITHUB-002",
+          "sp": 2
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "explicit_user_four_item_sprint6_selection_sliced_per_PROCESS_076",
       "start_date": "2026-11-30",
       "end_date": "2026-12-14",
       "timezone": "Europe/Moscow"
@@ -354,6 +389,46 @@
       "at": "2026-11-30T07:25:00+00:00",
       "artifact": "SPRINT_5.md",
       "result": "Committed 6SP (GITHUB-001 2SP + UNITY-011 3SP + RES-001 1SP), stretch 0, WIP=1"
+    },
+    {
+      "id": "sprint5-review-20261130",
+      "sprint": 5,
+      "kind": "review",
+      "status": "completed",
+      "execution": "actual_artifact_review_with_real_user_exe_feedback_and_simulated_4persona_panel",
+      "at": "2026-11-30T09:15:00+00:00",
+      "artifact": "SPRINT_5_REVIEW.md",
+      "result": "6/6SP done; user verified Berezhki.exe and accepted baseline with 2 follow-ups (remaining entrances 1-4/6 + Q07 bench masonry orientation) routed to Sprint 6"
+    },
+    {
+      "id": "sprint5-retrospective-20261130",
+      "sprint": 5,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "evidence_based_process_retrospective_incorporated_into_team_rules",
+      "at": "2026-11-30T09:16:00+00:00",
+      "artifact": "SPRINT_5_RETROSPECTIVE.md",
+      "result": "Added PROCESS-077 (Blender-first external assets & explicit UV brick maps) and PROCESS-078 (collection-based FBX export guard)"
+    },
+    {
+      "id": "sprint5-forecast-20261130",
+      "sprint": 5,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated_after_retrospective",
+      "at": "2026-11-30T09:17:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 6/6SP, carryover 0SP; rolling 3.33SP over 3 cycles; focused_days not_estimated"
+    },
+    {
+      "id": "sprint6-planning-20261130",
+      "sprint": 6,
+      "kind": "planning",
+      "status": "completed",
+      "execution": "user_directed_sprint6_planning_after_sequence_gate_pass",
+      "at": "2026-11-30T09:20:00+00:00",
+      "artifact": "SPRINT_6.md",
+      "result": "Committed 9SP (H4-007 3SP + ASSET-001 2SP + H4-008 2SP + GITHUB-002 2SP), stretch 0, WIP=1"
     }
   ]
 }

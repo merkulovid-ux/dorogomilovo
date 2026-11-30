@@ -66,3 +66,12 @@ Committed `9 SP` (`H4-003A` `8 SP` + `PROCESS-074` `1 SP`), stretch `0`. Фак�
 - **Оценённый ближайший остаток:** `H4-003A` carryover (`8 SP`, подлежит декомпозиции) + `H4-005B` (`3 SP`) + `H4-005B1` (`2 SP`) + `PROCESS-073` (`1 SP`) + `PROCESS-075`/`076` (`queued`, не оценены в `BACKLOG_ESTIMATES.json`); полный бэклог дома и двора остаётся неоценённым, прогноз в сфокусированных рабочих днях `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_4
+
+## После Sprint 5 Review/Retro — 30.11.2026
+Committed `6 SP` (`GITHUB-001` `2 SP` + `UNITY-011` `3 SP` + `RES-001` `1 SP`), stretch `0`. Фактически закрыто в спринте: `implementation_done = 6 SP`, `carryover = 0 SP`. Пользователь проверил `Builds/DistrictUnifiedV41/Berezhki.exe`, принял общий результат («В остальном ок, нужно продолжать работы») и зафиксировал 2 замечания для Sprint 6 (обновить оставшиеся подъезды 1–4/6 и исправить направление кирпичной кладки у лавки `Q07`/`E12`).
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 3/4/5):** `(3 + 1 + 6) / 3 = 3.33 SP/цикл` (по всем 5 циклам `(3 + 3 + 3 + 1 + 6) / 5 = 3.20 SP/цикл`; декомпозиция задач ≤ 3 SP по `PROCESS-076` устранила carryover).
+- **Human-accepted / release throughput:** `6 SP` приняты пользователем с двумя локальными доработками в Sprint 6 (`release_decision: dev_build_verified`, `measured_effect: carryover_zero_in_sprint5`).
+- **Консервативная гипотеза capacity на Sprint 6:** `6–8 SP` при нарезке всех карточек ≤ 3 SP и строгом WIP ≤ 1 (`H4-007` `3 SP` + `H4-008` `2 SP` + `GITHUB-002` `2 SP` + `ASSET-001` `2 SP` = `9 SP` по прямому поручению пользователя, stretch `0`).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated` (полный остаток квартала и двора уточняется в `H4-008`).
+
+FORECAST_UPDATED_AFTER_SPRINT_5

@@ -61,6 +61,26 @@
       "sp": 1,
       "basis": "Audit 8 user-supplied 3D asset sources for price, license, URP compatibility, exterior scope, and Dorogomilovo fit",
       "estimated_before_work": true
+    },
+    "H4-007": {
+      "sp": 3,
+      "basis": "Fix Q07 bench lawn border brick orientation & baked peach brick UV/map; upgrade remaining entrances 01-04/06 in Blender preserving exclusions; rebuild Unity V41 + Berezhki.exe",
+      "estimated_before_work": true
+    },
+    "ASSET-001": {
+      "sp": 2,
+      "basis": "Integrate free CC0 Poly Haven urban 3D models into DorogomilovoUnified.blend first, refine Kievsky Station / Khmelnytsky Bridge silhouettes by 2025/2026 panoramas, record ATTRIBUTIONS.md, export to Unity",
+      "estimated_before_work": true
+    },
+    "H4-008": {
+      "sp": 2,
+      "basis": "Re-audit all 13 reference photo folders (572 images + review registries) and update BACKLOG.md in Example Mapping format",
+      "estimated_before_work": true
+    },
+    "GITHUB-002": {
+      "sp": 2,
+      "basis": "Configure GitHub repo and Project #5 to 100% Dogapp parity (5-column Status, Priority, Size, Iteration, Estimate, labels, Milestones, CI workflow, Issue/PR templates, README, sync script + test)",
+      "estimated_before_work": true
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

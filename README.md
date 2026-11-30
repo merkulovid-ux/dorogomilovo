@@ -1,52 +1,31 @@
-# Москва 2026 — Дорогомиловский рубеж
+# Москва 2026: Дорогомиловский рубеж (DorogomilovoUnity)
 
-Первый эпизод «Свет во дворе»: 3D RPG от первого лица, Unity 6000.0.73f1 + URP 17.0.4, Windows.
+[![Dorogomilovo CI & Process Gate](https://github.com/merkulovid-ux/dorogomilovo/actions/workflows/ci.yml/badge.svg)](https://github.com/merkulovid-ux/dorogomilovo/actions/workflows/ci.yml)
 
-## Запуск
+Референсно-ориентированная 3D-реконструкция экстерьера дома **Бережковская набережная, д. 4** и окружающего 800-метрового квартала Дорогомилово (Москва) в связке **Blender 5.2 LTS → Unity 6 URP (`6000.0.73f1`)**.
 
-1. Активировать подходящую лицензию Unity в Unity Hub.
-2. Открыть **эту папку** как проект Unity, а не родительскую `Game`.
-3. При первом интерактивном открытии после импорта создаётся сцена `Assets/Game/Scenes/Berezhkovskaya.unity`.
-4. Нажать Play. В меню игры выбрать «Начать эпизод».
-5. Щёлкнуть по игровому окну для захвата мыши. Esc освобождает курсор.
+## Ключевые ссылки
+- **Доска задач и спринтов (GitHub Project #5):** https://github.com/users/merkulovid-ux/projects/5
+- **Канонический бэклог (Example Mapping):** [BACKLOG.md](BACKLOG.md)
+- **Правила проекта и реконструкции:** [AGENTS.md](AGENTS.md), [00_Admin/TEAM_RULES.md](00_Admin/TEAM_RULES.md), [.ai-workspace/RECONSTRUCTION_WORKFLOW.md](.ai-workspace/RECONSTRUCTION_WORKFLOW.md)
+- **Политика Git и публичного репозитория:** [00_Admin/GIT_TRACKING_POLICY.md](00_Admin/GIT_TRACKING_POLICY.md), [00_Admin/SPRINT_CLOSE_GIT_HYGIENE.md](00_Admin/SPRINT_CLOSE_GIT_HYGIENE.md)
+- **Сторонние бесплатные CC0-ассеты и атрибуции:** [ATTRIBUTIONS.md](ATTRIBUTIONS.md)
 
-Если автоматическое создание сцены не произошло: меню `Dorogomilovo → 1. Rebuild district scene`.
+## Принципы разработки
+1. **Только экстерьер** (интерьеры исключены) и **только бесплатные легальные инструменты/CC0-ассеты**.
+2. **Blender-first (`PROCESS-077`):** вся геометрия, UV-развёртки и внешние 3D-объекты сначала интегрируются в мастер-сцену `DorogomilovoUnified.blend`, затем экспортируются в Unity 6 URP по каноническому профилю `fbx_urp_explicit_pbr_v2`.
+3. **Разделение приёмки:** `technical_verification`, `ai_review` и `human_acceptance` фиксируются раздельно.
+4. **Scrum + Example Mapping:** строгий `WIP ≤ 1`, цикл `Planning → Development → QA → Review → Retro → Forecast`, автоматический gate `Tools/sprint_process.py` и двухуровневая синхронизация бэклога с GitHub Issues и Project #5.
 
-## Управление
+## Быстрые команды проверки
+```bash
+# Проверка спринтового gate и юнит-тестов процесса
+python3 Tools/sprint_process.py current
+python3 Tools/test_sprint_process.py
 
-- WASD / стрелки — движение относительно взгляда, мышь — обзор.
-- Shift — бег; E — взаимодействие с близким объектом перед игроком.
-- I — инвентарь, J — журнал, M — схема квартала, Esc — пауза/закрытие окна.
-- F5 — сохранить, F9 — загрузить.
-
-## Содержание
-
-Поговорить с Серёжей, получить доступ в аптечный сектор (технический допуск, обмен консервов или служебная калитка), найти лекарство, вернуться, найти предохранитель и запустить генератор. Возвращение к Серёже завершает эпизод.
-
-География — сжатая художественная интерпретация окрестностей Бережковской набережной, 4. Фасад, балконы, витрины, река, дорога и мост опираются на просмотренные панорамы Яндекса. Квестовые объекты и персонажи вымышлены; это не точная цифровая копия района.
-
-## Бесплатные модели
-
-Kenney City Kit Industrial 2.0 — CC0, источник и контрольная сумма в `ASSET_SOURCES.json`, оригинальная лицензия в `Assets/ThirdParty/KenneyIndustrial/License.txt`.
-Жилые дома, балконы, мост, реквизит и простые персонажи создаются собственным генератором `WorldBuilder.cs`. Платных моделей и моделей из исходного проекта с непроверенным происхождением нет.
-Панорамы хранятся только в `References/`, не попадают в сборку и не используются как игровые текстуры.
-
-## Воспроизводимые команды (PowerShell)
-
-```powershell
-./Tools/Unity.ps1 Scene
-./Tools/Unity.ps1 Test
-./Tools/Unity.ps1 Build
-./Tools/Unity.ps1 Open
-python Tools/check_compile.py
-python Tools/check_domain.py
+# Fake-API тест и живая синхронизация BACKLOG.md -> GitHub Issues & Project #5
+node --test Tools/test_github_project_sync.mjs
+node Tools/sync_github_project.mjs
 ```
 
-Готовая сборка при успешном выполнении Build: `Builds/Windows/Dorogomilovo.exe`.
-Состояние проверок и ограничения: `STATUS.md` и `Evidence/`.
-Создание сцены повторно заменяет сгенерированную сцену; ручные изменения следует сохранять в отдельной сцене.
-
-## Интеграция с ассистентом
-
-Рабочий путь автоматизации — C# Editor API и команды `Tools/Unity.ps1`: импорт, генерация сцены, тесты, сборка и контрольный кадр.
-MCP пока не подключён; он не требуется для этих команд. Подключать редакторский MCP следует после успешного первого импорта проекта и проверки конкретной версии моста.
+> Тяжёлые исходники (`/ArtSource/`, `/Builds/`, `/Evidence/`), личные фотореференсы (`/References/`) и сгенерированные кеши Unity намеренно исключены из публичного Git-репозитория в соответствии с [00_Admin/GIT_TRACKING_POLICY.md](00_Admin/GIT_TRACKING_POLICY.md).

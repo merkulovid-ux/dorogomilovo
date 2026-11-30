@@ -3,14 +3,14 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "69504019f1040e345f4bf5b1f5fb109900b40b36ff357ca6e1c82d24f843dd99",
+  "source_master_sha256": "71ba60366ec655a23129f39885f0913e24c9a50f3783cd0f04d0f503c3b33200",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "3e1ab0200c0caeb59bc3a5fe5d056313db2a48224ddfc0465e1c4723ce69b92b",
-  "mesh_count": 1335,
-  "split_plinth_meshes": 5,
+  "geometry_sha256": "091b919728eb19f1793d770d4b9de154ef92e3860f54368ab2d8066beaf0c2aa",
+  "mesh_count": 1818,
+  "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
-  "brick_materials_sha256": "24b3bd8599c249e840746c695080aea04e037813499515f7b4b1a6a0641c1273",
+  "brick_materials_sha256": "ad7719e72df32d373e84b9eed49690646e717afca3636e99029736d96ac98d60",
   "axis_probes": [
     "Export origin",
     "Export east",
@@ -1179,19 +1179,91 @@
       "original_brick": false
     },
     {
-      "name": "V41 Peach Plinth URP",
+      "name": "Peach brick",
+      "original_brick": true,
       "color": [
-        0.7799999713897705,
-        0.49000000953674316,
-        0.3100000023841858,
-        1.0
+        1,
+        1,
+        1,
+        1
       ],
-      "roughness": 0.8299999833106995,
-      "metallic": 0.0,
+      "base_color_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Peach_brick_BaseColor.png",
+      "normal_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Light_brick_Normal.png",
+      "roughness_texture": "Assets/Game/Art/Reconstruction/BrickMaps/Light_brick_Roughness.png",
+      "file_hashes": {
+        "base_color_texture": "baf67c1ed01eea9ccab3b1adcd7eda34f5f643bd6cf4be6b6bd66c7f8df79269",
+        "normal_texture": "580063faee841eff2b88e9097108dac0591948abb71161418ec92bfa5302b732",
+        "roughness_texture": "fd9853d18f6017c0f6a6e392ef8744115c6f74a480755f3f858ea3e4702aaccd"
+      },
+      "texture_scale": [
+        1.0,
+        1.111111066959524
+      ],
+      "tile_metres": [
+        1.0,
+        0.9000000357627869
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0,
+      "source_parameters": {
+        "brick_inputs": {
+          "Color1": [
+            0.6100000143051147,
+            0.5199999809265137,
+            0.36000001430511475,
+            1.0
+          ],
+          "Color2": [
+            0.49000000953674316,
+            0.4300000071525574,
+            0.30000001192092896,
+            1.0
+          ],
+          "Mortar": [
+            0.33000001311302185,
+            0.3100000023841858,
+            0.25,
+            1.0
+          ],
+          "Scale": 1.0,
+          "Mortar Size": 0.004000000189989805,
+          "Mortar Smooth": 0.10000000149011612,
+          "Bias": 0.0,
+          "Brick Width": 0.25,
+          "Row Height": 0.07500000298023224
+        },
+        "brick_attributes": {
+          "offset": 0.5,
+          "offset_frequency": 2,
+          "squash": 1.0,
+          "squash_frequency": 2
+        },
+        "bump": {
+          "strength": 0.2199999988079071,
+          "distance": 0.008999999612569809,
+          "invert": true,
+          "height_source": "Factor"
+        },
+        "roughness": {
+          "linked": false,
+          "constant": 0.8600000143051147
+        },
+        "metallic": 0.0,
+        "coordinates": "Source UV values are metres; bake-copy multiplies normalized tile UV by tile metres."
+      },
+      "normal_convention": "Tangent +X/+Y/+Z (OpenGL); Unity import flipGreenChannel=false.",
+      "texture_color_spaces": {
+        "base_color_texture": "sRGB",
+        "normal_texture": "linear",
+        "roughness_texture": "linear"
+      },
+      "normal_nonflat_check": true,
+      "metric_status": "Existing model parameters, not physically measured brick dimensions.",
+      "color_status": "Warm peach painted masonry derived from Light brick seam geometry for Q07 bench border and entry plinth (gallery18.webp).",
+      "tile_limits": "Finite procedural tile repeats; infinite procedural per-brick color randomness is not preserved beyond the sampled tile. Inspect wrap seams visually.",
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
+      "alpha_source": "baked opaque brick profile"
     },
     {
       "name": "House4 entry uniform painted masonry — prior.001",
@@ -1404,21 +1476,6 @@
       "original_brick": false
     },
     {
-      "name": "Q07 peach masonry courses",
-      "color": [
-        0.76,
-        0.49,
-        0.31,
-        1.0
-      ],
-      "roughness": 0.5,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
       "name": "Q07 light border top",
       "color": [
         0.5699999928474426,
@@ -1607,6 +1664,246 @@
         1.0
       ],
       "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "metal_trash_can",
+      "color": [
+        0.20189185440540314,
+        0.18008553981781006,
+        0.14778009057044983,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "security_camera_01",
+      "color": [
+        0.5030965209007263,
+        0.5030498504638672,
+        0.5035518407821655,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "security_camera_01_glass",
+      "color": [
+        0.5030965209007263,
+        0.5030498504638672,
+        0.5035518407821655,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "street_lamp_01",
+      "color": [
+        0.028158213943243027,
+        0.027775393798947334,
+        0.02873268909752369,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "street_lamp_01_glass",
+      "color": [
+        0.028158213943243027,
+        0.027775393798947334,
+        0.02873268909752369,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "street_lamp_01_bulb",
+      "color": [
+        0.028158213943243027,
+        0.027775393798947334,
+        0.02873268909752369,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "covered_car.001",
+      "color": [
+        0.006738020107150078,
+        0.004807096440345049,
+        0.0035273313988000154,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "covered_car",
+      "color": [
+        0.006738020107150078,
+        0.004807096440345049,
+        0.0035273313988000154,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "water_manhole_cover",
+      "color": [
+        0.10703730583190918,
+        0.0821407213807106,
+        0.070426806807518,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "utility_box_01",
+      "color": [
+        0.09767256677150726,
+        0.07547329366207123,
+        0.05877140164375305,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "shrub_01",
+      "color": [
+        0.2164309173822403,
+        0.13243930041790009,
+        0.020661812275648117,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Kievsky Trainshed RedBrown Roof (prior)",
+      "color": [
+        0.2800000011920929,
+        0.09000000357627869,
+        0.07000000029802322,
+        1.0
+      ],
+      "roughness": 0.6800000071525574,
+      "metallic": 0.25,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Kievsky Trainshed Glazing Strip (prior)",
+      "color": [
+        0.5799999833106995,
+        0.6800000071525574,
+        0.75,
+        1.0
+      ],
+      "roughness": 0.18000000715255737,
+      "metallic": 0.10000000149011612,
+      "alpha": 0.6499999761581421,
+      "alpha_mode": "BLEND",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Kievsky Station Stone Tower (prior)",
+      "color": [
+        0.6600000262260437,
+        0.6299999952316284,
+        0.5600000023841858,
+        1.0
+      ],
+      "roughness": 0.7799999713897705,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Khmelnytsky Bridge Gold Crown (prior)",
+      "color": [
+        0.6399999856948853,
+        0.49000000953674316,
+        0.17000000178813934,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.75,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Khmelnytsky Bridge Stone Pylon (prior)",
+      "color": [
+        0.5400000214576721,
+        0.5299999713897705,
+        0.5,
+        1.0
+      ],
+      "roughness": 0.8199999928474426,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",

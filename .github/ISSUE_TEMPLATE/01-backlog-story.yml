@@ -1,0 +1,37 @@
+name: "История бэклога (Example Mapping)"
+description: "Новая продуктовая задача реконструкции в формате Example Mapping (RC-01..RC-12)"
+labels: ["type:backlog", "source:local-backlog"]
+body:
+  - type: input
+    id: backlog_id
+    attributes:
+      label: "ID задачи в BACKLOG.md"
+      placeholder: "Например: H4-009 или YARD-010"
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: "🔵 Правила (критерии и ограничения RC-01..RC-12)"
+      placeholder: "- H4-009-R01: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: "🟢 Примеры (Дано / Когда / Тогда + источники)"
+      placeholder: "- H4-009-E01: Дано ... Когда ... Тогда ... Источники: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: "🔴 Открытые вопросы (неопределённости и priors)"
+      placeholder: "- H4-009-Q01: ..."
+  - type: dropdown
+    id: estimate
+    attributes:
+      label: "Оценка (Story Points, ≤ 3 SP для спринта по PROCESS-076)"
+      options: ["1", "2", "3", "5", "8", "unestimated"]
+    validations:
+      required: true
