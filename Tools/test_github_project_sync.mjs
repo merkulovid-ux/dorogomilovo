@@ -242,6 +242,7 @@ test("sync_github_project syncs 5-column Status, Priority, Size, Estimate, Itera
     GITHUB_REPO: "dorogomilovo",
     GITHUB_PROJECT_NUMBER: "5",
     GITHUB_API_URL: `http://127.0.0.1:${port}`,
+    GITHUB_GRAPHQL_URL: `http://127.0.0.1:${port}/graphql`,
     GITHUB_SYNC_RETRY_BASE_DELAY_MS: "10",
     BACKLOG_FILE: backlogPath,
     BACKLOG_ESTIMATES_FILE: estimatesPath,
