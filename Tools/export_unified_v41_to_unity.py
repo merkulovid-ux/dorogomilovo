@@ -446,7 +446,7 @@ def main():
                 materials_by_name[mat.name] = extract_material_record(mat, brick_records)
 
     fbx_path = OUT_DIR / "DorogomilovoUnifiedV41.fbx"
-    gate_root_names = {"Vehicle sliding gate root", "Pedestrian wicket root"}
+    gate_root_names = {"Vehicle sliding gate root", "Pedestrian wicket root", "Wicket hinge pivot.003"}
     gate_roots = {
         obj.parent for obj in selected
         if obj.parent is not None

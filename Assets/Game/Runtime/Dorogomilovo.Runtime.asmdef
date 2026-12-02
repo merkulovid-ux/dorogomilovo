@@ -1,6 +1,6 @@
 {
   "name": "Dorogomilovo.Runtime",
   "rootNamespace": "Dorogomilovo",
-  "references": [],
+  "references": ["LitMotion"],
   "autoReferenced": true
 }

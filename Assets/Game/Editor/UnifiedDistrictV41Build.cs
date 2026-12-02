@@ -189,7 +189,18 @@ namespace Dorogomilovo.Editor
                 triangles += triCount;
 
                 // PERF-001: Enable Static Batching & Occlusion Culling on all static world geometry
-                GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, staticFlags);
+                // (never batch children of animated gates/wickets so LitMotion can move them at runtime)
+                bool isAnimatedGateChild = false;
+                for (var p = renderer.transform.parent; p != null; p = p.parent)
+                {
+                    if (p.name == "Vehicle sliding gate root" || p.name == "Pedestrian wicket root" || p.name == "Wicket hinge pivot.003")
+                    {
+                        isAnimatedGateChild = true;
+                        break;
+                    }
+                }
+                if (!isAnimatedGateChild)
+                    GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, staticFlags);
 
                 // PERF-001: Generate automatic LODGroups via Whinarn/UnityMeshSimplifier (MIT) for heavy trees & CC0 props
                 bool isVegetationOrCar = renderer.name.Contains("Maple") || renderer.name.Contains("Birch") ||
@@ -250,6 +261,7 @@ namespace Dorogomilovo.Editor
                     renderer.name.Contains("Palisadnik Green Bridge") ||
                     renderer.name.Contains("Palisadnik Turquoise Wall") ||
                     renderer.name.Contains("Guard booth") ||
+                    renderer.name.Contains("Sliding Gate Housing Box") ||
                     renderer.name == "Gazebo entrance step";
 
                 if (needsCollider)
@@ -286,6 +298,47 @@ namespace Dorogomilovo.Editor
             foreach (var r in renderers.Where(r => r.name.StartsWith("Export ", StringComparison.Ordinal)).ToArray())
                 UnityEngine.Object.DestroyImmediate(r.gameObject);
             renderers = renderers.Where(r => r).ToArray();
+
+            // Attach LitMotion InteractiveGate controllers + dynamic BoxColliders to the 3 movable gates/wickets
+            int interactiveGateCount = 0;
+            void SetupInteractiveGate(string rootName, string title, GateMotionKind kind, float angleDeg, Vector3 slideOffset, float duration, float radius)
+            {
+                var root = model.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == rootName);
+                if (!root)
+                {
+                    Debug.LogWarning("InteractiveGate root missing in FBX: " + rootName);
+                    return;
+                }
+                var gate = root.gameObject.AddComponent<InteractiveGate>();
+                gate.displayName = title;
+                gate.motionKind = kind;
+                gate.openAngleDegrees = angleDeg;
+                gate.worldSlideOffset = slideOffset;
+                gate.durationSeconds = duration;
+                gate.interactionRadius = radius;
+
+                var childRenderers = root.GetComponentsInChildren<MeshRenderer>();
+                if (childRenderers.Length > 0)
+                {
+                    var b = childRenderers[0].bounds;
+                    for (int i = 1; i < childRenderers.Length; i++) b.Encapsulate(childRenderers[i].bounds);
+                    var box = root.gameObject.AddComponent<BoxCollider>();
+                    box.center = root.InverseTransformPoint(b.center);
+                    var localSize = root.InverseTransformVector(b.size);
+                    box.size = new Vector3(
+                        Mathf.Max(0.12f, Mathf.Abs(localSize.x)),
+                        Mathf.Max(0.12f, Mathf.Abs(localSize.y)),
+                        Mathf.Max(0.12f, Mathf.Abs(localSize.z)));
+                    colliders++;
+                }
+                interactiveGateCount++;
+            }
+
+            Vector3 gateSlideDir = (east * -0.8597f + north * 0.5108f).normalized;
+            SetupInteractiveGate("Vehicle sliding gate root", "въездные ворота (откат в короб)", GateMotionKind.SlideWorldOffset, 0f, gateSlideDir * 3.75f, 2.4f, 4.5f);
+            SetupInteractiveGate("Pedestrian wicket root", "калитку въезда", GateMotionKind.SwingAroundUpAxis, -90f, Vector3.zero, 0.95f, 3.2f);
+            SetupInteractiveGate("Wicket hinge pivot.003", "калитку собачьей площадки", GateMotionKind.SwingAroundUpAxis, 90f, Vector3.zero, 0.95f, 3.4f);
+            Debug.Log("INTERACTIVE_GATES_CONFIGURED count=" + interactiveGateCount);
 
             var body = renderers.Single(r => r.name == "Бережковская набережная 4");
             if (Mathf.Abs(body.bounds.size.y - 30.35f) > 0.05f)
@@ -470,6 +523,7 @@ namespace Dorogomilovo.Editor
             // 7. YARD-010B studies included per user request (02.12.2026): 3rd garage row, 4s2 entrance, basketball board + mural
             CaptureBlenderView(new Vector3(-35.5f, -4.5f, 1.75f), new Vector3(-41.0f, 0.5f, 1.25f), 45f, "unity-yard010a-mural.png");
             CaptureBlenderView(new Vector3(-16.0f, -24.0f, 8.5f), new Vector3(-36.0f, -4.0f, 1.5f), 50f, "unity-yard010b-studies.png");
+            CaptureBlenderView(new Vector3(-45.5f, -56.5f, 2.2f), new Vector3(-47.8f, -47.5f, 1.1f), 44f, "unity-yard010a-gate-housing.png");
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",

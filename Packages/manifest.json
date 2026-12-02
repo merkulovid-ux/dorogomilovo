@@ -12,6 +12,7 @@
     "org.khronos.unitygltf": "file:../Tools/ThirdParty/workflow/UnityGLTF",
     "com.unity.probuilder": "6.1.4",
     "com.unity.memoryprofiler": "1.2.0",
-    "com.whinarn.unitymeshsimplifier": "https://github.com/Whinarn/UnityMeshSimplifier.git"
+    "com.whinarn.unitymeshsimplifier": "https://github.com/Whinarn/UnityMeshSimplifier.git",
+    "com.annulusgames.lit-motion": "https://github.com/annulusgames/LitMotion.git?path=src/LitMotion/Assets/LitMotion"
   }
 }

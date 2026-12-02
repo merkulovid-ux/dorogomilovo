@@ -21,6 +21,10 @@
 ## Kenney Assets (CC0 1.0 Universal — Public Domain)
 - `Assets/ThirdParty/KenneyIndustrial/` — ранее добавленный базовый CC0-набор Kenney (https://kenney.nl/).
 
+## Open-Source Unity Packages (MIT License)
+- **`AnnulusGames/LitMotion`** (`com.annulusgames.lit-motion`, MIT, https://github.com/annulusgames/LitMotion) — zero-allocation библиотека плавных анимаций для Unity 6 (используется в `InteractiveGate.cs` для открытия/закрытия калитки собачьей площадки, пешеходной калитки и откатных въездных ворот).
+- **`Whinarn/UnityMeshSimplifier`** (`com.whinarn.unitymeshsimplifier`, MIT, https://github.com/Whinarn/UnityMeshSimplifier) — автоматическая генерация `LODGroup` в `UnifiedDistrictV41Build.cs` (`PERF-001`).
+
 ## Справочные ориентиры (Киевский вокзал и мост Богдана Хмельницкого)
 - Прямой поиск по публичному API Sketchfab (`downloadable=true`, запросы `kievsky station moscow` и `bohdan khmelnytsky bridge`) вернул `0` бесплатных скачиваемых моделей.
 - Узнаваемые силуэты дебаркадера Киевского вокзала и пешеходного моста Богдана Хмельницкого выполнены в `DorogomilovoUnified.blend` (коллекция `Landmarks — Kievsky Station & Khmelnytsky Bridge (reference silhouette prior)`) по панорамам 2025/2026 (`References/Yandex/07-station-trainshed-2026.png`, `09-station-facade-2025.png`, `10-bridge-approach-2026.png`) исключительно как собственные экстерьерные меши без использования фототекстур.

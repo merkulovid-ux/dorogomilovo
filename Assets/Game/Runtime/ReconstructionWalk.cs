@@ -16,10 +16,13 @@ namespace Dorogomilovo
         CharacterController motor;
         Camera view;
         float yaw, pitch, fall;
+        InteractiveGate[] interactiveGates;
+        InteractiveGate nearestGate;
         void Start()
         {
             motor = GetComponent<CharacterController>();
             view = GetComponentInChildren<Camera>();
+            interactiveGates = FindObjectsByType<InteractiveGate>(FindObjectsSortMode.None);
             Teleport(courtyardSpawn);
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-south-gable-view") >= 0) FocusSouthGable();
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-reconstruction-smoke") >= 0) StartCoroutine(Smoke());
@@ -51,6 +54,28 @@ namespace Dorogomilovo
             var move = Vector3.ClampMagnitude(transform.right * x + transform.forward * z, 1);
             motor.Move((move * (Input.GetKey(KeyCode.LeftShift) ? 6 : 3.5f) + Vector3.up * fall) * Time.deltaTime);
             if (transform.position.y < -6) Teleport(courtyardSpawn);
+            UpdateGateInteraction();
+        }
+        void UpdateGateInteraction()
+        {
+            nearestGate = null;
+            if (interactiveGates == null || interactiveGates.Length == 0) return;
+            float bestDist = float.MaxValue;
+            Vector3 playerPos = transform.position + Vector3.up * 1.0f;
+            foreach (var gate in interactiveGates)
+            {
+                if (!gate) continue;
+                float d = Vector3.Distance(playerPos, gate.GetInteractionWorldPoint());
+                if (d <= gate.interactionRadius && d < bestDist)
+                {
+                    bestDist = d;
+                    nearestGate = gate;
+                }
+            }
+            if (nearestGate != null && Input.GetKeyDown(KeyCode.E))
+            {
+                nearestGate.Toggle();
+            }
         }
         void FocusSouthGable()
         {
@@ -78,7 +103,11 @@ namespace Dorogomilovo
         }
         void OnGUI()
         {
-            GUI.Box(new Rect(15, 15, 1000, 60), "Бережковская набережная, 4 — осмотр реконструкции\nWASD • мышь после щелчка • Shift — быстрее • F1 — двор • F2 — набережная • F3 — предварительный двор • F4 — южный торец • Esc — курсор");
+            GUI.Box(new Rect(15, 15, 1000, 60), "Бережковская набережная, 4 — осмотр реконструкции\nWASD • мышь после щелчка • Shift — быстрее • E — открыть/закрыть калитку или ворота • F1 — двор • F2 — набережная • Esc — курсор");
+            if (nearestGate != null)
+            {
+                GUI.Box(new Rect((Screen.width - 420) * 0.5f, Screen.height - 95, 420, 36), nearestGate.GetPromptText());
+            }
             if (studyYardSpawn != Vector3.zero) GUI.Label(new Rect(20, 78, 700, 24), "F5 — новый въезд во двор · F6 — новая секция фасада");
             GUI.Label(new Rect(20, Screen.height - 35, 1100, 30), "Предварительная модель гаражей и котельной: "+(provisionalStudy&&provisionalStudy.activeSelf?"показана":"скрыта")+". Индивидуальные входы и размеры ещё уточняются.");
         }

@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "004b7d87bb82e6755d20e733503aa4276977f6bd3fa145c607eadb48a722d9af",
+  "source_master_sha256": "54aa63f8ca9af354a0abb6d88070c892db494608b16d4035fc82159890f823c4",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "9be117876db8952d4270952592a5c5f4918aed745b0a906fc5ce9d21bcaf697a",
-  "mesh_count": 444,
+  "geometry_sha256": "1af24771a22069715de6b8e158d70fe4e32ecb58c00ca480a183496112c4a3c7",
+  "mesh_count": 445,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -1503,6 +1503,36 @@
       ],
       "roughness": 0.5199999809265137,
       "metallic": 0.4000000059604645,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD010A :: Gate Housing Dark Green",
+      "color": [
+        0.017999999225139618,
+        0.0949999988079071,
+        0.041999999433755875,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.44999998807907104,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD010A :: Gate Housing Frame",
+      "color": [
+        0.07999999821186066,
+        0.10999999940395355,
+        0.09000000357627869,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.6499999761581421,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
