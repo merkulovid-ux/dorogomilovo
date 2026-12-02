@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "51272793fa38b7cad0abdd42485663ad390807a76f432c11092902d5ab405422",
+  "source_master_sha256": "47877d2db1a62bc21c4063d5a0191ad763b25163877258d1d4f07aacb0de0da9",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "94860af7ece39502376e79354258bf1a27d8e373c360b3ee46f200094203598b",
-  "mesh_count": 445,
+  "geometry_sha256": "ddd0e86f78152078acf3ca48b71e2af30784b8e9f8dea28bbc02ab1d6fd020f5",
+  "mesh_count": 446,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -657,14 +657,14 @@
       "alpha_source": "baked opaque brick profile"
     },
     {
-      "name": "Neighbour footprint masses",
+      "name": "YARD010B :: 4s2 Dark Plinth",
       "color": [
-        0.47999998927116394,
-        0.5099999904632568,
-        0.5199999809265137,
+        0.20000000298023224,
+        0.07999999821186066,
+        0.03999999910593033,
         1.0
       ],
-      "roughness": 0.800000011920929,
+      "roughness": 0.8799999952316284,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
@@ -672,15 +672,30 @@
       "original_brick": false
     },
     {
-      "name": "4s2 terracotta plaster - photo candidate",
+      "name": "YARD010B :: 4s2 Window White Frame",
       "color": [
-        0.800000011920929,
-        0.800000011920929,
+        0.8199999928474426,
+        0.8199999928474426,
         0.800000011920929,
         1.0
       ],
-      "roughness": 0.8700000047683716,
+      "roughness": 0.44999998807907104,
       "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD010B :: 4s2 Window Dark Glass",
+      "color": [
+        0.03999999910593033,
+        0.05999999865889549,
+        0.07999999821186066,
+        1.0
+      ],
+      "roughness": 0.11999999731779099,
+      "metallic": 0.15000000596046448,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -1694,6 +1709,21 @@
         1.0
       ],
       "roughness": 0.75,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "4s2 terracotta plaster - photo candidate",
+      "color": [
+        0.47999998927116394,
+        0.1599999964237213,
+        0.05999999865889549,
+        1.0
+      ],
+      "roughness": 0.8199999928474426,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",

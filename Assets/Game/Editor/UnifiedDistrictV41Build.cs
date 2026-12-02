@@ -587,10 +587,11 @@ namespace Dorogomilovo.Editor
             CaptureBlenderView(new Vector3(-43.2f, -50.6f, 1.75f), new Vector3(-38.9f, -46.3f, 1.25f), 37f, "unity-yard010a-booth.png");
             CaptureBlenderView(new Vector3(-47.6f, -33.2f, 1.15f), new Vector3(-48.8f, -30.5f, 0.35f), 37f, "unity-yard010a-foliage.png");
             CaptureBlenderView(new Vector3(-59.4f, -36.8f, 1.55f), new Vector3(-62.8f, -34.8f, 0.45f), 37f, "unity-yard010a-gazebo-step.png");
-            // 7. YARD-010A Pass 2 QA views (02.12.2026): mural+storks on 3rd garage row (user screenshot angle) & Ballerinas at real Entrance 5
+            // 7. YARD-010A & YARD-010B QA views (02.12.2026)
             CaptureBlenderView(new Vector3(-43.0f, -17.5f, 1.7f), new Vector3(-63.5f, -5.5f, 1.2f), 45f, "unity-yard010a-mural.png");
             CaptureBlenderView(new Vector3(-18.5f, -13.5f, 1.65f), new Vector3(-26.5f, -6.5f, 1.2f), 45f, "unity-yard010a-ballerinas.png");
-            CaptureBlenderView(new Vector3(-16.0f, -24.0f, 8.5f), new Vector3(-36.0f, -4.0f, 1.5f), 50f, "unity-yard010b-studies.png");
+            CaptureBlenderView(new Vector3(-20.0f, -4.0f, 1.75f), new Vector3(-35.5f, 11.5f, 1.3f), 45f, "unity-yard010b-4s2.png");
+            CaptureBlenderView(new Vector3(-16.0f, 14.0f, 5.5f), new Vector3(-34.0f, 28.0f, 1.2f), 50f, "unity-yard010b-playgrounds.png");
             CaptureBlenderView(new Vector3(-45.5f, -56.5f, 2.2f), new Vector3(-47.8f, -47.5f, 1.1f), 44f, "unity-yard010a-gate-housing.png");
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
