@@ -23,6 +23,56 @@ namespace Dorogomilovo.Editor
         [MenuItem("Dorogomilovo/Build Unified V41 District Scene")]
         public static void RunMenu() => Run();
 
+        static void ApplyCourtyardTexture(Material material, PbrExportMaterial record)
+        {
+            const string root = "Assets/Game/Art/Reconstruction/CourtyardMaps/";
+            var path = record.courtyard_base_color_texture;
+            if (path != root + Path.GetFileName(path) || !path.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("Invalid courtyard texture path: " + path);
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            using (var stream = File.OpenRead(path))
+            {
+                var digest = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
+                if (!string.Equals(digest, record.courtyard_base_color_sha256, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Courtyard texture hash mismatch: " + path);
+            }
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (!texture) throw new InvalidDataException("Courtyard texture has not imported: " + path);
+            material.SetTexture("_BaseMap", texture);
+            if (record.courtyard_alpha_clip)
+            {
+                material.SetFloat("_AlphaClip", 1f);
+                material.SetFloat("_Cutoff", .5f);
+                material.SetFloat("_Cull", 0f);
+                material.EnableKeyword("_ALPHATEST_ON");
+                material.SetOverrideTag("RenderType", "TransparentCutout");
+                material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+            }
+        }
+        public static void VerifyCourtyardTextures()
+        {
+            var json = File.ReadAllText("Evidence/Sprint7CourtyardYard010A/texture-transfer-preflight.json");
+            var records = JsonUtility.FromJson<PbrExportManifest>("{\"materials\":" + json + "}").materials;
+            if (records.Length != 5 || records.Count(m => m.courtyard_alpha_clip) != 1)
+                throw new InvalidDataException("Expected five courtyard maps, including one cutout");
+            foreach (var record in records)
+            {
+                var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                try
+                {
+                    ReconstructionPbrTransfer.ApplyConstant(material, record, 2);
+                    ApplyCourtyardTexture(material, record);
+                    if (!material.GetTexture("_BaseMap") ||
+                        material.IsKeywordEnabled("_ALPHATEST_ON") != record.courtyard_alpha_clip)
+                        throw new InvalidOperationException("Unexpected material state: " + record.name);
+                    Debug.Log("COURTYARD_TEXTURE_PASS " + record.name);
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(material);
+                }
+            }
+        }
         public static void Run()
         {
             var baseline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Game/Settings/DistrictURP.asset");
@@ -103,6 +153,7 @@ namespace Dorogomilovo.Editor
                 else
                 {
                     ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
+                    if (!string.IsNullOrEmpty(m.courtyard_base_color_texture)) ApplyCourtyardTexture(mat, m);
                 }
                 mat.enableInstancing = true;
                 EditorUtility.SetDirty(mat);
@@ -197,7 +248,9 @@ namespace Dorogomilovo.Editor
                     renderer.name.Contains("DogPark Pink Fence") ||
                     renderer.name.Contains("DogPark Bench Wood") ||
                     renderer.name.Contains("Palisadnik Green Bridge") ||
-                    renderer.name.Contains("Palisadnik Turquoise Wall");
+                    renderer.name.Contains("Palisadnik Turquoise Wall") ||
+                    renderer.name.Contains("Guard booth") ||
+                    renderer.name == "Gazebo entrance step";
 
                 if (needsCollider)
                 {
@@ -402,6 +455,21 @@ namespace Dorogomilovo.Editor
                 qaCam.fieldOfView = 48f;
                 ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-yard010a-palisadnik.png", 1200, 960);
             }
+            // 6. YARD-010A refined pass (02.12.2026): same Blender-coordinate views as the accepted Blender QA renders
+            void CaptureBlenderView(Vector3 pos, Vector3 look, float fov, string file)
+            {
+                qaCam.transform.position = Map(pos.x, pos.y, pos.z);
+                qaCam.transform.LookAt(Map(look.x, look.y, look.z));
+                qaCam.fieldOfView = fov;
+                ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/" + file, 1200, 960);
+            }
+            CaptureBlenderView(new Vector3(-46.2f, -55.8f, 1.76f), new Vector3(-42.5f, -47.8f, 1.35f), 44f, "unity-yard010a-entry-pedestrian.png");
+            CaptureBlenderView(new Vector3(-43.2f, -50.6f, 1.75f), new Vector3(-38.9f, -46.3f, 1.25f), 37f, "unity-yard010a-booth.png");
+            CaptureBlenderView(new Vector3(-47.6f, -33.2f, 1.15f), new Vector3(-48.8f, -30.5f, 0.35f), 37f, "unity-yard010a-foliage.png");
+            CaptureBlenderView(new Vector3(-59.4f, -36.8f, 1.55f), new Vector3(-62.8f, -34.8f, 0.45f), 37f, "unity-yard010a-gazebo-step.png");
+            // 7. YARD-010B studies included per user request (02.12.2026): 3rd garage row, 4s2 entrance, basketball board + mural
+            CaptureBlenderView(new Vector3(-35.5f, -4.5f, 1.75f), new Vector3(-41.0f, 0.5f, 1.25f), 45f, "unity-yard010a-mural.png");
+            CaptureBlenderView(new Vector3(-16.0f, -24.0f, 8.5f), new Vector3(-36.0f, -4.0f, 1.5f), 50f, "unity-yard010b-studies.png");
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",

@@ -183,7 +183,28 @@ def extract_material_record(mat, brick_records: dict) -> dict:
     metallic = min(1.0, max(0.0, metallic if math.isfinite(metallic) else 0.0))
     alpha = min(1.0, max(0.0, alpha if math.isfinite(alpha) else 1.0))
 
+    courtyard_map = {}
+    if mat.name.startswith("YARD010A :: ") and bsdf is not None and bsdf.inputs["Base Color"].is_linked:
+        color_link = bsdf.inputs["Base Color"].links[0]
+        node = color_link.from_node
+        if node.type == "TEX_IMAGE" and node.image:
+            maps = BRICK_MAPS_JSON.parent.parent / "CourtyardMaps"
+            path = (maps / Path(bpy.path.abspath(node.image.filepath)).name).resolve()
+            if not path.is_relative_to(maps.resolve()) or not path.is_file():
+                raise FileNotFoundError(f"Missing courtyard map for {mat.name}: {path}")
+            digest = sha256_file(path)
+            if node.image.packed_file and hashlib.sha256(node.image.packed_file.data).hexdigest() != digest:
+                raise ValueError(f"Packed courtyard image differs from Unity source: {path}")
+            alpha_socket = bsdf.inputs["Alpha"]
+            courtyard_map = {
+                "courtyard_base_color_texture": path.relative_to(ROOT).as_posix(),
+                "courtyard_base_color_sha256": digest,
+                "courtyard_alpha_clip": alpha_socket.is_linked and alpha_socket.links[0].from_node == node,
+            }
+            color = [1.0, 1.0, 1.0, 1.0]
+
     return {
+        **courtyard_map,
         "name": mat.name,
         "color": color,
         "roughness": roughness,
@@ -264,6 +285,7 @@ def optimize_scene_for_unity_export(scene, selected):
         if (
             obj.name in protected_exact
             or obj.name.startswith(protected_prefixes)
+            or obj.parent is not None  # keep animated hierarchies (gate/wicket roots) intact
             or len(obj.data.materials) != 1
             or obj.data.materials[0] is None
             or len(obj.data.polygons) > 4000
@@ -384,6 +406,25 @@ def main():
     for obj in selected:
         obj.select_set(True)
 
+    # Ensure every exported mesh has a valid material (prevents Unity default 'Lit' unmapped material error)
+    fallback_mat = bpy.data.materials.get("Concrete") or make_constant_material(
+        "District Default Concrete", (0.42, 0.42, 0.41), roughness=0.82, metallic=0.0, alpha=1.0
+    )
+    fallback_assigned = 0
+    for obj in selected:
+        if len(obj.data.materials) == 0:
+            obj.data = obj.data.copy()
+            obj.data.materials.append(fallback_mat)
+            fallback_assigned += 1
+        elif any(m is None for m in obj.data.materials):
+            obj.data = obj.data.copy()
+            for idx, m in enumerate(obj.data.materials):
+                if m is None:
+                    obj.data.materials[idx] = fallback_mat
+            fallback_assigned += 1
+    if fallback_assigned:
+        print(f"EXPORT_FALLBACK_MATERIAL_ASSIGNED meshes={fallback_assigned} mat={fallback_mat.name}", flush=True)
+
     # Build deduplicated material manifest (preventing safe-path collisions)
     materials_by_name = {}
     safe_paths_seen = set()
@@ -405,7 +446,19 @@ def main():
                 materials_by_name[mat.name] = extract_material_record(mat, brick_records)
 
     fbx_path = OUT_DIR / "DorogomilovoUnifiedV41.fbx"
-    export_fbx(fbx_path)
+    gate_root_names = {"Vehicle sliding gate root", "Pedestrian wicket root"}
+    gate_roots = {
+        obj.parent for obj in selected
+        if obj.parent is not None
+        and obj.parent.type == "EMPTY"
+        and obj.parent.name in gate_root_names
+        and obj.parent not in excluded_objs
+        and not obj.parent.hide_viewport
+    }
+    for root in gate_roots:
+        root.hide_set(False)
+        root.select_set(True)
+    export_fbx(fbx_path, include_selected_empties=bool(gate_roots))
     fbx_sha = sha256_file(fbx_path)
 
     manifest = {

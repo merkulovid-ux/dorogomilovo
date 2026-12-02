@@ -214,7 +214,7 @@ def add_ruffled_tutu(bm, center, normal_dir, inner_r=0.075, outer_r=0.33, pleats
     for s in range(segs):
         ang = 2.0 * math.pi * s / segs
         radial = u * math.cos(ang) + v * math.sin(ang)
-        wave = wave_amp * math.sin(ang * pleats)
+        wave = wave_amp * math.cos(ang * pleats)
         droop = -0.045
         inner_top.append(bm.verts.new(c + radial * inner_r + n_dir * 0.025))
         inner_bot.append(bm.verts.new(c + radial * inner_r - n_dir * 0.025))
@@ -241,13 +241,18 @@ def build_ballerinas(coll, world_m: Matrix, mats: dict):
     bm_ped = bmesh.new()
     profile = [
         (0.82, 0.00),
-        (0.82, 0.08),
+        (0.82, 0.045),
+        (0.815, 0.065),
+        (0.783, 0.074),
+        (0.78, 0.105),
         (0.76, 0.14),
         (0.64, 0.24),
         (0.56, 0.40),
         (0.57, 0.54),
         (0.68, 0.65),
-        (0.69, 0.72),
+        (0.685, 0.695),
+        (0.711, 0.710),
+        (0.704, 0.733),
         (0.62, 0.76),
     ]
     add_lathe(bm_ped, profile, segs=32)
@@ -258,6 +263,7 @@ def build_ballerinas(coll, world_m: Matrix, mats: dict):
     z0 = 0.76
     add_lathe(bm_fig, [(0.59, z0), (0.59, z0 + 0.045), (0.57, z0 + 0.055)], segs=32)
 
+    # Photo refinement: articulated wrists, pointe shoes and pedestal mouldings.
     # 2x2 front holes on pedestal front face (-Y facing road/House 4)
     for hx in (-0.055, 0.055):
         for hz in (0.24, 0.34):
@@ -274,12 +280,14 @@ def build_ballerinas(coll, world_m: Matrix, mats: dict):
     add_tube(bm_fig, [(-0.18, 0.01, z + 0.60), (-0.17, 0.00, z + 0.78), (-0.15, -0.02, z + 0.98), (-0.14, -0.03, z + 1.09)],
              [0.088, 0.068, 0.095, 0.052], segs=10)
     # Neck + tilted head looking down-right at bowing friend + hair bun
-    add_tube(bm_fig, [(-0.14, -0.03, z + 1.07), (-0.11, -0.05, z + 1.16)], [0.036, 0.034], segs=8)
-    add_sphere(bm_fig, (-0.09, -0.07, z + 1.24), 0.078, scale=(0.88, 0.95, 1.12))
+    add_tube(bm_fig, [(-0.14, -0.03, z + 1.07), (-0.11, -0.05, z + 1.183)], [0.039, 0.034], segs=8)
+    add_sphere(bm_fig, (-0.09, -0.07, z + 1.24), 0.078, scale=(0.82, 0.91, 1.13))
     add_sphere(bm_fig, (-0.12, 0.00, z + 1.29), 0.040)
     # Both arms curving gracefully down to clasped hands over left knee/thigh
     add_tube(bm_fig, [(-0.24, -0.01, z + 1.04), (-0.26, -0.08, z + 0.85), (-0.16, -0.14, z + 0.64)], [0.034, 0.028, 0.022], segs=7)
     add_tube(bm_fig, [(-0.05, -0.03, z + 1.03), (-0.04, -0.10, z + 0.84), (-0.12, -0.14, z + 0.64)], [0.034, 0.028, 0.022], segs=7)
+    add_sphere(bm_fig, (-0.14, -0.146, z + 0.646), 0.031, scale=(1.35, .70, .78))
+    add_sphere(bm_fig, (-0.08, -0.153, z + 0.029), 0.027, scale=(.82, 1.3, 1.1))
     # Sculpted 28-pleat ruffled tutu
     add_ruffled_tutu(bm_fig, (-0.18, 0.00, z + 0.69), (0.08, -0.12, 0.99), inner_r=0.075, outer_r=0.35, pleats=26, wave_amp=0.020)
 
@@ -298,6 +306,8 @@ def build_ballerinas(coll, world_m: Matrix, mats: dict):
     # Both arms reaching down from bowed shoulders to clasp ankle/pointe of front leg
     add_tube(bm_fig, [(0.02, -0.19, z + 0.56), (0.04, -0.24, z + 0.36), (0.12, -0.22, z + 0.16)], [0.032, 0.026, 0.020], segs=7)
     add_tube(bm_fig, [(0.16, -0.19, z + 0.56), (0.20, -0.24, z + 0.36), (0.16, -0.22, z + 0.16)], [0.032, 0.026, 0.020], segs=7)
+    add_sphere(bm_fig, (0.14, -0.226, z + 0.148), 0.029, scale=(1.18, .82, .9))
+    add_sphere(bm_fig, (0.14, -0.235, z + 0.027), 0.027, scale=(.8, 1.35, 1.05))
     # Wide ruffled tutu tilted upward behind the bowed back (iconic silhouette on PH-001/002!)
     add_ruffled_tutu(bm_fig, (0.21, 0.12, z + 0.64), (0.22, 0.72, 0.65), inner_r=0.075, outer_r=0.35, pleats=26, wave_amp=0.022)
 
@@ -338,6 +348,8 @@ def build_painted_garage_and_storks(coll, world_m: Matrix, mats: dict):
     # Slightly pitched corrugated slate roof over painted garage corner (image11.jpg)
     bm_roof = bmesh.new()
     add_box(bm_roof, (-0.8, 0.45, h + 0.08), (7.6, 2.4, 0.12), rot_x=-0.06)
+    for index in range(26):
+        add_box(bm_roof, (-4.45 + index * .285, .45, h + .151), (.032, 2.36, .027), rot_x=-.06)
     finish_bmesh(bm_roof, "YARD010A :: Mural Garage Roof", mats["slate_roof"], coll, world_m, uv_scale=1.0)
 
     # Two sculpted white storks facing each other (image11.jpg): white body/neck/head, black wings/tail, red legs/beak
@@ -345,7 +357,7 @@ def build_painted_garage_and_storks(coll, world_m: Matrix, mats: dict):
     bm_black = bmesh.new()
     bm_red = bmesh.new()
 
-    def add_stork(sx, sy, yaw, neck_curve_sign=1.0):
+    def add_stork(sx, sy, yaw, *, lowered_head=False):
         rot = Matrix.Rotation(yaw, 4, "Z")
         def wpt(x, y, z):
             v = rot @ Vector((x, y, z))
@@ -374,23 +386,33 @@ def build_painted_garage_and_storks(coll, world_m: Matrix, mats: dict):
             ], [0.025, 0.062, 0.068, 0.035], segs=8)
         add_tube(bm_black, [wpt(-0.32, 0.0, 0.44), wpt(-0.46, 0.0, 0.34)], [0.042, 0.014], segs=7)
 
-        # Graceful S-curved slender white neck
-        add_tube(bm_white, [
-            wpt(0.26, 0.0, 0.64),
-            wpt(0.32, 0.0, 0.78),
-            wpt(0.38, 0.0, 0.94),
-            wpt(0.46, 0.0, 1.06),
-            wpt(0.55, 0.0, 1.09),
-            wpt(0.60, 0.0, 1.04),
-        ], [0.055, 0.038, 0.032, 0.030, 0.032, 0.038], segs=8)
+        # In image11.jpg the right bird lowers its head and points its beak down.
+        neck = [
+            (0.26, 0.64), (0.30, 0.73), (0.34, 0.83), (0.38, 0.93),
+            (0.425, 1.015), (0.48, 1.066), (0.53, 1.078), (0.57, 1.065), (0.60, 1.04),
+        ]
+        if lowered_head:
+            neck[4:] = [
+                (0.43, 0.993), (0.49, 1.015), (0.55, 0.998),
+                (0.60, 0.954), (0.63, 0.902),
+            ]
+        add_tube(
+            bm_white, [wpt(x, 0.0, z) for x, z in neck],
+            [0.055, 0.043, 0.036, 0.031, 0.029, 0.028, 0.029, 0.031, 0.035], segs=10,
+        )
 
-        # Head + long pointed red-orange beak angled downward-forward
-        add_sphere(bm_white, wpt(0.61, 0.0, 1.03), 0.048, u_segs=8, v_segs=6)
-        add_tube(bm_red, [wpt(0.64, 0.0, 1.02), wpt(0.75, 0.0, 0.94), wpt(0.84, 0.0, 0.87)], [0.018, 0.011, 0.003], segs=6)
+        head_x, head_z = (0.64, 0.89) if lowered_head else (0.61, 1.035)
+        add_sphere(bm_white, wpt(head_x, 0.0, head_z), 0.044, u_segs=12, v_segs=8)
+        for side in (-1, 1):
+            add_sphere(bm_black, wpt(head_x + 0.015, side * .039, head_z + 0.013), .008, u_segs=8, v_segs=5)
+        beak = [(0.662, 0.86), (0.694, 0.75), (0.713, 0.67)] if lowered_head else [
+            (0.64, 1.02), (0.75, 0.94), (0.84, 0.87),
+        ]
+        add_tube(bm_red, [wpt(x, 0.0, z) for x, z in beak], [0.018, 0.011, 0.003], segs=6)
 
     # Left stork facing right-forward, right stork facing left-forward (exactly like image11.jpg!)
     add_stork(-1.05, -1.15, 0.25)
-    add_stork(0.85, -1.25, math.pi - 0.30)
+    add_stork(0.85, -1.25, math.pi - 0.30, lowered_head=True)
 
     finish_bmesh(bm_white, "YARD010A :: Storks White Body", mats["stork_white"], coll, world_m, smooth=True)
     finish_bmesh(bm_black, "YARD010A :: Storks Black Wings", mats["stork_black"], coll, world_m, smooth=True)
@@ -436,6 +458,12 @@ def build_flagstone_bridge_and_palisadnik(coll, world_m: Matrix, mats: dict):
         bm_stone.faces.new((top_l[i], top_l[i + 1], top_r[i + 1], top_r[i]))  # flagstone top deck
         bm_stone.faces.new((bot_l[i], bot_l[i + 1], top_l[i + 1], top_l[i]))  # left cheek
         bm_stone.faces.new((top_r[i], top_r[i + 1], bot_r[i + 1], bot_r[i]))  # right cheek
+    # The reference shows irregular masonry along both edges of the span.
+    for side in (-1, 1):
+        for index in range(7):
+            x = -.79 + index * .26
+            z = .08 + arch_h * (1 - (2*x/span)**2)
+            add_box(bm_stone, (x, side * (width*.5+.015), z-.055), (.239, .065, .105), rot_y=.13*x)
     # Flagstone path continuing along bridge axis (parallel to House 4, PH-007)
     add_box(bm_stone, (-2.05, 0.0, 0.088), (2.3, 1.05, 0.03))
     add_box(bm_stone, (2.05, 0.0, 0.088), (2.3, 1.05, 0.03))
@@ -497,7 +525,7 @@ def build_dog_park(coll, world_m: Matrix, mats: dict):
       (DogPark_PinkPaver_BaseColor.png), curved cast-iron bench and wooden-slat trash bin."""
     half_x, half_y = 7.0, 4.75
     fence_h = 1.85
-    mesh_h = 0.95
+    mesh_h = 1.04
 
     # Raised green dog-park lawn (no asphalt bleed-through)
     bm_lawn = bmesh.new()
@@ -511,10 +539,10 @@ def build_dog_park(coll, world_m: Matrix, mats: dict):
     for i in range(n_seg + 1):
         t = i / n_seg
         cx = -5.2 + t * 10.4
-        cy = -3.8 + 2.8 * math.sin(t * math.pi * 0.85)
-        dy_dt = 2.8 * math.pi * 0.85 * math.cos(t * math.pi * 0.85)
+        cy = -3.1 + 2.7 * t + .30 * math.sin(t * math.pi)
+        dy_dt = 2.7 + .30 * math.pi * math.cos(t * math.pi)
         tang = Vector((10.4, dy_dt, 0.0)).normalized()
-        perp = Vector((-tang.y, tang.x, 0.0)) * 0.50
+        perp = Vector((-tang.y, tang.x, 0.0)) * 0.43
         p_l.append(bm_path.verts.new((cx - perp.x, cy - perp.y, 0.115)))
         p_r.append(bm_path.verts.new((cx + perp.x, cy + perp.y, 0.115)))
     for i in range(n_seg):
