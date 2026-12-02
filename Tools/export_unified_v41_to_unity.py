@@ -206,7 +206,7 @@ def extract_material_record(mat, brick_records: dict) -> dict:
                     "courtyard_alpha_clip": alpha_socket.is_linked and alpha_socket.links[0].from_node == node,
                 }
                 color = [1.0, 1.0, 1.0, 1.0]
-            elif mat.name.startswith("YARD010A :: "):
+            elif mat.name.startswith(("YARD010A :: ", "H4010", "ENV003")):
                 raise FileNotFoundError(f"Missing courtyard map for {mat.name}: {path}")
     if bsdf is not None and bsdf.inputs["Normal"].is_linked:
         n_node = bsdf.inputs["Normal"].links[0].from_node
@@ -424,10 +424,68 @@ def run_courtyard_proportions_audit(scene, selected):
         if bd0 > gd1 + 0.15 or bd1 < d_open_far - 0.05:
             errors.append(f"sliding_gate_box_D_trajectory_miss box_D=[{bd0:.2f},{bd1:.2f}] open_far={d_open_far:.2f}")
 
+    # 11. Sprint 13 (H4-010A/B): Legacy river/gable removed, triangle budgets <= 15000, Stone base cut at 5 entrances
+    for legacy_name in (
+        "House4 facade — Signboard",
+        "House4 facade — Ochre brick",
+        "SouthGable basement enclosure — corrected slope candidate",
+    ):
+        if legacy_name in by_name:
+            errors.append(f"legacy_h4010_still_visible={legacy_name}")
+    h4010a_objs = [o for o in selected if o.type == "MESH" and o.name.startswith("H4010A :: ")]
+    h4010b_objs = [o for o in selected if o.type == "MESH" and o.name.startswith("H4010B :: ")]
+    if h4010a_objs:
+        t_a = sum(sum(max(0, len(p.vertices) - 2) for p in o.data.polygons) for o in h4010a_objs)
+        if t_a > 15000:
+            errors.append(f"H4010A_tris_over_budget={t_a}")
+        if "H4010A :: Sign Trio-Interior & Portals" not in by_name:
+            errors.append("H4010A_signs_missing")
+    if h4010b_objs:
+        t_b = sum(sum(max(0, len(p.vertices) - 2) for p in o.data.polygons) for o in h4010b_objs)
+        if t_b > 15000:
+            errors.append(f"H4010B_tris_over_budget={t_b}")
+    # Verify Stone base does NOT overlap lower courtyard doorways (S ~ -0.35, 42.02, 63.20, 84.38, 105.57)
+    sb_obj = by_name.get("House4 facade — Stone base")
+    if sb_obj and h4010b_objs:
+        mw_sb = sb_obj.matrix_world
+        door_s_checks = (-0.35, 42.02, 63.20, 84.384, 105.57)
+        for p in sb_obj.data.polygons:
+            cw = mw_sb @ p.center
+            ps, pd, pz = cf.world_to_sdz(cw)
+            if pd > -0.05 and pz < 0.65:
+                for ds in door_s_checks:
+                    if abs(ps - ds) < 0.60:
+                        errors.append(f"stone_base_blocks_door_at_S={ps:.2f}")
+                        break
+
+    # 12. Sprint 13 (ENV-003B): Zero 15.25m OSM ghost rotunda, 2A & Rotunda heights & <= 15000 budget
+    for ghost_2a in ("Building way/553147929", "Киевская"):
+        if ghost_2a in by_name:
+            errors.append(f"legacy_env003b_still_visible={ghost_2a}")
+    env3b_objs = [o for o in selected if o.type == "MESH" and o.name.startswith("ENV003B :: ")]
+    if env3b_objs:
+        t_3b = sum(sum(max(0, len(p.vertices) - 2) for p in o.data.polygons) for o in env3b_objs)
+        if t_3b > 15000:
+            errors.append(f"ENV003B_tris_over_budget={t_3b}")
+        rot_obj = by_name.get("ENV003B :: Rotunda Shell")
+        if not rot_obj:
+            errors.append("ENV003B_rotunda_missing")
+        else:
+            _, _, _, _, _, rz1 = obj_sdz(rot_obj)
+            if not (4.0 <= rz1 <= 7.2):
+                errors.append(f"ENV003B_rotunda_height_bad={rz1:.2f}")
+        b2a_obj = by_name.get("ENV003B :: Building 2A Shell")
+        if not b2a_obj:
+            errors.append("ENV003B_2A_missing")
+        else:
+            _, _, _, _, _, az1 = obj_sdz(b2a_obj)
+            if not (8.0 <= az1 <= 12.0):
+                errors.append(f"ENV003B_2A_height_bad={az1:.2f}")
+
     if errors:
         print(f"COURTYARD_PROPORTIONS_AUDIT_FAIL errors={errors}", flush=True)
         raise RuntimeError(f"PROCESS-084 COURTYARD_PROPORTIONS_AUDIT failed: {errors}")
-    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=10 errors=[]", flush=True)
+    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=12 errors=[]", flush=True)
 
 
 def optimize_scene_for_unity_export(scene, selected):
@@ -479,7 +537,7 @@ def optimize_scene_for_unity_export(scene, selected):
         "Export east",
         "Export north",
     }
-    protected_prefixes = ("House4 entrance ", "CC0 :: ", "Landmark :: ", "District ", "YARD010A :: ")
+    protected_prefixes = ("House4 entrance ", "CC0 :: ", "Landmark :: ", "District ", "YARD010A :: ", "H4010A :: ", "H4010B :: ", "ENV003B :: ")
     merge_groups = {}
     keep_direct = []
 

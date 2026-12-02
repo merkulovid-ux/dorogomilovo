@@ -216,6 +216,10 @@
     "ENV-003B": {
       "sp": 2,
       "basis": "Vertical slice from ENV-003: visible red-brick arched facade of Building 2A and rotunda behind north blue fence (P008-W, gallery22, YARD-020)"
+    },
+    "H4-010B": {
+      "sp": 2,
+      "basis": "Vertical slice from H4-010 (PROCESS-076): House 4 north gable (orange plinth, NW sloped basement ramp, left-axis dark 2nd-floor balcony + 3 ACs, NE storefront return) and surgical Stone base doorway cutout across all 5 cloned entrances"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

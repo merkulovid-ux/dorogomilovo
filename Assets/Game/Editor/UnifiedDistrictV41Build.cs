@@ -274,6 +274,8 @@ namespace Dorogomilovo.Editor
                 // PERF-001: Attach MeshColliders strictly to walkable ground, walls, doors/screens and major obstacles
                 bool isGroundSurface = renderer.name == "District Ground" || renderer.name == "District Asphalt" ||
                     renderer.name == "District Paving" || renderer.name == "District Grass" ||
+                    renderer.name == "House4 facade — Paving" || renderer.name == "House4 facade — Asphalt" ||
+                    renderer.name == "House4 facade — Grass" ||
                     renderer.name.Contains("Courtyard Central Lawn") || renderer.name.Contains("Garage Apron Asphalt") ||
                     renderer.name.Contains("Expanded dog park lawn") || renderer.name.Contains("Palisadnik Base Lawn");
                 bool needsCollider = isGroundSurface ||
@@ -297,6 +299,11 @@ namespace Dorogomilovo.Editor
                     renderer.name.Contains("Palisadnik Turquoise Wall") ||
                     renderer.name.Contains("Guard booth") ||
                     renderer.name.Contains("Sliding Gate Housing Box") ||
+                    renderer.name.Contains("H4010A :: River Storefront Base") ||
+                    renderer.name.Contains("H4010A :: South Orange Slope") ||
+                    renderer.name.Contains("H4010B :: North Gable Basement") ||
+                    renderer.name.Contains("ENV003B :: Building 2A Shell") ||
+                    renderer.name.Contains("ENV003B :: Rotunda Shell") ||
                     renderer.name == "Gazebo entrance step";
 
                 if (needsCollider)
@@ -522,6 +529,10 @@ namespace Dorogomilovo.Editor
                 ("InsideDogParkWicket", new Vector3(-41.46f, -32.60f, 0f)),
                 ("InsideDogParkCenter", new Vector3(-52.46f, -30.10f, 0f)),
                 ("Boilerhouse4s2Entrance", new Vector3(-29.0f, 15.5f, 0f)),
+                ("RiverSidewalkTrio", new Vector3(9.54f, -4.27f, 0f)),
+                ("SouthGableBaxterWalk", new Vector3(-32.36f, -57.94f, 0f)),
+                ("NorthGableSidewalk", new Vector3(42.11f, 57.21f, 0f)),
+                ("NorthCourtyardTo2A", new Vector3(4.63f, 49.63f, 0f)),
             };
             int blockedWalkPts = 0;
             foreach (var wp in walkCheckPoints)
@@ -530,7 +541,7 @@ namespace Dorogomilovo.Editor
                 Vector3 pBot = g + Vector3.up * 0.45f;
                 Vector3 pTop = g + Vector3.up * 1.45f;
                 var hits = Physics.OverlapCapsule(pBot, pTop, 0.28f);
-                var blockers = hits.Where(c => c.name != "District Ground" && c.name != "District Asphalt" && c.name != "District Paving" && c.name != "District Grass" && !c.name.Contains("Courtyard Central Lawn") && !c.name.Contains("Garage Apron Asphalt") && !c.name.Contains("Expanded dog park lawn") && !c.name.Contains("Palisadnik Base Lawn")).ToArray();
+                var blockers = hits.Where(c => c.name != "District Ground" && c.name != "District Asphalt" && c.name != "District Paving" && c.name != "District Grass" && c.name != "House4 facade — Paving" && c.name != "House4 facade — Asphalt" && c.name != "House4 facade — Grass" && !c.name.Contains("Courtyard Central Lawn") && !c.name.Contains("Garage Apron Asphalt") && !c.name.Contains("Expanded dog park lawn") && !c.name.Contains("Palisadnik Base Lawn")).ToArray();
                 if (blockers.Length > 0)
                 {
                     blockedWalkPts++;
@@ -642,6 +653,11 @@ namespace Dorogomilovo.Editor
             // 9. Sprint 12 QA views (YARD-021 aligned gate housing box + clean dog park fence, ENV-003A House 6 Economika)
             CaptureBlenderView(new Vector3(-43.0f, -50.5f, 1.80f), new Vector3(-47.0f, -43.5f, 1.10f), 52f, "unity-yard021-gate-box.png");
             CaptureBlenderView(new Vector3(-55.0f, -35.0f, 2.20f), new Vector3(-80.0f, -40.0f, 6.50f), 56f, "unity-env003a-economika.png");
+            // 10. Sprint 13 QA views (H4-010A river storefront & south gable, ENV-003B Building 2A & rotunda, H4-010B north gable)
+            CaptureBlenderView(new Vector3(19.90f, -10.33f, 1.75f), new Vector3(5.41f, -1.83f, 2.30f), 54f, "unity-h4010a-river-trio.png");
+            CaptureBlenderView(new Vector3(-35.90f, -63.98f, 1.75f), new Vector3(-31.76f, -52.96f, 2.00f), 52f, "unity-h4010a-south-gable-baxter.png");
+            CaptureBlenderView(new Vector3(-1.93f, 45.36f, 1.85f), new Vector3(-11.43f, 77.59f, 5.20f), 56f, "unity-env003b-2a-rotunda.png");
+            CaptureBlenderView(new Vector3(47.07f, 57.77f, 1.75f), new Vector3(32.07f, 56.92f, 2.80f), 54f, "unity-h4010b-north-gable.png");
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",

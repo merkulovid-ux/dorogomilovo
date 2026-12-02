@@ -1,6 +1,8 @@
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import dns from 'node:dns';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import path from 'node:path';
+dns.setDefaultResultOrder('ipv4first');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const shared=path.resolve(process.env.USERPROFILE,'Documents/AI workplace/tools/omniroute-development');
 
@@ -42,7 +44,18 @@ export async function checkRouter(baseUrl, fetchFn = fetch) {
 }
 
 export async function fetchLiveTextModels(policy, fetchFn = fetch) {
-  const response = await fetchFn(policy.discovery_url, { signal: AbortSignal.timeout(25000), redirect: 'error' });
+  let response;
+  let lastErr;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      response = await fetchFn(policy.discovery_url, { signal: AbortSignal.timeout(25000), redirect: 'error' });
+      lastErr = null;
+      break;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  if (lastErr) throw lastErr;
   if (!response.ok) throw new Error('Free-model discovery failed: HTTP' + response.status);
   const payload = await response.json();
   const ids = new Set((payload.data || []).map(x => x.id));

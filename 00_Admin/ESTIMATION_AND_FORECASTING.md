@@ -137,3 +137,12 @@ Committed `8 SP` (`TOOLS-064` `2 SP` + `PROCESS-085` `1 SP` + `YARD-021` `2 SP` 
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_12
+
+## После Sprint 13 Review/Retro — 02.12.2026
+Committed `8 SP` (`YARD-020` `1 SP` + `H4-010A` `3 SP` + `ENV-003B` `2 SP` + `H4-010B` `2 SP`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (`YARD-020` `done` с 5-источниковым решением `move_to_ENV-003`; `H4-010A`, `ENV-003B`, `H4-010B` `needs_review` с `technical_verification: PASS`, `COURTYARD_PROPORTIONS_AUDIT_PASS checks=12 errors=[]`, `WALKABILITY_AUDIT_PASS checked=15 blocked=0`, `UNITY_EXIT_CODE=0`, 6 eye-level Blender + 6 Unity URP кадров проверены глазами). Сверх плана (emergent, без ретро-SP): проведён 6-агентный роевой аудит (`00_Admin/SWARM_AUDIT_SPRINT13_2026-12-02.md`), расширены `COURTYARD_PROPORTIONS_AUDIT` (`10→12`), `WALKABILITY_AUDIT` (`11→15`) и шрифт `FONT_5X7` (`courtyard_frame.py`), добавлен `ipv4first`+retry в `Tools/consultant.mjs`, подтверждён эффект `PROCESS-085` и `PROCESS-086` (живая бесплатная квитанция `gemma-4-E4B-it` `5ef155d4` с `0` флагов и `0` шума).
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 11/12/13):** `(8 + 8 + 8) / 3 = 8.00 SP/цикл` (по 13 циклам `6.23 SP/цикл`; **девять спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `1 SP` (`YARD-020`) закрыт инструментально; `7 SP` Sprint 13 (`H4-010A`, `ENV-003B`, `H4-010B`) + `30 SP` прошлых спринтов (`37 SP` суммарно) ожидают живой прогулки пользователя в `Berezhki.exe` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 14:** `8 SP` (все карточки ≤ `3 SP` по `PROCESS-076`; приоритет — разблокировка `REF-066` `1 SP` по завтрашнему видео двора + `QA-003` `1 SP` живой приёмки + `YARD-022` `2 SP` монтаж `A07`/полировка + `ENV-003C` `3 SP` гранитная набережная + `1 SP` резерв).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_13

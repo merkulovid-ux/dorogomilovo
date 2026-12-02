@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 12,
+  "current_sprint": 13,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -367,6 +367,41 @@
       "carryover_sp": 0,
       "human_acceptance": "pending",
       "capacity_basis": "swarm_6_agents_user_feedback_video_tool_and_economika_8sp",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-16",
+      "timezone": "Europe/Moscow"
+    },
+    "13": {
+      "status": "closed",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S13-01",
+          "backlog_id": "YARD-020",
+          "sp": 1
+        },
+        {
+          "sprint_id": "S13-02",
+          "backlog_id": "H4-010A",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S13-03",
+          "backlog_id": "ENV-003B",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S13-04",
+          "backlog_id": "H4-010B",
+          "sp": 2
+        }
+      ],
+      "stretch": [],
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "pending",
+      "capacity_basis": "swarm_6_agents_house4_perimeter_and_2a_rotunda_8sp",
       "start_date": "2026-12-02",
       "end_date": "2026-12-16",
       "timezone": "Europe/Moscow"
@@ -995,6 +1030,57 @@
       "at": "2026-12-02T18:13:30+00:00",
       "artifact": "00_Admin/PBR_BEFORE_SPRINT_13_2026-12-02.md",
       "result": "Example Mapping prepared for Sprint 13 candidates (8 SP: YARD-020 1 + H4-010A 3 + ENV-003B 2 + 2 SP Swarm-13 exterior/courtyard slot)"
+    },
+    {
+      "sprint": 13,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-02T18:28:00+00:00",
+      "artifact": "SPRINT_13.md",
+      "actor": "Scrum Master + 6-agent Swarm (Surveyor, Architect, Builder, TechArtist, QA, PO)",
+      "result": "Sprint 13 planned after 6-agent audit (8 SP): YARD-020 (1), H4-010A (3), ENV-003B (2), H4-010B (2); REF-066 kept waiting_source"
+    },
+    {
+      "sprint": 13,
+      "kind": "review",
+      "status": "completed",
+      "execution": "full_template_review_with_web_research_omniroute_gemma4_and_4_personas",
+      "trigger": "Sprint 13 8/8 SP implemented (YARD-020, H4-010A, ENV-003B, H4-010B) and verified in Berezhki.exe",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-02T18:47:00+00:00",
+      "artifact": "SPRINT_13_REVIEW.md",
+      "result": "8/8 implementation SP (YARD-020 done, H4-010A/ENV-003B/H4-010B needs_review); COURTYARD_PROPORTIONS_AUDIT 12/12 PASS; WALKABILITY 15/15 PASS; OmniRoute gemma-4-E4B-it live receipt 5ef155d4 0 flags"
+    },
+    {
+      "sprint": 13,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective_with_habr_multiagent_swarm_linters_research",
+      "trigger": "After Sprint 13 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-02T18:47:30+00:00",
+      "artifact": "SPRINT_13_RETROSPECTIVE.md",
+      "result": "Measured positive effect of PROCESS-085 & PROCESS-086; 6-agent specialized swarm prevented 4 major errors before coding; minor Sprint 14 polish logged"
+    },
+    {
+      "sprint": 13,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 13 Review and Retrospective",
+      "at": "2026-12-02T18:48:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, rolling velocity 8.00 SP/cycle (S11-S13, 9 sprints 0 carryover), Sprint 14 capacity hypothesis 8 SP"
+    },
+    {
+      "sprint": 14,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "inter_sprint_pbr_example_mapping",
+      "trigger": "Before Sprint 14 Planning",
+      "at": "2026-12-02T18:48:30+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_14_2026-12-02.md",
+      "result": "Example Mapping prepared for Sprint 14 candidates (8 SP: REF-066 1 + QA-003 1 + YARD-022 2 + ENV-003C 3 + 1 SP reserve)"
     }
   ]
 }
