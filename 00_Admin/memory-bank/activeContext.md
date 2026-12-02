@@ -3,7 +3,7 @@
 Sprint 7 (`30.11.2026 – 02.12.2026`, `8 SP`) официально завершён: проведены `SPRINT_7_REVIEW.md` (с симулированной панелью 4 персон и реальным фидбэком пользователя по `Berezhki.exe`), `SPRINT_7_RETROSPECTIVE.md` (внедрены `VISUAL_REFERENCE_ATLAS.md`, `THIN_COLLIDER_AUDIT`, `WALKABILITY_AUDIT_PASS`, реальная нумерация подъездов 1→6), пересчёт прогноза `00_Admin/ESTIMATION_AND_FORECASTING.md` (`FORECAST_UPDATED_AFTER_SPRINT_7`) и межспринтовый PBR `00_Admin/PBR_BEFORE_SPRINT_8_2026-12-02.md`.
 Итог Sprint 7: `PERF-001` (`3 SP`) `done`, `YARD-010A` (`3 SP`) `done` (принята пользователем `02.12.2026`), `YARD-010B` (`2 SP`) `needs_review` (`technical_verification: PASS`, `human_acceptance: pending`).
 
-Next Scrum event: Sprint 8 Planning.
+Next Scrum event: Sprint 8 Planning
 
 ## Sprint 6 — Правка кладки Q07 и подъездов 1–6, CC0-объекты, Example Mapping и GitHub 100% · 30.11.2026
 
@@ -237,4 +237,4 @@ Next Scrum event: Sprint 6 Planning
 
 Next Scrum event: Sprint 7 Planning
 
-Next Scrum event: Sprint 8 Planning.
+Next Scrum event: Sprint 8 Planning
