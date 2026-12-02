@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "47877d2db1a62bc21c4063d5a0191ad763b25163877258d1d4f07aacb0de0da9",
+  "source_master_sha256": "f9babaec698d1e735368bec3347fd0918f97a6a31141e23e48ebc2f5b95721dd",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "ddd0e86f78152078acf3ca48b71e2af30784b8e9f8dea28bbc02ab1d6fd020f5",
-  "mesh_count": 446,
+  "geometry_sha256": "863c5d40e9dab08a2a7d33dd154538263735cc4e070c979990ae4c0f35f6ab2f",
+  "mesh_count": 447,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -190,7 +190,7 @@
         0.07999999821186066,
         1.0
       ],
-      "roughness": 0.800000011920929,
+      "roughness": 0.9200000166893005,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
@@ -502,7 +502,7 @@
         0.07999999821186066,
         1.0
       ],
-      "roughness": 0.800000011920929,
+      "roughness": 0.8999999761581421,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
@@ -1275,11 +1275,14 @@
       "original_brick": false
     },
     {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Courtyard_Grass_Tile.png",
+      "courtyard_base_color_sha256": "18a270bfd2f8b6023dc03e0492ebbf88433a86d0fc37245f74bfc3d5b3ec39ca",
+      "courtyard_alpha_clip": false,
       "name": "YARD010A :: DogPark Lawn",
       "color": [
-        0.09000000357627869,
-        0.25999999046325684,
-        0.05999999865889549,
+        1.0,
+        1.0,
+        1.0,
         1.0
       ],
       "roughness": 0.9200000166893005,
@@ -1533,6 +1536,51 @@
       ],
       "roughness": 0.44999998807907104,
       "metallic": 0.6499999761581421,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD011 :: Parking Line White",
+      "color": [
+        0.8600000143051147,
+        0.8600000143051147,
+        0.8399999737739563,
+        1.0
+      ],
+      "roughness": 0.6499999761581421,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD011 :: Roof Flashing & Vents",
+      "color": [
+        0.18000000715255737,
+        0.20000000298023224,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.6000000238418579,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD011 :: Garage Door Seam",
+      "color": [
+        0.14000000059604645,
+        0.15000000596046448,
+        0.1599999964237213,
+        1.0
+      ],
+      "roughness": 0.550000011920929,
+      "metallic": 0.4000000059604645,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",

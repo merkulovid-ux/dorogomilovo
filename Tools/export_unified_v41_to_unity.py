@@ -334,6 +334,15 @@ def optimize_scene_for_unity_export(scene, selected):
         merged_objs.append(b_obj)
 
     final_selected = keep_direct + merged_objs
+    # PROCESS-082: Audit UV0 on all YARD010A/YARD010B/YARD011 meshes before FBX export
+    yard_missing_uv = [
+        o.name for o in final_selected
+        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "Boilerhouse4s2", "Third row"))
+        and not o.data.uv_layers
+    ]
+    print(f"EXPORT_UV_AUDIT yard_missing_uv={yard_missing_uv}", flush=True)
+    if yard_missing_uv:
+        raise RuntimeError(f"PROCESS-082 UV0 audit failed on yard meshes: {yard_missing_uv}")
     print(f"PERF001_EXPORT_OPT decimated_blocks={decimated_count} before_objs={len(selected)} after_objs={len(final_selected)}", flush=True)
     return final_selected
 
