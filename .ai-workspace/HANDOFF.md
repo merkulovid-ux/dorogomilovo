@@ -1,3 +1,12 @@
+## Передача работы Codex · 02.12.2026 (Sprint 7 закрыт, Sprint 8 НА ПАУЗЕ)
+
+Полный handoff собран в [00_Admin/CODEX_HANDOFF_2026-12-02.md](../00_Admin/CODEX_HANDOFF_2026-12-02.md).
+- **Статус:** **Sprint 8 (`8 SP`) ПОСТАВЛЕН НА ПАУЗУ (`PAUSED`, `WIP = 0`)** по команде пользователя `02.12.2026`.
+- **Единый источник задач (ADR-0001):** **GitHub Issues + Project #5 (`merkulovid-ux/dorogomilovo`)**; `BACKLOG.md` — зеркало (`node Tools/pull_github_backlog.mjs --check|--apply`, `75/75`, `0` дрейфа).
+- **Обязательный справочник:** `00_Admin/VISUAL_REFERENCE_ATLAS.md` (`300/326` фото, `418` связей `↔`, реальная нумерация подъездов `1..6` север→юг).
+- **Sprint 7 (`8/8 SP`) закрыт:** `PERF-001` (`done`), `YARD-010A` (`done`, принята пользователем: фикс `100×` `ThinCollider`, Балерины у реального 5-го подъезда, мурал+аисты на белом 3-м гараже, высоты заборов `2.08–2.20 м`, калитка на углу к палисаднику с `LitMotion`), `YARD-010B` (`needs_review`, `technical_verification: PASS` — терракотовая `4с2` + окно + 100 мешей гаражей с нормалями и `UV0`). Review/Retro/Forecast/PBR выполнены по полным шаблонам с web-исследованиями; `check --next 8` → `passed`.
+- **Sprint 8 (`PAUSED`, `8 SP`):** `S8-01` (`PROCESS-073`) `done`, `S8-02` (`PROCESS-080`, `AI_WORKPLACE_AUDIT_2026-12-02.md` + `ADR-0001`) `done`; для `S8-03` (`PROCESS-081`, `Tools/render_eye_level_qa.py`) и `S8-04` (`PROCESS-082`, 11 точек `WALKABILITY_AUDIT_PASS` в `UnifiedDistrictV41Build.cs`) код уже написан — остался прогон/билд; далее `S8-05` (`YARD-011`, `3 SP`, PBR-текстурирование двора и средних гаражей).
+
 ## Передача работы Codex · 30.11.2026 (Sprint 7)
 
 Полный handoff за день собран в [00_Admin/CODEX_HANDOFF_2026-11-30.md](../00_Admin/CODEX_HANDOFF_2026-11-30.md).

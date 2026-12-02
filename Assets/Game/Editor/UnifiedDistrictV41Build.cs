@@ -481,7 +481,10 @@ namespace Dorogomilovo.Editor
                 ("Entrance5RoadTurn", new Vector3(-20.0f, -15.0f, 0f)),
                 ("GarageAccessRoad", new Vector3(-34.0f, -9.0f, 0f)),
                 ("InFrontOfMural", new Vector3(-56.0f, -8.0f, 0f)),
-                ("NearDogParkGate", new Vector3(-50.0f, -20.0f, 0f)),
+                ("NearDogParkGate", new Vector3(-41.5f, -35.5f, 0f)),
+                ("InsideDogParkWicket", new Vector3(-45.5f, -39.5f, 0f)),
+                ("InsideDogParkCenter", new Vector3(-56.5f, -37.0f, 0f)),
+                ("Boilerhouse4s2Entrance", new Vector3(-29.0f, 15.5f, 0f)),
             };
             int blockedWalkPts = 0;
             foreach (var wp in walkCheckPoints)

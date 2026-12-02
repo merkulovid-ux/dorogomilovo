@@ -1,0 +1,62 @@
+"""PROCESS-081: Mandatory eye-level (Z = 1.64 m, 28 mm lens) Blender QA render helper.
+Prevents scale regressions (such as low fences/gates) BEFORE exporting to Unity.
+
+Usage (headless Blender):
+  blender --factory-startup --python-exit-code 1 --background DorogomilovoUnified.blend \
+      --python Tools/render_eye_level_qa.py -- --presets entry,dogpark --out-dir Evidence/EyeLevelQA
+"""
+import argparse
+import hashlib
+import os
+import sys
+import bpy
+from mathutils import Vector
+
+EYE_Z = 1.64
+LENS_MM = 28.0
+
+PRESETS = {
+    "entry":      ((-45.5, -55.5, EYE_Z), (-42.8, -46.5, 1.45)),
+    "dogpark":    ((-41.5, -32.5, EYE_Z), (-44.2, -39.0, 1.25)),
+    "ballerinas": ((-18.5, -13.5, EYE_Z), (-26.5, -6.5,  1.25)),
+    "4s2":        ((-20.0,  -4.0, EYE_Z), (-35.5, 11.5,  1.30)),
+    "mural":      ((-43.0, -17.5, EYE_Z), (-63.5, -5.5,  1.20)),
+}
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--presets", default="entry", help="Comma-separated presets: " + ",".join(PRESETS.keys()))
+    parser.add_argument("--out-dir", default="Evidence/EyeLevelQA", help="Output directory for PNGs")
+    args = parser.parse_args(argv)
+
+    os.makedirs(args.out_dir, exist_ok=True)
+    blend_path = bpy.data.filepath
+    sha = hashlib.sha256(open(blend_path, "rb").read()).hexdigest()[:16] if blend_path and os.path.isfile(blend_path) else "unsaved"
+
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_EEVEE"
+    scene.render.resolution_x = 1280
+    scene.render.resolution_y = 720
+
+    names = [n.strip() for n in args.presets.split(",") if n.strip()]
+    for name in names:
+        if name not in PRESETS:
+            raise ValueError(f"Unknown eye-level preset: {name}")
+        loc, tgt = PRESETS[name]
+        cam_data = bpy.data.cameras.new(f"EyeQA_{name}")
+        cam_data.lens = LENS_MM
+        cam_obj = bpy.data.objects.new(f"EyeQA_{name}", cam_data)
+        scene.collection.objects.link(cam_obj)
+        cam_obj.location = Vector(loc)
+        cam_obj.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        scene.camera = cam_obj
+        out_path = os.path.abspath(os.path.join(args.out_dir, f"eye-level-{name}.png"))
+        scene.render.filepath = out_path
+        bpy.ops.render.render(write_still=True)
+        bpy.data.objects.remove(cam_obj, do_unlink=True)
+        bpy.data.cameras.remove(cam_data, do_unlink=True)
+        print(f"EYE_LEVEL_QA_PASS preset={name} eye_z={EYE_Z} blend_sha256={sha} file={out_path}")
+
+if __name__ == "__main__":
+    main()

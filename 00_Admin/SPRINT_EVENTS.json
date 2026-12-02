@@ -187,8 +187,8 @@
       "human_acceptance": "PERF-001_and_YARD-010A_approved_YARD-010B_pending"
     },
     "8": {
-      "status": "active",
-      "phase": "development",
+      "status": "paused",
+      "phase": "paused_for_codex_handoff",
       "capacity_sp": 8,
       "committed": [
         {

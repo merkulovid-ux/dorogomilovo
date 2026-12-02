@@ -572,7 +572,7 @@
 
 ## PROCESS-073 — Проверять гипотезу причины визуального дефекта до полной правки
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: done. Уточнение карты: examples_recorded.
 
 - 🔵 **PROCESS-073-R01**: Первые3дефекта имеют observation/hypothesis/малый дифференциальный тест/ретест того же ракурса; причина не объявлена до теста
 - 🟢 **PROCESS-073-E01** (PROCESS-073-R01): Дано Новый дефект или передача результата. Когда проверить до заявления готовности. Тогда Первые3дефекта имеют observation/hypothesis/малый дифференциальный тест/ретест того же ракурса; причина не объявлена до теста Источники: . Проверка: not_run.
@@ -767,7 +767,7 @@
 
 ## PROCESS-080 — Подтянуть релевантные практики и стандарты из C:\Users\U_M16X2\Documents\AI workplace
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: done. Уточнение карты: examples_recorded.
 
 - 🔵 **PROCESS-080-R01**: Управляемую папку `.ai-workspace/rules/` не редактировать вручную — обновлять базовое наследование только через `project_knowledge_system.py update`, а дополнительные применимые стандарты подключать через `.ai-workspace/supplemental-standards/` с явным `manifest.json` и указанием применимости к 3D/Unity-проекту.
 - 🔵 **PROCESS-080-R02**: Переносить только практики с измеримой пользой для DorogomilovoUnity (не дублировать уже внедрённые `ACTION_DECISION_EVIDENCE_LOOP`, `GRILL_ME`, `PERSONA_REVIEW`, `OMNIROUTE`, `DOROGOMILOVO_GPT62_WORKING_PROFILE`). Кандидаты к отбору: `OUTCOME_ROADMAP_AND_PROCESS_CHANGE_STANDARD`, `SIGNAL_CASE_AND_EVIDENCE_STANDARD`, `ROLE_SKILL_MATRIX` / `PROCESS_ROLES_HANDOFF`, ADR-шаблоны (`adr/0000-template.md`, `0002-policy-as-code.md`, `0003-docs-as-code.md`), `dogapp-derived-practices-2026-06` и контракт целостности правил (`rule_consistency_contract.json`) для `.github/workflows/ci.yml`.
