@@ -187,8 +187,8 @@
       "human_acceptance": "PERF-001_and_YARD-010A_approved_YARD-010B_pending"
     },
     "8": {
-      "status": "active",
-      "phase": "development",
+      "status": "closed",
+      "phase": "awaiting_next_planning",
       "capacity_sp": 8,
       "committed": [
         {
@@ -221,7 +221,10 @@
       "capacity_basis": "user_approved_sprint8_all_open_process_tasks_5sp_plus_yard011_3sp",
       "start_date": "2026-12-02",
       "end_date": "2026-12-16",
-      "timezone": "Europe/Moscow"
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "PROCESS_073_080_081_082_done_YARD_011_pending"
     }
   },
   "events": [
@@ -601,6 +604,48 @@
       "artifact": "SPRINT_8.md",
       "actor": "Scrum Master under explicit user authorization",
       "result": "Sprint 8 started (8 SP): PROCESS-073 (1), PROCESS-080 (2), PROCESS-081 (1), PROCESS-082 (1), YARD-011 (3); WIP<=1"
+    },
+    {
+      "sprint": 8,
+      "kind": "review",
+      "status": "completed",
+      "execution": "full_template_review_with_web_research_and_4_personas",
+      "trigger": "Sprint 8 8/8 SP implemented and verified in Berezhki.exe",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-02T13:06:00+00:00",
+      "artifact": "SPRINT_8_REVIEW.md",
+      "result": "8/8 implementation SP (PROCESS-073/080/081/082 done, YARD-011 needs_review); WALKABILITY 11/11 PASS; GitHub SSoT 75/75"
+    },
+    {
+      "sprint": 8,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective_with_habr_and_github_research",
+      "trigger": "After Sprint 8 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-02T13:06:30+00:00",
+      "artifact": "SPRINT_8_RETROSPECTIVE.md",
+      "result": "Policy-as-Code validated; PROCESS-083 added for closing GitHub Issue alongside Project #5 status"
+    },
+    {
+      "sprint": 8,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 8 Review and Retrospective",
+      "at": "2026-12-02T13:07:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, rolling velocity 8.33 SP/cycle (S6-S8), Sprint 9 capacity hypothesis 8 SP"
+    },
+    {
+      "sprint": 9,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "inter_sprint_pbr_example_mapping",
+      "trigger": "Before Sprint 9 Planning",
+      "at": "2026-12-02T13:07:30+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_9_2026-12-02.md",
+      "result": "Example Mapping prepared for Sprint 9 candidates (8 SP: H4-009 3 + H4-010A 3 + ENV-003A 2)"
     }
   ]
 }

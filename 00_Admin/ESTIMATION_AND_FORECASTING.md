@@ -92,3 +92,12 @@ Committed `8 SP` (`PERF-001` `3 SP` + `YARD-010A` `3 SP` + `YARD-010B` `2 SP`), 
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_7
+
+## После Sprint 8 Review/Retro — 02.12.2026
+Committed `8 SP` (`PROCESS-073` `1 SP` + `PROCESS-080` `2 SP` + `PROCESS-081` `1 SP` + `PROCESS-082` `1 SP` + `YARD-011` `3 SP`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (`5 SP` процессных задач `done` и закрыты в GitHub Issues; `3 SP` `YARD-011` `needs_review` с `technical_verification: PASS`, `WALKABILITY_AUDIT_PASS checked=11 blocked=0`). Сверх плана (emergent, без ретро-SP): GitHub Issues + Project #5 закреплён как единый источник задач (`ADR-0001` + `Tools/pull_github_backlog.mjs`, `75/75`, `0` расхождений).
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 6/7/8):** `(9 + 8 + 8) / 3 = 8.33 SP/цикл` (по 8 циклам `5.13 SP/цикл`; четыре спринта подряд с `carryover = 0 SP`).
+- **Human-accepted / release throughput:** `5 SP` процессных задач закрыты и проверены инструментально; `3 SP` (`YARD-011`) и `2 SP` (`YARD-010B`) ожидают живой прогулки пользователя в `Berezhki.exe` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 9:** `8 SP` (100% продуктовый срез, все карточки ≤ `3 SP` по `PROCESS-076`: `H4-009` `3 SP` + `H4-010A` `3 SP` + `ENV-003A` `2 SP`).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_8

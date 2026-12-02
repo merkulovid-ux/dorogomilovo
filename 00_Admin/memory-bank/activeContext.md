@@ -244,3 +244,7 @@ Next Scrum event: Sprint 8 Development
 ## Пауза Sprint 8 и передача Codex · 02.12.2026
 Sprint 8 (8 SP) поставлен на паузу (PAUSED, WIP=0) по команде пользователя. S8-01 (PROCESS-073) и S8-02 (PROCESS-080) done; код S8-03 (Tools/render_eye_level_qa.py) и S8-04 (11 точек WALKABILITY_AUDIT_PASS) подготовлен к прогону; S8-05 (YARD-011) в очереди. Полный handoff: 00_Admin/CODEX_HANDOFF_2026-12-02.md.
 Next Scrum event: Sprint 8 Development (PAUSED)
+
+## Закрытие Sprint 8 · 02.12.2026
+Sprint 8 (8/8 SP, carryover 0) официально закрыт строго по полным шаблонам (SPRINT_8_REVIEW.md, SPRINT_8_RETROSPECTIVE.md, FORECAST_UPDATED_AFTER_SPRINT_8, PBR_BEFORE_SPRINT_9_2026-12-02.md). GitHub Issues + Project #5 — единый источник задач (75/75, 0 дрейфа). Berezhki.exe проверен (WALKABILITY_AUDIT_PASS checked=11 blocked=0).
+Next Scrum event: Sprint 9 Planning
