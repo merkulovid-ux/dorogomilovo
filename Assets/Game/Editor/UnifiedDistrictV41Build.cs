@@ -347,14 +347,21 @@ namespace Dorogomilovo.Editor
                     }
                     Vector3 worldCenter = axis * ((minA + maxA) * 0.5f) + Vector3.up * ((minY + maxY) * 0.5f) + normal * ((minN + maxN) * 0.5f);
                     var colGo = new GameObject(rootName + " — ThinCollider");
-                    colGo.transform.SetParent(root, false);
                     colGo.transform.position = worldCenter;
                     colGo.transform.rotation = Quaternion.LookRotation(normal, Vector3.up);
+                    colGo.transform.localScale = Vector3.one;
+                    // CRITICAL: worldPositionStays=true cancels 100x FBX parent scale so BoxCollider is 0.12 m thick, not 12 m x 412 m!
+                    colGo.transform.SetParent(root, true);
                     var box = colGo.AddComponent<BoxCollider>();
                     box.size = new Vector3(
                         Mathf.Max(0.25f, maxA - minA),
                         Mathf.Max(0.50f, maxY - minY),
                         0.12f);
+                    Physics.SyncTransforms();
+                    var bsz = box.bounds.size;
+                    Debug.Log($"THIN_COLLIDER_AUDIT name={colGo.name} lossyScale={colGo.transform.lossyScale} worldBoundsSize={bsz}");
+                    if (bsz.x > 6.5f || bsz.y > 4.0f || bsz.z > 6.5f)
+                        throw new InvalidOperationException($"Oversized ThinCollider detected on {colGo.name}: bounds={bsz}");
                     colliders++;
                 }
                 interactiveGateCount++;
@@ -461,6 +468,37 @@ namespace Dorogomilovo.Editor
             walk.riverSpawn = Ground(walk.riverSpawn);
             actor.transform.position = walk.courtyardSpawn;
 
+            // Automated walkability audit: verify player CharacterController capsule (r=0.30, h=1.76) is NOT blocked
+            // along key courtyard routes (spawn, booth approach, dog park gate approach, garage road turn, Ballerinas, Mural)
+            var walkCheckPoints = new (string label, Vector3 blPos)[]
+            {
+                ("CourtyardSpawn", new Vector3(-12f, 7f, 0f)),
+                ("EntranceGateApproach", new Vector3(-43.5f, -52.5f, 0f)),
+                ("NearGuardBooth", new Vector3(-41.0f, -43.0f, 0f)),
+                ("CourtyardDriveSouth", new Vector3(-34.0f, -32.0f, 0f)),
+                ("Entrance5RoadTurn", new Vector3(-20.0f, -15.0f, 0f)),
+                ("GarageAccessRoad", new Vector3(-34.0f, -9.0f, 0f)),
+                ("InFrontOfMural", new Vector3(-56.0f, -8.0f, 0f)),
+                ("NearDogParkGate", new Vector3(-50.0f, -20.0f, 0f)),
+            };
+            int blockedWalkPts = 0;
+            foreach (var wp in walkCheckPoints)
+            {
+                var g = Ground(Map(wp.blPos.x, wp.blPos.y, 0f));
+                Vector3 pBot = g + Vector3.up * 0.45f;
+                Vector3 pTop = g + Vector3.up * 1.45f;
+                var hits = Physics.OverlapCapsule(pBot, pTop, 0.28f);
+                var blockers = hits.Where(c => c.name != "District Ground" && c.name != "District Asphalt" && c.name != "District Paving" && c.name != "District Grass").ToArray();
+                if (blockers.Length > 0)
+                {
+                    blockedWalkPts++;
+                    Debug.LogError($"WALKABILITY_BLOCKED at {wp.label} ({wp.blPos}): " + string.Join(", ", blockers.Select(b => b.name + " bounds=" + b.bounds.size)));
+                }
+            }
+            if (blockedWalkPts > 0)
+                throw new InvalidOperationException($"Courtyard walkability audit FAILED: {blockedWalkPts} key points blocked by colliders!");
+            Debug.Log($"WALKABILITY_AUDIT_PASS checked={walkCheckPoints.Length} blocked=0");
+
             Directory.CreateDirectory("Evidence/UnityUnifiedV41");
             var qaCam = new GameObject("Unified V41 QA Camera").AddComponent<Camera>();
             qaCam.clearFlags = CameraClearFlags.SolidColor;
@@ -547,8 +585,9 @@ namespace Dorogomilovo.Editor
             CaptureBlenderView(new Vector3(-43.2f, -50.6f, 1.75f), new Vector3(-38.9f, -46.3f, 1.25f), 37f, "unity-yard010a-booth.png");
             CaptureBlenderView(new Vector3(-47.6f, -33.2f, 1.15f), new Vector3(-48.8f, -30.5f, 0.35f), 37f, "unity-yard010a-foliage.png");
             CaptureBlenderView(new Vector3(-59.4f, -36.8f, 1.55f), new Vector3(-62.8f, -34.8f, 0.45f), 37f, "unity-yard010a-gazebo-step.png");
-            // 7. YARD-010B studies included per user request (02.12.2026): 3rd garage row, 4s2 entrance, basketball board + mural
-            CaptureBlenderView(new Vector3(-35.5f, -4.5f, 1.75f), new Vector3(-41.0f, 0.5f, 1.25f), 45f, "unity-yard010a-mural.png");
+            // 7. YARD-010A Pass 2 QA views (02.12.2026): mural+storks on 3rd garage row (user screenshot angle) & Ballerinas at real Entrance 5
+            CaptureBlenderView(new Vector3(-43.0f, -17.5f, 1.7f), new Vector3(-63.5f, -5.5f, 1.2f), 45f, "unity-yard010a-mural.png");
+            CaptureBlenderView(new Vector3(-18.5f, -13.5f, 1.65f), new Vector3(-26.5f, -6.5f, 1.2f), 45f, "unity-yard010a-ballerinas.png");
             CaptureBlenderView(new Vector3(-16.0f, -24.0f, 8.5f), new Vector3(-36.0f, -4.0f, 1.5f), 50f, "unity-yard010b-studies.png");
             CaptureBlenderView(new Vector3(-45.5f, -56.5f, 2.2f), new Vector3(-47.8f, -47.5f, 1.1f), 44f, "unity-yard010a-gate-housing.png");
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
