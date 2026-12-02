@@ -182,6 +182,11 @@ namespace Dorogomilovo.Editor
                     ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
                     if (!string.IsNullOrEmpty(m.courtyard_base_color_texture) || !string.IsNullOrEmpty(m.courtyard_normal_texture))
                         ApplyCourtyardTexture(mat, m);
+                    if (m.name.IndexOf("Leaf", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        m.name.IndexOf("Foliage", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        mat.SetFloat("_Cull", 0f);
+                    }
                 }
                 mat.enableInstancing = true;
                 EditorUtility.SetDirty(mat);
@@ -268,7 +273,9 @@ namespace Dorogomilovo.Editor
 
                 // PERF-001: Attach MeshColliders strictly to walkable ground, walls, doors/screens and major obstacles
                 bool isGroundSurface = renderer.name == "District Ground" || renderer.name == "District Asphalt" ||
-                    renderer.name == "District Paving" || renderer.name == "District Grass";
+                    renderer.name == "District Paving" || renderer.name == "District Grass" ||
+                    renderer.name.Contains("Courtyard Central Lawn") || renderer.name.Contains("Garage Apron Asphalt") ||
+                    renderer.name.Contains("Expanded dog park lawn") || renderer.name.Contains("Palisadnik Base Lawn");
                 bool needsCollider = isGroundSurface ||
                     renderer.name == "Бережковская набережная 4" ||
                     renderer.name.Contains("Ground proxy") ||
@@ -309,7 +316,8 @@ namespace Dorogomilovo.Editor
                             both[original.Length + i + 2] = original[i + 1];
                         }
                         collisionMesh.triangles = both;
-                        string cPath = MatDir + renderer.name.Replace(' ', '_') + "_Collision.asset";
+                        string safeName = System.Text.RegularExpressions.Regex.Replace(renderer.name, @"[^a-zA-Z0-9_\-\.]", "_");
+                        string cPath = MatDir + safeName + "_Collision.asset";
                         AssetDatabase.DeleteAsset(cPath);
                         AssetDatabase.CreateAsset(collisionMesh, cPath);
                         collider.sharedMesh = collisionMesh;
@@ -508,7 +516,7 @@ namespace Dorogomilovo.Editor
                 ("CourtyardDriveSouth", new Vector3(-34.0f, -32.0f, 0f)),
                 ("Entrance5RoadTurn", new Vector3(-20.0f, -15.0f, 0f)),
                 ("GarageAccessRoad", new Vector3(-34.0f, -9.0f, 0f)),
-                ("InFrontOfMural", new Vector3(-56.0f, -8.0f, 0f)),
+                ("InFrontOfMural", new Vector3(-48.5f, -12.5f, 0f)),
                 ("NearDogParkGate", new Vector3(-37.46f, -28.60f, 0f)),
                 ("InsideDogParkWicket", new Vector3(-41.46f, -32.60f, 0f)),
                 ("InsideDogParkCenter", new Vector3(-52.46f, -30.10f, 0f)),
@@ -521,7 +529,7 @@ namespace Dorogomilovo.Editor
                 Vector3 pBot = g + Vector3.up * 0.45f;
                 Vector3 pTop = g + Vector3.up * 1.45f;
                 var hits = Physics.OverlapCapsule(pBot, pTop, 0.28f);
-                var blockers = hits.Where(c => c.name != "District Ground" && c.name != "District Asphalt" && c.name != "District Paving" && c.name != "District Grass").ToArray();
+                var blockers = hits.Where(c => c.name != "District Ground" && c.name != "District Asphalt" && c.name != "District Paving" && c.name != "District Grass" && !c.name.Contains("Courtyard Central Lawn") && !c.name.Contains("Garage Apron Asphalt") && !c.name.Contains("Expanded dog park lawn") && !c.name.Contains("Palisadnik Base Lawn")).ToArray();
                 if (blockers.Length > 0)
                 {
                     blockedWalkPts++;
@@ -588,25 +596,24 @@ namespace Dorogomilovo.Editor
                 qaCam.fieldOfView = 48f;
                 ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-yard010a-ballerinas.png", 1200, 960);
             }
-            var dogParkObj = renderers.FirstOrDefault(r => r.name.Contains("DogPark Pink Fence"));
+            var dogParkObj = renderers.FirstOrDefault(r => r.name.Contains("Fence with single entrance") || r.name.Contains("DogPark Pink Fence"));
             if (dogParkObj != null)
             {
                 var dc = dogParkObj.bounds.center;
-                qaCam.transform.position = dc - outward * 9.0f - along * 5.2f + Vector3.up * 2.6f;
-                qaCam.transform.LookAt(dc + Vector3.up * 0.2f);
-                qaCam.fieldOfView = 52f;
+                qaCam.transform.position = Map(-36.5f, -24.5f, 2.2f);
+                qaCam.transform.LookAt(Map(-50.0f, -33.0f, 1.0f));
+                qaCam.fieldOfView = 54f;
                 ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-yard010a-dogpark.png", 1200, 960);
             }
-            var palisadnikObj = renderers.FirstOrDefault(r => r.name.Contains("Palisadnik Green Bridge"));
+            var palisadnikObj = renderers.FirstOrDefault(r => r.name.Contains("Flagstone Arched Bridge") || r.name.Contains("Palisadnik Green Bridge"));
             if (palisadnikObj != null)
             {
-                var pc = palisadnikObj.bounds.center;
-                qaCam.transform.position = pc - outward * 5.8f - along * 2.0f + Vector3.up * 1.9f;
-                qaCam.transform.LookAt(pc + Vector3.up * 0.4f);
+                qaCam.transform.position = Map(-38.0f, -22.0f, 1.85f);
+                qaCam.transform.LookAt(Map(-44.0f, -25.0f, 0.45f));
                 qaCam.fieldOfView = 48f;
                 ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/unity-yard010a-palisadnik.png", 1200, 960);
             }
-            // 6. YARD-010A refined pass (02.12.2026): same Blender-coordinate views as the accepted Blender QA renders
+            // 6. YARD-010A/B & Sprint 10 refined pass (02.12.2026)
             void CaptureBlenderView(Vector3 pos, Vector3 look, float fov, string file)
             {
                 qaCam.transform.position = Map(pos.x, pos.y, pos.z);
@@ -614,17 +621,17 @@ namespace Dorogomilovo.Editor
                 qaCam.fieldOfView = fov;
                 ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/" + file, 1200, 960);
             }
-            CaptureBlenderView(new Vector3(-46.2f, -55.8f, 1.76f), new Vector3(-42.5f, -47.8f, 1.35f), 44f, "unity-yard010a-entry-pedestrian.png");
-            CaptureBlenderView(new Vector3(-43.2f, -50.6f, 1.75f), new Vector3(-38.9f, -46.3f, 1.25f), 37f, "unity-yard010a-booth.png");
+            CaptureBlenderView(new Vector3(-44.3f, -52.5f, 1.76f), new Vector3(-40.6f, -44.5f, 1.35f), 46f, "unity-yard010a-entry-pedestrian.png");
+            CaptureBlenderView(new Vector3(-41.3f, -47.3f, 1.75f), new Vector3(-37.0f, -43.0f, 1.25f), 39f, "unity-yard010a-booth.png");
             CaptureBlenderView(new Vector3(-43.6f, -26.3f, 1.15f), new Vector3(-44.8f, -23.6f, 0.35f), 37f, "unity-yard010a-foliage.png");
             CaptureBlenderView(new Vector3(-55.4f, -29.9f, 1.55f), new Vector3(-58.8f, -27.9f, 0.45f), 37f, "unity-yard010a-gazebo-step.png");
-            // 7. YARD-010A, YARD-010B & Sprint 9 QA views (02.12.2026)
-            CaptureBlenderView(new Vector3(-43.0f, -17.5f, 1.7f), new Vector3(-63.5f, -5.5f, 1.2f), 45f, "unity-yard010a-mural.png");
-            CaptureBlenderView(new Vector3(-21.5f, -13.0f, 1.65f), new Vector3(-28.7f, -6.2f, 1.2f), 45f, "unity-yard010a-ballerinas.png");
+            // 7. Sprint 10 Courtyard QA views (02.12.2026)
+            CaptureBlenderView(new Vector3(-44.5f, -15.5f, 1.7f), new Vector3(-56.0f, -7.8f, 1.15f), 48f, "unity-yard010a-mural.png");
+            CaptureBlenderView(new Vector3(-20.0f, -11.0f, 1.65f), new Vector3(-27.8f, -4.0f, 1.25f), 48f, "unity-yard010a-ballerinas.png");
             CaptureBlenderView(new Vector3(-20.0f, -4.0f, 1.75f), new Vector3(-35.5f, 11.5f, 1.65f), 48f, "unity-yard010b-4s2.png");
-            CaptureBlenderView(new Vector3(-16.0f, 14.0f, 5.5f), new Vector3(-34.0f, 28.0f, 1.2f), 50f, "unity-yard010b-playgrounds.png");
-            CaptureBlenderView(new Vector3(-45.5f, -56.5f, 2.2f), new Vector3(-47.8f, -47.5f, 1.1f), 44f, "unity-yard010a-gate-housing.png");
-            CaptureBlenderView(new Vector3(-44.0f, -3.5f, 1.65f), new Vector3(-52.9f, 6.1f, 1.45f), 46f, "unity-yard013-garage-yellow.png");
+            CaptureBlenderView(new Vector3(-11.0f, 22.0f, 1.75f), new Vector3(-25.0f, 36.0f, 1.45f), 54f, "unity-yard010b-playgrounds.png");
+            CaptureBlenderView(new Vector3(-43.5f, -53.2f, 2.2f), new Vector3(-45.8f, -44.2f, 1.1f), 44f, "unity-yard010a-gate-housing.png");
+            CaptureBlenderView(new Vector3(-43.0f, -2.5f, 1.65f), new Vector3(-52.5f, 7.5f, 1.45f), 50f, "unity-yard013-garage-yellow.png");
             CaptureBlenderView(new Vector3(14.5f, 55.0f, 1.65f), new Vector3(21.7f, 51.1f, 1.45f), 46f, "unity-h4009-entrance1.png");
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 

@@ -110,3 +110,12 @@ Committed `8 SP` (`PROCESS-083` `1 SP` + `H4-009` `3 SP` + `YARD-012` `2 SP` + `
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_9
+
+## После Sprint 10 Review/Retro — 02.12.2026
+Committed `8 SP` (`PROCESS-084` `1 SP` + `YARD-015` `2 SP` + `YARD-017` `2 SP` + `YARD-016` `3 SP`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (`PROCESS-084` `done` с Policy-as-Code аудитом `COURTYARD_PROPORTIONS_AUDIT_PASS checks=7 errors=[]` и возвращением летней зелёной листвы деревьев в Unity URP; `YARD-015`, `YARD-017`, `YARD-016` `needs_review` с `technical_verification: PASS`, `WALKABILITY_AUDIT_PASS checked=11 blocked=0`, `UNITY_EXIT_CODE=0`, 9 eye-level Blender + 10 Unity URP кадров проверены глазами). Сверх плана (emergent, без ретро-SP): проведён 5-агентный роевой аудит со скиллами `AI workplace` (`00_Admin/SWARM_COURTYARD_AUDIT_SPRINT10_2026-12-02.md`), заведены 10 новых карточек в GitHub Backlog и поглощена `YARD-014` (без двойного счёта SP).
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 8/9/10):** `(8 + 8 + 8) / 3 = 8.00 SP/цикл` (по 10 циклам `5.70 SP/цикл`; **шесть спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `1 SP` (`PROCESS-084`) закрыт инструментально; `7 SP` Sprint 10 (`YARD-015`, `YARD-017`, `YARD-016`) + `12 SP` прошлых спринтов (`YARD-010B`, `YARD-011`, `H4-009`, `YARD-012`, `YARD-013`) ожидают живой прогулки пользователя в `Berezhki.exe` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 11:** `8 SP` (все карточки ≤ `3 SP` по `PROCESS-076`; рекомендуется включить `QA-002` `1 SP` для снятия накопленной очереди `needs_review`, плюс на выбор пользователя: Вариант A — `H4-011` `3` + `YARD-018` `2` + `YARD-019` `2`, либо Вариант B — `H4-010A` `3` + `ENV-003A` `2` + `PROCESS-085` `1` + `YARD-020` `1`).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_10

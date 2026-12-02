@@ -256,3 +256,11 @@ Next Scrum event: Sprint 9 Development
 ## Закрытие Sprint 9 · 02.12.2026
 Sprint 9 (`8/8 SP`, `carryover = 0 SP`) официально завершён строго по полным шаблонам (`SPRINT_9_REVIEW.md`, `SPRINT_9_RETROSPECTIVE.md`, `FORECAST_UPDATED_AFTER_SPRINT_9`, `PBR_BEFORE_SPRINT_10_2026-12-02.md`). Выполнены `PROCESS-083` (`done`), `H4-009`, `YARD-012`, `YARD-013` (`needs_review`, `technical_verification: PASS`) + все 5 метрических правок двора из `00_Admin/COURTYARD_GEOMETRY_PROPORTIONS_AUDIT_2026-12-02.md`. `DorogomilovoUnified.blend` (`SHA ebf47776...`), `Berezhki.exe` (`UNITY_EXIT_CODE=0`, `WALKABILITY_AUDIT_PASS checked=11 blocked=0`, Normal Maps в URP проверены глазами).
 Next Scrum event: Sprint 10 Planning
+
+## Старт Sprint 10 · 02.12.2026
+Рой из 5 субагентов со скиллами AI workplace завершил сквозной аудит фото и Атласа (`00_Admin/SWARM_COURTYARD_AUDIT_SPRINT10_2026-12-02.md`); заведены 10 новых карточек в бэклог; спланирован Sprint 10 (`8 SP`, фокус — размеры, расположение и коллизии объектов двора: `PROCESS-084` `1`, `YARD-015` `2`, `YARD-017` `2`, `YARD-016` `3`).
+Next Scrum event: Sprint 10 Development
+
+## Закрытие Sprint 10 · 02.12.2026
+Sprint 10 (`8/8 SP`, `carryover = 0 SP` — шестой спринт подряд) официально завершён строго по полным шаблонам (`SPRINT_10_REVIEW.md`, `SPRINT_10_RETROSPECTIVE.md`, `FORECAST_UPDATED_AFTER_SPRINT_10`, `PBR_BEFORE_SPRINT_11_2026-12-02.md`). Выполнены `PROCESS-084` (`done`, `COURTYARD_PROPORTIONS_AUDIT_PASS checks=7 errors=[]`, летняя зелёная листва возвращена в Unity URP, починены камеры `dogpark`/`palisadnik`), `YARD-015`, `YARD-017`, `YARD-016` (`needs_review`, `technical_verification: PASS`; поглощена `YARD-014`). `DorogomilovoUnified.blend` (`SHA 00a4f971119fa671...`), `DorogomilovoUnifiedV41.fbx` (`SHA 48f843a32f75c7b4...`), `Berezhki.exe` (`UNITY_EXIT_CODE=0`, `WALKABILITY_AUDIT_PASS checked=11 blocked=0`, 9 eye-level Blender + 10 Unity URP кадров проверены глазами).
+Next Scrum event: Sprint 11 Planning

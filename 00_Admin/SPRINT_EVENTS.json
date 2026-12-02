@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 9,
+  "current_sprint": 10,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -260,6 +260,41 @@
       "implementation_done_sp": 8,
       "carryover_sp": 0,
       "human_acceptance": "PROCESS_083_done_H4_009_YARD_012_YARD_013_pending"
+    },
+    "10": {
+      "status": "closed",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S10-01",
+          "backlog_id": "PROCESS-084",
+          "sp": 1
+        },
+        {
+          "sprint_id": "S10-02",
+          "backlog_id": "YARD-015",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S10-03",
+          "backlog_id": "YARD-017",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S10-04",
+          "backlog_id": "YARD-016",
+          "sp": 3
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "swarm_5_agents_courtyard_sizes_placement_audit_8sp",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-16",
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "PROCESS_084_done_YARD_015_YARD_017_YARD_016_pending"
     }
   },
   "events": [
@@ -732,6 +767,57 @@
       "at": "2026-12-02T14:37:30+00:00",
       "artifact": "00_Admin/PBR_BEFORE_SPRINT_10_2026-12-02.md",
       "result": "Example Mapping prepared for Sprint 10 candidates (8 SP: H4-010A 3 + ENV-003A 2 + YARD-014 2 + PROCESS-084 1)"
+    },
+    {
+      "sprint": 10,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-02T15:18:00+00:00",
+      "artifact": "SPRINT_10.md",
+      "actor": "Scrum Master + 5-agent AI Workspace swarm under explicit user authorization",
+      "result": "Sprint 10 planned with courtyard sizes & placement focus (8 SP): PROCESS-084 (1), YARD-015 (2), YARD-017 (2), YARD-016 (3); WIP<=1"
+    },
+    {
+      "sprint": 10,
+      "kind": "review",
+      "status": "completed",
+      "execution": "full_template_review_with_web_research_and_4_personas",
+      "trigger": "Sprint 10 8/8 SP implemented after 5-agent swarm audit and verified in Berezhki.exe",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-02T15:52:00+00:00",
+      "artifact": "SPRINT_10_REVIEW.md",
+      "result": "8/8 implementation SP (PROCESS-084 done, YARD-015/YARD-017/YARD-016 needs_review); COURTYARD_PROPORTIONS_AUDIT_PASS 7/7; summer green foliage restored in Unity URP; WALKABILITY 11/11 PASS"
+    },
+    {
+      "sprint": 10,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective_with_habr_policy_as_code_research",
+      "trigger": "After Sprint 10 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-02T15:52:30+00:00",
+      "artifact": "SPRINT_10_RETROSPECTIVE.md",
+      "result": "Policy-as-Code COURTYARD_PROPORTIONS_AUDIT validated (caught QUATERNION car bug pre-Unity); fixed Collision.asset name sanitization; PROCESS-085/086 and QA-002 queued"
+    },
+    {
+      "sprint": 10,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 10 Review and Retrospective",
+      "at": "2026-12-02T15:53:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, rolling velocity 8.00 SP/cycle (S8-S10, 6 sprints 0 carryover), Sprint 11 capacity hypothesis 8 SP"
+    },
+    {
+      "sprint": 11,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "inter_sprint_pbr_example_mapping",
+      "trigger": "Before Sprint 11 Planning",
+      "at": "2026-12-02T15:53:30+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_11_2026-12-02.md",
+      "result": "Example Mapping prepared for Sprint 11 candidates (8 SP: Option A QA-002 1 + H4-011 3 + YARD-018 2 + YARD-019 2; Option B QA-002 1 + PROCESS-085 1 + H4-010A 3 + ENV-003A 2 + YARD-020 1)"
     }
   ]
 }

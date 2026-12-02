@@ -253,10 +253,152 @@ def decimate_mesh_datablock(me, ratio: float):
     return new_me
 
 
+def decimate_sapling_preserve_leaves(me, bark_ratio: float = 0.10, leaf_keep_step: int = 2):
+    """PROCESS-084: Decimate Sapling bark with COLLAPSE while preserving whole leaf quads
+    (COLLAPSE destroys isolated leaf quads and turns summer trees into winter skeletons in Unity!)."""
+    leaf_mat_indices = {
+        idx for idx, m in enumerate(me.materials)
+        if m and any(k in m.name.lower() for k in ("leaf", "foliage", "leaves"))
+    }
+    if not leaf_mat_indices or len(leaf_mat_indices) == len(me.materials):
+        return decimate_mesh_datablock(me, bark_ratio)
+
+    # Split bark vs leaves in bmesh
+    bm_bark = bmesh.new()
+    bm_bark.from_mesh(me)
+    del_leaves = [f for f in bm_bark.faces if f.material_index in leaf_mat_indices]
+    if del_leaves:
+        bmesh.ops.delete(bm_bark, geom=del_leaves, context="FACES")
+    tmp_bark = bpy.data.meshes.new("_sapling_bark_tmp")
+    bm_bark.to_mesh(tmp_bark)
+    bm_bark.free()
+    for m in me.materials:
+        tmp_bark.materials.append(m)
+    dec_bark = decimate_mesh_datablock(tmp_bark, bark_ratio)
+    bpy.data.meshes.remove(tmp_bark)
+
+    # Thin leaf quads uniformly without collapsing them into degenerate triangles
+    bm_leaves = bmesh.new()
+    bm_leaves.from_mesh(me)
+    del_non_leaves = [f for f in bm_leaves.faces if f.material_index not in leaf_mat_indices]
+    if del_non_leaves:
+        bmesh.ops.delete(bm_leaves, geom=del_non_leaves, context="FACES")
+    bm_leaves.faces.ensure_lookup_table()
+    if len(bm_leaves.faces) > 6000 and leaf_keep_step > 1:
+        drop = [f for i, f in enumerate(bm_leaves.faces) if i % leaf_keep_step != 0]
+        bmesh.ops.delete(bm_leaves, geom=drop, context="FACES")
+    # Clean unused verts
+    loose_v = [v for v in bm_leaves.verts if not v.link_faces]
+    if loose_v:
+        bmesh.ops.delete(bm_leaves, geom=loose_v, context="VERTS")
+
+    # Merge decimated bark + intact summer leaves
+    bm_out = bmesh.new()
+    bm_out.from_mesh(dec_bark)
+    bpy.data.meshes.remove(dec_bark)
+    tmp_leaves = bpy.data.meshes.new("_sapling_leaves_tmp")
+    bm_leaves.to_mesh(tmp_leaves)
+    bm_leaves.free()
+    bm_out.from_mesh(tmp_leaves)
+    bpy.data.meshes.remove(tmp_leaves)
+
+    new_me = bpy.data.meshes.new(me.name + "_summer_opt")
+    bm_out.to_mesh(new_me)
+    bm_out.free()
+    for m in me.materials:
+        new_me.materials.append(m)
+    return new_me
+
+
+def run_courtyard_proportions_audit(scene, selected):
+    """PROCESS-084: Automated Policy-as-Code courtyard metric invariants before FBX export."""
+    p_south = Vector((-31.85, -40.27, 0.0))
+    p_north = Vector((21.72, 51.10, 0.0))
+    axis_along = (p_north - p_south).normalized()
+    axis_out = Vector((-axis_along.y, axis_along.x, 0.0))
+
+    def obj_sdz(obj):
+        mw = obj.matrix_world
+        s_vals, d_vals, z_vals = [], [], []
+        for v in obj.data.vertices:
+            wp = mw @ v.co
+            rel = Vector((wp.x, wp.y, 0.0)) - p_south
+            s_vals.append(rel.dot(axis_along))
+            d_vals.append(rel.dot(axis_out))
+            z_vals.append(wp.z)
+        return (min(s_vals), max(s_vals), min(d_vals), max(d_vals), min(z_vals), max(z_vals))
+
+    by_name = {o.name: o for o in selected if o.type == "MESH"}
+    errors = []
+
+    # 1. Boilerhouse 4s2 height >= 3.30 m
+    bh = by_name.get("Boilerhouse4s2 roof")
+    if bh:
+        _, _, _, _, _, zmax = obj_sdz(bh)
+        if zmax < 3.30:
+            errors.append(f"4s2_height_too_low={zmax:.2f} (<3.30)")
+
+    # 2. Gate line vs DogPark south fence gap <= 0.65 m
+    gate = by_name.get("Sliding vehicle gate rail")
+    fence = by_name.get("YARD010A :: Fence with single entrance")
+    if gate and fence:
+        gs0, gs1, _, _, _, _ = obj_sdz(gate)
+        fs0, _, _, _, _, _ = obj_sdz(fence)
+        gap = abs(0.5 * (gs0 + gs1) - fs0)
+        if gap > 0.65:
+            errors.append(f"gate_to_dogpark_gap={gap:.2f}m (>0.65)")
+
+    # 3. Workout REF-022 vs Basketball court overlap == 0
+    wk = by_name.get("YARD010B :: Burgundy rubber surfacing")
+    bk = by_name.get("YARD010B :: Court Green utility")
+    if wk and bk:
+        ws0, ws1, wd0, wd1, _, _ = obj_sdz(wk)
+        bs0, bs1, bd0, bd1, _, _ = obj_sdz(bk)
+        ov_s = min(ws1, bs1) - max(ws0, bs0)
+        ov_d = min(wd1, bd1) - max(wd0, bd0)
+        if ov_s > 0.05 and ov_d > 0.05:
+            errors.append(f"workout_basketball_overlap={ov_s:.2f}x{ov_d:.2f}m")
+
+    # 4. No UtilityBox 01/02 inside dog park
+    for uname in ("CC0 :: UtilityBox 01", "CC0 :: UtilityBox 02"):
+        if uname in by_name:
+            us0, us1, ud0, ud1, _, _ = obj_sdz(by_name[uname])
+            if -14.0 <= us0 <= 4.0 and 9.0 <= ud0 <= 46.0:
+                errors.append(f"{uname}_inside_dogpark_sector")
+
+    # 5. Shrubs clear of House 4 wall (D>=0.20) & drive (D<=2.65)
+    for o in selected:
+        if o.type == "MESH" and o.name.startswith("CC0 :: Shrub"):
+            _, _, d0, d1, _, _ = obj_sdz(o)
+            if d0 < 0.20 or d1 > 2.65:
+                errors.append(f"{o.name}_D=[{d0:.2f},{d1:.2f}]_out_of_[0.20,2.65]")
+
+    # 6. Parked cars parallel to drive (width along D <= 2.20 m)
+    for o in selected:
+        if o.type == "MESH" and o.name.startswith("CC0 :: ParkedCar"):
+            _, _, d0, d1, _, _ = obj_sdz(o)
+            if (d1 - d0) > 2.20:
+                errors.append(f"{o.name}_diagonal_width_D={d1-d0:.2f}m (>2.20)")
+
+    # 7. Entrance 1 unique boxes strictly at Real Entrance 1 (S > 100 m)
+    sb = by_name.get("Signboard")
+    if sb:
+        s0, _, _, _, _, _ = obj_sdz(sb)
+        if s0 < 100.0:
+            errors.append(f"Entrance1_Signboard_at_S={s0:.2f} (<100)")
+
+    if errors:
+        print(f"COURTYARD_PROPORTIONS_AUDIT_FAIL errors={errors}", flush=True)
+        raise RuntimeError(f"PROCESS-084 COURTYARD_PROPORTIONS_AUDIT failed: {errors}")
+    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=7 errors=[]", flush=True)
+
+
 def optimize_scene_for_unity_export(scene, selected):
-    """PERF-001 in-memory export optimization (never mutates source .blend):
-    1. Decimate ultra-high-poly Sapling trees (295k->~20k) and Poly Haven CC0 shrubs/props (156k->~5.5k).
+    """PERF-001 + PROCESS-084 in-memory export optimization (never mutates source .blend):
+    1. Decimate Sapling bark while preserving intact summer leaves; decimate CC0 meshes.
     2. Merge small single-material static detail objects per collection+material to slash Unity Draw Calls."""
+    run_courtyard_proportions_audit(scene, selected)
+
     # Step 1: Decimate shared mesh datablocks once per unique datablock
     decimated_cache = {}
     decimated_count = 0
@@ -267,19 +409,24 @@ def optimize_scene_for_unity_export(scene, selected):
             continue
         cname = obj.users_collection[0].name if obj.users_collection else ""
         ratio = None
+        is_sapling_tree = False
         if obj.name.startswith("CC0 :: Shrub"):
             ratio = 0.035
         elif "Leaves" in obj.name:
             ratio = 0.30
         elif "Sapling" in cname or "Maple" in obj.name or "Birch" in obj.name:
-            ratio = 0.08
+            ratio = 0.10
+            is_sapling_tree = True
         elif obj.name.startswith("CC0 :: "):
             ratio = 0.22
         if ratio is None:
             continue
-        key = (me.name, ratio)
+        key = (me.name, ratio, is_sapling_tree)
         if key not in decimated_cache:
-            decimated_cache[key] = decimate_mesh_datablock(me, ratio)
+            if is_sapling_tree:
+                decimated_cache[key] = decimate_sapling_preserve_leaves(me, bark_ratio=ratio, leaf_keep_step=2)
+            else:
+                decimated_cache[key] = decimate_mesh_datablock(me, ratio)
             decimated_count += 1
         obj.data = decimated_cache[key]
 
@@ -352,10 +499,10 @@ def optimize_scene_for_unity_export(scene, selected):
         merged_objs.append(b_obj)
 
     final_selected = keep_direct + merged_objs
-    # PROCESS-082: Audit UV0 on all YARD010A/YARD010B/YARD011/YARD012/YARD013/H4009 meshes before FBX export
+    # PROCESS-082: Audit UV0 on all YARD010A/YARD010B/YARD011/YARD012/YARD013/YARD015..017/H4009 meshes before FBX export
     yard_missing_uv = [
         o.name for o in final_selected
-        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "YARD012", "YARD013", "H4009", "Boilerhouse4s2", "Third row"))
+        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "YARD012", "YARD013", "YARD015", "YARD016", "YARD017", "H4009", "Boilerhouse4s2", "Third row"))
         and not o.data.uv_layers
     ]
     print(f"EXPORT_UV_AUDIT yard_missing_uv={yard_missing_uv}", flush=True)
