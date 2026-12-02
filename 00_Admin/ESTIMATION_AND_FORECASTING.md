@@ -83,3 +83,12 @@ Committed `9 SP` (`H4-007` `3 SP` + `ASSET-001` `2 SP` + `H4-008` `2 SP` + `GITH
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_6
+
+## После Sprint 7 Review/Retro — 02.12.2026
+Committed `8 SP` (`PERF-001` `3 SP` + `YARD-010A` `3 SP` + `YARD-010B` `2 SP`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (`PERF-001` и `YARD-010A` `done` с подтверждённой пользовательской приёмкой; `YARD-010B` `needs_review` с `technical_verification: PASS`). Сверх плана создан полный Визуальный Атлас Референсов (`00_Admin/VISUAL_REFERENCE_ATLAS.md`, `300/326` уникальных фото, `418` связей `↔`, emergent, без ретро-SP).
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 5/6/7):** `(6 + 9 + 8) / 3 = 7.67 SP/цикл` (по 7 циклам `4.71 SP/цикл`).
+- **Human-accepted / release throughput:** `6 SP` (`PERF-001` + `YARD-010A`) приняты пользователем в Sprint 7; `2 SP` (`YARD-010B`) ожидают живой проверки `Berezhki.exe` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 8:** `8 SP` (карточки ≤ `3 SP` по `PROCESS-076`, строгий `WIP ≤ 1`, фокус: PBR-текстуры двора/гаражей, речной/торцевые фасады дома №4 и окружение дома №6).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_7
