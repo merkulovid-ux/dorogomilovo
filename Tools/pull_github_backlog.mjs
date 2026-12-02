@@ -37,7 +37,7 @@ async function fetchAllIssues() {
 
 function parseBacklog(text) {
   const map = new Map();
-  const re = /^## ([A-Z0-9]+(?:-[A-Z0-9]+)+) — (.*?)$([\s\S]*?)(?=^## [A-Z0-9]+(?:-[A-Z0-9]+)+ — |\Z)/gm;
+  const re = /^## ([A-Z0-9]+(?:-[A-Z0-9]+)+) — (.*?)$([\s\S]*?)(?=^## [A-Z0-9]+(?:-[A-Z0-9]+)+ — |$(?![\s\S]))/gm;
   let m;
   while ((m = re.exec(text)) !== null) {
     const id = m[1];
