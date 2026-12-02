@@ -368,10 +368,12 @@ namespace Dorogomilovo.Editor
             }
 
             Vector3 gateSlideDir = (east * -0.8597f + north * 0.5108f).normalized;
-            Vector3 dogWicketDir = (east * -0.548f + north * -0.836f).normalized;
+            // Relocated dog park wicket sits on the NE fence side (palisadnik bridge): leaf runs along (-0.8628, +0.5055)
+            // and swings -90 deg around Unity +Y (CCW from top) = INWARD into the dog park!
+            Vector3 dogWicketDir = (east * -0.8628f + north * 0.5055f).normalized;
             SetupInteractiveGate("Vehicle sliding gate root", "въездные ворота (откат в короб)", GateMotionKind.SlideWorldOffset, 0f, gateSlideDir * 3.75f, gateSlideDir, 2.4f, 4.5f);
             SetupInteractiveGate("Pedestrian wicket root", "калитку въезда", GateMotionKind.SwingAroundUpAxis, -90f, Vector3.zero, gateSlideDir, 0.95f, 3.2f);
-            SetupInteractiveGate("Wicket hinge pivot.003", "калитку собачьей площадки", GateMotionKind.SwingAroundUpAxis, 90f, Vector3.zero, dogWicketDir, 0.95f, 3.4f);
+            SetupInteractiveGate("Wicket hinge pivot.003", "калитку собачьей площадки", GateMotionKind.SwingAroundUpAxis, -90f, Vector3.zero, dogWicketDir, 0.95f, 3.4f);
             Debug.Log("INTERACTIVE_GATES_CONFIGURED count=" + interactiveGateCount);
 
             var body = renderers.Single(r => r.name == "Бережковская набережная 4");
