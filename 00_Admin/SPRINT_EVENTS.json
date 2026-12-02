@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 8,
+  "current_sprint": 9,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -225,6 +225,38 @@
       "implementation_done_sp": 8,
       "carryover_sp": 0,
       "human_acceptance": "PROCESS_073_080_081_082_done_YARD_011_pending"
+    },
+    "9": {
+      "status": "active",
+      "phase": "development",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S9-01",
+          "backlog_id": "PROCESS-083",
+          "sp": 1
+        },
+        {
+          "sprint_id": "S9-02",
+          "backlog_id": "H4-010A",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S9-03",
+          "backlog_id": "ENV-003A",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S9-04",
+          "backlog_id": "YARD-012",
+          "sp": 2
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "user_approved_sprint9_from_review_and_retro_items_8sp",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-16",
+      "timezone": "Europe/Moscow"
     }
   },
   "events": [
@@ -646,6 +678,15 @@
       "at": "2026-12-02T13:07:30+00:00",
       "artifact": "00_Admin/PBR_BEFORE_SPRINT_9_2026-12-02.md",
       "result": "Example Mapping prepared for Sprint 9 candidates (8 SP: H4-009 3 + H4-010A 3 + ENV-003A 2)"
+    },
+    {
+      "sprint": 9,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-02T13:46:00+00:00",
+      "artifact": "SPRINT_9.md",
+      "actor": "Scrum Master under explicit user authorization",
+      "result": "Sprint 9 planned (8 SP): PROCESS-083 (1), H4-010A (3), ENV-003A (2), YARD-012 (2); WIP<=1"
     }
   ]
 }

@@ -52,3 +52,4 @@ PROCESS-069A done implementation: автоматический допуск `Too
 | `PROCESS-080` | `process` | `todo` (Sprint 8, `2 SP`) | `Scrum Master` / `tools` | Аудит и перенос релевантных практик из `C:\Users\U_M16X2\Documents\AI workplace`. |
 | `PROCESS-081` | `process` | `todo` (Sprint 8, `1 SP`) | `3D` / `QA` | Обязательный eye-level (`Z = 1.64 м`) Blender QA-рендер до экспорта в Unity (`Tools/render_eye_level_qa.py`). |
 | `PROCESS-082` | `process` | `todo` (Sprint 8, `1 SP`) | `Unity` / `QA` | Расширенный `THIN_COLLIDER_AUDIT` + `WALKABILITY_AUDIT_PASS` (`>= 10` точек) + `recalc_face_normals` на экспорте. |
+| `PROCESS-083` | `process` | `todo` (Sprint 9, `1 SP`) | `Scrum Master` / `tools` | Автозакрытие GitHub Issue при `done` и проверка `pull_github_backlog.mjs --check` → `stateDrift: []`. |

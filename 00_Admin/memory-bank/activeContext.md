@@ -248,3 +248,7 @@ Next Scrum event: Sprint 8 Development (PAUSED)
 ## Закрытие Sprint 8 · 02.12.2026
 Sprint 8 (8/8 SP, carryover 0) официально закрыт строго по полным шаблонам (SPRINT_8_REVIEW.md, SPRINT_8_RETROSPECTIVE.md, FORECAST_UPDATED_AFTER_SPRINT_8, PBR_BEFORE_SPRINT_9_2026-12-02.md). GitHub Issues + Project #5 — единый источник задач (75/75, 0 дрейфа). Berezhki.exe проверен (WALKABILITY_AUDIT_PASS checked=11 blocked=0).
 Next Scrum event: Sprint 9 Planning
+
+## Старт Sprint 9 · 02.12.2026
+Sprint 9 (8 SP: PROCESS-083 1 + H4-010A 3 + ENV-003A 2 + YARD-012 2) спланирован по итогам Sprint 8 Review и Retrospective.
+Next Scrum event: Sprint 9 Development

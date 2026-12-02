@@ -132,6 +132,22 @@
     "YARD-011": {
       "sp": 3,
       "basis": "Sprint 8 Planning: courtyard PBR textures, parking markings, middle garage doors & 4s2 roof"
+    },
+    "PROCESS-083": {
+      "sp": 1,
+      "basis": "Sprint 9 Planning: auto-close GitHub issue on done + stateDrift check"
+    },
+    "H4-010A": {
+      "sp": 3,
+      "basis": "Sprint 9 Planning: sliced from H4-010 (PROCESS-076) — Trio riverfront & Baxter south gable"
+    },
+    "ENV-003A": {
+      "sp": 2,
+      "basis": "Sprint 9 Planning: sliced from ENV-003 (PROCESS-076) — House 6 courtyard facade windows & portico"
+    },
+    "YARD-012": {
+      "sp": 2,
+      "basis": "Sprint 9 Planning: asphalt & grass PBR Normal Map + Macro Variation anti-tiling"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."
