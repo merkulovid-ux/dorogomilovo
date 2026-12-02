@@ -238,3 +238,5 @@ Next Scrum event: Sprint 6 Planning
 Next Scrum event: Sprint 7 Planning
 
 Next Scrum event: Sprint 8 Planning
+
+Next Scrum event: Sprint 8 Development

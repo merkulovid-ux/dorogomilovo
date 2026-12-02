@@ -116,6 +116,22 @@
       "sp": 2,
       "basis": "Audit and adopt relevant standards/practices from AI workplace (ADR, policy-as-code CI checks, role handoffs, outcome roadmap, signal/evidence, dogapp-derived practices) via sanctioned inheritance",
       "estimated_before_work": true
+    },
+    "PROCESS-073": {
+      "sp": 1,
+      "basis": "Sprint 8 Planning: diagnostic hypothesis checklist in TEAM_RULES & PROCESS_IMPROVEMENT_BACKLOG"
+    },
+    "PROCESS-081": {
+      "sp": 1,
+      "basis": "Sprint 8 Planning: eye-level Z=1.64m Blender QA helper script + rule"
+    },
+    "PROCESS-082": {
+      "sp": 1,
+      "basis": "Sprint 8 Planning: expand WALKABILITY_AUDIT_PASS to >=10 points + export normal check"
+    },
+    "YARD-011": {
+      "sp": 3,
+      "basis": "Sprint 8 Planning: courtyard PBR textures, parking markings, middle garage doors & 4s2 roof"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

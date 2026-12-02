@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 7,
+  "current_sprint": 8,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -185,6 +185,43 @@
       "implementation_done_sp": 8,
       "carryover_sp": 0,
       "human_acceptance": "PERF-001_and_YARD-010A_approved_YARD-010B_pending"
+    },
+    "8": {
+      "status": "active",
+      "phase": "development",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S8-01",
+          "backlog_id": "PROCESS-073",
+          "sp": 1
+        },
+        {
+          "sprint_id": "S8-02",
+          "backlog_id": "PROCESS-080",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S8-03",
+          "backlog_id": "PROCESS-081",
+          "sp": 1
+        },
+        {
+          "sprint_id": "S8-04",
+          "backlog_id": "PROCESS-082",
+          "sp": 1
+        },
+        {
+          "sprint_id": "S8-05",
+          "backlog_id": "YARD-011",
+          "sp": 3
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "user_approved_sprint8_all_open_process_tasks_5sp_plus_yard011_3sp",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-16",
+      "timezone": "Europe/Moscow"
     }
   },
   "events": [
@@ -555,6 +592,15 @@
       "at": "2026-12-02T11:20:00+00:00",
       "artifact": "00_Admin/PBR_BEFORE_SPRINT_8_2026-12-02.md",
       "result": "Example Mapping prepared for Sprint 8 candidates (8 SP: H4-009 3 + YARD-011 3 + ENV-003 2)"
+    },
+    {
+      "sprint": 8,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-02T12:00:00+00:00",
+      "artifact": "SPRINT_8.md",
+      "actor": "Scrum Master under explicit user authorization",
+      "result": "Sprint 8 started (8 SP): PROCESS-073 (1), PROCESS-080 (2), PROCESS-081 (1), PROCESS-082 (1), YARD-011 (3); WIP<=1"
     }
   ]
 }

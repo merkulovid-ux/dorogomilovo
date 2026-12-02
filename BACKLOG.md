@@ -572,7 +572,7 @@
 
 ## PROCESS-073 — Проверять гипотезу причины визуального дефекта до полной правки
 
-Статус: queued. Уточнение карты: examples_recorded.
+Статус: todo. Уточнение карты: examples_recorded.
 
 - 🔵 **PROCESS-073-R01**: Первые3дефекта имеют observation/hypothesis/малый дифференциальный тест/ретест того же ракурса; причина не объявлена до теста
 - 🟢 **PROCESS-073-E01** (PROCESS-073-R01): Дано Новый дефект или передача результата. Когда проверить до заявления готовности. Тогда Первые3дефекта имеют observation/hypothesis/малый дифференциальный тест/ретест того же ракурса; причина не объявлена до теста Источники: . Проверка: not_run.
@@ -773,3 +773,26 @@
 - 🔵 **PROCESS-080-R02**: Переносить только практики с измеримой пользой для DorogomilovoUnity (не дублировать уже внедрённые `ACTION_DECISION_EVIDENCE_LOOP`, `GRILL_ME`, `PERSONA_REVIEW`, `OMNIROUTE`, `DOROGOMILOVO_GPT62_WORKING_PROFILE`). Кандидаты к отбору: `OUTCOME_ROADMAP_AND_PROCESS_CHANGE_STANDARD`, `SIGNAL_CASE_AND_EVIDENCE_STANDARD`, `ROLE_SKILL_MATRIX` / `PROCESS_ROLES_HANDOFF`, ADR-шаблоны (`adr/0000-template.md`, `0002-policy-as-code.md`, `0003-docs-as-code.md`), `dogapp-derived-practices-2026-06` и контракт целостности правил (`rule_consistency_contract.json`) для `.github/workflows/ci.yml`.
 - 🟢 **PROCESS-080-E01** (PROCESS-080-R01, PROCESS-080-R02): Дано Каталог `C:\Users\U_M16X2\Documents\AI workplace` и текущее состояние `.ai-workspace/supplemental-standards/`. Когда проводим аудит применимости кандидатов, обновляем наследование через штатный скрипт и подключаем выбранные практики + CI-проверки. Тогда Стандарты зафиксированы с provenance и проверяются автоматически в GitHub Actions CI без ручного редактирования `.ai-workspace/rules/`. Источники: `C:\Users\U_M16X2\Documents\AI workplace\workspace_standards`, `dogapp-derived-practices-2026-06`. Проверка: pending.
 - 🔴 **PROCESS-080-Q01**: Какие из кандидатов (ADR-папка, `rule_consistency_contract` в CI, `OUTCOME_ROADMAP`, `SIGNAL_CASE`, практики из `dogapp-derived-practices-2026-06`) брать в первую волну на Sprint 8, чтобы не перегрузить процесс?
+
+
+## PROCESS-081 — Обязательный eye-level (Z = 1.64 м) Blender QA-рендер до экспорта в Unity
+
+Статус: todo. Уточнение карты: examples_recorded.
+
+- 🔵 **PROCESS-081-R01**: Перед экспортом в Unity любых новых или изменённых заборов, ворот, проёмов и фасадов выполняется рендер в Blender с высоты глаз игрока (`Z = 1.64 м`).
+- 🟢 **PROCESS-081-E01**: Скрипт `Tools/render_eye_level_qa.py` и правило в `00_Admin/TEAM_RULES.md` предотвращают масштабные баги вроде заниженных заборов `1.59–1.66 м`.
+
+## PROCESS-082 — Расширенный автоаудит коллайдеров, проходимости (WALKABILITY_AUDIT_PASS >= 10) и нормалей
+
+Статус: todo. Уточнение карты: examples_recorded.
+
+- 🔵 **PROCESS-082-R01**: `UnifiedDistrictV41Build.cs` проверяет `THIN_COLLIDER_AUDIT` (`lossyScale == 1`) и `WALKABILITY_AUDIT_PASS` минимум в 10 точках (включая внутренность собачьей площадки, вход `4с2` и подъезд к 3-му гаражу).
+- 🟢 **PROCESS-082-E01**: Сборка Unity автоматически падает при появлении невидимой стены или блокирующего коллайдера; в экспортёре проверяются нормали и `UV0`.
+
+## YARD-011 — PBR-текстурирование двора (асфальт с разметкой, газон, брусчатка, ворота средних гаражей, кровля 4с2)
+
+Статус: todo. Уточнение карты: examples_recorded.
+
+- 🔵 **YARD-011-R01**: Заменить однотонные заливки проездов и газонов двора на бесплатные CC0/процедурные тайловые PBR-материалы без падения FPS и z-fighting; добавить разметку парковки у гаражей по `20260820_200427(0).jpg`.
+- 🔵 **YARD-011-R02**: Добавить металлические ворота/швы на соединённые средние гаражи и детали кровли/парапета `4с2` по `VISUAL_REFERENCE_ATLAS.md`.
+- 🟢 **YARD-011-E01**: В `Berezhki.exe` двор и средние гаражи выглядят фактурно, `UV0` 100%, `≤ 15 000` треуг. на новый блок, eye-level рендеры проверены глазами.
