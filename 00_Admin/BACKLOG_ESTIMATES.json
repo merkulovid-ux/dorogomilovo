@@ -152,6 +152,14 @@
     "YARD-013": {
       "sp": 2,
       "basis": "Sprint 9 courtyard focus: Ballerinas/4s2 greenery, dog park bench per A-07, yellow diamond garage panel per A-01"
+    },
+    "YARD-014": {
+      "sp": 2,
+      "basis": "PBR before Sprint 10: texture courtyard District Ground apron near 4s2/garages/Ballerinas + double-sided/outward shell check on 3rd garage south wall"
+    },
+    "PROCESS-084": {
+      "sp": 1,
+      "basis": "Sprint 9 Retro: automated COURTYARD_PROPORTIONS_AUDIT in export_unified_v41_to_unity.py"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

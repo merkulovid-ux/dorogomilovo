@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "f9babaec698d1e735368bec3347fd0918f97a6a31141e23e48ebc2f5b95721dd",
+  "source_master_sha256": "ebf4777621ed6cac749f7f2543ba0033dadcb20cf9386fe2bc873498fb1cb831",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "863c5d40e9dab08a2a7d33dd154538263735cc4e070c979990ae4c0f35f6ab2f",
-  "mesh_count": 447,
+  "geometry_sha256": "00160d029f8be36e7b33797a46b60611605d5e6c68df27b69b0125489ddb1b69",
+  "mesh_count": 457,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -183,11 +183,17 @@
       "original_brick": false
     },
     {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Courtyard_Grass_Tile.png",
+      "courtyard_base_color_sha256": "0e6bdfe3a9f75007f8c83d4b5db9bf8719742089ef0c8a379377a42a813e1cd6",
+      "courtyard_alpha_clip": false,
+      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Courtyard_Grass_Normal.png",
+      "courtyard_normal_sha256": "a40dda30c4a21f1545342ec2dbd70796e7d9170660df5e7d8206d0f575dc37ef",
+      "courtyard_bump_scale": 0.55,
       "name": "Grass",
       "color": [
-        0.15000000596046448,
-        0.2199999988079071,
-        0.07999999821186066,
+        1.0,
+        1.0,
+        1.0,
         1.0
       ],
       "roughness": 0.9200000166893005,
@@ -495,14 +501,20 @@
       "original_brick": false
     },
     {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Courtyard_Asphalt_Tile.png",
+      "courtyard_base_color_sha256": "98c4e66f34ab9e2b9451ba79372ada519249798b0ceb1b1b0a563e51a13d7d67",
+      "courtyard_alpha_clip": false,
+      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Courtyard_Asphalt_Normal.png",
+      "courtyard_normal_sha256": "50296860b98a8156f131ec1ab48ec062ae8d596f067492edafe4411bd212381d",
+      "courtyard_bump_scale": 0.65,
       "name": "Asphalt",
       "color": [
-        0.07000000029802322,
-        0.07500000298023224,
-        0.07999999821186066,
+        1.0,
+        1.0,
+        1.0,
         1.0
       ],
-      "roughness": 0.8999999761581421,
+      "roughness": 0.8600000143051147,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
@@ -1276,7 +1288,7 @@
     },
     {
       "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Courtyard_Grass_Tile.png",
-      "courtyard_base_color_sha256": "18a270bfd2f8b6023dc03e0492ebbf88433a86d0fc37245f74bfc3d5b3ec39ca",
+      "courtyard_base_color_sha256": "0e6bdfe3a9f75007f8c83d4b5db9bf8719742089ef0c8a379377a42a813e1cd6",
       "courtyard_alpha_clip": false,
       "name": "YARD010A :: DogPark Lawn",
       "color": [
@@ -1580,6 +1592,300 @@
         1.0
       ],
       "roughness": 0.550000011920929,
+      "metallic": 0.4000000059604645,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD013 :: Garage Corrugated Roof",
+      "color": [
+        0.41999998688697815,
+        0.4399999976158142,
+        0.46000000834465027,
+        1.0
+      ],
+      "roughness": 0.5799999833106995,
+      "metallic": 0.3499999940395355,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Courtyard_Garage_YellowDiamond.png",
+      "courtyard_base_color_sha256": "0388fa6bee338e2d86bc9cb518de8530a5a79bee962cf0fadc509717adacd304",
+      "courtyard_alpha_clip": false,
+      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Courtyard_Garage_YellowDiamond_Normal.png",
+      "courtyard_normal_sha256": "bf4cfd4a1bd108e85b1068cd32fff533f1a30b476a3f2a70b76d19ad5b273e1e",
+      "courtyard_bump_scale": 0.85,
+      "name": "YARD013 :: Garage Yellow Diamond Panel",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.5199999809265137,
+      "metallic": 0.2800000011920929,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD013 :: Shrub Foliage Dark",
+      "color": [
+        0.05999999865889549,
+        0.17000000178813934,
+        0.04500000178813934,
+        1.0
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD013 :: Shrub Foliage Mid",
+      "color": [
+        0.10000000149011612,
+        0.23999999463558197,
+        0.05999999865889549,
+        1.0
+      ],
+      "roughness": 0.8399999737739563,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD013 :: Flowerbed Blooms",
+      "color": [
+        0.6200000047683716,
+        0.2199999988079071,
+        0.2800000011920929,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD013 :: Flowerbed Curb",
+      "color": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.46000000834465027,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD013 :: Flowerbed Soil",
+      "color": [
+        0.09000000357627869,
+        0.06499999761581421,
+        0.04500000178813934,
+        1.0
+      ],
+      "roughness": 0.9399999976158142,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD013 :: Metal Trash Bin",
+      "color": [
+        0.11999999731779099,
+        0.1899999976158142,
+        0.14000000059604645,
+        1.0
+      ],
+      "roughness": 0.5199999809265137,
+      "metallic": 0.44999998807907104,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4009 :: Entrance Handrail Metal",
+      "color": [
+        0.11999999731779099,
+        0.14000000059604645,
+        0.1599999964237213,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.7200000286102295,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Plaque_Entrance_1.png",
+      "courtyard_base_color_sha256": "3e6c93dfa5258e18a9058bc07349679ce8d1bdb5246a1a4d9dc5642f12ce73c1",
+      "courtyard_alpha_clip": false,
+      "name": "H4009 :: Plaque Entrance 1",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Plaque_Entrance_2.png",
+      "courtyard_base_color_sha256": "4e3bf748b6b81cdd852a8d1cb7c404d71789cd2716593b1fed4033971bdb6e9e",
+      "courtyard_alpha_clip": false,
+      "name": "H4009 :: Plaque Entrance 2",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Plaque_Entrance_3.png",
+      "courtyard_base_color_sha256": "689841025a25f7ec597d13c868a708680f52186a5758b85937a14a37d7ea5485",
+      "courtyard_alpha_clip": false,
+      "name": "H4009 :: Plaque Entrance 3",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Plaque_Entrance_4.png",
+      "courtyard_base_color_sha256": "b113e2f790ae3421c2cbadb6904375396d29b9d512bb04a07098c46cb4d3b2ca",
+      "courtyard_alpha_clip": false,
+      "name": "H4009 :: Plaque Entrance 4",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Plaque_Entrance_5.png",
+      "courtyard_base_color_sha256": "f97298787d20ba2c500b5b972741b77796eb767853996cd790f9afb31a75ae21",
+      "courtyard_alpha_clip": false,
+      "name": "H4009 :: Plaque Entrance 5",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Plaque_Entrance_6.png",
+      "courtyard_base_color_sha256": "58b48efc71144e7941234ea4c2a39b4e57933bdcb762c21fe6de005602cc78b1",
+      "courtyard_alpha_clip": false,
+      "name": "H4009 :: Plaque Entrance 6",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4009 :: Courtyard Bench Wood",
+      "color": [
+        0.3799999952316284,
+        0.20999999344348907,
+        0.09000000357627869,
+        1.0
+      ],
+      "roughness": 0.7799999713897705,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4009 :: Courtyard Bench Iron",
+      "color": [
+        0.07999999821186066,
+        0.09000000357627869,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.47999998927116394,
+      "metallic": 0.6800000071525574,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4009 :: Courtyard Trash Bin",
+      "color": [
+        0.14000000059604645,
+        0.2199999988079071,
+        0.1599999964237213,
+        1.0
+      ],
+      "roughness": 0.5199999809265137,
       "metallic": 0.4000000059604645,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
@@ -2193,6 +2499,21 @@
       ],
       "roughness": 0.44999998807907104,
       "metallic": 0.7200000286102295,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD012 :: Concrete Curb",
+      "color": [
+        0.5,
+        0.5,
+        0.47999998927116394,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",

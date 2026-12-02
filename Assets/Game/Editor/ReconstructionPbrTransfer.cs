@@ -22,6 +22,8 @@ namespace Dorogomilovo.Editor
         public float roughness, metallic;
         public bool original_brick;
         public string courtyard_base_color_texture, courtyard_base_color_sha256;
+        public string courtyard_normal_texture, courtyard_normal_sha256;
+        public float courtyard_bump_scale;
         public bool courtyard_alpha_clip;
     }
 

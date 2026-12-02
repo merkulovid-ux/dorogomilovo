@@ -411,17 +411,28 @@ export async function runSync() {
     const currentSorted = [...new Set(existingLabels)].sort().join("\n");
     const targetState = targetStatus === "Done" ? "closed" : "open";
     const normalizedCurrentState = String(currentState ?? "open").toLowerCase();
+    const labelsChanged = currentSorted !== nextLabels.join("\n");
+    const stateChanged = normalizedCurrentState !== targetState;
     const milestoneMismatch = targetMilestoneNum != null && currentMilestoneNum !== targetMilestoneNum;
-    if (currentSorted === nextLabels.join("\n") && normalizedCurrentState === targetState && !milestoneMismatch) {
-      return false;
+    if (!labelsChanged && !stateChanged && !milestoneMismatch) {
+      return { updated: false, stateChanged: false, labelsOrMilestoneChanged: false };
     }
     const patchBody = { labels: nextLabels, state: targetState };
+    if (stateChanged) {
+      patchBody.state_reason = targetState === "closed" ? "completed" : "reopened";
+    }
     if (targetMilestoneNum != null) patchBody.milestone = targetMilestoneNum;
     await githubRest(`/repos/${owner}/${repo}/issues/${issueNumber}`, {
       method: "PATCH",
       body: JSON.stringify(patchBody),
     });
-    return true;
+    return {
+      updated: true,
+      stateChanged,
+      labelsOrMilestoneChanged: labelsChanged || milestoneMismatch,
+      fromState: normalizedCurrentState,
+      toState: targetState,
+    };
   }
 
   async function setSingleSelect(projectId, itemId, fieldId, optionId) {
@@ -495,6 +506,7 @@ export async function runSync() {
     sizeUpdated: [],
     iterationUpdated: [],
     labelUpdated: [],
+    stateUpdated: [],
   };
 
   for (const card of backlogCards.values()) {
@@ -547,9 +559,10 @@ export async function runSync() {
         if (targetStatus === "Done") {
           await githubRest(`/repos/${owner}/${repo}/issues/${issue.number}`, {
             method: "PATCH",
-            body: JSON.stringify({ state: "closed" }),
+            body: JSON.stringify({ state: "closed", state_reason: "completed" }),
           });
           issue.state = "closed";
+          summary.stateUpdated.push(`${card.id}: #${issue.number} open -> closed`);
         }
         summary.created.push(`${card.id}: #${issue.number}`);
       } else {
@@ -580,20 +593,23 @@ export async function runSync() {
         await setIteration(project.id, itemId, iterationField.id, targetIteration.id);
         summary.iterationUpdated.push(`${card.id}: unset -> ${targetIteration.title}`);
       }
-      if (
-        await updateIssueMeta(
-          issue.number,
-          getIssueLabelNames(issue),
-          issue.state,
-          issue.milestone?.number ?? null,
-          card,
-          targetStatus,
-          targetPriority,
-          inSprint,
-          targetMilestoneNum,
-        )
-      ) {
+      const metaRes = await updateIssueMeta(
+        issue.number,
+        getIssueLabelNames(issue),
+        issue.state,
+        issue.milestone?.number ?? null,
+        card,
+        targetStatus,
+        targetPriority,
+        inSprint,
+        targetMilestoneNum,
+      );
+      if (metaRes.labelsOrMilestoneChanged) {
         summary.labelUpdated.push(`${card.id}: #${issue.number}`);
+      }
+      if (metaRes.stateChanged) {
+        summary.stateUpdated.push(`${card.id}: #${issue.number} ${metaRes.fromState} -> ${metaRes.toState}`);
+        issue.state = metaRes.toState;
       }
       projectItemById.set(card.id, { id: itemId, content: issue });
       summary.added.push(`${card.id}: #${issue.number} -> ${statusOption.name}`);
@@ -648,7 +664,7 @@ export async function runSync() {
       summary.iterationUpdated.push(`${card.id}: unset -> ${targetIteration.title}`);
     }
     if (metaNeedsUpdate) {
-      await updateIssueMeta(
+      const metaRes = await updateIssueMeta(
         item.content.number,
         existingLabels,
         item.content.state,
@@ -659,12 +675,17 @@ export async function runSync() {
         inSprint,
         targetMilestoneNum,
       );
-      summary.labelUpdated.push(`${card.id}: #${item.content.number}`);
+      if (metaRes.labelsOrMilestoneChanged) {
+        summary.labelUpdated.push(`${card.id}: #${item.content.number}`);
+      }
+      if (metaRes.stateChanged) {
+        summary.stateUpdated.push(`${card.id}: #${item.content.number} ${metaRes.fromState} -> ${metaRes.toState}`);
+      }
     }
   }
 
   console.log(
-    `GitHub Project sync complete. Created ${summary.created.length}, added ${summary.added.length}, statusUpdated ${summary.statusUpdated.length}, estimateUpdated ${summary.estimateUpdated.length}, priorityUpdated ${summary.priorityUpdated.length}, sizeUpdated ${summary.sizeUpdated.length}, iterationUpdated ${summary.iterationUpdated.length}, labelUpdated ${summary.labelUpdated.length}.`,
+    `GitHub Project sync complete. Created ${summary.created.length}, added ${summary.added.length}, statusUpdated ${summary.statusUpdated.length}, estimateUpdated ${summary.estimateUpdated.length}, priorityUpdated ${summary.priorityUpdated.length}, sizeUpdated ${summary.sizeUpdated.length}, iterationUpdated ${summary.iterationUpdated.length}, labelUpdated ${summary.labelUpdated.length}, stateUpdated ${summary.stateUpdated.length}.`,
   );
   return summary;
 }

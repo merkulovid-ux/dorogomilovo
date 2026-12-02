@@ -101,3 +101,12 @@ Committed `8 SP` (`PROCESS-073` `1 SP` + `PROCESS-080` `2 SP` + `PROCESS-081` `1
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_8
+
+## После Sprint 9 Review/Retro — 02.12.2026
+Committed `8 SP` (`PROCESS-083` `1 SP` + `H4-009` `3 SP` + `YARD-012` `2 SP` + `YARD-013` `2 SP`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (`PROCESS-083` `done` с автозакрытием Issue в GitHub; `H4-009`, `YARD-012`, `YARD-013` `needs_review` с `technical_verification: PASS`, `WALKABILITY_AUDIT_PASS checked=11 blocked=0`, `UNITY_EXIT_CODE=0`). Сверх плана (emergent, без ретро-SP): проведён метрический аудит двора (`COURTYARD_GEOMETRY_PROPORTIONS_AUDIT_2026-12-02.md`), выполнены все 5 метрических правок геометрии/расстояний двора и добавлена сквозная поддержка `_BumpMap` Normal Maps в PBR manifest v2 → Unity URP.
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 7/8/9):** `(8 + 8 + 8) / 3 = 8.00 SP/цикл` (по 9 циклам `5.44 SP/цикл`; пять спринтов подряд `carryover = 0 SP`).
+- **Human-accepted / release throughput:** `1 SP` (`PROCESS-083`) закрыт инструментально; `7 SP` (`H4-009`, `YARD-012`, `YARD-013`) + `5 SP` прошлых спринтов (`YARD-010B`, `YARD-011`) ожидают живой прогулки пользователя в `Berezhki.exe` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 10:** `8 SP` (`H4-010A` `3 SP` + `ENV-003A` `2 SP` + `YARD-014` `2 SP` + `PROCESS-084` `1 SP`, все ≤ `3 SP` по `PROCESS-076`).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_9

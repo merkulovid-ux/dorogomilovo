@@ -220,6 +220,7 @@ test("sync_github_project syncs 5-column Status, Priority, Size, Estimate, Itera
         const issue = issues.find((i) => i.number === num);
         if (body.labels) issue.labels = body.labels;
         if (body.state) issue.state = body.state;
+        if (body.state_reason) issue.state_reason = body.state_reason;
         if (body.milestone != null) issue.milestone = milestones.find((m) => m.number === body.milestone) ?? null;
         const pItem = projectItems.find((it) => it.content.number === num);
         if (pItem) {
@@ -276,7 +277,50 @@ test("sync_github_project syncs 5-column Status, Priority, Size, Estimate, Itera
     assert.equal(run2.status, 0, run2.stderr + run2.stdout);
     assert.match(
       run2.stdout,
-      /Created 0, added 0, statusUpdated 0, estimateUpdated 0, priorityUpdated 0, sizeUpdated 0, iterationUpdated 0, labelUpdated 0/,
+      /Created 0, added 0, statusUpdated 0, estimateUpdated 0, priorityUpdated 0, sizeUpdated 0, iterationUpdated 0, labelUpdated 0, stateUpdated 0/,
+    );
+
+    // Third run: PROCESS-083 — auto-close existing open issue when moved to done & reopen when moved back
+    writeFileSync(
+      backlogPath,
+      [
+        "# Бэклог — Example Mapping",
+        "",
+        "## GITHUB-002 — Настроить GitHub на 100%",
+        "",
+        "Статус: done. Уточнение карты: examples_recorded.",
+        "",
+        "- 🔵 **GITHUB-002-R01**: Все 17 полей синхронизированы.",
+        "",
+        "## H4-007 — Правка кладки Q07 и подъездов",
+        "",
+        "Статус: needs_review. Уточнение карты: examples_recorded.",
+        "",
+        "- 🔵 **H4-007-R01**: Горизонтальные швы через угол.",
+        "",
+        "## PROCESS-074 — Проверка SHA кадров",
+        "",
+        "Статус: in_progress. Уточнение карты: examples_recorded.",
+        "",
+        "- 🔵 **PROCESS-074-R01**: Манифест проверяет sourceSHA.",
+        "",
+      ].join("\n"),
+      "utf8",
+    );
+    const run3 = await runChild(["Tools/sync_github_project.mjs"], env);
+    assert.equal(run3.status, 0, run3.stderr + run3.stdout);
+    assert.match(run3.stdout, /stateUpdated 2/);
+    const gh2Issue = issues.find((i) => i.title.startsWith("GITHUB-002:"));
+    assert.equal(gh2Issue.state, "closed");
+    assert.equal(gh2Issue.state_reason, "completed");
+    assert.equal(procIssue.state, "open");
+    assert.equal(procIssue.state_reason, "reopened");
+
+    const run4 = await runChild(["Tools/sync_github_project.mjs"], env);
+    assert.equal(run4.status, 0, run4.stderr + run4.stdout);
+    assert.match(
+      run4.stdout,
+      /Created 0, added 0, statusUpdated 0, estimateUpdated 0, priorityUpdated 0, sizeUpdated 0, iterationUpdated 0, labelUpdated 0, stateUpdated 0/,
     );
   } finally {
     server.closeAllConnections?.();

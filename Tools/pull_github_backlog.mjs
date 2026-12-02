@@ -59,8 +59,8 @@ for (const iss of issues) {
   const labels = (iss.labels || []).map((l) => (typeof l === "string" ? l : l.name));
   let expectedStatus = iss.state === "closed" ? "done" : "todo";
   if (iss.state === "open") {
-    if (labels.includes("status:in-progress")) expectedStatus = "in_progress";
-    else if (labels.includes("status:needs-review")) expectedStatus = "needs_review";
+    if (labels.includes("status:now") || labels.includes("status:in-progress")) expectedStatus = "in_progress";
+    else if (labels.includes("status:review") || labels.includes("needs-review") || labels.includes("status:needs-review")) expectedStatus = "needs_review";
   }
   ghMap.set(id, { id, number: iss.number, state: iss.state, title: cleanTitle, expectedStatus, body: iss.body || "" });
 }

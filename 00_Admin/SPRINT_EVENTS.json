@@ -227,8 +227,8 @@
       "human_acceptance": "PROCESS_073_080_081_082_done_YARD_011_pending"
     },
     "9": {
-      "status": "active",
-      "phase": "development",
+      "status": "closed",
+      "phase": "awaiting_next_planning",
       "capacity_sp": 8,
       "committed": [
         {
@@ -256,7 +256,10 @@
       "capacity_basis": "user_refocused_sprint9_inner_courtyard_8sp",
       "start_date": "2026-12-02",
       "end_date": "2026-12-16",
-      "timezone": "Europe/Moscow"
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "PROCESS_083_done_H4_009_YARD_012_YARD_013_pending"
     }
   },
   "events": [
@@ -686,7 +689,49 @@
       "at": "2026-12-02T13:46:00+00:00",
       "artifact": "SPRINT_9.md",
       "actor": "Scrum Master under explicit user authorization",
-      "result": "Sprint 9 planned (8 SP): PROCESS-083 (1), H4-010A (3), ENV-003A (2), YARD-012 (2); WIP<=1"
+      "result": "Sprint 9 planned & refocused on inner courtyard (8 SP): PROCESS-083 (1), H4-009 (3), YARD-012 (2), YARD-013 (2); WIP<=1"
+    },
+    {
+      "sprint": 9,
+      "kind": "review",
+      "status": "completed",
+      "execution": "full_template_review_with_web_research_and_4_personas",
+      "trigger": "Sprint 9 8/8 SP + 5 courtyard metric fixes implemented and verified in Berezhki.exe",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-02T14:36:00+00:00",
+      "artifact": "SPRINT_9_REVIEW.md",
+      "result": "8/8 implementation SP (PROCESS-083 done, H4-009/YARD-012/YARD-013 needs_review) + 5 metric courtyard fixes; WALKABILITY 11/11 PASS; Normal Maps in URP verified"
+    },
+    {
+      "sprint": 9,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective_with_habr_and_github_research",
+      "trigger": "After Sprint 9 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-02T14:36:30+00:00",
+      "artifact": "SPRINT_9_RETROSPECTIVE.md",
+      "result": "Closed-slab rule for URP backface culling; PROCESS-084 added for automated COURTYARD_PROPORTIONS_AUDIT"
+    },
+    {
+      "sprint": 9,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 9 Review and Retrospective",
+      "at": "2026-12-02T14:37:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, rolling velocity 8.00 SP/cycle (S7-S9), Sprint 10 capacity hypothesis 8 SP"
+    },
+    {
+      "sprint": 10,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "inter_sprint_pbr_example_mapping",
+      "trigger": "Before Sprint 10 Planning",
+      "at": "2026-12-02T14:37:30+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_10_2026-12-02.md",
+      "result": "Example Mapping prepared for Sprint 10 candidates (8 SP: H4-010A 3 + ENV-003A 2 + YARD-014 2 + PROCESS-084 1)"
     }
   ]
 }

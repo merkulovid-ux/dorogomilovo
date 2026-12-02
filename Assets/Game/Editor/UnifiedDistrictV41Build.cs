@@ -26,27 +26,54 @@ namespace Dorogomilovo.Editor
         static void ApplyCourtyardTexture(Material material, PbrExportMaterial record)
         {
             const string root = "Assets/Game/Art/Reconstruction/CourtyardMaps/";
-            var path = record.courtyard_base_color_texture;
-            if (path != root + Path.GetFileName(path) || !path.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("Invalid courtyard texture path: " + path);
-            using (var sha = System.Security.Cryptography.SHA256.Create())
-            using (var stream = File.OpenRead(path))
+            if (!string.IsNullOrEmpty(record.courtyard_base_color_texture))
             {
-                var digest = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
-                if (!string.Equals(digest, record.courtyard_base_color_sha256, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException("Courtyard texture hash mismatch: " + path);
+                var path = record.courtyard_base_color_texture;
+                if (path != root + Path.GetFileName(path) || !path.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Invalid courtyard texture path: " + path);
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                using (var stream = File.OpenRead(path))
+                {
+                    var digest = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
+                    if (!string.Equals(digest, record.courtyard_base_color_sha256, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException("Courtyard texture hash mismatch: " + path);
+                }
+                var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                if (!texture) throw new InvalidDataException("Courtyard texture has not imported: " + path);
+                material.SetTexture("_BaseMap", texture);
+                if (record.courtyard_alpha_clip)
+                {
+                    material.SetFloat("_AlphaClip", 1f);
+                    material.SetFloat("_Cutoff", .5f);
+                    material.SetFloat("_Cull", 0f);
+                    material.EnableKeyword("_ALPHATEST_ON");
+                    material.SetOverrideTag("RenderType", "TransparentCutout");
+                    material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+                }
             }
-            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-            if (!texture) throw new InvalidDataException("Courtyard texture has not imported: " + path);
-            material.SetTexture("_BaseMap", texture);
-            if (record.courtyard_alpha_clip)
+            if (!string.IsNullOrEmpty(record.courtyard_normal_texture))
             {
-                material.SetFloat("_AlphaClip", 1f);
-                material.SetFloat("_Cutoff", .5f);
-                material.SetFloat("_Cull", 0f);
-                material.EnableKeyword("_ALPHATEST_ON");
-                material.SetOverrideTag("RenderType", "TransparentCutout");
-                material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+                var nPath = record.courtyard_normal_texture;
+                if (nPath != root + Path.GetFileName(nPath) || !nPath.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Invalid courtyard normal texture path: " + nPath);
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                using (var stream = File.OpenRead(nPath))
+                {
+                    var digest = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
+                    if (!string.Equals(digest, record.courtyard_normal_sha256, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException("Courtyard normal texture hash mismatch: " + nPath);
+                }
+                var tImp = AssetImporter.GetAtPath(nPath) as TextureImporter;
+                if (tImp != null && tImp.textureType != TextureImporterType.NormalMap)
+                {
+                    tImp.textureType = TextureImporterType.NormalMap;
+                    tImp.SaveAndReimport();
+                }
+                var nTex = AssetDatabase.LoadAssetAtPath<Texture2D>(nPath);
+                if (!nTex) throw new InvalidDataException("Courtyard normal texture has not imported: " + nPath);
+                material.SetTexture("_BumpMap", nTex);
+                material.SetFloat("_BumpScale", record.courtyard_bump_scale > 0.001f ? record.courtyard_bump_scale : 0.65f);
+                material.EnableKeyword("_NORMALMAP");
             }
         }
         public static void VerifyCourtyardTextures()
@@ -153,7 +180,8 @@ namespace Dorogomilovo.Editor
                 else
                 {
                     ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
-                    if (!string.IsNullOrEmpty(m.courtyard_base_color_texture)) ApplyCourtyardTexture(mat, m);
+                    if (!string.IsNullOrEmpty(m.courtyard_base_color_texture) || !string.IsNullOrEmpty(m.courtyard_normal_texture))
+                        ApplyCourtyardTexture(mat, m);
                 }
                 mat.enableInstancing = true;
                 EditorUtility.SetDirty(mat);
@@ -481,9 +509,9 @@ namespace Dorogomilovo.Editor
                 ("Entrance5RoadTurn", new Vector3(-20.0f, -15.0f, 0f)),
                 ("GarageAccessRoad", new Vector3(-34.0f, -9.0f, 0f)),
                 ("InFrontOfMural", new Vector3(-56.0f, -8.0f, 0f)),
-                ("NearDogParkGate", new Vector3(-41.5f, -35.5f, 0f)),
-                ("InsideDogParkWicket", new Vector3(-45.5f, -39.5f, 0f)),
-                ("InsideDogParkCenter", new Vector3(-56.5f, -37.0f, 0f)),
+                ("NearDogParkGate", new Vector3(-37.46f, -28.60f, 0f)),
+                ("InsideDogParkWicket", new Vector3(-41.46f, -32.60f, 0f)),
+                ("InsideDogParkCenter", new Vector3(-52.46f, -30.10f, 0f)),
                 ("Boilerhouse4s2Entrance", new Vector3(-29.0f, 15.5f, 0f)),
             };
             int blockedWalkPts = 0;
@@ -588,14 +616,16 @@ namespace Dorogomilovo.Editor
             }
             CaptureBlenderView(new Vector3(-46.2f, -55.8f, 1.76f), new Vector3(-42.5f, -47.8f, 1.35f), 44f, "unity-yard010a-entry-pedestrian.png");
             CaptureBlenderView(new Vector3(-43.2f, -50.6f, 1.75f), new Vector3(-38.9f, -46.3f, 1.25f), 37f, "unity-yard010a-booth.png");
-            CaptureBlenderView(new Vector3(-47.6f, -33.2f, 1.15f), new Vector3(-48.8f, -30.5f, 0.35f), 37f, "unity-yard010a-foliage.png");
-            CaptureBlenderView(new Vector3(-59.4f, -36.8f, 1.55f), new Vector3(-62.8f, -34.8f, 0.45f), 37f, "unity-yard010a-gazebo-step.png");
-            // 7. YARD-010A & YARD-010B QA views (02.12.2026)
+            CaptureBlenderView(new Vector3(-43.6f, -26.3f, 1.15f), new Vector3(-44.8f, -23.6f, 0.35f), 37f, "unity-yard010a-foliage.png");
+            CaptureBlenderView(new Vector3(-55.4f, -29.9f, 1.55f), new Vector3(-58.8f, -27.9f, 0.45f), 37f, "unity-yard010a-gazebo-step.png");
+            // 7. YARD-010A, YARD-010B & Sprint 9 QA views (02.12.2026)
             CaptureBlenderView(new Vector3(-43.0f, -17.5f, 1.7f), new Vector3(-63.5f, -5.5f, 1.2f), 45f, "unity-yard010a-mural.png");
-            CaptureBlenderView(new Vector3(-18.5f, -13.5f, 1.65f), new Vector3(-26.5f, -6.5f, 1.2f), 45f, "unity-yard010a-ballerinas.png");
-            CaptureBlenderView(new Vector3(-20.0f, -4.0f, 1.75f), new Vector3(-35.5f, 11.5f, 1.3f), 45f, "unity-yard010b-4s2.png");
+            CaptureBlenderView(new Vector3(-21.5f, -13.0f, 1.65f), new Vector3(-28.7f, -6.2f, 1.2f), 45f, "unity-yard010a-ballerinas.png");
+            CaptureBlenderView(new Vector3(-20.0f, -4.0f, 1.75f), new Vector3(-35.5f, 11.5f, 1.65f), 48f, "unity-yard010b-4s2.png");
             CaptureBlenderView(new Vector3(-16.0f, 14.0f, 5.5f), new Vector3(-34.0f, 28.0f, 1.2f), 50f, "unity-yard010b-playgrounds.png");
             CaptureBlenderView(new Vector3(-45.5f, -56.5f, 2.2f), new Vector3(-47.8f, -47.5f, 1.1f), 44f, "unity-yard010a-gate-housing.png");
+            CaptureBlenderView(new Vector3(-44.0f, -3.5f, 1.65f), new Vector3(-52.9f, 6.1f, 1.45f), 46f, "unity-yard013-garage-yellow.png");
+            CaptureBlenderView(new Vector3(14.5f, 55.0f, 1.65f), new Vector3(21.7f, 51.1f, 1.45f), 46f, "unity-h4009-entrance1.png");
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",

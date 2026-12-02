@@ -250,5 +250,9 @@ Sprint 8 (8/8 SP, carryover 0) официально закрыт строго п
 Next Scrum event: Sprint 9 Planning
 
 ## Старт Sprint 9 · 02.12.2026
-Sprint 9 (8 SP: PROCESS-083 1 + H4-010A 3 + ENV-003A 2 + YARD-012 2) спланирован по итогам Sprint 8 Review и Retrospective.
+Sprint 9 (8 SP: PROCESS-083 1 + H4-009 3 + YARD-012 2 + YARD-013 2) спланирован с фокусом на внутреннем дворе по итогам Sprint 8 Review/Retrospective и запроса пользователя.
 Next Scrum event: Sprint 9 Development
+
+## Закрытие Sprint 9 · 02.12.2026
+Sprint 9 (`8/8 SP`, `carryover = 0 SP`) официально завершён строго по полным шаблонам (`SPRINT_9_REVIEW.md`, `SPRINT_9_RETROSPECTIVE.md`, `FORECAST_UPDATED_AFTER_SPRINT_9`, `PBR_BEFORE_SPRINT_10_2026-12-02.md`). Выполнены `PROCESS-083` (`done`), `H4-009`, `YARD-012`, `YARD-013` (`needs_review`, `technical_verification: PASS`) + все 5 метрических правок двора из `00_Admin/COURTYARD_GEOMETRY_PROPORTIONS_AUDIT_2026-12-02.md`. `DorogomilovoUnified.blend` (`SHA ebf47776...`), `Berezhki.exe` (`UNITY_EXIT_CODE=0`, `WALKABILITY_AUDIT_PASS checked=11 blocked=0`, Normal Maps в URP проверены глазами).
+Next Scrum event: Sprint 10 Planning

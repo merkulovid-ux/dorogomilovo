@@ -184,24 +184,42 @@ def extract_material_record(mat, brick_records: dict) -> dict:
     alpha = min(1.0, max(0.0, alpha if math.isfinite(alpha) else 1.0))
 
     courtyard_map = {}
-    if mat.name.startswith("YARD010A :: ") and bsdf is not None and bsdf.inputs["Base Color"].is_linked:
+    maps_dir = (BRICK_MAPS_JSON.parent.parent / "CourtyardMaps").resolve()
+    if bsdf is not None and bsdf.inputs["Base Color"].is_linked:
         color_link = bsdf.inputs["Base Color"].links[0]
         node = color_link.from_node
         if node.type == "TEX_IMAGE" and node.image:
-            maps = BRICK_MAPS_JSON.parent.parent / "CourtyardMaps"
-            path = (maps / Path(bpy.path.abspath(node.image.filepath)).name).resolve()
-            if not path.is_relative_to(maps.resolve()) or not path.is_file():
+            raw_path = Path(bpy.path.abspath(node.image.filepath))
+            path = (maps_dir / raw_path.name).resolve()
+            if path.is_relative_to(maps_dir) and path.is_file():
+                digest = sha256_file(path)
+                if node.image.packed_file and hashlib.sha256(node.image.packed_file.data).hexdigest() != digest:
+                    raise ValueError(f"Packed courtyard image differs from Unity source: {path}")
+                alpha_socket = bsdf.inputs["Alpha"]
+                courtyard_map = {
+                    "courtyard_base_color_texture": path.relative_to(ROOT).as_posix(),
+                    "courtyard_base_color_sha256": digest,
+                    "courtyard_alpha_clip": alpha_socket.is_linked and alpha_socket.links[0].from_node == node,
+                }
+                color = [1.0, 1.0, 1.0, 1.0]
+            elif mat.name.startswith("YARD010A :: "):
                 raise FileNotFoundError(f"Missing courtyard map for {mat.name}: {path}")
-            digest = sha256_file(path)
-            if node.image.packed_file and hashlib.sha256(node.image.packed_file.data).hexdigest() != digest:
-                raise ValueError(f"Packed courtyard image differs from Unity source: {path}")
-            alpha_socket = bsdf.inputs["Alpha"]
-            courtyard_map = {
-                "courtyard_base_color_texture": path.relative_to(ROOT).as_posix(),
-                "courtyard_base_color_sha256": digest,
-                "courtyard_alpha_clip": alpha_socket.is_linked and alpha_socket.links[0].from_node == node,
-            }
-            color = [1.0, 1.0, 1.0, 1.0]
+    if bsdf is not None and bsdf.inputs["Normal"].is_linked:
+        n_node = bsdf.inputs["Normal"].links[0].from_node
+        tex_node = None
+        bump_scale = 0.7
+        if n_node.type == "NORMAL_MAP":
+            bump_scale = float(n_node.inputs["Strength"].default_value)
+            if n_node.inputs["Color"].is_linked and n_node.inputs["Color"].links[0].from_node.type == "TEX_IMAGE":
+                tex_node = n_node.inputs["Color"].links[0].from_node
+        elif n_node.type == "TEX_IMAGE":
+            tex_node = n_node
+        if tex_node is not None and tex_node.image:
+            n_path = (maps_dir / Path(bpy.path.abspath(tex_node.image.filepath)).name).resolve()
+            if n_path.is_relative_to(maps_dir) and n_path.is_file():
+                courtyard_map["courtyard_normal_texture"] = n_path.relative_to(ROOT).as_posix()
+                courtyard_map["courtyard_normal_sha256"] = sha256_file(n_path)
+                courtyard_map["courtyard_bump_scale"] = round(bump_scale, 4)
 
     return {
         **courtyard_map,
@@ -334,10 +352,10 @@ def optimize_scene_for_unity_export(scene, selected):
         merged_objs.append(b_obj)
 
     final_selected = keep_direct + merged_objs
-    # PROCESS-082: Audit UV0 on all YARD010A/YARD010B/YARD011 meshes before FBX export
+    # PROCESS-082: Audit UV0 on all YARD010A/YARD010B/YARD011/YARD012/YARD013/H4009 meshes before FBX export
     yard_missing_uv = [
         o.name for o in final_selected
-        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "Boilerhouse4s2", "Third row"))
+        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "YARD012", "YARD013", "H4009", "Boilerhouse4s2", "Third row"))
         and not o.data.uv_layers
     ]
     print(f"EXPORT_UV_AUDIT yard_missing_uv={yard_missing_uv}", flush=True)
