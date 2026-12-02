@@ -148,6 +148,10 @@
     "YARD-012": {
       "sp": 2,
       "basis": "Sprint 9 Planning: asphalt & grass PBR Normal Map + Macro Variation anti-tiling"
+    },
+    "YARD-013": {
+      "sp": 2,
+      "basis": "Sprint 9 courtyard focus: Ballerinas/4s2 greenery, dog park bench per A-07, yellow diamond garage panel per A-01"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

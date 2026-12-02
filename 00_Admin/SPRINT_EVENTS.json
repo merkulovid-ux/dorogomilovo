@@ -238,22 +238,22 @@
         },
         {
           "sprint_id": "S9-02",
-          "backlog_id": "H4-010A",
+          "backlog_id": "H4-009",
           "sp": 3
         },
         {
           "sprint_id": "S9-03",
-          "backlog_id": "ENV-003A",
+          "backlog_id": "YARD-012",
           "sp": 2
         },
         {
           "sprint_id": "S9-04",
-          "backlog_id": "YARD-012",
+          "backlog_id": "YARD-013",
           "sp": 2
         }
       ],
       "stretch": [],
-      "capacity_basis": "user_approved_sprint9_from_review_and_retro_items_8sp",
+      "capacity_basis": "user_refocused_sprint9_inner_courtyard_8sp",
       "start_date": "2026-12-02",
       "end_date": "2026-12-16",
       "timezone": "Europe/Moscow"
