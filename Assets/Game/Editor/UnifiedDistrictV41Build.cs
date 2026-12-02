@@ -299,9 +299,9 @@ namespace Dorogomilovo.Editor
                 UnityEngine.Object.DestroyImmediate(r.gameObject);
             renderers = renderers.Where(r => r).ToArray();
 
-            // Attach LitMotion InteractiveGate controllers + dynamic BoxColliders to the 3 movable gates/wickets
+            // Attach LitMotion InteractiveGate controllers + thin oriented BoxColliders (never diagonal world AABB!)
             int interactiveGateCount = 0;
-            void SetupInteractiveGate(string rootName, string title, GateMotionKind kind, float angleDeg, Vector3 slideOffset, float duration, float radius)
+            void SetupInteractiveGate(string rootName, string title, GateMotionKind kind, float angleDeg, Vector3 slideOffset, Vector3 leafAxisWorld, float duration, float radius)
             {
                 var root = model.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == rootName);
                 if (!root)
@@ -320,24 +320,51 @@ namespace Dorogomilovo.Editor
                 var childRenderers = root.GetComponentsInChildren<MeshRenderer>();
                 if (childRenderers.Length > 0)
                 {
-                    var b = childRenderers[0].bounds;
-                    for (int i = 1; i < childRenderers.Length; i++) b.Encapsulate(childRenderers[i].bounds);
-                    var box = root.gameObject.AddComponent<BoxCollider>();
-                    box.center = root.InverseTransformPoint(b.center);
-                    var localSize = root.InverseTransformVector(b.size);
+                    // Project all child mesh vertices onto leafAxisWorld & Vector3.up so collider is strictly 0.12 m thick
+                    // along the gate leaf plane (prevents invisible wall on asphalt near booth & gates!)
+                    Vector3 axis = leafAxisWorld;
+                    axis.y = 0f;
+                    axis = axis.sqrMagnitude > 1e-4f ? axis.normalized : Vector3.right;
+                    Vector3 normal = Vector3.Cross(Vector3.up, axis).normalized;
+
+                    float minA = float.MaxValue, maxA = float.MinValue;
+                    float minY = float.MaxValue, maxY = float.MinValue;
+                    float minN = float.MaxValue, maxN = float.MinValue;
+                    foreach (var r in childRenderers)
+                    {
+                        var mf = r.GetComponent<MeshFilter>();
+                        if (!mf || !mf.sharedMesh) continue;
+                        var ltow = r.transform.localToWorldMatrix;
+                        foreach (var v in mf.sharedMesh.vertices)
+                        {
+                            var w = ltow.MultiplyPoint3x4(v);
+                            float a = Vector3.Dot(w, axis);
+                            float n = Vector3.Dot(w, normal);
+                            if (a < minA) minA = a; if (a > maxA) maxA = a;
+                            if (w.y < minY) minY = w.y; if (w.y > maxY) maxY = w.y;
+                            if (n < minN) minN = n; if (n > maxN) maxN = n;
+                        }
+                    }
+                    Vector3 worldCenter = axis * ((minA + maxA) * 0.5f) + Vector3.up * ((minY + maxY) * 0.5f) + normal * ((minN + maxN) * 0.5f);
+                    var colGo = new GameObject(rootName + " — ThinCollider");
+                    colGo.transform.SetParent(root, false);
+                    colGo.transform.position = worldCenter;
+                    colGo.transform.rotation = Quaternion.LookRotation(normal, Vector3.up);
+                    var box = colGo.AddComponent<BoxCollider>();
                     box.size = new Vector3(
-                        Mathf.Max(0.12f, Mathf.Abs(localSize.x)),
-                        Mathf.Max(0.12f, Mathf.Abs(localSize.y)),
-                        Mathf.Max(0.12f, Mathf.Abs(localSize.z)));
+                        Mathf.Max(0.25f, maxA - minA),
+                        Mathf.Max(0.50f, maxY - minY),
+                        0.12f);
                     colliders++;
                 }
                 interactiveGateCount++;
             }
 
             Vector3 gateSlideDir = (east * -0.8597f + north * 0.5108f).normalized;
-            SetupInteractiveGate("Vehicle sliding gate root", "въездные ворота (откат в короб)", GateMotionKind.SlideWorldOffset, 0f, gateSlideDir * 3.75f, 2.4f, 4.5f);
-            SetupInteractiveGate("Pedestrian wicket root", "калитку въезда", GateMotionKind.SwingAroundUpAxis, -90f, Vector3.zero, 0.95f, 3.2f);
-            SetupInteractiveGate("Wicket hinge pivot.003", "калитку собачьей площадки", GateMotionKind.SwingAroundUpAxis, 90f, Vector3.zero, 0.95f, 3.4f);
+            Vector3 dogWicketDir = (east * -0.548f + north * -0.836f).normalized;
+            SetupInteractiveGate("Vehicle sliding gate root", "въездные ворота (откат в короб)", GateMotionKind.SlideWorldOffset, 0f, gateSlideDir * 3.75f, gateSlideDir, 2.4f, 4.5f);
+            SetupInteractiveGate("Pedestrian wicket root", "калитку въезда", GateMotionKind.SwingAroundUpAxis, -90f, Vector3.zero, gateSlideDir, 0.95f, 3.2f);
+            SetupInteractiveGate("Wicket hinge pivot.003", "калитку собачьей площадки", GateMotionKind.SwingAroundUpAxis, 90f, Vector3.zero, dogWicketDir, 0.95f, 3.4f);
             Debug.Log("INTERACTIVE_GATES_CONFIGURED count=" + interactiveGateCount);
 
             var body = renderers.Single(r => r.name == "Бережковская набережная 4");

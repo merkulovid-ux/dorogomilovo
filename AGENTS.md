@@ -14,7 +14,7 @@ Do not edit `.ai-workspace/rules` manually. Refresh it with `project_knowledge_s
 <!-- AI_WORKSPACE_INHERITANCE_END -->
 
 ## Backlog-driven reconstruction
-Read BACKLOG.md before choosing work. Follow the user-required queue, WIP limit1; announce task ID, record source and acceptance evidence, and update status. New observations go into backlog instead of causing untracked task switching. Exterior only; interiors excluded.
+Read BACKLOG.md and 00_Admin/VISUAL_REFERENCE_ATLAS.md (plus 00_Admin/visual_reference_graph.json — full Multi-View Scene Graph with STATIC / SEMI-STATIC (EPOCH) / TRANSIENT permanence layers and cross-view anchors) before choosing work or modeling any object. Follow the user-required queue, WIP limit1; announce task ID, record source and acceptance evidence, and update status. New observations go into backlog instead of causing untracked task switching. Exterior only; interiors excluded.
 
 ## Scoped AI Workspace additions
 

@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "54aa63f8ca9af354a0abb6d88070c892db494608b16d4035fc82159890f823c4",
+  "source_master_sha256": "a26c63014978fdf63006df17a894cec58ab17cc4b63bba9df251e17dc661ce56",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "1af24771a22069715de6b8e158d70fe4e32ecb58c00ca480a183496112c4a3c7",
-  "mesh_count": 445,
+  "geometry_sha256": "a78a73096fb94705bea9b7309d1bc3b2b835ddeaeb81e92f3ca9737601ca83d5",
+  "mesh_count": 444,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -1167,39 +1167,6 @@
       "original_brick": false
     },
     {
-      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Palisadnik_Mural_BaseColor.png",
-      "courtyard_base_color_sha256": "4626bc39ec87464aba93392e65cf59ff1c93360b6e02e67498f3947e245e7cc8",
-      "courtyard_alpha_clip": false,
-      "name": "YARD010A :: Palisadnik Mural Wall",
-      "color": [
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "roughness": 0.7599999904632568,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "YARD010A :: Garage Slate Roof",
-      "color": [
-        0.2199999988079071,
-        0.23000000417232513,
-        0.23999999463558197,
-        1.0
-      ],
-      "roughness": 0.8799999952316284,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
       "name": "YARD010A :: Stork White",
       "color": [
         0.8600000143051147,
@@ -1352,6 +1319,24 @@
         1.0
       ],
       "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Palisadnik_Mural_BaseColor.png",
+      "courtyard_base_color_sha256": "4626bc39ec87464aba93392e65cf59ff1c93360b6e02e67498f3947e245e7cc8",
+      "courtyard_alpha_clip": false,
+      "name": "YARD010A :: Palisadnik Mural Wall",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.7599999904632568,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
