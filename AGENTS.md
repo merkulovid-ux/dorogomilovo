@@ -28,8 +28,8 @@ Canonical baseline remains `.ai-workspace/rules`; supplementary copies have thei
 Center snapshots and other-project examples are context, not automatically project instructions.
 
 
-## Example Mapping — user instruction2026-11-10
-Maintain backlog as yellow stories, blue rules, green concrete examples tied to rule IDs/source IDs, red unresolved questions. BACKLOG.md is canonical. Edit it directly. BACKLOG.json and BACKLOG.html are frozen snapshots. Legacy scripts that regenerate or mutate those snapshots are retired from the live workflow, including Tools/build_example_mapping.py. Preserve task IDs/history; green does not mean implementation accepted. Photo/panorama observations remain separate from metric measurements and user approval. Update only BACKLOG.md.
+## Example Mapping & GitHub Single Source of Truth — updated 2026-12-02
+**GitHub Issues + GitHub Project #5 (`merkulovid-ux/dorogomilovo`, Project #5) is the Single Source of Truth for all tasks and backlog.** Maintain tasks in Example Mapping format (yellow stories, blue rules, green concrete examples tied to rule/source IDs, red unresolved questions). Local `BACKLOG.md` is a synchronized mirror for offline checks and `Tools/sprint_process.py` (check/pull via `node Tools/pull_github_backlog.mjs --check|--apply`, push metadata via `node Tools/sync_github_project.mjs`). `BACKLOG.json` and `BACKLOG.html` are frozen snapshots; legacy generators (`Tools/build_example_mapping.py`) remain retired. Preserve task IDs/history; photo/panorama observations remain separate from metric measurements and user approval.
 
 ## Sprint workflow — adopted by user 2026-11-11
 Apply `00_Admin/TEAM_RULES.md` and `00_Admin/AI_DEVELOPMENT_WORKFLOW.md`; read the active `SPRINT_N.md` and `00_Admin/memory-bank/activeContext.md`. Before the next committed sprint run `Tools/sprint_process.py check --next N`: Review → Retro → Forecast → Planning. Keep sprint rows/canonical backlog aligned, WIP≤1; actual receipts and human acceptance remain separate. Provenance: `.ai-workspace/ProcessAdoptionDogapp/ADOPTION.md`.
