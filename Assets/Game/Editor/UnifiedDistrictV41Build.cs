@@ -633,6 +633,11 @@ namespace Dorogomilovo.Editor
             CaptureBlenderView(new Vector3(-43.5f, -53.2f, 2.2f), new Vector3(-45.8f, -44.2f, 1.1f), 44f, "unity-yard010a-gate-housing.png");
             CaptureBlenderView(new Vector3(-43.0f, -2.5f, 1.65f), new Vector3(-52.5f, 7.5f, 1.45f), 50f, "unity-yard013-garage-yellow.png");
             CaptureBlenderView(new Vector3(14.5f, 55.0f, 1.65f), new Vector3(21.7f, 51.1f, 1.45f), 46f, "unity-h4009-entrance1.png");
+            // 8. Sprint 11 QA views (H4-011 relocated V41 on Entrance 5, restored Entrance 2, YARD-018 north gate, YARD-019 A08 footpath)
+            CaptureBlenderView(new Vector3(-30.5f, -14.5f, 1.75f), new Vector3(-21.0f, -21.5f, 2.40f), 54f, "unity-h4011-entrance5-v41.png");
+            CaptureBlenderView(new Vector3(2.5f, 37.5f, 1.75f), new Vector3(11.0f, 32.8f, 1.85f), 48f, "unity-h4011-entrance2-restored.png");
+            CaptureBlenderView(new Vector3(17.5f, 72.0f, 1.85f), new Vector3(26.0f, 61.0f, 1.30f), 52f, "unity-yard018-north-gate.png");
+            CaptureBlenderView(new Vector3(-19.5f, -4.0f, 1.65f), new Vector3(-8.0f, 15.5f, 1.10f), 50f, "unity-yard019-a08-footpath.png");
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",

@@ -119,3 +119,12 @@ Committed `8 SP` (`PROCESS-084` `1 SP` + `YARD-015` `2 SP` + `YARD-017` `2 SP` +
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_10
+
+## После Sprint 11 Review/Retro — 02.12.2026
+Committed `8 SP` (`QA-002` `1 SP` + `H4-011` `3 SP` + `YARD-018` `2 SP` + `YARD-019` `2 SP`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (`QA-002` `done` — пошаговый чеклист приёмки двора `00_Admin/COURTYARD_HUMAN_ACCEPTANCE_SPRINT10.md`; `H4-011`, `YARD-018`, `YARD-019` `needs_review` с `technical_verification: PASS`, `H4011_VERIFY_APERTURES_PASS rays=342 neg=6 blockers=0`, `COURTYARD_PROPORTIONS_AUDIT_PASS checks=8 errors=[]`, `WALKABILITY_AUDIT_PASS checked=11 blocked=0`, `UNITY_EXIT_CODE=0`, 5 eye-level Blender + 5 Unity URP кадров проверены глазами). Сверх плана (emergent, без ретро-SP): добавлен 8-й Policy-as-Code инвариант позиции `V41` в экспортёр и pure-Python PNG writer без внешних зависимостей.
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 9/10/11):** `(8 + 8 + 8) / 3 = 8.00 SP/цикл` (по 11 циклам `5.91 SP/цикл`; **семь спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `1 SP` (`QA-002`) закрыт инструментально; `7 SP` Sprint 11 (`H4-011`, `YARD-018`, `YARD-019`) + `19 SP` прошлых спринтов ожидают живой прогулки пользователя в `Berezhki.exe` по чеклисту `QA-002` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 12:** `8 SP` (`H4-010A` `3` + `ENV-003A` `2` + `PROCESS-085` `1` + `PROCESS-086` `1` + `YARD-020` `1`, все ≤ `3 SP` по `PROCESS-076`).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_11

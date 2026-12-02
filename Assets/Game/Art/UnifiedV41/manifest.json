@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "00a4f971119fa6714c5cb5c45e15ec10e85f51b4271b58a181e9ccce03273cd4",
+  "source_master_sha256": "d907d8d9971c1788c9bf8e20d0a5fa29f239b6428cfef605ee26230bc16c071f",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "48f843a32f75c7b45dfed88da65a8ad53ee56d163440e32de1186d6767947795",
-  "mesh_count": 457,
+  "geometry_sha256": "f4a8350f180cf9e77b09d15d90f75ba9df10cf511ccaf75d9cf926874282c0a4",
+  "mesh_count": 458,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -1977,6 +1977,225 @@
       "original_brick": false
     },
     {
+      "name": "YARD018 :: North Blue Metal Fence",
+      "color": [
+        0.04500000178813934,
+        0.11500000208616257,
+        0.2800000011920929,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.550000011920929,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD018 :: Vent Shaft Dark Tile",
+      "color": [
+        0.1599999964237213,
+        0.17000000178813934,
+        0.1899999976158142,
+        1.0
+      ],
+      "roughness": 0.6800000071525574,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD018 :: Vent Shaft Grille",
+      "color": [
+        0.07999999821186066,
+        0.08500000089406967,
+        0.09000000357627869,
+        1.0
+      ],
+      "roughness": 0.5199999809265137,
+      "metallic": 0.6499999761581421,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD018 :: Concrete Hemisphere White",
+      "color": [
+        0.7599999904632568,
+        0.7599999904632568,
+        0.7400000095367432,
+        1.0
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD018 :: Sign Post Metal",
+      "color": [
+        0.7200000286102295,
+        0.7300000190734863,
+        0.7400000095367432,
+        1.0
+      ],
+      "roughness": 0.41999998688697815,
+      "metallic": 0.6499999761581421,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Sign_NoEntry_Brick.png",
+      "courtyard_base_color_sha256": "998cc540eb11c1211964472de56c087447c82f3fa2b29a354769e12cabb5cdc2",
+      "courtyard_alpha_clip": false,
+      "name": "YARD018 :: Sign No Entry Brick",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.10000000149011612,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Courtyard_Footpath_Tiles_A08.png",
+      "courtyard_base_color_sha256": "c6e90af0f19f4f915650d38037e09a8b382e71abe47e401629dee826eb4d1e33",
+      "courtyard_alpha_clip": false,
+      "name": "YARD019 :: A08 Narrow Grey Footpath Tiles",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Courtyard_Parking_06.png",
+      "courtyard_base_color_sha256": "4a10cf239a153461daea73bdfe45b96d38fc8aaf1b671135b99faf682c07cfa8",
+      "courtyard_alpha_clip": false,
+      "name": "YARD019 :: A06 Parking Bay 06",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD019 :: Parking Backing",
+      "color": [
+        0.18000000715255737,
+        0.1899999976158142,
+        0.20000000298023224,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD019 :: Bench Wood Slats",
+      "color": [
+        0.30000001192092896,
+        0.17000000178813934,
+        0.09000000357627869,
+        1.0
+      ],
+      "roughness": 0.7799999713897705,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD019 :: Bench Cast Iron",
+      "color": [
+        0.09000000357627869,
+        0.09000000357627869,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.47999998927116394,
+      "metallic": 0.6499999761581421,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD019 :: South Hemisphere Yellow",
+      "color": [
+        0.7200000286102295,
+        0.5600000023841858,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.8199999928474426,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD019 :: South Hemisphere Grey",
+      "color": [
+        0.6800000071525574,
+        0.6800000071525574,
+        0.6600000262260437,
+        1.0
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD019 :: Green Trash Container",
+      "color": [
+        0.05999999865889549,
+        0.23999999463558197,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.5799999833106995,
+      "metallic": 0.25,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
       "name": "Warm brick",
       "original_brick": true,
       "color": [
@@ -2099,21 +2318,6 @@
         0.23999999463558197,
         0.27000001072883606,
         0.36000001430511475,
-        1.0
-      ],
-      "roughness": 0.800000011920929,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "Blue fence",
-      "color": [
-        0.04500000178813934,
-        0.11999999731779099,
-        0.25,
         1.0
       ],
       "roughness": 0.800000011920929,

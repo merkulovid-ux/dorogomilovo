@@ -65,10 +65,14 @@ def get_mount_frame(scene):
         p for p in house.data.polygons
         if (house.matrix_world.to_3x3() @ p.normal).normalized().dot(rear) > 0.999
     )
-    d5_c = bbox_center_world(doors[5])
-    f_pt = house.matrix_world @ house.data.vertices[rear_poly.vertices[0]].co
-    origin = Vector((d5_c.x, d5_c.y, 0.0)) + rear * (f_pt - d5_c).dot(rear)
-    origin.z = 0.0
+    if scene.get("h4011_v41_relocated_to_entrance5") and scene.get("h4011_origin_e2"):
+        origin = Vector(tuple(scene["h4011_origin_e2"]))
+        origin.z = 0.0
+    else:
+        d5_c = bbox_center_world(doors[5])
+        f_pt = house.matrix_world @ house.data.vertices[rear_poly.vertices[0]].co
+        origin = Vector((d5_c.x, d5_c.y, 0.0)) + rear * (f_pt - d5_c).dot(rear)
+        origin.z = 0.0
     rot = Matrix((right, -rear, Vector((0.0, 0.0, 1.0)))).transposed().to_4x4()
     mount_matrix = Matrix.Translation(origin) @ rot
 
@@ -387,10 +391,18 @@ def run_courtyard_proportions_audit(scene, selected):
         if s0 < 100.0:
             errors.append(f"Entrance1_Signboard_at_S={s0:.2f} (<100)")
 
+    # 8. H4-011: Hero V41 rear section mounted strictly at Real Entrance 5 (S_center in [10, 32] m from Door 01)
+    v41_wall = by_name.get("V41 :: Rear06 wall with actual openings")
+    if v41_wall and scene.get("h4011_v41_relocated_to_entrance5"):
+        vs0, vs1, _, _, _, _ = obj_sdz(v41_wall)
+        vc = 0.5 * (vs0 + vs1)
+        if not (10.0 <= vc <= 32.0):
+            errors.append(f"V41_wall_center_S={vc:.2f} (expected [10,32])")
+
     if errors:
         print(f"COURTYARD_PROPORTIONS_AUDIT_FAIL errors={errors}", flush=True)
         raise RuntimeError(f"PROCESS-084 COURTYARD_PROPORTIONS_AUDIT failed: {errors}")
-    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=7 errors=[]", flush=True)
+    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=8 errors=[]", flush=True)
 
 
 def optimize_scene_for_unity_export(scene, selected):
@@ -502,7 +514,7 @@ def optimize_scene_for_unity_export(scene, selected):
     # PROCESS-082: Audit UV0 on all YARD010A/YARD010B/YARD011/YARD012/YARD013/YARD015..017/H4009 meshes before FBX export
     yard_missing_uv = [
         o.name for o in final_selected
-        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "YARD012", "YARD013", "YARD015", "YARD016", "YARD017", "H4009", "Boilerhouse4s2", "Third row"))
+        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "YARD012", "YARD013", "YARD015", "YARD016", "YARD017", "YARD018", "YARD019", "H4009", "Boilerhouse4s2", "Third row"))
         and not o.data.uv_layers
     ]
     print(f"EXPORT_UV_AUDIT yard_missing_uv={yard_missing_uv}", flush=True)

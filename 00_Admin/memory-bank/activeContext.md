@@ -264,3 +264,11 @@ Next Scrum event: Sprint 10 Development
 ## Закрытие Sprint 10 · 02.12.2026
 Sprint 10 (`8/8 SP`, `carryover = 0 SP` — шестой спринт подряд) официально завершён строго по полным шаблонам (`SPRINT_10_REVIEW.md`, `SPRINT_10_RETROSPECTIVE.md`, `FORECAST_UPDATED_AFTER_SPRINT_10`, `PBR_BEFORE_SPRINT_11_2026-12-02.md`). Выполнены `PROCESS-084` (`done`, `COURTYARD_PROPORTIONS_AUDIT_PASS checks=7 errors=[]`, летняя зелёная листва возвращена в Unity URP, починены камеры `dogpark`/`palisadnik`), `YARD-015`, `YARD-017`, `YARD-016` (`needs_review`, `technical_verification: PASS`; поглощена `YARD-014`). `DorogomilovoUnified.blend` (`SHA 00a4f971119fa671...`), `DorogomilovoUnifiedV41.fbx` (`SHA 48f843a32f75c7b4...`), `Berezhki.exe` (`UNITY_EXIT_CODE=0`, `WALKABILITY_AUDIT_PASS checked=11 blocked=0`, 9 eye-level Blender + 10 Unity URP кадров проверены глазами).
 Next Scrum event: Sprint 11 Planning
+
+## Старт Sprint 11 · 02.12.2026
+По команде пользователя («потом запусти еще один спринт») и итогам `grill-me` (просмотрены реальные фото `P008-S/W`, `gallery22`, `P001-DOWN`, `rear-gallery-21`, `A-06`, `A-08`) спланирован Sprint 11 (`8 SP`, Вариант A — внутренний двор и перенос `V41`: `QA-002` `1`, `H4-011` `3`, `YARD-018` `2`, `YARD-019` `2`).
+Next Scrum event: Sprint 11 Development
+
+## Закрытие Sprint 11 · 02.12.2026
+Sprint 11 (`8/8 SP`, `carryover = 0 SP` — седьмой спринт подряд) официально завершён строго по полным шаблонам (`SPRINT_11_REVIEW.md`, `SPRINT_11_RETROSPECTIVE.md`, `FORECAST_UPDATED_AFTER_SPRINT_11`, `PBR_BEFORE_SPRINT_12_2026-12-02.md`). Выполнены `QA-002` (`done`, `00_Admin/COURTYARD_HUMAN_ACCEPTANCE_SPRINT10.md`), `H4-011` (`needs_review`, `V41` перенесён на реальный Подъезд №5 `doors[2]` с `342/342` лучей `scene.ray_cast`, `neg=6`, `blockers=0`), `YARD-018` (`needs_review`, северный синий забор, ворота, вентшахта, 18 полусфер, знак «Кирпич`) и `YARD-019` (`needs_review`, дорожка `A-08` со скамьёй, разметка `06` на асфальте, полусферы южного поворота, зелёный бак). `DorogomilovoUnified.blend` (`SHA d907d8d9971c1788...`), `Berezhki.exe` (`270.9 MB`, `UNITY_EXIT_CODE=0`, `COURTYARD_PROPORTIONS_AUDIT_PASS checks=8 errors=[]`, `WALKABILITY_AUDIT_PASS checked=11 blocked=0`).
+Next Scrum event: Sprint 12 Planning
