@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 11,
+  "current_sprint": 12,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -330,6 +330,46 @@
       "implementation_done_sp": 8,
       "carryover_sp": 0,
       "human_acceptance": "QA_002_done_H4_011_YARD_018_YARD_019_pending"
+    },
+    "12": {
+      "status": "closed",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S12-01",
+          "backlog_id": "TOOLS-064",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S12-02",
+          "backlog_id": "PROCESS-085",
+          "sp": 1
+        },
+        {
+          "sprint_id": "S12-03",
+          "backlog_id": "YARD-021",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S12-04",
+          "backlog_id": "ENV-003A",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S12-05",
+          "backlog_id": "PROCESS-086",
+          "sp": 1
+        }
+      ],
+      "stretch": [],
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "pending",
+      "capacity_basis": "swarm_6_agents_user_feedback_video_tool_and_economika_8sp",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-16",
+      "timezone": "Europe/Moscow"
     }
   },
   "events": [
@@ -904,6 +944,57 @@
       "at": "2026-12-02T16:19:30+00:00",
       "artifact": "00_Admin/PBR_BEFORE_SPRINT_12_2026-12-02.md",
       "result": "Example Mapping prepared for Sprint 12 candidates (8 SP: H4-010A 3 + ENV-003A 2 + PROCESS-085 1 + PROCESS-086 1 + YARD-020 1)"
+    },
+    {
+      "sprint": 12,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-02T17:58:00+00:00",
+      "artifact": "SPRINT_12.md",
+      "actor": "Scrum Master + 6-agent Swarm (Surveyor, Architect, Builder, TechArtist, QA, PO)",
+      "result": "Sprint 12 planned after user feedback & 6-agent audit (8 SP): TOOLS-064 (2), PROCESS-085 (1), YARD-021 (2), ENV-003A (2), PROCESS-086 (1); REF-066 parked waiting_source"
+    },
+    {
+      "sprint": 12,
+      "kind": "review",
+      "status": "completed",
+      "execution": "full_template_review_with_web_research_omniroute_and_4_personas",
+      "trigger": "Sprint 12 8/8 SP implemented (TOOLS-064, PROCESS-085, YARD-021, ENV-003A, PROCESS-086) and verified in Berezhki.exe",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-02T18:12:00+00:00",
+      "artifact": "SPRINT_12_REVIEW.md",
+      "result": "8/8 implementation SP (TOOLS-064/PROCESS-085/PROCESS-086 done, YARD-021/ENV-003A needs_review); COURTYARD_PROPORTIONS_AUDIT 10/10 PASS; WALKABILITY 11/11 PASS; OmniRoute Qwen3.8-Flash-Next live receipt e8434c3b 0 flags"
+    },
+    {
+      "sprint": 12,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective_with_habr_uat_feedback_loops_research",
+      "trigger": "After Sprint 12 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-02T18:12:30+00:00",
+      "artifact": "SPRINT_12_RETROSPECTIVE.md",
+      "result": "6-agent specialized swarm (Surveyor/Architect/Builder) + courtyard_frame.py + live OmniRoute validated; Entrance 2 lower trim cleanup noted for Sprint 13"
+    },
+    {
+      "sprint": 12,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 12 Review and Retrospective",
+      "at": "2026-12-02T18:13:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, rolling velocity 8.00 SP/cycle (S10-S12, 8 sprints 0 carryover), Sprint 13 capacity hypothesis 8 SP"
+    },
+    {
+      "sprint": 13,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "inter_sprint_pbr_example_mapping",
+      "trigger": "Before Sprint 13 Planning",
+      "at": "2026-12-02T18:13:30+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_13_2026-12-02.md",
+      "result": "Example Mapping prepared for Sprint 13 candidates (8 SP: YARD-020 1 + H4-010A 3 + ENV-003B 2 + 2 SP Swarm-13 exterior/courtyard slot)"
     }
   ]
 }

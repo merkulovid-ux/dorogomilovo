@@ -291,7 +291,7 @@ namespace Dorogomilovo.Editor
                     renderer.name.Contains("ParkedCar") ||
                     renderer.name.Contains("curb") ||
                     renderer.name.Contains("Ballerinas Pedestal") ||
-                    renderer.name.Contains("DogPark Pink Fence") ||
+                    renderer.name.Contains("Fence with single entrance") ||
                     renderer.name.Contains("DogPark Bench Wood") ||
                     renderer.name.Contains("Palisadnik Green Bridge") ||
                     renderer.name.Contains("Palisadnik Turquoise Wall") ||
@@ -403,11 +403,12 @@ namespace Dorogomilovo.Editor
                 interactiveGateCount++;
             }
 
-            Vector3 gateSlideDir = (east * -0.8597f + north * 0.5108f).normalized;
+            // Exact canonical AXIS_OUT = (-0.862664, +0.505778) aligned to Sliding Gate Housing Box (YARD-021)
+            Vector3 gateSlideDir = (east * -0.862664f + north * 0.505778f).normalized;
             // Relocated dog park wicket sits on the NE fence side (palisadnik bridge): leaf runs along (-0.8628, +0.5055)
             // and swings -90 deg around Unity +Y (CCW from top) = INWARD into the dog park!
-            Vector3 dogWicketDir = (east * -0.8628f + north * 0.5055f).normalized;
-            SetupInteractiveGate("Vehicle sliding gate root", "въездные ворота (откат в короб)", GateMotionKind.SlideWorldOffset, 0f, gateSlideDir * 3.75f, gateSlideDir, 2.4f, 4.5f);
+            Vector3 dogWicketDir = (east * -0.862664f + north * 0.505778f).normalized;
+            SetupInteractiveGate("Vehicle sliding gate root", "въездные ворота (откат в короб)", GateMotionKind.SlideWorldOffset, 0f, gateSlideDir * 4.18f, gateSlideDir, 2.4f, 4.5f);
             SetupInteractiveGate("Pedestrian wicket root", "калитку въезда", GateMotionKind.SwingAroundUpAxis, -90f, Vector3.zero, gateSlideDir, 0.95f, 3.2f);
             SetupInteractiveGate("Wicket hinge pivot.003", "калитку собачьей площадки", GateMotionKind.SwingAroundUpAxis, -90f, Vector3.zero, dogWicketDir, 0.95f, 3.4f);
             Debug.Log("INTERACTIVE_GATES_CONFIGURED count=" + interactiveGateCount);
@@ -638,6 +639,9 @@ namespace Dorogomilovo.Editor
             CaptureBlenderView(new Vector3(2.5f, 37.5f, 1.75f), new Vector3(11.0f, 32.8f, 1.85f), 48f, "unity-h4011-entrance2-restored.png");
             CaptureBlenderView(new Vector3(17.5f, 72.0f, 1.85f), new Vector3(26.0f, 61.0f, 1.30f), 52f, "unity-yard018-north-gate.png");
             CaptureBlenderView(new Vector3(-19.5f, -4.0f, 1.65f), new Vector3(-8.0f, 15.5f, 1.10f), 50f, "unity-yard019-a08-footpath.png");
+            // 9. Sprint 12 QA views (YARD-021 aligned gate housing box + clean dog park fence, ENV-003A House 6 Economika)
+            CaptureBlenderView(new Vector3(-43.0f, -50.5f, 1.80f), new Vector3(-47.0f, -43.5f, 1.10f), 52f, "unity-yard021-gate-box.png");
+            CaptureBlenderView(new Vector3(-55.0f, -35.0f, 2.20f), new Vector3(-80.0f, -40.0f, 6.50f), 56f, "unity-env003a-economika.png");
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",

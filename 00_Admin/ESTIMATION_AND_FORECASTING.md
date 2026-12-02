@@ -128,3 +128,12 @@ Committed `8 SP` (`QA-002` `1 SP` + `H4-011` `3 SP` + `YARD-018` `2 SP` + `YARD-
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_11
+
+## После Sprint 12 Review/Retro — 02.12.2026
+Committed `8 SP` (`TOOLS-064` `2 SP` + `PROCESS-085` `1 SP` + `YARD-021` `2 SP` + `ENV-003A` `2 SP` + `PROCESS-086` `1 SP`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (`TOOLS-064`, `PROCESS-085`, `PROCESS-086` `done` с 14 unit-тестами PASS и живой бесплатной квитанцией OmniRoute `0` флагов; `YARD-021`, `ENV-003A` `needs_review` с `technical_verification: PASS`, `COURTYARD_PROPORTIONS_AUDIT_PASS checks=10 errors=[]`, `WALKABILITY_AUDIT_PASS checked=11 blocked=0`, `UNITY_EXIT_CODE=0`, 7 eye-level Blender + 8 Unity URP кадров проверены глазами). Сверх плана (emergent, без ретро-SP): проведён 6-агентный роевой аудит (`Геодезист`, `Архитектор`, `Строитель`, `3D/Tech Artist`, `QA`, `PO` — `00_Admin/SWARM_AUDIT_SPRINT12_2026-12-02.md`), закрыты 2 скрытых строительных дефекта (`4с2` и 3-й гараж `2.97°`) и оформлена карточка `REF-066` (`waiting_source`) до видео пользователя.
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 10/11/12):** `(8 + 8 + 8) / 3 = 8.00 SP/цикл` (по 12 циклам `6.08 SP/цикл`; **восемь спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `4 SP` (`TOOLS-064`, `PROCESS-085`, `PROCESS-086`) закрыты инструментально; `4 SP` Sprint 12 (`YARD-021`, `ENV-003A`) + `26 SP` прошлых спринтов ожидают живой прогулки пользователя в `Berezhki.exe` по чеклисту `QA-002` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 13:** `8 SP` (все карточки ≤ `3 SP` по `PROCESS-076`, после предварительного 6-агентного роевого аудита: `YARD-020` `1` + `H4-010A` `3` + `ENV-003B` `2` + `2 SP` слот по находкам Роя-13).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_12

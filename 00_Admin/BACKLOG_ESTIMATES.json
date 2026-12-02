@@ -200,6 +200,22 @@
     "H4-011": {
       "sp": 3,
       "basis": "Swarm Audit Agent 4: relocate hero V41 facade section from S=84.7 (Real E2) to S=21.2 (Real E5) per PROCESS-075"
+    },
+    "YARD-021": {
+      "sp": 2,
+      "basis": "User live Berezhki.exe feedback + Sprint 12 Swarm: sliding gate box alignment, clean single dogpark fence/mesh, remove wrong A07, fix 4s2 plinth & 3rd garage 2.97 deg seam"
+    },
+    "TOOLS-064": {
+      "sp": 2,
+      "basis": "User request: free local walking-video keyframe extractor (ffmpeg + OpenCV Laplacian + SSIM dedup + COLMAP mode + guide + unittest)"
+    },
+    "REF-066": {
+      "sp": 1,
+      "basis": "User video intake (waiting_source): verify exact A07 mural placement near 4s2 & garage connections"
+    },
+    "ENV-003B": {
+      "sp": 2,
+      "basis": "Vertical slice from ENV-003: visible red-brick arched facade of Building 2A and rotunda behind north blue fence (P008-W, gallery22, YARD-020)"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

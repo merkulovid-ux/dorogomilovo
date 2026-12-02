@@ -315,22 +315,13 @@ def decimate_sapling_preserve_leaves(me, bark_ratio: float = 0.10, leaf_keep_ste
 
 
 def run_courtyard_proportions_audit(scene, selected):
-    """PROCESS-084: Automated Policy-as-Code courtyard metric invariants before FBX export."""
-    p_south = Vector((-31.85, -40.27, 0.0))
-    p_north = Vector((21.72, 51.10, 0.0))
-    axis_along = (p_north - p_south).normalized()
-    axis_out = Vector((-axis_along.y, axis_along.x, 0.0))
-
-    def obj_sdz(obj):
-        mw = obj.matrix_world
-        s_vals, d_vals, z_vals = [], [], []
-        for v in obj.data.vertices:
-            wp = mw @ v.co
-            rel = Vector((wp.x, wp.y, 0.0)) - p_south
-            s_vals.append(rel.dot(axis_along))
-            d_vals.append(rel.dot(axis_out))
-            z_vals.append(wp.z)
-        return (min(s_vals), max(s_vals), min(d_vals), max(d_vals), min(z_vals), max(z_vals))
+    """PROCESS-084 + PROCESS-085: Automated Policy-as-Code courtyard metric invariants before FBX export (10 checks)."""
+    import sys as _sys
+    _tools = str(ROOT / "Tools")
+    if _tools not in _sys.path:
+        _sys.path.insert(0, _tools)
+    import courtyard_frame as cf
+    obj_sdz = cf.obj_sdz
 
     by_name = {o.name: o for o in selected if o.type == "MESH"}
     errors = []
@@ -399,10 +390,44 @@ def run_courtyard_proportions_audit(scene, selected):
         if not (10.0 <= vc <= 32.0):
             errors.append(f"V41_wall_center_S={vc:.2f} (expected [10,32])")
 
+    # 9. PROCESS-085: Exactly 1 visible dog-park pink perimeter fence (no stacked legacy copies)
+    dogpark_fences = [
+        o for o in selected
+        if o.type == "MESH" and (
+            o.name in (
+                "YARD010A :: Fence with single entrance",
+                "YARD010A :: DogPark Pink Fence",
+                "YARD010A :: Pink fence along approach",
+            )
+            or ("dogpark" in o.name.lower() and "fence" in o.name.lower())
+            or ("pink" in o.name.lower() and "fence" in o.name.lower())
+        )
+    ]
+    if len(dogpark_fences) != 1 or dogpark_fences[0].name != "YARD010A :: Fence with single entrance":
+        errors.append(f"duplicate_or_missing_dogpark_fences={[o.name for o in dogpark_fences]}")
+
+    # 10. PROCESS-085: Sliding gate housing box aligned to gate S-axis (<= 0.10 m) & encloses open trajectory
+    hbox = by_name.get("YARD010A :: Sliding Gate Housing Box")
+    if gate and hbox:
+        gs0, gs1, gd0, gd1, _, _ = obj_sdz(gate)
+        bs0, bs1, bd0, bd1, _, _ = obj_sdz(hbox)
+        s_diff = abs(0.5 * (bs0 + bs1) - 0.5 * (gs0 + gs1))
+        slide_dist = 4.18
+        gate_root = scene.objects.get("Vehicle sliding gate root")
+        if gate_root and "slide_distance_m" in gate_root:
+            slide_dist = float(gate_root["slide_distance_m"])
+        d_open_far = gd1 + slide_dist
+        if s_diff > 0.10:
+            errors.append(f"sliding_gate_box_S_misaligned={s_diff:.3f}m (>0.10)")
+        if not (bs0 <= gs0 and bs1 >= gs1):
+            errors.append(f"sliding_gate_box_S_channel_miss box=[{bs0:.2f},{bs1:.2f}] gate=[{gs0:.2f},{gs1:.2f}]")
+        if bd0 > gd1 + 0.15 or bd1 < d_open_far - 0.05:
+            errors.append(f"sliding_gate_box_D_trajectory_miss box_D=[{bd0:.2f},{bd1:.2f}] open_far={d_open_far:.2f}")
+
     if errors:
         print(f"COURTYARD_PROPORTIONS_AUDIT_FAIL errors={errors}", flush=True)
         raise RuntimeError(f"PROCESS-084 COURTYARD_PROPORTIONS_AUDIT failed: {errors}")
-    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=8 errors=[]", flush=True)
+    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=10 errors=[]", flush=True)
 
 
 def optimize_scene_for_unity_export(scene, selected):
@@ -514,7 +539,7 @@ def optimize_scene_for_unity_export(scene, selected):
     # PROCESS-082: Audit UV0 on all YARD010A/YARD010B/YARD011/YARD012/YARD013/YARD015..017/H4009 meshes before FBX export
     yard_missing_uv = [
         o.name for o in final_selected
-        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "YARD012", "YARD013", "YARD015", "YARD016", "YARD017", "YARD018", "YARD019", "H4009", "Boilerhouse4s2", "Third row"))
+        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "YARD012", "YARD013", "YARD015", "YARD016", "YARD017", "YARD018", "YARD019", "ENV003", "H4009", "H4010", "Boilerhouse4s2", "Third row"))
         and not o.data.uv_layers
     ]
     print(f"EXPORT_UV_AUDIT yard_missing_uv={yard_missing_uv}", flush=True)
