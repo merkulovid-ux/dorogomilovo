@@ -38,3 +38,17 @@ PROCESS-069A done implementation: автоматический допуск `Too
 |---|---|---|---|---|
 | `PROCESS-075` | `process` | `queued`, 1 SP | `tools` → `QA` | Обязательный контракт межсценовой врезки в `DorogomilovoUnified.blend`: `view_layer.update()`, 3D-кластерная очистка (`crossing_faces_unresolved = 0`), `scene.ray_cast` проёмов, детектор копланарности и проверка стыка кладки/труб на границах. |
 | `PROCESS-076` | `process` | `queued`, 1 SP | `Scrum Master` + `PO` | Декомпозиция историй `≥ 5 SP` на срезы `2–3 SP` до Planning, чтобы неполнота фото в одном узле не переносила всю карточку целиком. |
+
+
+## Актуализация после Sprint 7 Retro — 02.12.2026 (полное выравнивание с BACKLOG.md)
+
+| ID | Tag | Статус | Роль | Критерий / фактический эффект |
+|---|---|---|---|---|
+| `PROCESS-066` | `process` | `done` | `tools` → `QA` | Бесплатный локальный OmniRoute (без платного fallback) подключён через `Tools/consultant.ps1`/`consultant.mjs` с проверкой квитанций. |
+| `PROCESS-075` | `process` | `done` | `tools` → `QA` | Контракт межсценовой врезки (`view_layer.update()`, `scene.ray_cast`, `0` копланарных дублей) применён в Sprint 4–7. |
+| `PROCESS-076` | `process` | `done` | `Scrum Master` + `PO` | Декомпозиция историй `≤ 3 SP` применена в Sprint 5–8; доказанный эффект: `carryover = 0 SP` три спринта подряд. |
+| `PROCESS-077..079` | `process` | `done` | `3D` → `Unity` | Закреплены в `AGENTS.md`: Blender-first, экспорт по коллекциям, единый `UV0` и бюджет `≤ 15 000` треуг. на блок. |
+| `PROCESS-073` | `process` | `todo` (Sprint 8, `1 SP`) | `QA` / `tools` | Закрепление правила проверки гипотезы причины визуального дефекта до полной правки. |
+| `PROCESS-080` | `process` | `todo` (Sprint 8, `2 SP`) | `Scrum Master` / `tools` | Аудит и перенос релевантных практик из `C:\Users\U_M16X2\Documents\AI workplace`. |
+| `PROCESS-081` | `process` | `todo` (Sprint 8, `1 SP`) | `3D` / `QA` | Обязательный eye-level (`Z = 1.64 м`) Blender QA-рендер до экспорта в Unity (`Tools/render_eye_level_qa.py`). |
+| `PROCESS-082` | `process` | `todo` (Sprint 8, `1 SP`) | `Unity` / `QA` | Расширенный `THIN_COLLIDER_AUDIT` + `WALKABILITY_AUDIT_PASS` (`>= 10` точек) + `recalc_face_normals` на экспорте. |
