@@ -144,6 +144,209 @@ def format_timecode(sec: float) -> str:
     return f"{m:02d}m{s:05.2f}s".replace(".", "_")
 
 
+def fast_seek_frame_ffmpeg(
+    video_path: Path,
+    timestamp_sec: float,
+    out_img: Path,
+    scale_width: int | None = None,
+    jpg_quality: int = 92,
+    threads: int = 2,
+) -> bool:
+    """Ultra-lightweight single-frame extraction via ffmpeg fast input seeking (-ss before -i).
+    Avoids full-video 4K HDR transcoding and keeps CPU/RAM load minimal.
+    """
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise RuntimeError("ffmpeg was not found on PATH.")
+    cmd = [
+        ffmpeg, "-hide_banner", "-loglevel", "error",
+        "-threads", str(max(1, int(threads))),
+        "-ss", f"{max(0.0, float(timestamp_sec)):.3f}",
+        "-i", str(video_path),
+        "-frames:v", "1",
+    ]
+    if scale_width is not None and scale_width > 0:
+        cmd += ["-vf", f"scale={int(scale_width)}:-2"]
+    if out_img.suffix.lower() in (".jpg", ".jpeg"):
+        # ffmpeg mjpeg q:v 2 (best) .. 31 (worst)
+        q_val = max(2, min(12, int(round((100 - max(50, min(98, jpg_quality))) / 5.0)) + 2))
+        cmd += ["-q:v", str(q_val)]
+    cmd += ["-y", str(out_img)]
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    return res.returncode == 0 and out_img.is_file() and out_img.stat().st_size > 0
+
+
+def build_timeline_grid(
+    video_path: Path,
+    out_dir: Path,
+    step_sec: float = 6.0,
+    tile_width: int = 320,
+    cols: int = 5,
+    threads: int = 2,
+) -> dict:
+    """Sequentially samples lightweight preview tiles via fast input-seeking and stitches timeline_grid.jpg."""
+    if not video_path.is_file() or video_path.stat().st_size == 0:
+        raise FileNotFoundError(f"Video file missing or empty: {video_path}")
+    probe = probe_video(video_path)
+    duration = float(probe.get("duration_sec") or 0.0)
+    if duration <= 0.0:
+        cap = cv2.VideoCapture(str(video_path))
+        fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+        nframes = cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0.0
+        cap.release()
+        duration = nframes / max(1.0, fps)
+    step = max(0.5, float(step_sec))
+    timestamps = []
+    t = min(0.5, duration * 0.1) if duration > 1.0 else 0.0
+    while t < max(0.1, duration - 0.15):
+        timestamps.append(round(t, 2))
+        t += step
+    if duration > 1.5 and (not timestamps or (duration - timestamps[-1]) > step * 0.45):
+        timestamps.append(round(max(0.0, duration - 0.5), 2))
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tiles = []
+    with tempfile.TemporaryDirectory(prefix="dorogo_grid_") as td:
+        td_p = Path(td)
+        for idx, ts in enumerate(timestamps):
+            tmp_jpg = td_p / f"t_{idx:03d}.jpg"
+            ok = fast_seek_frame_ffmpeg(video_path, ts, tmp_jpg, scale_width=tile_width, jpg_quality=82, threads=threads)
+            if not ok:
+                continue
+            img = cv2.imread(str(tmp_jpg))
+            if img is None:
+                continue
+            m = int(ts // 60)
+            s = ts - m * 60
+            label = f"{m:02d}:{s:04.1f} ({ts:.1f}s)"
+            cv2.rectangle(img, (0, 0), (min(img.shape[1], 215), 26), (18, 20, 24), -1)
+            cv2.putText(img, label, (6, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 230, 80), 1, cv2.LINE_AA)
+            tiles.append((ts, img))
+
+    if not tiles:
+        raise RuntimeError(f"Could not extract any timeline tiles from {video_path}")
+
+    th = max(im.shape[0] for _, im in tiles)
+    tw = max(im.shape[1] for _, im in tiles)
+    ncols = max(1, min(int(cols), len(tiles)))
+    nrows = math.ceil(len(tiles) / ncols)
+    pad = 4
+    canvas = np.full((nrows * (th + pad) + pad, ncols * (tw + pad) + pad, 3), 24, dtype=np.uint8)
+    for i, (_, im) in enumerate(tiles):
+        r, c = divmod(i, ncols)
+        y0 = pad + r * (th + pad)
+        x0 = pad + c * (tw + pad)
+        h, w = im.shape[:2]
+        canvas[y0:y0 + h, x0:x0 + w] = im
+
+    grid_path = out_dir / "timeline_grid.jpg"
+    cv2.imwrite(str(grid_path), canvas, [cv2.IMWRITE_JPEG_QUALITY, 86])
+    meta = {
+        "schema_version": 1,
+        "mode": "timeline_grid",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "source_video": {"name": video_path.name, **probe},
+        "step_sec": step,
+        "timestamps_sampled": [ts for ts, _ in tiles],
+        "grid_file": "timeline_grid.jpg",
+        "grid_size": [int(canvas.shape[1]), int(canvas.shape[0])],
+    }
+    (out_dir / "timeline_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return meta
+
+
+def extract_at_timestamps(
+    video_path: Path,
+    out_dir: Path,
+    timestamps: list[float],
+    img_format: str = "jpg",
+    jpg_quality: int = 94,
+    max_width: int | None = None,
+    threads: int = 2,
+) -> dict:
+    """Extracts crisp frames ONLY at explicit timestamps via fast input seeking (low CPU/RAM)."""
+    if not video_path.is_file() or video_path.stat().st_size == 0:
+        raise FileNotFoundError(f"Video file missing or empty: {video_path}")
+    probe = probe_video(video_path)
+    src_sha = sha256_file(video_path)
+    frames_dir = out_dir / "frames"
+    thumbs_dir = out_dir / "thumbs"
+    frames_dir.mkdir(parents=True, exist_ok=True)
+    thumbs_dir.mkdir(parents=True, exist_ok=True)
+
+    ext = "jpg" if img_format == "jpg" else "png"
+    manifest_frames = []
+    warnings = []
+    if "References" not in str(out_dir.resolve()):
+        warnings.append("GIT_TRACKING_POLICY: output directory is outside References/; do not commit video/frames to public GitHub.")
+
+    clean_ts = sorted({round(max(0.0, float(t)), 2) for t in timestamps})
+    for idx, ts in enumerate(clean_ts, start=1):
+        fid = f"F{idx:04d}"
+        fname = f"{fid}_t{format_timecode(ts)}.{ext}"
+        fpath = frames_dir / fname
+        ok = fast_seek_frame_ffmpeg(
+            video_path, ts, fpath,
+            scale_width=max_width,
+            jpg_quality=jpg_quality,
+            threads=threads,
+        )
+        if not ok:
+            warnings.append(f"Failed to seek frame at t={ts}s")
+            continue
+        img = cv2.imread(str(fpath))
+        sharp = round(compute_sharpness(img), 2) if img is not None else 0.0
+        tname = f"{fid}.jpg"
+        if img is not None:
+            th_h = max(18, int(img.shape[0] * 320.0 / max(1, img.shape[1])))
+            thumb = cv2.resize(img, (320, th_h), interpolation=cv2.INTER_AREA)
+            cv2.imwrite(str(thumbs_dir / tname), thumb, [cv2.IMWRITE_JPEG_QUALITY, 82])
+        raw = fpath.read_bytes()
+        manifest_frames.append({
+            "id": fid,
+            "file": f"frames/{fname}",
+            "thumb": f"thumbs/{tname}",
+            "sha256": hashlib.sha256(raw).hexdigest()[:16],
+            "frame_index": int(round(ts * float(probe.get("fps") or 30.0))),
+            "timestamp_sec": ts,
+            "laplacian_var": sharp,
+            "ssim_vs_prev": 0.0,
+            "hist_corr_vs_prev": 0.0,
+            "shift_pct": 0.0,
+            "mode_tags": ["atlas", "timestamp_pick"],
+            "atlas_anchor_hint": "",
+            "likeness_acceptance": "not_inferred",
+        })
+
+    manifest = {
+        "schema_version": 1,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "source_video": {"name": video_path.name, "sha256": src_sha, **probe},
+        "params": {
+            "mode": "timestamps",
+            "timestamps": clean_ts,
+            "max_width": max_width,
+            "format": ext,
+            "threads": threads,
+        },
+        "stats": {
+            "decoded_frames": len(clean_ts),
+            "windows_evaluated": len(clean_ts),
+            "dropped_blur": 0,
+            "dropped_dup": 0,
+            "replaced_sharper": 0,
+            "saved_total": len(manifest_frames),
+            "saved_atlas": len(manifest_frames),
+            "saved_colmap": 0,
+        },
+        "warnings": warnings,
+        "frames": manifest_frames,
+    }
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_contact_sheet_html(out_dir, manifest)
+    return manifest
+
+
 def maybe_transcode_hdr_or_unreadable(video_path: Path, probe: dict, decoder: str, tmp_dir: Path) -> Path:
     need_ffmpeg = (decoder == "ffmpeg") or probe.get("is_hdr", False)
     if not need_ffmpeg and decoder == "auto":
@@ -159,9 +362,7 @@ def maybe_transcode_hdr_or_unreadable(video_path: Path, probe: dict, decoder: st
         raise RuntimeError("Video requires ffmpeg SDR/codec fallback, but ffmpeg was not found on PATH.")
     out_mp4 = tmp_dir / "sdr_normalized.mp4"
     vf = "format=yuv420p"
-    if probe.get("is_hdr"):
-        vf = "zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
-    cmd = [ffmpeg, "-y", "-i", str(video_path), "-vf", vf, "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-an", str(out_mp4)]
+    cmd = [ffmpeg, "-y", "-threads", "2", "-i", str(video_path), "-vf", vf, "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-an", str(out_mp4)]
     res = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if res.returncode != 0 or not out_mp4.is_file():
         raise RuntimeError(f"ffmpeg normalization failed: {res.stderr[-400:]}")
@@ -447,6 +648,12 @@ def main():
     p.add_argument("video", type=Path, help="Path to input walking video (.mp4/.mov/.mkv)")
     p.add_argument("--out", type=Path, required=True, help="Output folder (recommended: References/Video/<Name>)")
     p.add_argument("--mode", choices=("atlas", "colmap", "both"), default="both")
+    p.add_argument("--timeline-step", type=float, default=None, help="Ultra-light mode: build timeline_grid.jpg by seeking every N seconds (no full transcode)")
+    p.add_argument("--tile-width", type=int, default=320, help="Tile width for --timeline-step")
+    p.add_argument("--cols", type=int, default=5, help="Columns in timeline_grid.jpg")
+    p.add_argument("--timestamps", type=str, default=None, help="Ultra-light mode: comma-separated seconds to extract exact frames via fast input seek (e.g. 2.5,14.0,32.5)")
+    p.add_argument("--max-width", type=int, default=None, help="Optional max width when using --timestamps (omit for native resolution)")
+    p.add_argument("--threads", type=int, default=2, help="Max ffmpeg threads (default 2 to keep PC responsive)")
     p.add_argument("--window-sec", type=float, default=1.2)
     p.add_argument("--min-blur", default="auto")
     p.add_argument("--dedup-ssim", type=float, default=0.92)
@@ -458,6 +665,32 @@ def main():
     p.add_argument("--decoder", choices=("auto", "opencv", "ffmpeg"), default="auto")
     p.add_argument("--max-frames", type=int, default=400)
     args = p.parse_args()
+
+    if args.timeline_step is not None:
+        meta = build_timeline_grid(
+            video_path=args.video,
+            out_dir=args.out,
+            step_sec=args.timeline_step,
+            tile_width=args.tile_width,
+            cols=args.cols,
+            threads=args.threads,
+        )
+        print(f"VIDEO_TIMELINE_PASS tiles={len(meta['timestamps_sampled'])} size={meta['grid_size'][0]}x{meta['grid_size'][1]} out={args.out / 'timeline_grid.jpg'}")
+        return
+
+    if args.timestamps:
+        ts_list = [float(x.strip()) for x in args.timestamps.split(",") if x.strip()]
+        manifest = extract_at_timestamps(
+            video_path=args.video,
+            out_dir=args.out,
+            timestamps=ts_list,
+            img_format=args.format,
+            jpg_quality=args.jpg_quality,
+            max_width=args.max_width,
+            threads=args.threads,
+        )
+        print(f"VIDEO_TIMESTAMPS_PASS saved={manifest['stats']['saved_total']} out={args.out}")
+        return
 
     manifest = extract_keyframes(
         video_path=args.video,

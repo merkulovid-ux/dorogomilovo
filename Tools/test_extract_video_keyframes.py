@@ -78,6 +78,28 @@ class TestExtractVideoKeyframes(unittest.TestCase):
                 self.assertTrue((out_dir / fr["file"]).is_file())
                 self.assertTrue((out_dir / fr["thumb"]).is_file())
 
+    def test_timeline_grid_and_timestamps(self):
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            vid = td_p / "short_walk.mp4"
+            out_dir = td_p / "out_ts"
+            fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+            writer = cv2.VideoWriter(str(vid), fourcc, 10.0, (320, 180))
+            assert writer.isOpened()
+            for i in range(30):
+                writer.write(make_checker_frame(320, 180, i * 4, color_shift=(i * 3) % 80))
+            writer.release()
+
+            meta = evk.build_timeline_grid(vid, out_dir, step_sec=1.0, tile_width=160, cols=3, threads=2)
+            self.assertGreaterEqual(len(meta["timestamps_sampled"]), 2)
+            self.assertTrue((out_dir / "timeline_grid.jpg").is_file())
+            self.assertTrue((out_dir / "timeline_meta.json").is_file())
+
+            manifest = evk.extract_at_timestamps(vid, out_dir, [0.5, 2.0], threads=2)
+            self.assertEqual(manifest["stats"]["saved_total"], 2)
+            self.assertTrue((out_dir / "manifest.json").is_file())
+            self.assertTrue((out_dir / "contact_sheet.html").is_file())
+
     def test_missing_video_raises(self):
         with tempfile.TemporaryDirectory() as td:
             with self.assertRaises(FileNotFoundError):

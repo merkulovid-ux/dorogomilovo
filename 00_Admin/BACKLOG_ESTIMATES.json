@@ -220,6 +220,138 @@
     "H4-010B": {
       "sp": 2,
       "basis": "Vertical slice from H4-010 (PROCESS-076): House 4 north gable (orange plinth, NW sloped basement ramp, left-axis dark 2nd-floor balcony + 3 ACs, NE storefront return) and surgical Stone base doorway cutout across all 5 cloned entrances"
+    },
+    "REF-067": {
+      "sp": 1,
+      "basis": "10-role PBR (Geodesist): align YARD-018 north fence to courtyard_frame.py (remove 1.28 deg skew) and trim 0.73m rotunda/lawn overlap"
+    },
+    "REF-068": {
+      "sp": 1,
+      "basis": "10-role PBR (Geodesist): document Berezhkovskaya/Savvinskaya embankment Z-elevation profile in library.json before ENV-003C"
+    },
+    "YARD-022": {
+      "sp": 2,
+      "basis": "10-role PBR (Builder/Architect): remove parasitic 1.80m north walls of House4 courtyard Concrete, delete inherited right north-gable balcony duplicate, close 10-seg arch rustication on 2A, relocate YARD-018 vent shaft to NE corner & extend/align blue fence"
+    },
+    "YARD-023": {
+      "sp": 2,
+      "basis": "10-role PBR (Builder): unify courtyard plinth 1-6, fix E5 bin/Q07 clipping, gate box curb foundation, 4s2 apron/threshold & downspouts"
+    },
+    "YARD-024": {
+      "sp": 2,
+      "basis": "10-role PBR (Landscape): replace cone spruce & 8 icospheres at 4s2/Ballerinas/mural with realistic shrubs & mixborders"
+    },
+    "YARD-025": {
+      "sp": 3,
+      "basis": "10-role PBR (Landscape): add 4-5 mature trees & shaded leaf-litter soil along Economika vs sunny dog-park meadow & tree wells"
+    },
+    "YARD-026": {
+      "sp": 2,
+      "basis": "10-role PBR (Landscape): river lawn red flowerbed & young maples at Trio-Interior (2026) + de-template palisadnik flowerbeds"
+    },
+    "YARD-027": {
+      "sp": 2,
+      "basis": "10-role PBR (Urban Utilities): south access road to House 6 (orange barrier, camera pole, 4 bollards, black gates, external 4s4 booth)"
+    },
+    "YARD-028": {
+      "sp": 3,
+      "basis": "10-role PBR (Urban Utilities): replace vintage courtyard lamps with utility poles, 3-globe lamp at 2A (GP-02), embankment lamps & entrance 1-6 info boards/intercoms"
+    },
+    "H4-010C": {
+      "sp": 3,
+      "basis": "10-role PBR (Architect): House 4 river facade upper floors 2-8 (brick piers, dark/white balcony contrast, satellite dish, ACs, cornice/roof)"
+    },
+    "ENV-003C": {
+      "sp": 3,
+      "basis": "10-role PBR (Embankment): asymmetric Moskva river banks (Berezhkovskaya solid granite parapet vs two-level Savvinskaya quay with railings/stairs/chains) & URP water"
+    },
+    "ENV-003D": {
+      "sp": 3,
+      "basis": "10-role PBR (Embankment): 3-part Bohdan Khmelnytsky bridge (A14), Kiyevsky Station terracotta trainshed/tower & Radisson Slavyanskaya dome (A15)"
+    },
+    "ENV-003E": {
+      "sp": 2,
+      "basis": "10-role PBR (Embankment): 6-lane Berezhkovskaya road profile (bus lane A, zebra crossing, traffic lights, buffer lawn & bus stop)"
+    },
+    "ENV-003F": {
+      "sp": 2,
+      "basis": "10-role PBR (Architect): white Sports Center 2A facade, House 8 north gable (Beauty Salon SOPHI) & House 6 side/roof completion"
+    },
+    "VIS-002": {
+      "sp": 2,
+      "basis": "10-role PBR (URP LookDev): connect CC0 KloofendalOvercast HDRI skybox, enable URP HDR/ACES Post-Processing & contact SSAO"
+    },
+    "VIS-003": {
+      "sp": 2,
+      "basis": "10-role PBR (URP LookDev): eliminate thin-fence moire (4x MSAA, SMAA High, rt.antiAliasing=4, Trilinear/Aniso 8, mipMapsPreserveCoverage) & surface calibration"
+    },
+    "PERF-002": {
+      "sp": 3,
+      "basis": "10-role PBR (URP LookDev): eliminate 14 fallback Concrete materials (hard gate), bake StaticOcclusionCulling.Compute() & Light/Reflection Probes"
+    },
+    "PLAY-073": {
+      "sp": 2,
+      "basis": "10-role PBR (UX Designer): F1-F8 acceptance walk waypoints verified by WALKABILITY_AUDIT + remove dead keys & legacy HUD text"
+    },
+    "PLAY-074": {
+      "sp": 2,
+      "basis": "10-role PBR (UX Designer): toggleable HUD (H/Tab), compass/zone, look-aware gate targeting & F12 screenshot with SDZ clipboard stamp"
+    },
+    "AUDIO-001": {
+      "sp": 2,
+      "basis": "10-role PBR (UX Designer): free CC0 walk audio layer (courtyard/embankment ambient crossfade, surface footsteps, 3D gate sounds, M mute, <3MB)"
+    },
+    "QA-003": {
+      "sp": 1,
+      "basis": "10-role PBR (QA/PO): update Berezhki.exe human acceptance package v2 (14 points S7-S13, remove A07 ref, batch verdict table for 37 SP needs_review)"
+    },
+    "QA-004": {
+      "sp": 2,
+      "basis": "10-role PBR (QA): unified qa_camera_registry.json, Photo-Blender-Unity triptychs with 64-hex SHA-256 provenance & 4 blind-spot cameras"
+    },
+    "QA-005": {
+      "sp": 2,
+      "basis": "10-role PBR (QA): automated post-build Berezhki.exe runtime smoke test (-qa-smoke, 0 Player.log errors, gate delta & non-black/no-magenta frame checks)"
+    },
+    "PROCESS-087": {
+      "sp": 2,
+      "basis": "10-role PBR (PO/SM): backlog hygiene — Epic/Slice tree consolidation, zero double-count SP, archive legacy TOOLS-063/H4-005B & sync guards"
+    },
+    "PROCESS-088": {
+      "sp": 1,
+      "basis": "10-role PBR (PO/SM): Alpha/Beta/RC release roadmap (Sprint 14-16) & GitHub Milestones alignment"
+    },
+    "YARD-029": {
+      "sp": 2,
+      "basis": "REF-066 4K video swarm (Geodesist): green garage with A07 mural at 4s2 south gable, 2nd yellow diamond garage on FACE 2 (G-SW), pole & ochre G-N rear wall"
+    },
+    "YARD-030": {
+      "sp": 2,
+      "basis": "REF-066 4K video swarm (Geodesist): boilerhouse 4s2 architectural refinement (light ochre walls, 0.60m plinth flush with white glass-block 9x5 window, gabled PH-006 canopy, grey double-door electrical cabinet)"
+    },
+    "YARD-031": {
+      "sp": 3,
+      "basis": "REF-066 4K video swarm (Builder): cantilever south sliding gate (remove road rail, diagonal brace, corrugated sloped box, 3 signs, backlit keypad) & dog park (0.80m alpha mesh, solid brown east screen, square yellow gazebo)"
+    },
+    "H4-010D": {
+      "sp": 3,
+      "basis": "REF-066 4K video swarm (Architect): House 4 courtyard upper floors (8 floors + attic, 2-tier 7-8F fire walkways, balcony variety) & south gable (covered basement ramp, yellow gas T-pipe, 2F white balcony)"
+    },
+    "SEASON-001": {
+      "sp": 2,
+      "basis": "ADR-0002 (LookDev): seasonal layers in Blender exporter (split Sapling Bark/Leaves into Season_Summer_Foliage, guard Season_Winter_Snow from BatchingStatic & MeshCollider)"
+    },
+    "SEASON-002": {
+      "sp": 3,
+      "basis": "ADR-0002 (LookDev): Unity 6 URP SeasonProfile (Winter default / Spring / Summer), TimeOfDayProfile, SeasonController & 16-18 runtime seasonal PBR material swaps"
+    },
+    "SEASON-003": {
+      "sp": 3,
+      "basis": "ADR-0002 (LookDev): 3D winter snow layer Season_Winter_Snow in Blender (roof caps on garages/4s2/gazebo/canopies & snowbanks along road/gate/mural, <=15k tris)"
+    },
+    "SEASON-004": {
+      "sp": 2,
+      "basis": "ADR-0002 (LookDev): Winter Evening TimeOfDayProfile (warm overcast city glow, 25-30% warm windows, 6-8 URP courtyard lights & green Khmelnytsky bridge illumination)"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

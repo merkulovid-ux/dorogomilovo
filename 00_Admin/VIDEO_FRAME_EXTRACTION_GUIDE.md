@@ -20,7 +20,20 @@
 > По `00_Admin/GIT_TRACKING_POLICY.md` храните исходные видео и нарезанные кадры **строго внутри `References/Video/...`** — эта папка в `.gitignore` и никогда не попадёт в публичный GitHub.
 
 ```powershell
-# Универсальный режим: резкие кадры для Атласа + папка colmap_images/ + contact_sheet.html
+# Щадящий 2-шаговый режим для тяжёлых 4K HDR HEVC (минимум нагрузки на CPU/RAM, без полного перекодирования!)
+# Шаг 1: построить компактную таймлайн-сетку timeline_grid.jpg (быстрый seek -ss до -i, 2 потока)
+python -X utf8 Tools/extract_video_keyframes.py `
+  "References\Video\courtyard_walk_4k_hdr.mp4" `
+  --out "References\Video\CourtyardWalk_4k" `
+  --timeline-step 6.0 --tile-width 280 --cols 5 --threads 2
+
+# Шаг 2: нарезать чёткие кадры строго по выбранным таймкодам (с manifest.json SHA-256 и contact_sheet.html)
+python -X utf8 Tools/extract_video_keyframes.py `
+  "References\Video\courtyard_walk_4k_hdr.mp4" `
+  --out "References\Video\CourtyardWalk_4k" `
+  --timestamps "9.0,15.5,17.5,51.5" --max-width 1920 --threads 2
+
+# Универсальный режим (для коротких SDR-роликов): резкие кадры для Атласа + colmap_images/ + contact_sheet.html
 python -X utf8 Tools/extract_video_keyframes.py `
   "References\Video\courtyard_walk_20261203.mp4" `
   --out "References\Video\CourtyardWalk_20261203" `

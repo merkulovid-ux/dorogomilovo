@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 13,
+  "current_sprint": 14,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -404,6 +404,43 @@
       "capacity_basis": "swarm_6_agents_house4_perimeter_and_2a_rotunda_8sp",
       "start_date": "2026-12-02",
       "end_date": "2026-12-16",
+      "timezone": "Europe/Moscow"
+    },
+    "14": {
+      "status": "active",
+      "phase": "development",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S14-01",
+          "backlog_id": "REF-068",
+          "sp": 1
+        },
+        {
+          "sprint_id": "S14-02",
+          "backlog_id": "QA-003",
+          "sp": 1
+        },
+        {
+          "sprint_id": "S14-03",
+          "backlog_id": "YARD-022",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S14-04",
+          "backlog_id": "VIS-002",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S14-05",
+          "backlog_id": "PLAY-073",
+          "sp": 2
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "10_role_pbr_north_cleanup_urp_lookdev_f1_f8_walk_8sp",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-18",
       "timezone": "Europe/Moscow"
     }
   },
@@ -1081,6 +1118,15 @@
       "at": "2026-12-02T18:48:30+00:00",
       "artifact": "00_Admin/PBR_BEFORE_SPRINT_14_2026-12-02.md",
       "result": "Example Mapping prepared for Sprint 14 candidates (8 SP: REF-066 1 + QA-003 1 + YARD-022 2 + ENV-003C 3 + 1 SP reserve)"
+    },
+    {
+      "sprint": 14,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-04T10:00:00+00:00",
+      "artifact": "SPRINT_14.md",
+      "actor": "Scrum Master + 10-role PBR Research Swarm",
+      "result": "Sprint 14 planned after 10-role PBR (25 new Example Mapping cards, 8 SP): REF-068 (1), QA-003 (1), YARD-022 (2), VIS-002 (2), PLAY-073 (2); REF-066 kept waiting_source"
     }
   ]
 }
