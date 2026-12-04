@@ -413,32 +413,27 @@
       "committed": [
         {
           "sprint_id": "S14-01",
-          "backlog_id": "REF-068",
-          "sp": 1
-        },
-        {
-          "sprint_id": "S14-02",
           "backlog_id": "QA-003",
           "sp": 1
         },
         {
-          "sprint_id": "S14-03",
-          "backlog_id": "YARD-022",
+          "sprint_id": "S14-02",
+          "backlog_id": "YARD-029",
           "sp": 2
+        },
+        {
+          "sprint_id": "S14-03",
+          "backlog_id": "YARD-031",
+          "sp": 3
         },
         {
           "sprint_id": "S14-04",
-          "backlog_id": "VIS-002",
-          "sp": 2
-        },
-        {
-          "sprint_id": "S14-05",
-          "backlog_id": "PLAY-073",
+          "backlog_id": "SEASON-001",
           "sp": 2
         }
       ],
       "stretch": [],
-      "capacity_basis": "10_role_pbr_north_cleanup_urp_lookdev_f1_f8_walk_8sp",
+      "capacity_basis": "grill_me_1A_2A_3A_ref066_courtyard_and_adr0002_foundation_8sp",
       "start_date": "2026-12-04",
       "end_date": "2026-12-18",
       "timezone": "Europe/Moscow"
@@ -1123,10 +1118,10 @@
       "sprint": 14,
       "kind": "planning",
       "status": "completed",
-      "at": "2026-12-04T10:00:00+00:00",
+      "at": "2026-12-04T14:18:00+00:00",
       "artifact": "SPRINT_14.md",
-      "actor": "Scrum Master + 10-role PBR Research Swarm",
-      "result": "Sprint 14 planned after 10-role PBR (25 new Example Mapping cards, 8 SP): REF-068 (1), QA-003 (1), YARD-022 (2), VIS-002 (2), PLAY-073 (2); REF-066 kept waiting_source"
+      "actor": "Scrum Master + 4-agent Video Swarm + User grill-me (1A+2A+3A)",
+      "result": "Sprint 14 locked after REF-066 4K video intake and user grill-me (1A+2A+3A, ADR-0002 Accepted, 8 SP): QA-003 (1), YARD-029 (2), YARD-031 (3), SEASON-001 (2); Sprint 15-16 forecast documented; WIP=0 awaiting user go-ahead for 3D execution"
     }
   ]
 }
