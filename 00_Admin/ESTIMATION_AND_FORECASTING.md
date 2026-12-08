@@ -146,3 +146,12 @@ Committed `8 SP` (`YARD-020` `1 SP` + `H4-010A` `3 SP` + `ENV-003B` `2 SP` + `H4
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_13
+
+## После Sprint 14 Review/Retro — 08.12.2026
+Committed `8 SP` (`QA-003` `1 SP` + `YARD-029` `2 SP` + `YARD-031` `3 SP` + `SEASON-001` `2 SP`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (`QA-003` `done` — актуальный 15-точечный пакет живой приёмки `00_Admin/HUMAN_ACCEPTANCE_PACKAGE_V2.md` с SHA-256 `Berezhki.exe`; `SEASON-001` `done` — разделение 17 Sapling-деревьев на `Bark` + `60` узлов `Season_Summer_Foliage` и `SEASON_GUARD_AUDIT_PASS batched=0 colliders=0` без мутации `.blend`; `YARD-029` и `YARD-031` `needs_review` с `technical_verification: PASS`, `COURTYARD_PROPORTIONS_AUDIT_PASS checks=14 errors=[]`, `WALKABILITY_AUDIT_PASS checked=15 blocked=0`, `UNITY_EXIT_CODE=0`, 5 eye-level Blender + 7 Unity URP кадров проверены глазами). Сверх плана (emergent, без ретро-SP): расширены `COURTYARD_PROPORTIONS_AUDIT` (`12→14`) и `render_eye_level_qa.py` (+6 камер), создан генератор 8 новых PBR-карт `Tools/generate_sprint14_textures.py`.
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 12/13/14):** `(8 + 8 + 8) / 3 = 8.00 SP/цикл` (по 14 циклам `6.36 SP/цикл`; **десять спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `3 SP` (`QA-003`, `SEASON-001`) закрыты инструментально; `5 SP` Sprint 14 (`YARD-029`, `YARD-031`) + `37 SP` прошлых спринтов (`42 SP` суммарно) сведены в единую таблицу пакетного вердикта в `00_Admin/HUMAN_ACCEPTANCE_PACKAGE_V2.md` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 15:** `8 SP` (все карточки ≤ `3 SP` по `PROCESS-076`: `SEASON-002` `3 SP` + `SEASON-003` `3 SP` + `YARD-030` `2 SP`, Дневная Зима по умолчанию с переключением `F9` на Весну/Лето + доводка `4с2` и люка).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_14

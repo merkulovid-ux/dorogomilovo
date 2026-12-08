@@ -407,8 +407,8 @@
       "timezone": "Europe/Moscow"
     },
     "14": {
-      "status": "active",
-      "phase": "development",
+      "status": "closed",
+      "phase": "awaiting_next_planning",
       "capacity_sp": 8,
       "committed": [
         {
@@ -433,6 +433,9 @@
         }
       ],
       "stretch": [],
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "pending",
       "capacity_basis": "grill_me_1A_2A_3A_ref066_courtyard_and_adr0002_foundation_8sp",
       "start_date": "2026-12-04",
       "end_date": "2026-12-18",
@@ -1122,6 +1125,48 @@
       "artifact": "SPRINT_14.md",
       "actor": "Scrum Master + 4-agent Video Swarm + User grill-me (1A+2A+3A)",
       "result": "Sprint 14 locked after REF-066 4K video intake and user grill-me (1A+2A+3A, ADR-0002 Accepted, 8 SP): QA-003 (1), YARD-029 (2), YARD-031 (3), SEASON-001 (2); Sprint 15-16 forecast documented; WIP=0 awaiting user go-ahead for 3D execution"
+    },
+    {
+      "sprint": 14,
+      "kind": "review",
+      "status": "completed",
+      "execution": "full_template_review_with_4_personas_and_sha256_receipts",
+      "trigger": "Sprint 14 8/8 SP implemented (QA-003, YARD-029, YARD-031, SEASON-001) and verified in Berezhki.exe",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-08T11:50:00+00:00",
+      "artifact": "SPRINT_14_REVIEW.md",
+      "result": "8/8 implementation SP (QA-003, SEASON-001 done; YARD-029, YARD-031 needs_review); COURTYARD_PROPORTIONS_AUDIT 14/14 PASS; SEASON_GUARD_AUDIT_PASS seasonal_nodes=60 batched=0 colliders=0; WALKABILITY 15/15 PASS; Berezhki.exe 268.58 MB EXIT=0; OmniRoute not_run (AI Horde upstream failed)"
+    },
+    {
+      "sprint": 14,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective",
+      "trigger": "After Sprint 14 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-08T11:51:00+00:00",
+      "artifact": "SPRINT_14_RETROSPECTIVE.md",
+      "result": "Blender eye-level QA caught 3 defects before Unity; logged manhole Z+0.018m rule & Season_Winter_Snow clearance for Sprint 15"
+    },
+    {
+      "sprint": 14,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 14 Review and Retrospective",
+      "at": "2026-12-08T11:52:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, rolling velocity 8.00 SP/cycle (S12-S14, 10 sprints 0 carryover), Sprint 15 capacity hypothesis 8 SP"
+    },
+    {
+      "sprint": 15,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "inter_sprint_pbr_example_mapping",
+      "trigger": "Before Sprint 15 Planning",
+      "at": "2026-12-08T11:53:00+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_15_2026-12-08.md",
+      "result": "Example Mapping prepared for Sprint 15 (8 SP): SEASON-002 (3), SEASON-003 (3), YARD-030 (2)"
     }
   ]
 }

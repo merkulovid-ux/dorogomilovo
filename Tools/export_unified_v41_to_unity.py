@@ -257,31 +257,35 @@ def decimate_mesh_datablock(me, ratio: float):
     return new_me
 
 
-def decimate_sapling_preserve_leaves(me, bark_ratio: float = 0.10, leaf_keep_step: int = 2):
-    """PROCESS-084: Decimate Sapling bark with COLLAPSE while preserving whole leaf quads
-    (COLLAPSE destroys isolated leaf quads and turns summer trees into winter skeletons in Unity!)."""
+def split_and_decimate_sapling(me, bark_ratio: float = 0.10, leaf_keep_step: int = 2):
+    """PROCESS-084 + SEASON-001 (ADR-0002): Decimate Sapling bark with COLLAPSE while preserving whole leaf quads,
+    and return SEPARATE (bark_mesh, leaves_mesh) so leaves live under Season_Summer_Foliage without mutating .blend!"""
     leaf_mat_indices = {
         idx for idx, m in enumerate(me.materials)
         if m and any(k in m.name.lower() for k in ("leaf", "foliage", "leaves"))
     }
     if not leaf_mat_indices or len(leaf_mat_indices) == len(me.materials):
-        return decimate_mesh_datablock(me, bark_ratio)
+        return decimate_mesh_datablock(me, bark_ratio), None
 
-    # Split bark vs leaves in bmesh
+    # 1. Bark-only mesh (STATIC — always visible in Winter, Spring & Summer)
     bm_bark = bmesh.new()
     bm_bark.from_mesh(me)
     del_leaves = [f for f in bm_bark.faces if f.material_index in leaf_mat_indices]
     if del_leaves:
         bmesh.ops.delete(bm_bark, geom=del_leaves, context="FACES")
+    loose_vb = [v for v in bm_bark.verts if not v.link_faces]
+    if loose_vb:
+        bmesh.ops.delete(bm_bark, geom=loose_vb, context="VERTS")
     tmp_bark = bpy.data.meshes.new("_sapling_bark_tmp")
     bm_bark.to_mesh(tmp_bark)
     bm_bark.free()
     for m in me.materials:
         tmp_bark.materials.append(m)
     dec_bark = decimate_mesh_datablock(tmp_bark, bark_ratio)
+    dec_bark.name = me.name + "_bark_opt"
     bpy.data.meshes.remove(tmp_bark)
 
-    # Thin leaf quads uniformly without collapsing them into degenerate triangles
+    # 2. Leaves-only mesh (SEASONAL — toggled off in Winter, on in Spring/Summer)
     bm_leaves = bmesh.new()
     bm_leaves.from_mesh(me)
     del_non_leaves = [f for f in bm_leaves.faces if f.material_index not in leaf_mat_indices]
@@ -291,27 +295,20 @@ def decimate_sapling_preserve_leaves(me, bark_ratio: float = 0.10, leaf_keep_ste
     if len(bm_leaves.faces) > 6000 and leaf_keep_step > 1:
         drop = [f for i, f in enumerate(bm_leaves.faces) if i % leaf_keep_step != 0]
         bmesh.ops.delete(bm_leaves, geom=drop, context="FACES")
-    # Clean unused verts
     loose_v = [v for v in bm_leaves.verts if not v.link_faces]
     if loose_v:
         bmesh.ops.delete(bm_leaves, geom=loose_v, context="VERTS")
 
-    # Merge decimated bark + intact summer leaves
-    bm_out = bmesh.new()
-    bm_out.from_mesh(dec_bark)
-    bpy.data.meshes.remove(dec_bark)
-    tmp_leaves = bpy.data.meshes.new("_sapling_leaves_tmp")
-    bm_leaves.to_mesh(tmp_leaves)
-    bm_leaves.free()
-    bm_out.from_mesh(tmp_leaves)
-    bpy.data.meshes.remove(tmp_leaves)
+    if len(bm_leaves.faces) == 0:
+        bm_leaves.free()
+        return dec_bark, None
 
-    new_me = bpy.data.meshes.new(me.name + "_summer_opt")
-    bm_out.to_mesh(new_me)
-    bm_out.free()
+    leaves_me = bpy.data.meshes.new(me.name + "_summer_leaves_opt")
+    bm_leaves.to_mesh(leaves_me)
+    bm_leaves.free()
     for m in me.materials:
-        new_me.materials.append(m)
-    return new_me
+        leaves_me.materials.append(m)
+    return dec_bark, leaves_me
 
 
 def run_courtyard_proportions_audit(scene, selected):
@@ -482,27 +479,83 @@ def run_courtyard_proportions_audit(scene, selected):
             if not (8.0 <= az1 <= 12.0):
                 errors.append(f"ENV003B_2A_height_bad={az1:.2f}")
 
+    # 13. Sprint 14 (YARD-029): Green garage A07 at 4s2 south gable, budget <= 15000, Birch.009 clear of south wall
+    y29_objs = [o for o in selected if o.type == "MESH" and o.name.startswith("YARD029 :: ")]
+    if y29_objs:
+        t_29 = sum(sum(max(0, len(p.vertices) - 2) for p in o.data.polygons) for o in y29_objs)
+        if t_29 > 15000:
+            errors.append(f"YARD029_tris_over_budget={t_29}")
+        if "YARD029 :: Green Garage A07 & Cat House" not in by_name:
+            errors.append("YARD029_green_garage_missing")
+        if "YARD029 :: Face2 Second Bay & Utility Pole" not in by_name:
+            errors.append("YARD029_face2_second_bay_missing")
+
+    # 14. Sprint 14 (YARD-031): Cantilever gate (no road rail in D=[5.15,9.10]), diagonal brace parented to gate root,
+    #     0.80m alpha-cutout wire mesh (Z<=0.92), square wooden gazebo, budget <= 12000
+    y31_objs = [o for o in selected if o.type == "MESH" and o.name.startswith("YARD031 :: ")]
+    if y31_objs:
+        t_31 = sum(sum(max(0, len(p.vertices) - 2) for p in o.data.polygons) for o in y31_objs)
+        if t_31 > 12000:
+            errors.append(f"YARD031_tris_over_budget={t_31}")
+        brace = by_name.get("YARD031 :: Sliding Gate Diagonal Brace")
+        if not brace or not brace.parent or brace.parent.name != "Vehicle sliding gate root":
+            errors.append("YARD031_diagonal_brace_missing_or_unparented")
+        lrail = by_name.get("Entry sliding gate left rail")
+        if lrail:
+            mw_lr = lrail.matrix_world
+            for p in lrail.data.polygons:
+                _, pd, pz = cf.world_to_sdz(mw_lr @ p.center)
+                if 5.15 <= pd <= 9.10 and pz < 0.30:
+                    errors.append(f"YARD031_road_rail_still_present_D={pd:.2f}")
+                    break
+        wire_obj = by_name.get("YARD010A :: Extended fence wire mesh")
+        if wire_obj:
+            _, _, _, _, _, wz1 = obj_sdz(wire_obj)
+            if wz1 > 0.92:
+                errors.append(f"YARD031_wire_mesh_too_tall={wz1:.2f}")
+            wmat = wire_obj.data.materials[0] if wire_obj.data.materials else None
+            wbsdf = next((n for n in wmat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if (wmat and wmat.use_nodes) else None
+            if not (wbsdf and wbsdf.inputs["Alpha"].is_linked):
+                errors.append("YARD031_wire_mesh_not_alpha_clip")
+        if "YARD031 :: DogPark Square Gazebo" not in by_name:
+            errors.append("YARD031_square_gazebo_missing")
+
     if errors:
         print(f"COURTYARD_PROPORTIONS_AUDIT_FAIL errors={errors}", flush=True)
         raise RuntimeError(f"PROCESS-084 COURTYARD_PROPORTIONS_AUDIT failed: {errors}")
-    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=12 errors=[]", flush=True)
+    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=14 errors=[]", flush=True)
 
 
 def optimize_scene_for_unity_export(scene, selected):
-    """PERF-001 + PROCESS-084 in-memory export optimization (never mutates source .blend):
-    1. Decimate Sapling bark while preserving intact summer leaves; decimate CC0 meshes.
-    2. Merge small single-material static detail objects per collection+material to slash Unity Draw Calls."""
+    """PERF-001 + PROCESS-084 + SEASON-001 (ADR-0002) in-memory export optimization (never mutates source .blend):
+    1. Split Sapling trees into STATIC Bark + Season_Summer_Foliage :: <Tree> :: Leaves; decimate CC0 meshes.
+    2. Mark summer planter/hosta foliage with Season_Summer_Foliage :: prefix.
+    3. Merge small single-material static detail objects per collection+material, keeping Season_* unmerged from STATIC."""
     run_courtyard_proportions_audit(scene, selected)
 
-    # Step 1: Decimate shared mesh datablocks once per unique datablock
+    # Step 1: Decimate shared mesh datablocks & split Sapling Bark vs Season_Summer_Foliage Leaves
     decimated_cache = {}
     decimated_count = 0
-    for obj in selected:
+    sapling_bark_split = 0
+    extra_seasonal_objs = []
+    for obj in list(selected):
         me = obj.data
         poly_count = len(me.polygons)
+        cname = obj.users_collection[0].name if obj.users_collection else ""
+        # Tag summer-only small foliage/blossoms meshes for SEASON-001 (ADR-0002)
+        mat_names_low = [m.name.lower() for m in me.materials if m]
+        if (
+            not obj.name.startswith("Season_")
+            and (
+                "planter foliage" in obj.name.lower()
+                or "hosta blossoms" in obj.name.lower()
+                or any("planter foliage" in mn or "hosta blossoms" in mn for mn in mat_names_low)
+            )
+        ):
+            obj.name = f"Season_Summer_Foliage :: {obj.name}"
+
         if poly_count < 10000:
             continue
-        cname = obj.users_collection[0].name if obj.users_collection else ""
         ratio = None
         is_sapling_tree = False
         if obj.name.startswith("CC0 :: Shrub"):
@@ -519,11 +572,22 @@ def optimize_scene_for_unity_export(scene, selected):
         key = (me.name, ratio, is_sapling_tree)
         if key not in decimated_cache:
             if is_sapling_tree:
-                decimated_cache[key] = decimate_sapling_preserve_leaves(me, bark_ratio=ratio, leaf_keep_step=2)
+                decimated_cache[key] = split_and_decimate_sapling(me, bark_ratio=ratio, leaf_keep_step=2)
             else:
-                decimated_cache[key] = decimate_mesh_datablock(me, ratio)
+                decimated_cache[key] = (decimate_mesh_datablock(me, ratio), None)
             decimated_count += 1
-        obj.data = decimated_cache[key]
+        bark_me, leaves_me = decimated_cache[key]
+        obj.data = bark_me
+        if is_sapling_tree and leaves_me is not None:
+            orig_name = obj.name
+            obj.name = f"{orig_name} :: Bark"
+            leaf_obj = bpy.data.objects.new(f"Season_Summer_Foliage :: {orig_name} :: Leaves", leaves_me)
+            leaf_obj.matrix_world = obj.matrix_world.copy()
+            scene.collection.objects.link(leaf_obj)
+            extra_seasonal_objs.append(leaf_obj)
+            sapling_bark_split += 1
+
+    selected.extend(extra_seasonal_objs)
 
     # Step 2: Merge small single-material static detail meshes per (collection, material)
     protected_exact = {
@@ -537,7 +601,11 @@ def optimize_scene_for_unity_export(scene, selected):
         "Export east",
         "Export north",
     }
-    protected_prefixes = ("House4 entrance ", "CC0 :: ", "Landmark :: ", "District ", "YARD010A :: ", "H4010A :: ", "H4010B :: ", "ENV003B :: ")
+    protected_prefixes = (
+        "House4 entrance ", "CC0 :: ", "Landmark :: ", "District ",
+        "YARD010A :: ", "YARD029 :: ", "YARD031 :: ",
+        "H4010A :: ", "H4010B :: ", "ENV003B :: ", "Season_",
+    )
     merge_groups = {}
     keep_direct = []
 
@@ -553,7 +621,7 @@ def optimize_scene_for_unity_export(scene, selected):
             keep_direct.append(obj)
             continue
         cname = obj.users_collection[0].name if obj.users_collection else "root"
-        if "Sapling" in cname or "Entrance 1" in cname:
+        if "Sapling" in cname or "Entrance 1" in cname or cname.startswith("Season_"):
             keep_direct.append(obj)
             continue
         mname = obj.data.materials[0].name
@@ -594,10 +662,14 @@ def optimize_scene_for_unity_export(scene, selected):
         merged_objs.append(b_obj)
 
     final_selected = keep_direct + merged_objs
-    # PROCESS-082: Audit UV0 on all YARD010A/YARD010B/YARD011/YARD012/YARD013/YARD015..017/H4009 meshes before FBX export
+    summer_nodes = sum(1 for o in final_selected if o.name.startswith("Season_Summer_Foliage"))
+    winter_nodes = sum(1 for o in final_selected if o.name.startswith("Season_Winter_Snow"))
+    print(f"SEASON001_SPLIT_PASS sapling_bark_split={sapling_bark_split} summer_foliage_nodes={summer_nodes} winter_snow_nodes={winter_nodes}", flush=True)
+
+    # PROCESS-082: Audit UV0 on all YARD/ENV/H4009/H4010 meshes before FBX export
     yard_missing_uv = [
         o.name for o in final_selected
-        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "YARD012", "YARD013", "YARD015", "YARD016", "YARD017", "YARD018", "YARD019", "ENV003", "H4009", "H4010", "Boilerhouse4s2", "Third row"))
+        if o.type == "MESH" and any(k in o.name for k in ("YARD010", "YARD011", "YARD012", "YARD013", "YARD015", "YARD016", "YARD017", "YARD018", "YARD019", "YARD029", "YARD031", "ENV003", "H4009", "H4010", "Boilerhouse4s2", "Third row"))
         and not o.data.uv_layers
     ]
     print(f"EXPORT_UV_AUDIT yard_missing_uv={yard_missing_uv}", flush=True)
@@ -760,6 +832,8 @@ def main():
     assert abs(h4_height - 30.35) < 0.02, "Roundtrip House 4 height mismatch: {0}".format(h4_height)
     v41_rt = [o for o in reimported if o.name.startswith("V41 :: ")]
     assert len(v41_rt) >= 15, "Roundtrip V41 mesh/batch count too low: {0}".format(len(v41_rt))
+    season_rt = [o for o in reimported if o.name.startswith("Season_Summer_Foliage")]
+    assert len(season_rt) >= 10, "SEASON-001 Roundtrip missing Season_Summer_Foliage nodes: {0}".format(len(season_rt))
     rt_names = {o.name for o in reimported}
     for required_name in ("District Ground", "District Asphalt", "District Paving", "House4 entrance 01 \u2014 Door"):
         assert required_name in rt_names, "Roundtrip missing required district mesh: {0}".format(required_name)
@@ -776,12 +850,13 @@ def main():
         "exported_meshes": len(selected),
         "reimported_meshes": len(reimported),
         "reimported_v41_meshes": len(v41_rt),
+        "reimported_season_summer_nodes": len(season_rt),
         "roundtrip_house4_height_m": h4_height,
         "material_count": len(materials_by_name),
         "source_unchanged": True,
     }
     (EVIDENCE_DIR / "export-receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("UNIFIED_UNITY_EXPORT_PASS", json.dumps({"meshes": len(reimported), "v41": len(v41_rt), "materials": len(materials_by_name), "h4_height": h4_height}), flush=True)
+    print("UNIFIED_UNITY_EXPORT_PASS", json.dumps({"meshes": len(reimported), "v41": len(v41_rt), "season_summer": len(season_rt), "materials": len(materials_by_name), "h4_height": h4_height}), flush=True)
 
 
 if __name__ == "__main__":

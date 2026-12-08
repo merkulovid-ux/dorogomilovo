@@ -200,6 +200,9 @@ namespace Dorogomilovo.Editor
             int triangles = 0;
             int colliders = 0;
             int lodGroups = 0;
+            int seasonalNodes = 0;
+            int seasonalBatched = 0;
+            int seasonalColliders = 0;
             var staticFlags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic;
 
             foreach (var renderer in renderers)
@@ -221,8 +224,13 @@ namespace Dorogomilovo.Editor
                 int triCount = mesh.triangles.Length / 3;
                 triangles += triCount;
 
+                // SEASON-001 (ADR-0002): Never mark Season_* nodes as BatchingStatic or add MeshCollider
+                // so SeasonController can cleanly toggle Winter/Spring/Summer at runtime without breaking walkability!
+                bool isSeasonalNode = renderer.name.StartsWith("Season_", StringComparison.Ordinal);
+                if (isSeasonalNode) seasonalNodes++;
+
                 // PERF-001: Enable Static Batching & Occlusion Culling on all static world geometry
-                // (never batch children of animated gates/wickets so LitMotion can move them at runtime)
+                // (never batch children of animated gates/wickets or Season_* nodes)
                 bool isAnimatedGateChild = false;
                 for (var p = renderer.transform.parent; p != null; p = p.parent)
                 {
@@ -232,7 +240,7 @@ namespace Dorogomilovo.Editor
                         break;
                     }
                 }
-                if (!isAnimatedGateChild)
+                if (!isAnimatedGateChild && !isSeasonalNode)
                     GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, staticFlags);
 
                 // PERF-001: Generate automatic LODGroups via Whinarn/UnityMeshSimplifier (MIT) for heavy trees & CC0 props
@@ -245,7 +253,7 @@ namespace Dorogomilovo.Editor
                     renderer.name.StartsWith("CC0 :: ManholeCover", StringComparison.Ordinal) ||
                     renderer.name.StartsWith("CC0 :: UtilityBox", StringComparison.Ordinal);
 
-                if (isVegetationOrCar && triCount > 1200)
+                if (isVegetationOrCar && !isSeasonalNode && triCount > 1200)
                 {
                     try
                     {
@@ -278,7 +286,7 @@ namespace Dorogomilovo.Editor
                     renderer.name == "House4 facade — Grass" ||
                     renderer.name.Contains("Courtyard Central Lawn") || renderer.name.Contains("Garage Apron Asphalt") ||
                     renderer.name.Contains("Expanded dog park lawn") || renderer.name.Contains("Palisadnik Base Lawn");
-                bool needsCollider = isGroundSurface ||
+                bool needsCollider = !isSeasonalNode && (isGroundSurface ||
                     renderer.name == "Бережковская набережная 4" ||
                     renderer.name.Contains("Ground proxy") ||
                     renderer.name.Contains("Q07 lawn border") ||
@@ -304,7 +312,8 @@ namespace Dorogomilovo.Editor
                     renderer.name.Contains("H4010B :: North Gable Basement") ||
                     renderer.name.Contains("ENV003B :: Building 2A Shell") ||
                     renderer.name.Contains("ENV003B :: Rotunda Shell") ||
-                    renderer.name == "Gazebo entrance step";
+                    renderer.name.Contains("YARD031 :: DogPark Square Gazebo") ||
+                    renderer.name == "Gazebo entrance step");
 
                 if (needsCollider)
                 {
@@ -341,6 +350,18 @@ namespace Dorogomilovo.Editor
             foreach (var r in renderers.Where(r => r.name.StartsWith("Export ", StringComparison.Ordinal)).ToArray())
                 UnityEngine.Object.DestroyImmediate(r.gameObject);
             renderers = renderers.Where(r => r).ToArray();
+
+            // SEASON-001 (ADR-0002): Verify zero Season_* nodes have BatchingStatic or MeshCollider
+            foreach (var r in renderers)
+            {
+                if (!r.name.StartsWith("Season_", StringComparison.Ordinal)) continue;
+                var fl = GameObjectUtility.GetStaticEditorFlags(r.gameObject);
+                if ((fl & StaticEditorFlags.BatchingStatic) != 0) seasonalBatched++;
+                if (r.GetComponent<MeshCollider>() != null) seasonalColliders++;
+            }
+            if (seasonalNodes == 0 || seasonalBatched > 0 || seasonalColliders > 0)
+                throw new InvalidOperationException($"SEASON_GUARD_AUDIT_FAIL seasonal_nodes={seasonalNodes} batched={seasonalBatched} colliders={seasonalColliders}");
+            Debug.Log($"SEASON_GUARD_AUDIT_PASS seasonal_nodes={seasonalNodes} batched={seasonalBatched} colliders={seasonalColliders}");
 
             // Attach LitMotion InteractiveGate controllers + thin oriented BoxColliders (never diagonal world AABB!)
             int interactiveGateCount = 0;
@@ -658,10 +679,16 @@ namespace Dorogomilovo.Editor
             CaptureBlenderView(new Vector3(-35.90f, -63.98f, 1.75f), new Vector3(-31.76f, -52.96f, 2.00f), 52f, "unity-h4010a-south-gable-baxter.png");
             CaptureBlenderView(new Vector3(-1.93f, 45.36f, 1.85f), new Vector3(-11.43f, 77.59f, 5.20f), 56f, "unity-env003b-2a-rotunda.png");
             CaptureBlenderView(new Vector3(47.07f, 57.77f, 1.75f), new Vector3(32.07f, 56.92f, 2.80f), 54f, "unity-h4010b-north-gable.png");
+            // 11. Sprint 14 QA views (YARD-029 green garage A07 + cat house + Face2 2nd bay; YARD-031 cantilever gate + dogpark alpha mesh & square gazebo)
+            CaptureBlenderView(new Vector3(-43.58f, -7.89f, 1.64f), new Vector3(-43.09f, 2.84f, 1.35f), 54f, "unity-yard029-a07-green-garage.png");
+            CaptureBlenderView(new Vector3(-34.45f, 4.72f, 1.64f), new Vector3(-39.70f, 3.28f, 0.95f), 50f, "unity-yard029-cat-house-4s2.png");
+            CaptureBlenderView(new Vector3(-47.17f, -52.16f, 1.64f), new Vector3(-44.54f, -45.70f, 1.25f), 52f, "unity-yard031-gate-console.png");
+            CaptureBlenderView(new Vector3(-49.57f, -25.01f, 1.64f), new Vector3(-59.71f, -27.29f, 1.35f), 54f, "unity-yard031-dogpark-gazebo.png");
+            CaptureBlenderView(new Vector3(-37.02f, -29.71f, 1.64f), new Vector3(-40.83f, -33.84f, 1.20f), 52f, "unity-yard031-dogpark-wicket.png");
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",
-                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nlod_groups={lodGroups}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
+                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nlod_groups={lodGroups}\nseasonal_nodes={seasonalNodes}\nseasonal_batched={seasonalBatched}\nseasonal_colliders={seasonalColliders}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
             EditorUtility.UnloadUnusedAssetsImmediate();
