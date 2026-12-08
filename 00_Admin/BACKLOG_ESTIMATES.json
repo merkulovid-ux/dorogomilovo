@@ -351,7 +351,59 @@
     },
     "SEASON-004": {
       "sp": 2,
-      "basis": "ADR-0002 (LookDev): Winter Evening TimeOfDayProfile (warm overcast city glow, 25-30% warm windows, 6-8 URP courtyard lights & green Khmelnytsky bridge illumination)"
+      "basis": "ADR-0002 (LookDev): Winter Evening TimeOfDayProfile (warm overcast city glow, 6-8 URP courtyard lights, green Khmelnytsky bridge & Radisson arch/dome illumination)"
+    },
+    "VIS-004": {
+      "sp": 2,
+      "basis": "5-agent PBR (LookDev/QA): fix Sapling Bark decimation white canopy triangles (bark_ratio + bmesh filter), extend Season_Summer_Foliage to deciduous shrubs (keep Thuja), split 3 shared Sprint 14 materials"
+    },
+    "YARD-032": {
+      "sp": 3,
+      "basis": "5-agent PBR (Builder/Geodesist): Sprint 14 polish & fixes (manhole Z-fighting, matte beige FACE 2 diamonds, ochre G-N rear wall, A07 curved curb/lawn, remove false G-SW grey wall, connect hanging wire, cat feeder, 06 marking)"
+    },
+    "YARD-033": {
+      "sp": 3,
+      "basis": "5-agent PBR (Builder/Geodesist): dog park & south gate completion (remove pink Approach/snake, 1.1m curb gap + double-trunk tree, 2nd bench + slatted bin, black Economika fence, gazebo plinth, gate keypad on post & 0.12-0.15m clearance)"
+    },
+    "YARD-034": {
+      "sp": 3,
+      "basis": "5-agent PBR (Builder): sports court black 2-tier 3.9-4.0m rigid fence (moved from YARD-030), black backboard, east hedge, rules sign, 3 grey slotted cylindrical bins, rubber-surface curbs & workout Swedish ladder"
+    },
+    "YARD-035": {
+      "sp": 3,
+      "basis": "5-agent PBR (Geodesist): relocate north gate YARD-018 90 deg to NE river-facade line at Trio, open NW 90-deg turn, unified outer tiled vent shaft, 2 photocell bollards, automation box, divider island & outer hemispheres"
+    },
+    "YARD-036": {
+      "sp": 3,
+      "basis": "5-agent PBR (Geodesist): redesign north alley A-08 cross-section (remove false sidewalk, shift walkway to hedge/trees + 2 benches/bins, align parking at House 4, add 2 grey vent columns + manhole, leaning tree, A-support & Thuja)"
+    },
+    "YARD-037": {
+      "sp": 2,
+      "basis": "5-agent PBR (Urban): NW north-lawn workout sector at blue 2A fence (black pull-up/sloped board, bench, pole, 0.6m lower fence mesh, V-trunk trees; coordinate-checked against YARD-017)"
+    },
+    "H4-010E": {
+      "sp": 3,
+      "basis": "5-agent PBR (Architect): House 4 river ground floor Dec 2026 (continuous black mullion gallery, dark-anthracite soffit frieze, 3D white INTERIERNY SALON letters, narrow portals, riverfront Baxter entrance, corner lightboxes)"
+    },
+    "H4-010F": {
+      "sp": 2,
+      "basis": "5-agent PBR (Architect): House 4 south gable (split from H4-010D — shift muted-pink stepped ramp to SW, lift 2 IGC ACs above window + 3rd AC/box, sand-ochre plinth, straight gas pipe, 4-bay white 2F balcony, 2 window axes)"
+    },
+    "H4-012": {
+      "sp": 3,
+      "basis": "5-agent PBR (Architect): House 4 courtyard ground floor 1-6 (fix black V41 render bug, unified light-beige brick & sand-ochre plinth, extended white Trio rear panels, brick vent kiosks + 3.27, deep E5 perforation, 1F diamond grilles)"
+    },
+    "ENV-003G": {
+      "sp": 3,
+      "basis": "5-agent PBR (Urban): north 2A/Radisson junction (1.2-1.5m concrete retaining wall, fire-exit parking gate + sign, double row of hemispheres & 2 red-ring bollards at Trio corner, concrete bollard & thuja)"
+    },
+    "ENV-003H": {
+      "sp": 2,
+      "basis": "5-agent PBR (Urban): Europe Square approach & esplanade (4/5-globe lamps, Radisson port-cochere canopy, stone corner portal, linear green bush LEDs at bridge & seasonal winter Christmas tree at Kievsky)"
+    },
+    "SEASON-005": {
+      "sp": 2,
+      "basis": "5-agent PBR (LookDev/QA): Evening URP selective window emission shader (~30% warm/cool without breaking Static Batching), Trio storefront/sign/roofline/keypad glow & F10 ReflectionProbe cubemap swap"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."
