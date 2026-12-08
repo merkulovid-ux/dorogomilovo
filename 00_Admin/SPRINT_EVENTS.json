@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 15,
+  "current_sprint": 16,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -518,6 +518,36 @@
       "end_date": "2026-12-22",
       "timezone": "Europe/Moscow",
       "implementation_done_sp": 34,
+      "carryover_sp": 0,
+      "human_acceptance": "pending"
+    },
+    "16": {
+      "status": "closed",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S16-01",
+          "backlog_id": "SEASON-003",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S16-02",
+          "backlog_id": "SEASON-002",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S16-03",
+          "backlog_id": "SEASON-004",
+          "sp": 2
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "conservative_return_to_8sp_median_full_winter_and_evening_cycle",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-22",
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 8,
       "carryover_sp": 0,
       "human_acceptance": "pending"
     }
@@ -1308,6 +1338,47 @@
       "at": "2026-12-08T14:33:00+00:00",
       "artifact": "00_Admin/PBR_BEFORE_SPRINT_16_2026-12-08.md",
       "result": "Example Mapping prepared for Sprint 16 (8 SP): SEASON-002 (3), SEASON-003 (3), plus user choice SEASON-004 (2, Winter Evening + URP Bloom) or YARD-030 (2, 4s2 polish)"
+    },
+    {
+      "sprint": 16,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-08T15:10:00+00:00",
+      "artifact": "SPRINT_16.md",
+      "actor": "Scrum Master under autonomous multi-sprint user directive",
+      "result": "Sprint 16 planned (8 SP, Option A): SEASON-003 (3), SEASON-002 (3), SEASON-004 (2) — full ADR-0002 Winter-by-default + F9/F10 + URP Bloom cycle"
+    },
+    {
+      "sprint": 16,
+      "kind": "review",
+      "status": "completed",
+      "execution": "full_template_review_with_4_personas_and_paired_seasonal_qa",
+      "trigger": "Sprint 16 8/8 SP implemented (SEASON-003, SEASON-002, SEASON-004) and verified in Berezhki.exe",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-08T18:10:00+00:00",
+      "artifact": "SPRINT_16_REVIEW.md",
+      "result": "8/8 implementation SP (SEASON-002/003/004 needs_review); COURTYARD_PROPORTIONS_AUDIT 14/14 PASS; SEASON_GUARD 124/0/0; SEASON002 44 mats; SEASON005/004 16 emissive mats + URP Bloom + 8 local Point Lights; WALKABILITY 15/15; Berezhki.exe 311.67 MB EXIT=0; 8 paired Winter/Summer/Evening renders inspected"
+    },
+    {
+      "sprint": 16,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective",
+      "trigger": "After Sprint 16 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-08T18:11:00+00:00",
+      "artifact": "SPRINT_16_RETROSPECTIVE.md",
+      "result": "Conservative 8 SP capacity delivered 0 carryover (12th consecutive sprint); mat name normalization caught 44 seasonal + 16 emissive mats cleanly; logged asmdef check & Radisson dome base drum for Sprint 17+"
+    },
+    {
+      "sprint": 16,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 16 Review and Retrospective",
+      "at": "2026-12-08T18:12:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, 12 consecutive sprints 0 carryover, stable median 8.00 SP/cycle, Sprint 17 conservative capacity hypothesis 8 SP"
     }
   ]
 }

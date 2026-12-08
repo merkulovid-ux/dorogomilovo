@@ -164,3 +164,12 @@ Committed `34 SP` (`explicit user increase`: `VIS-004` `2` + `YARD-032` `3` + `H
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_15
+
+## После Sprint 16 Review/Retro — 08.12.2026
+Committed `8 SP` (`SEASON-003` `3 SP` + `SEASON-002` `3 SP` + `SEASON-004` `2 SP`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (все 3 сезонно-суточные карточки `needs_review` с `technical_verification: PASS`, `COURTYARD_PROPORTIONS_AUDIT_PASS checks=14 errors=[]`, `SEASON_GUARD_AUDIT_PASS seasonal_nodes=124 batched=0 colliders=0`, `SEASON002_CONTROLLER_CONFIGURED summer_nodes=121 winter_nodes=3 seasonal_mats=44`, `SEASON005_NIGHT_CONTROLLER_CONFIGURED emissive_mats=16`, `THIN_COLLIDER_AUDIT 3/3`, `WALKABILITY_AUDIT_PASS checked=15 blocked=0`, `Berezhki.exe 311.67 MB`, `UNITY_EXIT_CODE=0`, 8 парных Winter/Summer/Evening рендеров проверены глазами, Senior Code Review PASS).
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 14/15/16):** `(8 + 34 + 8) / 3 = 16.67 SP/цикл` (искажено разовым `explicit user increase` Sprint 15 `34 SP`; устойчивая рабочая медиана = **`8.00 SP/цикл`**, по 16 циклам `8.19 SP/цикл`; **двенадцать спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `8 SP` Sprint 16 + `74 SP` прошлых спринтов (`82 SP` суммарно) ожидают живой приёмки пользователя в `Builds/DistrictUnifiedV41/Berezhki.exe` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 17:** **`8 SP`** (определяется по итогам обязательного 4-агентного межспринтового PBR-роя).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_16

@@ -511,11 +511,84 @@ namespace Dorogomilovo.Editor
             }
             var probeCourtyard = CreateDistrictProbe("ReflectionProbe — Courtyard", new Vector3(-24.62f, 7.65f, 4.00f), new Vector3(130f, 35f, 130f));
             var probeEmbankment = CreateDistrictProbe("ReflectionProbe — Embankment", new Vector3(13.43f, -6.54f, 4.00f), new Vector3(150f, 40f, 140f));
+
+            // SEASON-004: Ensure URP Renderer has PostProcessData + HDR enabled for Bloom & Tonemapping
+            var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>("Assets/Game/Settings/DistrictRenderer.asset");
+            if (rendererData != null && rendererData.postProcessData == null)
+            {
+                var ppData = AssetDatabase.LoadAssetAtPath<PostProcessData>("Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
+                if (ppData != null)
+                {
+                    rendererData.postProcessData = ppData;
+                    EditorUtility.SetDirty(rendererData);
+                }
+            }
+            // Global Post-Processing Volume (ACES Tonemapping + Bloom controlled by SeasonNightGlowController)
+            var volGo = new GameObject("Global PostProcess Volume");
+            var ppVol = volGo.AddComponent<Volume>();
+            ppVol.isGlobal = true;
+            var volProfilePath = "Assets/Game/Art/Seasons/DistrictPostProcessProfile.asset";
+            Directory.CreateDirectory("Assets/Game/Art/Seasons");
+            var volProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(volProfilePath);
+            if (!volProfile)
+            {
+                volProfile = ScriptableObject.CreateInstance<VolumeProfile>();
+                AssetDatabase.CreateAsset(volProfile, volProfilePath);
+            }
+            if (!volProfile.TryGet<Bloom>(out var bloom)) bloom = volProfile.Add<Bloom>(true);
+            bloom.threshold.overrideState = true; bloom.threshold.value = 1.15f;
+            bloom.intensity.overrideState = true; bloom.intensity.value = 0.08f;
+            bloom.scatter.overrideState = true; bloom.scatter.value = 0.65f;
+            if (!volProfile.TryGet<Tonemapping>(out var tone)) tone = volProfile.Add<Tonemapping>(true);
+            tone.mode.overrideState = true; tone.mode.value = TonemappingMode.ACES;
+            EditorUtility.SetDirty(volProfile);
+            ppVol.sharedProfile = volProfile;
+
+            // SEASON-004: 8 local evening URP Point Lights (off by day, enabled on F10 Evening)
+            var eveningLightsRoot = new GameObject("EveningLightsRoot");
+            void AddEveningLight(string lname, Vector3 bPos, Color col, float intensity, float range)
+            {
+                var lGo = new GameObject(lname);
+                lGo.transform.SetParent(eveningLightsRoot.transform, false);
+                lGo.transform.position = Map(bPos.x, bPos.y, bPos.z);
+                var pt = lGo.AddComponent<Light>();
+                pt.type = LightType.Point;
+                pt.color = col;
+                pt.intensity = intensity;
+                pt.range = range;
+                pt.shadows = LightShadows.None;
+            }
+            AddEveningLight("EveningLight — Entry5 Warm", new Vector3(-24.58f, -19.96f, 4.20f), new Color(1.0f, 0.78f, 0.48f), 14f, 18f);
+            AddEveningLight("EveningLight — SouthGate Warm", new Vector3(-47.77f, -43.69f, 3.80f), new Color(1.0f, 0.78f, 0.50f), 14f, 18f);
+            AddEveningLight("EveningLight — CentralDrive Warm", new Vector3(-7.39f, 17.26f, 4.50f), new Color(1.0f, 0.80f, 0.52f), 16f, 22f);
+            AddEveningLight("EveningLight — NorthTrioGate Warm", new Vector3(34.27f, 60.65f, 4.20f), new Color(1.0f, 0.78f, 0.50f), 14f, 18f);
+            AddEveningLight("EveningLight — RiverStorefront Warm", new Vector3(0.87f, -20.04f, 4.20f), new Color(1.0f, 0.85f, 0.65f), 18f, 24f);
+            AddEveningLight("EveningLight — EconomikaDogPark CoolLED", new Vector3(-62.34f, -27.03f, 5.20f), new Color(0.75f, 0.88f, 1.0f), 16f, 22f);
+            AddEveningLight("EveningLight — EuropeBridge GreenLED", new Vector3(60.67f, 70.09f, 2.20f), new Color(0.30f, 1.0f, 0.52f), 14f, 20f);
+            AddEveningLight("EveningLight — RadissonAtrium Purple", new Vector3(21.91f, 87.02f, 14.00f), new Color(0.78f, 0.42f, 1.0f), 28f, 36f);
+            eveningLightsRoot.SetActive(false);
+
             var nightCtrl = new GameObject("SeasonNightGlowController").AddComponent<SeasonNightGlowController>();
             nightCtrl.mainDirectionalLight = light;
             nightCtrl.reflectionProbes = new[] { probeCourtyard, probeEmbankment };
+            nightCtrl.eveningLightsRoot = eveningLightsRoot;
+            nightCtrl.postProcessVolume = ppVol;
             nightCtrl.CaptureInitialState();
-            Debug.Log("SEASON005_NIGHT_CONTROLLER_CONFIGURED shader=" + (windowNightShader != null ? windowNightShader.name : "MISSING"));
+            Debug.Log("SEASON005_NIGHT_CONTROLLER_CONFIGURED shader=" + (windowNightShader != null ? windowNightShader.name : "MISSING") + " emissive_mats=" + nightCtrl.EmissiveMaterialCount);
+
+            // SEASON-002: SeasonController (Winter_Day default, F9 Winter->Spring->Summer, zero .mat dirt)
+            var seasonCtrl = new GameObject("SeasonController").AddComponent<SeasonController>();
+            seasonCtrl.defaultSeason = SeasonKind.Winter;
+            seasonCtrl.mainDirectionalLight = light;
+            seasonCtrl.nightGlowController = nightCtrl;
+            seasonCtrl.overcastSkyMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Game/Art/Lighting/OvercastSky.mat");
+            seasonCtrl.winterSnowCover = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/Seasons/Textures/Winter_Snow_Cover.png");
+            seasonCtrl.winterAsphaltSlush = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/Seasons/Textures/Winter_Asphalt_Slush.png");
+            seasonCtrl.winterPavingDusted = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/Seasons/Textures/Winter_Paving_Dusted.png");
+            seasonCtrl.springGrassThaw = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/Seasons/Textures/Spring_Grass_Thaw.png");
+            seasonCtrl.springAsphaltWet = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/Seasons/Textures/Spring_Asphalt_Wet.png");
+            seasonCtrl.InitializeIfNeeded();
+            Debug.Log($"SEASON002_CONTROLLER_CONFIGURED summer_nodes={seasonCtrl.SummerNodeCount} winter_nodes={seasonCtrl.WinterNodeCount} seasonal_mats={seasonCtrl.TrackedMaterialCount}");
 
             var actor = new GameObject("Player — reconstruction walk");
             var controller = actor.AddComponent<CharacterController>();
@@ -532,8 +605,10 @@ namespace Dorogomilovo.Editor
             camera.nearClipPlane = 0.08f;
             camera.farClipPlane = 2000f;
             camera.fieldOfView = 65f;
-            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.clearFlags = CameraClearFlags.Skybox;
             camera.backgroundColor = new Color(0.57f, 0.70f, 0.82f);
+            var mainCamData = camera.GetUniversalAdditionalCameraData();
+            if (mainCamData != null) mainCamData.renderPostProcessing = true;
             cameraObject.AddComponent<AudioListener>();
 
             var v41Renderers = renderers.Where(r => r.name.StartsWith("V41 :: ", StringComparison.Ordinal)).ToArray();
@@ -751,9 +826,35 @@ namespace Dorogomilovo.Editor
             CaptureBlenderView(new Vector3(49.98f, 50.86f, 1.85f), new Vector3(61.75f, 99.60f, 6.00f), 54f, "unity-env003h-europe-sq.png");
             CaptureBlenderView(new Vector3(72.28f, 176.88f, 3.00f), new Vector3(26.30f, 213.12f, 10.50f), 46f, "unity-env003h-christmas-tree.png");
             // SEASON-005 evening preview capture (toggle Evening -> capture -> cleanly restore Day before saving scene!)
-            nightCtrl.ApplyEveningState(true);
-            CaptureBlenderView(new Vector3(26.82f, -7.43f, 2.00f), new Vector3(3.64f, -5.44f, 11.00f), 56f, "unity-season005-evening-preview.png");
+            var qaCamData = qaCam.GetUniversalAdditionalCameraData();
+            if (qaCamData != null) qaCamData.renderPostProcessing = true;
+            qaCam.clearFlags = CameraClearFlags.Skybox;
+
+            // 13. Sprint 16 Paired Seasonal & Evening QA views (SEASON-002/003/004: Winter Day vs Summer Day vs Winter Evening + Bloom)
+            seasonCtrl.ApplySeason(SeasonKind.Winter);
             nightCtrl.ApplyEveningState(false);
+            CaptureBlenderView(new Vector3(-33.98f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 2.20f), 52f, "unity-s16-winter-day-courtyard.png");
+            CaptureBlenderView(new Vector3(-43.58f, -7.89f, 1.64f), new Vector3(-43.09f, 2.84f, 1.35f), 54f, "unity-s16-winter-day-a07.png");
+            CaptureBlenderView(new Vector3(-49.57f, -25.01f, 1.64f), new Vector3(-59.71f, -27.29f, 1.35f), 54f, "unity-s16-winter-day-dogpark.png");
+            CaptureBlenderView(new Vector3(-4.20f, -35.62f, 1.65f), new Vector3(-13.77f, -38.70f, 1.85f), 52f, "unity-s16-winter-day-river.png");
+
+            // Summer Day via F9 logic (foliage restored, snow & Christmas tree hidden)
+            seasonCtrl.ApplySeason(SeasonKind.Summer);
+            nightCtrl.ApplyEveningState(false);
+            CaptureBlenderView(new Vector3(-33.98f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 2.20f), 52f, "unity-s16-summer-day-courtyard.png");
+
+            // Winter Evening via F10 logic (selective windows + storefront/signage Bloom + 8 local Point Lights + bridge/Radisson accents)
+            seasonCtrl.ApplySeason(SeasonKind.Winter);
+            nightCtrl.ApplyEveningState(true);
+            qaCam.backgroundColor = new Color(0.19f, 0.18f, 0.21f);
+            CaptureBlenderView(new Vector3(26.82f, -7.43f, 2.00f), new Vector3(3.64f, -5.44f, 11.00f), 56f, "unity-s16-winter-evening-river.png");
+            CaptureBlenderView(new Vector3(-33.98f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 2.20f), 52f, "unity-s16-winter-evening-courtyard.png");
+            CaptureBlenderView(new Vector3(49.98f, 50.86f, 1.85f), new Vector3(61.75f, 99.60f, 6.00f), 56f, "unity-s16-winter-evening-europe.png");
+
+            // Strictly restore clean disk .mat assets before SaveScene/SaveAssets (Play Mode starts in Winter_Day via SeasonController.Start!)
+            nightCtrl.ApplyEveningState(false);
+            seasonCtrl.ApplySeason(SeasonKind.Summer);
+            seasonCtrl.RestoreOriginalMaterials();
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",

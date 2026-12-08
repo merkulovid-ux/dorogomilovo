@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "1497b2ee0bc50df26b7b65e471e2998227ba6a2864444ec852c1c18ae637dde4",
+  "source_master_sha256": "af8d958e5a214b23d2a1d71ab57ebfa98d39dc506680bd1fe702d9dd780c1a42",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "e7e4889edfa2a8aa81b1e2ca575c501a500da44479e509431b850932ae7b30f1",
-  "mesh_count": 559,
+  "geometry_sha256": "b91fe673a65f198e503d962122945eb2018f0396e31699b554ef8db725d90a98",
+  "mesh_count": 562,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -4068,6 +4068,111 @@
       ],
       "roughness": 0.25,
       "metallic": 0.3499999940395355,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "SEASON003 :: Winter Fresh Snow",
+      "color": [
+        0.8999999761581421,
+        0.9200000166893005,
+        0.9599999785423279,
+        1.0
+      ],
+      "roughness": 0.7799999713897705,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "SEASON003 :: Winter Packed Drift Snow",
+      "color": [
+        0.8199999928474426,
+        0.8500000238418579,
+        0.8999999761581421,
+        1.0
+      ],
+      "roughness": 0.8399999737739563,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "SEASON004 :: Bridge Green Vault LED",
+      "color": [
+        0.14000000059604645,
+        0.36000001430511475,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "SEASON004 :: Bridge White Roofline LED",
+      "color": [
+        0.7799999713897705,
+        0.800000011920929,
+        0.8199999928474426,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "SEASON004 :: Radisson Purple Arch LED",
+      "color": [
+        0.3400000035762787,
+        0.20000000298023224,
+        0.4399999976158142,
+        1.0
+      ],
+      "roughness": 0.3799999952316284,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "SEASON004 :: Radisson Gold Dome LED",
+      "color": [
+        0.6800000071525574,
+        0.5600000023841858,
+        0.23999999463558197,
+        1.0
+      ],
+      "roughness": 0.3400000035762787,
+      "metallic": 0.3499999940395355,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "SEASON004 :: Kievsky Clock Face LED",
+      "color": [
+        0.8500000238418579,
+        0.8199999928474426,
+        0.7200000286102295,
+        1.0
+      ],
+      "roughness": 0.3199999928474426,
+      "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",

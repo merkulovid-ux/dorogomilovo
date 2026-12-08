@@ -1244,7 +1244,7 @@
 
 ## SEASON-002 — Ядро SeasonProfile (Winter по умолчанию / Spring / Summer), TimeOfDayProfile и SeasonController в Unity 6 URP
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: needs_review. Уточнение карты: examples_recorded.
 
 - 🔵 **SEASON-002-R01**: Создать `SeasonProfile` (`Winter` [default], `Spring`, `Summer`), `TimeOfDayProfile` (`Day` [default], `Evening`) и `SeasonController` (`Assets/Game/Runtime/SeasonController.cs`) согласно принятому `ADR-0002` (`Q2 = A`, `04.12.2026`): переключение на лету в `Berezhki.exe` горячими клавишами **`F9`** (`Зима → Весна → Лето`) и **`F10`** (`День ↔ Вечер`, без конфликта с `F1–F8` телепортов `PLAY-073`) + CLI-флаги (`-season=...`, `-time=...`) для авто-QA, без перезагрузки сцены и без «грязных» `.mat` на диске; первым этапом реализуется Дневная Зима, Вечер вынесен в `SEASON-004`.
 - 🔵 **SEASON-002-R02**: Подготовить бесшовные CC0/процедурные карты в `Assets/Game/Art/Seasons/Textures/` (`Winter_Snow_Cover`, `Winter_Asphalt_Slush`, `Winter_Paving_Dusted`, `Spring_Grass_Thaw`, `Spring_Asphalt_Wet`) для runtime-свапа расширенного реестра **`28–32` сезонных материалов** (`manifest.json` 248 материалов, включая 4 новые крыши Sprint 14: `Green Garage Corrugated Roof`, `Cat House Canopy Roof`, `Bike Shed Polycarbonate`, `Gazebo Dark Roof Shingles`, плюс `3rd Row Dark Roof`, `Courtyard Footpath Paver`, `A08 Narrow Grey Footpath Tiles`, `Portal Steps Tile`, `Parking Line White`, `Bench Timber`/`Wood Slats` и припорошённый хвойный тинт для вечнозелёной туи `Conical Thuja Foliage`); **строго исключить** из белого swap общие материалы `YARD029 :: Dark Steel Trim`, `YARD010A :: Gate Housing Frame` и `YARD031 :: Cast Iron Manhole`; подключить `OvercastSky.mat` (`KloofendalOvercast.exr`) с мягкой зимней пасмурной экспозицией (`shadowStrength ~0.35`).
@@ -1253,14 +1253,14 @@
 
 ## SEASON-003 — 3D-геометрия зимнего слоя Season_Winter_Snow в Blender (шапки крыш/скамеек/машин, брустверы у проезда/ворот/мурала)
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: needs_review. Уточнение карты: examples_recorded.
 
 - 🔵 **SEASON-003-R01**: В едином `DorogomilovoUnified.blend` создать коллекцию `Season_Winter_Snow` (`≤ 15 000` треуг., `UV0` 100%, без `MeshCollider` и `BatchingStatic`, зазор `≥ 0.02 м`) с узнаваемыми зимними объёмами по `UserVideo20261204`: снежные шапки (`0.12–0.20 м`) на крышах гаражей (включая **зелёный гараж `A07`, кошачий домик, велонавес `A06`, козырёк 2-й секции `FACE 2` и наклонную крышку короба ворот**), `4с2`, **4-скатной пирамиды квадратной беседки**, будки охраны, козырьках подъездов, **открытых скамейках (`202434/F0011`)** и **крышах/капотах припаркованных машин (`covered_car*`, `094208/F0006`, `182941/F0010`)** + сугробы-брустверы вдоль бордюров проезда, у откатных ворот/короба и перед муралом `A07`.
 - 🟢 **SEASON-003-E01**: В профиле `Winter` на ракурсах въезда (`184609/F0004`), беседки (`210725/F0006`) и мурала `A07` (`202434/F0006`) читаются объёмные шапки и брустверы без перекрытия траектории ворот (`4.18 м`) и 15 точек `WALKABILITY_AUDIT_PASS`; при переключении в `Spring`/`Summer` коллекция полностью исчезает.
 
 ## SEASON-004 — Вечерний пресет TimeOfDay = Evening (городское зарево, дворовые фонари, подсветка моста, Radisson и набережной)
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: needs_review. Уточнение карты: examples_recorded.
 
 - 🔵 **SEASON-004-R01**: Реализовать `TimeOfDayProfile_Evening` по вечерним 4K-видео `03.12.2026`: тёпло-серое облачное городское небо (не чёрный провал), морозная дымка (`fogDensity ~ 0.0045`), колбы фонарей и `6–8` локальных URP `Point/Spot Light` (проверить `Forward+` или лимит `m_AdditionalLightsPerObjectLimit` в `DistrictRenderer.asset`, чтобы не мигали батчи; тёплые у дома/ворот + холодный LED со стороны «Экономики»), а также 4 подтверждённых вечерних световых акцента: (1) **зелёно-салатовый свод, up/down пилона, ступени и белый контур кровли моста Б. Хмельницкого** (`202922/F0002–0003`); (2) **изумрудно-зелёную линейную LED-подсветку кустарника** у съезда к мосту (`202922/F0001`); (3) **фиолетово-сиреневую арку и золотистый купол Radisson** (`202434/F0016–0017`); (4) **светящийся навес входа Radisson и циферблат Киевского вокзала** (`202922/F0004–0005`). *(Шейдер выборочной эмиссии `~30%` окон, витрин/вывески «Интерьерный салон», замка калитки и swap `ReflectionProbes` вынесен в `SEASON-005`.)*
 - 🟢 **SEASON-004-E01**: Парные авто-рендеры `Winter_Day` и `Winter_Evening` в `Berezhki.exe` передают контраст тёплых фонарей, холодного света у собачьей площадки, фиолетовой арки Radisson и зелёной дуги моста на набережной.

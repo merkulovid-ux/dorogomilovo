@@ -1,6 +1,6 @@
 {
   "name": "Dorogomilovo.Runtime",
   "rootNamespace": "Dorogomilovo",
-  "references": ["LitMotion"],
+  "references": ["LitMotion", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
   "autoReferenced": true
 }

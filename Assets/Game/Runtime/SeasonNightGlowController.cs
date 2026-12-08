@@ -2,14 +2,15 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace Dorogomilovo
 {
     /// <summary>
-    /// SEASON-005 (Sprint 15): Controls selective evening window emission (~28% 2800K + ~7% 5000K via
-    /// world-space cell hash without breaking Static Batching), storefront/signage/roofline/keypad/esplanade
-    /// emission, and Day <-> Evening ReflectionProbe + DynamicGI switching via F10 (or -time=evening CLI).
-    /// Designed to plug directly into SeasonController (SEASON-002 / SEASON-004).
+    /// SEASON-004 + SEASON-005 (Sprint 15-16): Controls TimeOfDayProfile_Evening via F10 (or -time=evening CLI):
+    /// selective window emission (~28% 2800K + ~7% 5000K without breaking Static Batching), storefront/signage/
+    /// roofline/keypad/esplanade/bridge/Radisson/clock-face emission, 8 local URP Point Lights, URP Bloom Volume,
+    /// warm-grey urban evening overcast sky/fog, and Day <-> Evening ReflectionProbes + DynamicGI.
     /// </summary>
     public sealed class SeasonNightGlowController : MonoBehaviour
     {
@@ -20,6 +21,8 @@ namespace Dorogomilovo
 
         public Light mainDirectionalLight;
         public ReflectionProbe[] reflectionProbes;
+        public GameObject eveningLightsRoot;
+        public Volume postProcessVolume;
         public bool startInEvening;
 
         bool isEvening;
@@ -27,11 +30,13 @@ namespace Dorogomilovo
 
         Color daySunColor = Color.white;
         float daySunIntensity = 1.25f;
+        float dayShadowStrength = 0.80f;
         Color dayAmbientSky = new Color(0.65f, 0.72f, 0.85f);
         Color dayAmbientEquator = new Color(0.55f, 0.56f, 0.57f);
         Color dayAmbientGround = new Color(0.30f, 0.29f, 0.27f);
         Color dayFogColor = new Color(0.67f, 0.75f, 0.82f);
         float dayFogDensity = 0.0008f;
+        Material daySkybox;
 
         struct EmissiveEntry
         {
@@ -47,19 +52,26 @@ namespace Dorogomilovo
 
         static readonly (string token, Color color, bool useBaseMap)[] EveningMaterialTargets =
         {
-            ("Frieze Interier Salon", new Color(2.4f, 2.45f, 2.55f), true),
-            ("Storefront Glass", new Color(0.85f, 0.78f, 0.62f), false),
-            ("Baxter Dark Panel", new Color(1.85f, 1.82f, 1.75f), true),
-            ("Corner Lightbox", new Color(1.55f, 1.75f, 2.25f), true),
-            ("Roofline LED", new Color(2.60f, 2.05f, 1.15f), false),
-            ("Wicket Backlit Keypad", new Color(0.45f, 1.45f, 2.20f), false),
-            ("Park Lamp Globes", new Color(2.35f, 2.15f, 1.75f), false),
-            ("Bridge Hedge Green LED", new Color(0.30f, 2.40f, 0.75f), false),
-            ("Radisson Canopy Light", new Color(2.20f, 1.85f, 1.25f), false),
-            ("Christmas Tree Gold Lights", new Color(2.60f, 2.05f, 0.65f), false),
+            ("Frieze Interier Salon", new Color(2.8f, 2.85f, 2.95f), true),
+            ("Storefront Glass", new Color(0.95f, 0.86f, 0.68f), false),
+            ("Baxter Dark Panel", new Color(2.25f, 2.20f, 2.10f), true),
+            ("Corner Lightbox", new Color(1.65f, 1.90f, 2.55f), true),
+            ("Roofline LED", new Color(2.90f, 2.25f, 1.25f), false),
+            ("Wicket Backlit Keypad", new Color(0.55f, 1.65f, 2.50f), false),
+            ("Park Lamp Globes", new Color(2.90f, 2.60f, 2.00f), false),
+            ("Bridge Hedge Green LED", new Color(0.35f, 3.00f, 0.85f), false),
+            ("Radisson Canopy Light", new Color(2.60f, 2.15f, 1.45f), false),
+            ("Christmas Tree Gold Lights", new Color(3.00f, 2.35f, 0.75f), false),
+            // SEASON-004: 4 verified Moscow urban evening accents (202922 / 202434)
+            ("Bridge Green Vault LED", new Color(0.45f, 2.45f, 0.82f), false),
+            ("Bridge White Roofline LED", new Color(2.60f, 2.70f, 2.85f), false),
+            ("Radisson Purple Arch LED", new Color(1.95f, 0.85f, 2.60f), false),
+            ("Radisson Gold Dome LED", new Color(2.65f, 1.95f, 0.68f), false),
+            ("Kievsky Clock Face LED", new Color(2.60f, 2.35f, 1.65f), false),
         };
 
         public bool IsEvening => isEvening;
+        public int EmissiveMaterialCount => emissiveEntries.Count;
 
         void Start()
         {
@@ -82,6 +94,22 @@ namespace Dorogomilovo
             RestoreEmissiveMaterials();
         }
 
+        public void SetDayBaseline(
+            Color sunCol, float sunInt, float shadowStr,
+            Color ambSky, Color ambEq, Color ambGrd,
+            Color fogCol, float fogDens, Material sky)
+        {
+            daySunColor = sunCol;
+            daySunIntensity = sunInt;
+            dayShadowStrength = shadowStr;
+            dayAmbientSky = ambSky;
+            dayAmbientEquator = ambEq;
+            dayAmbientGround = ambGrd;
+            dayFogColor = fogCol;
+            dayFogDensity = fogDens;
+            daySkybox = sky;
+        }
+
         public void CaptureInitialState()
         {
             if (initialized) return;
@@ -90,12 +118,14 @@ namespace Dorogomilovo
             {
                 daySunColor = mainDirectionalLight.color;
                 daySunIntensity = mainDirectionalLight.intensity;
+                dayShadowStrength = mainDirectionalLight.shadowStrength;
             }
             dayAmbientSky = RenderSettings.ambientSkyColor;
             dayAmbientEquator = RenderSettings.ambientEquatorColor;
             dayAmbientGround = RenderSettings.ambientGroundColor;
             dayFogColor = RenderSettings.fogColor;
             dayFogDensity = RenderSettings.fogDensity;
+            daySkybox = RenderSettings.skybox;
 
             if (reflectionProbes == null || reflectionProbes.Length == 0)
                 reflectionProbes = FindObjectsByType<ReflectionProbe>(FindObjectsSortMode.None);
@@ -108,7 +138,7 @@ namespace Dorogomilovo
         {
             emissiveEntries.Clear();
             var seen = new HashSet<Material>();
-            var renderers = FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None);
+            var renderers = FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             foreach (var r in renderers)
             {
                 if (!r) continue;
@@ -118,6 +148,7 @@ namespace Dorogomilovo
                 {
                     if (!mat || !seen.Add(mat)) continue;
                     string normName = mat.name.Replace('_', ' ');
+                    while (normName.Contains("  ")) normName = normName.Replace("  ", " ");
                     foreach (var target in EveningMaterialTargets)
                     {
                         if (normName.IndexOf(target.token, StringComparison.OrdinalIgnoreCase) >= 0)
@@ -158,19 +189,32 @@ namespace Dorogomilovo
             isEvening = evening;
             Shader.SetGlobalFloat(NightWeightShaderId, evening ? 1f : 0f);
 
+            if (eveningLightsRoot)
+                eveningLightsRoot.SetActive(evening);
+
+            if (postProcessVolume && postProcessVolume.profile && postProcessVolume.profile.TryGet<Bloom>(out var bloom))
+            {
+                bloom.intensity.value = evening ? 0.62f : 0.08f;
+                bloom.threshold.value = evening ? 0.92f : 1.15f;
+            }
+
             if (mainDirectionalLight)
             {
-                mainDirectionalLight.color = evening ? new Color(0.55f, 0.62f, 0.78f) : daySunColor;
-                mainDirectionalLight.intensity = evening ? 0.24f : daySunIntensity;
+                mainDirectionalLight.color = evening ? new Color(0.54f, 0.58f, 0.72f) : daySunColor;
+                mainDirectionalLight.intensity = evening ? 0.22f : daySunIntensity;
+                mainDirectionalLight.shadowStrength = evening ? 0.30f : dayShadowStrength;
             }
 
             if (evening)
             {
-                RenderSettings.ambientSkyColor = new Color(0.16f, 0.17f, 0.21f);
-                RenderSettings.ambientEquatorColor = new Color(0.18f, 0.16f, 0.15f);
-                RenderSettings.ambientGroundColor = new Color(0.10f, 0.09f, 0.08f);
-                RenderSettings.fogColor = new Color(0.16f, 0.16f, 0.18f);
-                RenderSettings.fogDensity = 0.0022f;
+                // Warm-grey Moscow urban overcast glow (never pitch-black sky, 202922 / 182941)
+                RenderSettings.ambientSkyColor = new Color(0.20f, 0.19f, 0.21f);
+                RenderSettings.ambientEquatorColor = new Color(0.22f, 0.19f, 0.17f);
+                RenderSettings.ambientGroundColor = new Color(0.12f, 0.11f, 0.10f);
+                RenderSettings.fogColor = new Color(0.20f, 0.19f, 0.20f);
+                RenderSettings.fogDensity = 0.0042f;
+                RenderSettings.skybox = null;
+                if (Camera.main) Camera.main.backgroundColor = new Color(0.19f, 0.18f, 0.21f);
             }
             else
             {
@@ -179,6 +223,8 @@ namespace Dorogomilovo
                 RenderSettings.ambientGroundColor = dayAmbientGround;
                 RenderSettings.fogColor = dayFogColor;
                 RenderSettings.fogDensity = dayFogDensity;
+                RenderSettings.skybox = daySkybox;
+                if (Camera.main) Camera.main.backgroundColor = new Color(0.57f, 0.70f, 0.82f);
             }
 
             foreach (var entry in emissiveEntries)
@@ -208,7 +254,7 @@ namespace Dorogomilovo
                 foreach (var probe in reflectionProbes)
                 {
                     if (!probe) continue;
-                    probe.backgroundColor = evening ? new Color(0.15f, 0.15f, 0.18f) : new Color(0.58f, 0.68f, 0.80f);
+                    probe.backgroundColor = evening ? new Color(0.18f, 0.17f, 0.19f) : new Color(0.62f, 0.70f, 0.80f);
                     probe.intensity = evening ? 0.85f : 1.0f;
                     probe.RenderProbe();
                 }
