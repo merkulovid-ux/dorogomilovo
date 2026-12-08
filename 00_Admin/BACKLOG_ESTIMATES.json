@@ -231,7 +231,7 @@
     },
     "YARD-022": {
       "sp": 2,
-      "basis": "10-role PBR (Builder/Architect): remove parasitic 1.80m north walls of House4 courtyard Concrete, delete inherited right north-gable balcony duplicate, close 10-seg arch rustication on 2A, relocate YARD-018 vent shaft to NE corner & extend/align blue fence"
+      "basis": "PBR18 4-agent swarm (Courtyard/North): remove parasitic 1.80m walls from both YARD010B & House4 courtyard Concrete, remove 131-face right 2F north-gable balcony + add 2F glass/sill & 2+1 ACs, prune YARD017 conical Thuja duplicate (keep YARD036), trim 0.73m lawn/rotunda overlap (REF-067), recalibrate 2A (sand brick, closed 10-voussoir arches, dentils, trims, burgundy mullions, SE downspout) & dark concrete rotunda + west blue fence to YARD035"
     },
     "YARD-023": {
       "sp": 2,
@@ -287,7 +287,7 @@
     },
     "PERF-002": {
       "sp": 3,
-      "basis": "10-role PBR (URP LookDev): eliminate 14 fallback Concrete materials (hard gate), bake StaticOcclusionCulling.Compute() & Light/Reflection Probes"
+      "basis": "PBR18 4-agent swarm (Performance): archive Playground mapped extent + pop 13 None slots (14->0 fallback_assigned hard gate), flip inverted ground normals + remove _Cull=0 on visible ground mats, bake Umbra StaticOcclusionCulling.Compute() with OcclusionArea & OccluderStatic/OccludeeStatic split, add 122 foliage distance-culling LODGroups, District LightProbeGroup & tune 2 ReflectionProbes"
     },
     "PLAY-073": {
       "sp": 2,
@@ -335,7 +335,7 @@
     },
     "H4-010D": {
       "sp": 3,
-      "basis": "REF-066 4K video swarm (Architect): House 4 courtyard upper floors (8 floors + attic, 2-tier 7-8F fire walkways, balcony variety) & south gable (covered basement ramp, yellow gas T-pipe, 2F white balcony)"
+      "basis": "PBR18 4-agent swarm (Facade Architect): House 4 courtyard upper floors 2-8 outside V41 (remove 2 bright ground ladders & 4 grey balcony boxes; add 4 dark wall ladders Z>=4.45, 2-tier 7-8F fire galleries, 5 upper slot windows, 4 upgraded balcony stacks with cold glass & 8F visors, attic + vents + 6 stepped elevator penthouses, 7 downspouts; 342/342 V41 rays & WindowNightEmission/Season guards)"
     },
     "SEASON-001": {
       "sp": 2,

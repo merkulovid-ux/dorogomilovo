@@ -553,10 +553,40 @@ def run_courtyard_proportions_audit(scene, selected):
         if "YARD031 :: DogPark Square Gazebo" not in by_name:
             errors.append("YARD031_square_gazebo_missing")
 
+    # 15. Sprint 18 (YARD-022 & H4-010D): Zero parasitic north 1.8m walls S>50 in YARD010B,
+    #     zero legacy Thuja duplicate in YARD017 (YARD036 preserved), YARD017 north lawn D<=36.90, H4010D present
+    y10b_w = by_name.get("YARD010B :: OSM boundary walls")
+    if y10b_w:
+        mw_w = y10b_w.matrix_world
+        n_north = sum(1 for p in y10b_w.data.polygons if cf.world_to_sdz(mw_w @ p.center)[0] > 50.0)
+        if n_north > 0:
+            errors.append(f"YARD022_parasitic_north_walls_remaining={n_north}")
+    y17_fp = by_name.get("YARD017 :: Footpath, Thuja, Birch Curb & South Backboard")
+    if y17_fp:
+        thuja_rem = sum(
+            1 for p in y17_fp.data.polygons
+            if p.material_index < len(y17_fp.data.materials)
+            and y17_fp.data.materials[p.material_index]
+            and y17_fp.data.materials[p.material_index].name == "YARD017 :: Conical Thuja Foliage"
+        )
+        if thuja_rem > 0:
+            errors.append(f"YARD022_legacy_thuja_duplicate_remaining={thuja_rem}")
+    y17_lawn = by_name.get("YARD017 :: Courtyard Central Lawn")
+    if y17_lawn:
+        mw_l = y17_lawn.matrix_world
+        max_dn = max(
+            (cf.world_to_sdz(mw_l @ v.co)[1] for v in y17_lawn.data.vertices if cf.world_to_sdz(mw_l @ v.co)[0] > 70.0),
+            default=0.0,
+        )
+        if max_dn > 36.90:
+            errors.append(f"YARD022_lawn_rotunda_overlap_D={max_dn:.2f}")
+    if "H4010D :: Courtyard Upper Galleries, Ladders & Roof" not in by_name:
+        errors.append("H4010D_upper_courtyard_missing")
+
     if errors:
         print(f"COURTYARD_PROPORTIONS_AUDIT_FAIL errors={errors}", flush=True)
         raise RuntimeError(f"PROCESS-084 COURTYARD_PROPORTIONS_AUDIT failed: {errors}")
-    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=14 errors=[]", flush=True)
+    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=15 errors=[]", flush=True)
 
 
 def optimize_scene_for_unity_export(scene, selected):
@@ -837,24 +867,15 @@ def main():
     for obj in selected:
         obj.select_set(True)
 
-    # Ensure every exported mesh has a valid material (prevents Unity default 'Lit' unmapped material error)
-    fallback_mat = bpy.data.materials.get("Concrete") or make_constant_material(
-        "District Default Concrete", (0.42, 0.42, 0.41), roughness=0.82, metallic=0.0, alpha=1.0
-    )
-    fallback_assigned = 0
+    # PERF-002: Hard material hygiene gate — zero missing/None materials allowed on exported meshes!
+    missing_mat_meshes = []
     for obj in selected:
-        if len(obj.data.materials) == 0:
-            obj.data = obj.data.copy()
-            obj.data.materials.append(fallback_mat)
-            fallback_assigned += 1
-        elif any(m is None for m in obj.data.materials):
-            obj.data = obj.data.copy()
-            for idx, m in enumerate(obj.data.materials):
-                if m is None:
-                    obj.data.materials[idx] = fallback_mat
-            fallback_assigned += 1
-    if fallback_assigned:
-        print(f"EXPORT_FALLBACK_MATERIAL_ASSIGNED meshes={fallback_assigned} mat={fallback_mat.name}", flush=True)
+        if len(obj.data.materials) == 0 or any(m is None for m in obj.data.materials):
+            missing_mat_meshes.append(obj.name)
+    if missing_mat_meshes:
+        print(f"EXPORT_MATERIAL_AUDIT_FAIL fallback_assigned={len(missing_mat_meshes)} meshes={missing_mat_meshes}", flush=True)
+        raise RuntimeError(f"PERF-002 hard gate: {len(missing_mat_meshes)} meshes missing materials: {missing_mat_meshes}")
+    print("EXPORT_MATERIAL_AUDIT_PASS fallback_assigned=0", flush=True)
 
     # Build deduplicated material manifest (preventing safe-path collisions)
     materials_by_name = {}

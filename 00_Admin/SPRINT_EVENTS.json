@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 17,
+  "current_sprint": 18,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -575,6 +575,36 @@
           "sprint_id": "S17-04",
           "backlog_id": "AUDIO-001",
           "sp": 2
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "conservative_8sp_median_4agent_pbr_swarm_selected",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-22",
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "pending"
+    },
+    "18": {
+      "status": "closed",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S18-01",
+          "backlog_id": "YARD-022",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S18-02",
+          "backlog_id": "H4-010D",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S18-03",
+          "backlog_id": "PERF-002",
+          "sp": 3
         }
       ],
       "stretch": [],
@@ -1465,6 +1495,57 @@
       "at": "2026-12-08T18:32:00+00:00",
       "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
       "result": "implementation 8/8, 13 consecutive sprints 0 carryover, median 8.00 SP/cycle, Sprint 18 capacity hypothesis 8 SP"
+    },
+    {
+      "sprint": 18,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "4_agent_inter_sprint_pbr_swarm",
+      "trigger": "Before Sprint 18 Planning",
+      "at": "2026-12-08T21:40:00+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_18_2026-12-08.md",
+      "result": "4-agent PBR swarm audited YARD-022 (found YARD010B active 1.8m walls, missing 2F glass behind right balcony, shared Thuja material with YARD036, 0.73m lawn overlap, 2A/rotunda recalibration), H4-010D (V41 342-ray exclusion, WindowNightEmission & Season_Winter_Snow guards, no 'screen' collider trap) and PERF-002 (exact 14 fallback meshes, inverted ground normals before removing _Cull=0, safe Umbra OcclusionArea & 122 foliage LODGroups); selected 8 SP"
+    },
+    {
+      "sprint": 18,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-08T21:41:00+00:00",
+      "artifact": "SPRINT_18.md",
+      "actor": "Scrum Master + 4-agent PBR Swarm",
+      "result": "Sprint 18 planned (8 SP): YARD-022 (2), H4-010D (3), PERF-002 (3); execution order YARD-022 -> H4-010D -> PERF-002 with single export + Unity Umbra build"
+    },
+    {
+      "sprint": 18,
+      "kind": "review",
+      "status": "completed",
+      "execution": "full_template_review_with_4_personas",
+      "trigger": "Sprint 18 8/8 SP implemented (YARD-022, H4-010D, PERF-002)",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-08T21:58:00+00:00",
+      "artifact": "SPRINT_18_REVIEW.md",
+      "result": "8/8 implementation SP (YARD-022/H4-010D/PERF-002 needs_review; REF-067 absorbed without double SP); COURTYARD_PROPORTIONS_AUDIT 15/15; EXPORT_MATERIAL_AUDIT_PASS fallback_assigned=0; V41 342/342 rays; SEASON_GUARD 126/0/0; WALKABILITY 23/23; Umbra occAssetBytes=1124184; lod_groups=163; ground_cull_back=PASS; Berezhki.exe 312.54 MB EXIT=0"
+    },
+    {
+      "sprint": 18,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective",
+      "trigger": "After Sprint 18 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-08T21:59:00+00:00",
+      "artifact": "SPRINT_18_RETROSPECTIVE.md",
+      "result": "14th consecutive 0-carryover sprint; 4-agent PBR swarm caught YARD010B active 1.8m walls, missing 2F glass, shared Thuja material & 8984 inverted ground normals; fixed Unity 6 batchmode Umbra check via OcclusionCullingData.asset bytes"
+    },
+    {
+      "sprint": 18,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 18 Review and Retrospective",
+      "at": "2026-12-08T22:00:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, 14 consecutive sprints 0 carryover, rolling velocity 8.00 SP/cycle (S16-S18), Sprint 19 capacity hypothesis 8 SP"
     }
   ]
 }

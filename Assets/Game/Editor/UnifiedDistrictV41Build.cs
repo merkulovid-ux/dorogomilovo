@@ -220,7 +220,10 @@ namespace Dorogomilovo.Editor
             int seasonalNodes = 0;
             int seasonalBatched = 0;
             int seasonalColliders = 0;
-            var staticFlags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic;
+            int occluderCount = 0;
+            int occludeeOnlyCount = 0;
+            var occluderFlags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic;
+            var occludeeOnlyFlags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccludeeStatic;
 
             foreach (var renderer in renderers)
             {
@@ -257,8 +260,66 @@ namespace Dorogomilovo.Editor
                         break;
                     }
                 }
-                if (!isAnimatedGateChild && !isSeasonalNode)
-                    GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, staticFlags);
+                // PERF-002: Separate opaque solid buildings (OccluderStatic) from glass/fences/foliage/ground/CC0 (OccludeeStatic-only)
+                bool hasTransparentOrCutout = renderer.sharedMaterials.Any(m => m != null && m.renderQueue >= 2450);
+                bool isThinOrOpen = renderer.name.Contains("Glass") || renderer.name.Contains("Frame") ||
+                    renderer.name.Contains("Fence") || renderer.name.Contains("wire") || renderer.name.Contains("Wire") ||
+                    renderer.name.Contains("Mesh") || renderer.name.Contains("Railing") || renderer.name.Contains("Lattice") ||
+                    renderer.name.Contains("Grille") || renderer.name.Contains("Ladder") || renderer.name.Contains("Galleries") ||
+                    renderer.name.Contains("Balconies") || renderer.name.Contains("Gate") || renderer.name.Contains("Wicket") ||
+                    renderer.name.StartsWith("CC0 :: ", StringComparison.Ordinal) ||
+                    renderer.name.Contains("Water") || renderer.name.Contains("River") ||
+                    renderer.name == "District Ground" || renderer.name == "District Asphalt" ||
+                    renderer.name == "District Paving" || renderer.name == "District Grass" ||
+                    renderer.name.Contains("Lawn") || renderer.name.Contains("Footpath") ||
+                    renderer.name.Contains("Bark") || renderer.name.Contains("Leaves") ||
+                    renderer.name.Contains("Tree") || renderer.name.Contains("Birch") || renderer.name.Contains("Maple");
+                bool isMajorOccluder = !hasTransparentOrCutout && !isThinOrOpen && (
+                    renderer.name == "Бережковская набережная 4" ||
+                    renderer.name.Contains("Building") ||
+                    renderer.name.Contains("Киевский вокзал") ||
+                    renderer.name.Contains("Бережковская набережная") ||
+                    renderer.name.Contains("Garage") ||
+                    renderer.name.Contains("Boilerhouse") ||
+                    renderer.name.Contains("Rear06 wall") ||
+                    renderer.name.Contains("Retaining") ||
+                    renderer.name.Contains("Rotunda Shell") ||
+                    renderer.name.Contains("Stone base") ||
+                    renderer.name.Contains("White stone") ||
+                    renderer.name.Contains("Light brick") ||
+                    renderer.name.Contains("Economika"));
+
+                if (isSeasonalNode)
+                {
+                    // SEASON-001 + PERF-002: OccludeeStatic ONLY (never BatchingStatic, never OccluderStatic, never MeshCollider!)
+                    GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, StaticEditorFlags.OccludeeStatic);
+                    occludeeOnlyCount++;
+                }
+                else if (!isAnimatedGateChild)
+                {
+                    if (isMajorOccluder)
+                    {
+                        GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, occluderFlags);
+                        occluderCount++;
+                    }
+                    else
+                    {
+                        GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, occludeeOnlyFlags);
+                        occludeeOnlyCount++;
+                    }
+                }
+
+                // PERF-002: Distance-culling LODGroup on every Season_Summer_Foliage node (no mesh simplifier on leaves!)
+                if (renderer.name.StartsWith("Season_Summer_Foliage", StringComparison.Ordinal))
+                {
+                    float cullFrac = renderer.name.Contains("Leaves") ? 0.025f :
+                        (renderer.name.Contains("CC0 :: Shrub") ? 0.020f : 0.015f);
+                    var lg = renderer.gameObject.AddComponent<LODGroup>();
+                    lg.fadeMode = LODFadeMode.CrossFade;
+                    lg.SetLODs(new[] { new LOD(cullFrac, new Renderer[] { renderer }) });
+                    lg.RecalculateBounds();
+                    lodGroups++;
+                }
 
                 // PERF-001: Generate automatic LODGroups via Whinarn/UnityMeshSimplifier (MIT) for heavy trees & CC0 props
                 bool isVegetationOrCar = renderer.name.Contains("Maple") || renderer.name.Contains("Birch") ||
@@ -367,11 +428,7 @@ namespace Dorogomilovo.Editor
                         AssetDatabase.DeleteAsset(cPath);
                         AssetDatabase.CreateAsset(collisionMesh, cPath);
                         collider.sharedMesh = collisionMesh;
-                        foreach (var mat in renderer.sharedMaterials)
-                        {
-                            mat.SetFloat("_Cull", 0);
-                            EditorUtility.SetDirty(mat);
-                        }
+                        // PERF-002: Ground normals fixed upward in Blender — keep single-sided back-face culling on visible ground mats!
                     }
                     colliders++;
                 }
@@ -506,11 +563,40 @@ namespace Dorogomilovo.Editor
                 rp.backgroundColor = new Color(0.58f, 0.68f, 0.80f);
                 rp.size = boxSize;
                 rp.resolution = 128;
+                rp.farClipPlane = 160f;
+                rp.shadowDistance = 0f;
                 rp.RenderProbe();
                 return rp;
             }
             var probeCourtyard = CreateDistrictProbe("ReflectionProbe — Courtyard", new Vector3(-24.62f, 7.65f, 4.00f), new Vector3(130f, 35f, 130f));
             var probeEmbankment = CreateDistrictProbe("ReflectionProbe — Embankment", new Vector3(13.43f, -6.54f, 4.00f), new Vector3(150f, 40f, 140f));
+
+            // PERF-002: LightProbeGroup along F1-F8 walk routes (lightweight ambient sampling, no Lightmapping.Bake())
+            var lpgGo = new GameObject("District LightProbeGroup");
+            var lpg = lpgGo.AddComponent<LightProbeGroup>();
+            var lpList = new System.Collections.Generic.List<Vector3>();
+            var lpAnchors = new[]
+            {
+                new Vector3(-31.07f, -15.22f, 0f), new Vector3(-49.07f, -49.88f, 0f), new Vector3(-42.80f, -26.32f, 0f),
+                new Vector3(-39.95f, -10.60f, 0f), new Vector3(-12.42f, 22.53f, 0f), new Vector3(16.17f, 61.41f, 0f),
+                new Vector3(-4.20f, -35.62f, 0f), new Vector3(49.98f, 50.86f, 0f), new Vector3(-20.0f, -15.0f, 0f),
+                new Vector3(-34.0f, -32.0f, 0f), new Vector3(-29.0f, 15.5f, 0f), new Vector3(4.63f, 49.63f, 0f),
+                new Vector3(9.54f, -4.27f, 0f), new Vector3(34.27f, 60.65f, 0f), new Vector3(-52.46f, -30.10f, 0f),
+                new Vector3(-18.0f, 42.0f, 0f), new Vector3(26.0f, 20.0f, 0f), new Vector3(-35.0f, 2.0f, 0f),
+                new Vector3(0.0f, 30.0f, 0f), new Vector3(42.0f, 57.0f, 0f),
+            };
+            foreach (var a in lpAnchors)
+            {
+                lpList.Add(Map(a.x, a.y, 1.8f));
+                lpList.Add(Map(a.x, a.y, 6.0f));
+            }
+            lpg.probePositions = lpList.ToArray();
+
+            // PERF-002: Bounded OcclusionArea covering courtyard + embankment routes F1-F8 for fast, RAM-safe Umbra bake
+            var occAreaGo = new GameObject("District OcclusionArea");
+            occAreaGo.transform.position = Map(0f, 20f, 16f);
+            var occArea = occAreaGo.AddComponent<OcclusionArea>();
+            occArea.size = new Vector3(240f, 36f, 260f);
 
             // SEASON-004 + VIS-002: Ensure URP Renderer has PostProcessData & ScreenSpaceAmbientOcclusion (SSAO)
             var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>("Assets/Game/Settings/DistrictRenderer.asset");
@@ -625,6 +711,7 @@ namespace Dorogomilovo.Editor
             camera.nearClipPlane = 0.08f;
             camera.farClipPlane = 2000f;
             camera.fieldOfView = 65f;
+            camera.useOcclusionCulling = true;
             camera.clearFlags = CameraClearFlags.Skybox;
             camera.backgroundColor = new Color(0.57f, 0.70f, 0.82f);
             var mainCamData = camera.GetUniversalAdditionalCameraData();
@@ -953,10 +1040,46 @@ namespace Dorogomilovo.Editor
             seasonCtrl.RestoreOriginalMaterials();
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
-            File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",
-                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nlod_groups={lodGroups}\nseasonal_nodes={seasonalNodes}\nseasonal_batched={seasonalBatched}\nseasonal_colliders={seasonalColliders}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
+            // PERF-002: Switch ReflectionProbes to IndividualFaces time-slicing for smooth runtime F9/F10 transitions
+            probeCourtyard.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
+            probeEmbankment.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
+
+            // PERF-002: Verify visible ground materials keep single-sided back-face culling (_Cull == 2)
+            int groundDoubleSided = 0;
+            foreach (var r in renderers)
+            {
+                if (r.name == "District Ground" || r.name == "District Asphalt" || r.name == "District Paving" || r.name == "District Grass")
+                {
+                    foreach (var m in r.sharedMaterials)
+                        if (m && m.HasProperty("_Cull") && Mathf.Approximately(m.GetFloat("_Cull"), 0f))
+                            groundDoubleSided++;
+                }
+            }
+            if (groundDoubleSided > 0)
+                throw new InvalidOperationException($"PERF002_GROUND_CULL_FAIL double_sided={groundDoubleSided}");
+            string groundCullStatus = "PASS";
+
+            // PERF-002: Save scene first (Umbra needs valid saved scene path), bake StaticOcclusionCulling, assert umbraDataSize > 0, save again
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
+
+            StaticOcclusionCulling.smallestOccluder = 2.0f;
+            StaticOcclusionCulling.smallestHole = 0.25f;
+            StaticOcclusionCulling.backfaceThreshold = 100f;
+            StaticOcclusionCulling.Clear();
+            bool occOk = StaticOcclusionCulling.Compute();
+            string occAssetPath = Path.ChangeExtension(ScenePath, null) + "/OcclusionCullingData.asset";
+            long occAssetBytes = File.Exists(occAssetPath) ? new FileInfo(occAssetPath).Length : 0L;
+            long umbraSize = Math.Max((long)StaticOcclusionCulling.umbraDataSize, occAssetBytes);
+            Debug.Log($"PERF002_UMBRA_BAKE ok={occOk} umbraDataSize={StaticOcclusionCulling.umbraDataSize} occAssetBytes={occAssetBytes} occluders={occluderCount} occludees={occludeeOnlyCount} lod_groups={lodGroups} light_probes={lpList.Count} ground_cull_back={groundCullStatus}");
+            if (!occOk || umbraSize <= 0)
+                throw new InvalidOperationException($"PERF002_UMBRA_BAKE_FAIL ok={occOk} umbraDataSize={StaticOcclusionCulling.umbraDataSize} occAssetBytes={occAssetBytes}");
+
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AssetDatabase.SaveAssets();
+
+            File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",
+                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nlod_groups={lodGroups}\nseasonal_nodes={seasonalNodes}\nseasonal_batched={seasonalBatched}\nseasonal_colliders={seasonalColliders}\noccluders={occluderCount}\noccludees={occludeeOnlyCount}\numbra_data_size={umbraSize}\nreflection_probes=2\nlight_probes={lpList.Count}\nground_cull_back={groundCullStatus}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
             EditorUtility.UnloadUnusedAssetsImmediate();
 
             if (!buildPlayer) return;

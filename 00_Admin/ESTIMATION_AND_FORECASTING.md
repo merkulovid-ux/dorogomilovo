@@ -182,3 +182,12 @@ Committed `8 SP` (`YARD-030` `2` + `VIS-002` `2` + `PLAY-073` `2` + `AUDIO-001` 
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_17
+
+## После Sprint 18 Review/Retro — 08.12.2026
+Committed `8 SP` (`YARD-022` `2` + `H4-010D` `3` + `PERF-002` `3`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (все 3 карточки `needs_review` с `technical_verification: PASS`; поглощена `REF-067` без двойного счёта SP; `COURTYARD_PROPORTIONS_AUDIT_PASS 15/15`, **`EXPORT_MATERIAL_AUDIT_PASS fallback_assigned=0`**, `H4010D_V41_APERTURE_CHECK 342/342`, `SEASON_GUARD_AUDIT_PASS 126/0/0`, `THIN_COLLIDER_AUDIT 3/3`, `WALKABILITY_AUDIT_PASS 23/23`, **`PERF002_UMBRA_BAKE occAssetBytes=1124184`**, `lod_groups=163`, `light_probes=40`, `reflection_probes=2`, `ground_cull_back=PASS`, `Berezhki.exe 312.54 MB`, `UNITY_EXIT_CODE=0`, свежие рендеры проверены глазами, Senior Code Review APPROVED).
+- **Rolling implementation velocity (Sprint 16/17/18):** `(8 + 8 + 8) / 3 = 8.00 SP/цикл` (по 18 циклам `8.17 SP/цикл`; **четырнадцать спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `8 SP` Sprint 18 + `90 SP` прошлых спринтов (`98 SP` суммарно) ожидают живой приёмки пользователя в `Berezhki.exe` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 19:** **`8 SP`** (уточняется 4-агентным межспринтовым PBR-роем; базовый ориентир — `REF-068` `1` + `ENV-003C` `3` + `ENV-003E` `2` + `QA-005` `2`).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_18

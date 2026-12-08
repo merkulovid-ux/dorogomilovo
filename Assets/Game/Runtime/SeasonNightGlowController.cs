@@ -254,6 +254,9 @@ namespace Dorogomilovo
                 foreach (var probe in reflectionProbes)
                 {
                     if (!probe) continue;
+                    probe.timeSlicingMode = Application.isPlaying
+                        ? ReflectionProbeTimeSlicingMode.IndividualFaces
+                        : ReflectionProbeTimeSlicingMode.NoTimeSlicing;
                     probe.backgroundColor = evening ? new Color(0.18f, 0.17f, 0.19f) : new Color(0.62f, 0.70f, 0.80f);
                     probe.intensity = evening ? 0.85f : 1.0f;
                     probe.RenderProbe();

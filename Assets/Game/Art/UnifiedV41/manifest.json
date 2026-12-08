@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "a4d389406d3733c06d26c5277a5a6adbafd0704fa9d599bfa700f69d94853c2c",
+  "source_master_sha256": "cc02e6b1c96abc8dde22f8747967180de90e63d4ee2f620ff7254e318b71c16b",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "87d543c5ed001b7aa4f93cf83d37fe1da43a501f9a61649c93ebb2624a0e272d",
-  "mesh_count": 564,
+  "geometry_sha256": "7753741c26a1c5842b86b783713d7318123675aaec70a1f9597b3dcc0b066dca",
+  "mesh_count": 563,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -17,21 +17,6 @@
     "Export north"
   ],
   "materials": [
-    {
-      "name": "Concrete",
-      "color": [
-        0.3100000023841858,
-        0.30000001192092896,
-        0.2750000059604645,
-        1.0
-      ],
-      "roughness": 0.800000011920929,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
     {
       "name": "Leaves",
       "color": [
@@ -284,6 +269,21 @@
         0.75,
         0.7400000095367432,
         0.6800000071525574,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Concrete",
+      "color": [
+        0.3100000023841858,
+        0.30000001192092896,
+        0.2750000059604645,
         1.0
       ],
       "roughness": 0.800000011920929,
@@ -846,21 +846,6 @@
       "alpha_source": "baked opaque brick profile"
     },
     {
-      "name": "Entry5 subtle lower door paint wear — source07 candidate.001",
-      "color": [
-        0.24,
-        0.055,
-        0.04,
-        1.0
-      ],
-      "roughness": 0.800000011920929,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
       "name": "House4 planter dark soil.001",
       "color": [
         0.054999999701976776,
@@ -914,6 +899,21 @@
         1.0
       ],
       "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "Entry5 subtle lower door paint wear — source07 candidate.001",
+      "color": [
+        0.24,
+        0.055,
+        0.04,
+        1.0
+      ],
+      "roughness": 0.800000011920929,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
@@ -2220,32 +2220,17 @@
       "original_brick": false
     },
     {
-      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003B_2A_RedBrick_BaseColor.png",
-      "courtyard_base_color_sha256": "c122b8bb382df39924189aca6c6efb22f1f6bc258e5d810d2ca3400c3c7adc0e",
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003B_2A_SandBrick_BaseColor.png",
+      "courtyard_base_color_sha256": "c8de70b28f85abb6c3fad211535238c1051c86f650e6218eb407a97ae6acdcc7",
       "courtyard_alpha_clip": false,
-      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003B_2A_RedBrick_Normal.png",
-      "courtyard_normal_sha256": "d63881f902c429f77f50370167e45a3e9fdbeb615552d31b5f78fdea5d9d6f95",
-      "courtyard_bump_scale": 0.65,
-      "name": "ENV003B :: 2A Red Brick",
+      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003B_2A_SandBrick_Normal.png",
+      "courtyard_normal_sha256": "4980a6f360b892dfab1ec3aa4b74736c85bb8b6a5bf461c38255a81e16bb4362",
+      "courtyard_bump_scale": 0.6,
+      "name": "ENV003B :: 2A Sand Brick",
       "color": [
         1.0,
         1.0,
         1.0,
-        1.0
-      ],
-      "roughness": 0.8199999928474426,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "ENV003B :: 2A Plinth Grey",
-      "color": [
-        0.23999999463558197,
-        0.23999999463558197,
-        0.25,
         1.0
       ],
       "roughness": 0.8399999737739563,
@@ -2256,17 +2241,26 @@
       "original_brick": false
     },
     {
-      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003B_2A_WhiteStucco_BaseColor.png",
-      "courtyard_base_color_sha256": "447f839ba0308db59f711393a80c7b164ece7f3ade4815d70ca87909403c7abd",
-      "courtyard_alpha_clip": false,
-      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003B_2A_WhiteStucco_Normal.png",
-      "courtyard_normal_sha256": "46ebc5d6476f94eb2acd90561809ad11504b61387a13f4b1cd2c2788b2b5e368",
-      "courtyard_bump_scale": 0.35,
+      "name": "ENV003B :: 2A Plinth Burgundy",
+      "color": [
+        0.25999999046325684,
+        0.10999999940395355,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.8399999737739563,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
       "name": "ENV003B :: 2A White Stucco",
       "color": [
-        1.0,
-        1.0,
-        1.0,
+        0.8399999737739563,
+        0.8299999833106995,
+        0.800000011920929,
         1.0
       ],
       "roughness": 0.7599999904632568,
@@ -2277,50 +2271,26 @@
       "original_brick": false
     },
     {
-      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003B_RotundaRoof_Metal_BaseColor.png",
-      "courtyard_base_color_sha256": "388d093bc70b7246cdae1d967a9f04f45d291ebdb56b510becc88fa880eb3e03",
-      "courtyard_alpha_clip": false,
-      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003B_RotundaRoof_Metal_Normal.png",
-      "courtyard_normal_sha256": "ef94e430f35f947d9e47ed3c2be1b04aa18598359b708bef1ab42b0aa161b442",
-      "courtyard_bump_scale": 0.55,
       "name": "ENV003B :: Standing Seam Roof",
       "color": [
-        1.0,
-        1.0,
-        1.0,
+        0.25999999046325684,
+        0.2800000011920929,
+        0.3100000023841858,
         1.0
       ],
-      "roughness": 0.47999998927116394,
-      "metallic": 0.41999998688697815,
+      "roughness": 0.5,
+      "metallic": 0.4000000059604645,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
       "original_brick": false
     },
     {
-      "name": "ENV003B :: Concrete Retaining Wall",
-      "color": [
-        0.5600000023841858,
-        0.5600000023841858,
-        0.5400000214576721,
-        1.0
-      ],
-      "roughness": 0.8399999737739563,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/H4010A_Storefront_Glass_BaseColor.png",
-      "courtyard_base_color_sha256": "53aab100e8b467672d064ae32758484a3745f9d4a54f4470c6df7ddcbd6ea914",
-      "courtyard_alpha_clip": false,
       "name": "ENV003B :: Arched Window Glass",
       "color": [
-        1.0,
-        1.0,
-        1.0,
+        0.03999999910593033,
+        0.05000000074505806,
+        0.07000000029802322,
         1.0
       ],
       "roughness": 0.14000000059604645,
@@ -2333,13 +2303,13 @@
     {
       "name": "ENV003B :: Window Mullion Dark",
       "color": [
-        0.05000000074505806,
-        0.03999999910593033,
-        0.03500000014901161,
+        0.18000000715255737,
+        0.03200000151991844,
+        0.029999999329447746,
         1.0
       ],
       "roughness": 0.44999998807907104,
-      "metallic": 0.25,
+      "metallic": 0.2199999988079071,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -2348,13 +2318,94 @@
     {
       "name": "ENV003B :: 2A Black Fence",
       "color": [
-        0.02500000037252903,
-        0.02800000086426735,
-        0.03200000151991844,
+        0.05000000074505806,
+        0.05999999865889549,
+        0.07000000029802322,
         1.0
       ],
-      "roughness": 0.44999998807907104,
+      "roughness": 0.47999998927116394,
       "metallic": 0.550000011920929,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003B :: Galvanized Downspout",
+      "color": [
+        0.41999998688697815,
+        0.4399999976158142,
+        0.46000000834465027,
+        1.0
+      ],
+      "roughness": 0.46000000834465027,
+      "metallic": 0.6499999761581421,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003B :: Rotunda Plinth Concrete",
+      "color": [
+        0.3400000035762787,
+        0.3499999940395355,
+        0.36000001430511475,
+        1.0
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003B_Rotunda_Concrete_BaseColor.png",
+      "courtyard_base_color_sha256": "a052b7c8676ac62436919d1fcb26bb700329c78af42a4ce6e7f244d85a5680a3",
+      "courtyard_alpha_clip": false,
+      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003B_Rotunda_Concrete_Normal.png",
+      "courtyard_normal_sha256": "252e1e9eb795be591dc3a911346c5b592eee9577760916fc8b527c31efddf5ac",
+      "courtyard_bump_scale": 0.45,
+      "name": "ENV003B :: Rotunda Raw Concrete",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003B :: Rotunda Dark Louver",
+      "color": [
+        0.03500000014901161,
+        0.03799999877810478,
+        0.041999999433755875,
+        1.0
+      ],
+      "roughness": 0.6499999761581421,
+      "metallic": 0.3499999940395355,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD035 :: North Fence Dark Blue Metal",
+      "color": [
+        0.04500000178813934,
+        0.0949999988079071,
+        0.20999999344348907,
+        1.0
+      ],
+      "roughness": 0.47999998927116394,
+      "metallic": 0.44999998807907104,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -2472,6 +2523,21 @@
       ],
       "roughness": 0.41999998688697815,
       "metallic": 0.3499999940395355,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010B :: Window Sill White",
+      "color": [
+        0.7599999904632568,
+        0.7599999904632568,
+        0.7400000095367432,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.20000000298023224,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -2997,21 +3063,6 @@
       ],
       "roughness": 0.949999988079071,
       "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "YARD035 :: North Fence Dark Blue Metal",
-      "color": [
-        0.04500000178813934,
-        0.0949999988079071,
-        0.20999999344348907,
-        1.0
-      ],
-      "roughness": 0.47999998927116394,
-      "metallic": 0.44999998807907104,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4293,6 +4344,186 @@
       ],
       "roughness": 0.8399999737739563,
       "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Dark Fire Steel",
+      "color": [
+        0.04500000178813934,
+        0.04800000041723251,
+        0.052000001072883606,
+        1.0
+      ],
+      "roughness": 0.5799999833106995,
+      "metallic": 0.7200000286102295,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Dark Steel Coping",
+      "color": [
+        0.11999999731779099,
+        0.125,
+        0.12999999523162842,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.6000000238418579,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Attic Vent Dark",
+      "color": [
+        0.02500000037252903,
+        0.02800000086426735,
+        0.03200000151991844,
+        1.0
+      ],
+      "roughness": 0.8600000143051147,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Penthouse Flat Roof",
+      "color": [
+        0.1599999964237213,
+        0.17000000178813934,
+        0.18000000715255737,
+        1.0
+      ],
+      "roughness": 0.7400000095367432,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Slot Window Frame",
+      "color": [
+        0.7599999904632568,
+        0.7599999904632568,
+        0.7400000095367432,
+        1.0
+      ],
+      "roughness": 0.5199999809265137,
+      "metallic": 0.10000000149011612,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Balcony Slab Concrete",
+      "color": [
+        0.7400000095367432,
+        0.7200000286102295,
+        0.6800000071525574,
+        1.0
+      ],
+      "roughness": 0.8199999928474426,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Balcony Dark Graphite",
+      "color": [
+        0.08500000089406967,
+        0.09000000357627869,
+        0.09799999743700027,
+        1.0
+      ],
+      "roughness": 0.6200000047683716,
+      "metallic": 0.18000000715255737,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Balcony Dark Brown",
+      "color": [
+        0.10999999940395355,
+        0.06800000369548798,
+        0.04800000041723251,
+        1.0
+      ],
+      "roughness": 0.5799999833106995,
+      "metallic": 0.11999999731779099,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Balcony White PVC",
+      "color": [
+        0.8399999737739563,
+        0.8399999737739563,
+        0.8199999928474426,
+        1.0
+      ],
+      "roughness": 0.41999998688697815,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Balcony Cold Glass",
+      "color": [
+        0.05999999865889549,
+        0.09000000357627869,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.11999999731779099,
+      "metallic": 0.3499999940395355,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Balcony Visor Metal",
+      "color": [
+        0.14000000059604645,
+        0.14000000059604645,
+        0.15000000596046448,
+        1.0
+      ],
+      "roughness": 0.47999998927116394,
+      "metallic": 0.550000011920929,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010D :: Galvanized Downspout",
+      "color": [
+        0.4399999976158142,
+        0.46000000834465027,
+        0.47999998927116394,
+        1.0
+      ],
+      "roughness": 0.4399999976158142,
+      "metallic": 0.6800000071525574,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
