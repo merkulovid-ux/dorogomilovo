@@ -69,6 +69,26 @@ namespace Dorogomilovo
         public int SummerNodeCount => summerFoliageNodes.Count;
         public int WinterNodeCount => winterSnowNodes.Count;
         public int TrackedMaterialCount => materialRecords.Count;
+        public int SummerNodesActiveCount
+        {
+            get
+            {
+                int c = 0;
+                for (int i = 0; i < summerFoliageNodes.Count; i++)
+                    if (summerFoliageNodes[i] && summerFoliageNodes[i].activeInHierarchy) c++;
+                return c;
+            }
+        }
+        public int WinterNodesActiveCount
+        {
+            get
+            {
+                int c = 0;
+                for (int i = 0; i < winterSnowNodes.Count; i++)
+                    if (winterSnowNodes[i] && winterSnowNodes[i].activeInHierarchy) c++;
+                return c;
+            }
+        }
 
         static readonly string[] ExcludedTokens =
         {
@@ -224,6 +244,7 @@ namespace Dorogomilovo
 
             bool showSummer = season != SeasonKind.Winter;
             bool showWinter = season == SeasonKind.Winter;
+            Shader.SetGlobalFloat("_DorogomilovoWinterWeight", showWinter ? 1f : (season == SeasonKind.Spring ? 0.35f : 0f));
             foreach (var go in summerFoliageNodes)
                 if (go) go.SetActive(showSummer);
             foreach (var go in winterSnowNodes)

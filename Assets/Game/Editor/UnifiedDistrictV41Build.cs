@@ -177,10 +177,24 @@ namespace Dorogomilovo.Editor
                 bool isNightWindowMat = windowNightShader != null && (
                     m.name == "Glass" || m.name == "Glass pale" || m.name == "Glass dark" || m.name == "Curtain"
                 );
+                var riverWaterShader = Shader.Find("Dorogomilovo/MoscowRiverWater");
+                bool isRiverWaterMat = riverWaterShader != null && m.name == "ENV003C :: Moscow River Water";
                 if (m.original_brick && brickRecords.TryGetValue(m.name, out var brick))
                 {
                     mat.shader = shader;
                     ReconstructionMaterialLibrary.Apply(mat, brick);
+                }
+                else if (isRiverWaterMat)
+                {
+                    mat.shader = riverWaterShader;
+                    mat.SetColor("_BaseColor", new Color(0.11f, 0.20f, 0.22f, 1f));
+                    mat.SetColor("_WinterColor", new Color(0.10f, 0.14f, 0.18f, 1f));
+                    mat.SetColor("_ShallowColor", new Color(0.28f, 0.34f, 0.38f, 1f));
+                    mat.SetFloat("_BumpScale", 0.55f);
+                    mat.SetFloat("_FlowSpeed", 0.025f);
+                    mat.SetFloat("_Smoothness", 0.88f);
+                    if (!string.IsNullOrEmpty(m.courtyard_normal_texture))
+                        ApplyCourtyardTexture(mat, m);
                 }
                 else if (isNightWindowMat)
                 {
@@ -375,7 +389,8 @@ namespace Dorogomilovo.Editor
                     renderer.name == "House4 facade — Paving" || renderer.name == "House4 facade — Asphalt" ||
                     renderer.name == "House4 facade — Grass" ||
                     renderer.name.Contains("Courtyard Central Lawn") || renderer.name.Contains("Garage Apron Asphalt") ||
-                    renderer.name.Contains("Expanded dog park lawn") || renderer.name.Contains("Palisadnik Base Lawn");
+                    renderer.name.Contains("Expanded dog park lawn") || renderer.name.Contains("Palisadnik Base Lawn") ||
+                    renderer.name.Contains("ENV003C :: Berezhkovskaya Promenade") || renderer.name.Contains("ENV003C :: Berezhkovskaya Bridge Granite Stairs");
                 bool needsCollider = !isSeasonalNode && (isGroundSurface ||
                     renderer.name == "Бережковская набережная 4" ||
                     renderer.name.Contains("Ground proxy") ||
@@ -404,6 +419,7 @@ namespace Dorogomilovo.Editor
                     renderer.name.Contains("ENV003B :: Building 2A Shell") ||
                     renderer.name.Contains("ENV003B :: Rotunda Shell") ||
                     renderer.name.Contains("YARD031 :: DogPark Square Gazebo") ||
+                    renderer.name.Contains("ENV003C :: Berezhkovskaya Granite Wall & Parapet") ||
                     renderer.name == "Gazebo entrance step");
 
                 if (needsCollider)
@@ -570,6 +586,8 @@ namespace Dorogomilovo.Editor
             }
             var probeCourtyard = CreateDistrictProbe("ReflectionProbe — Courtyard", new Vector3(-24.62f, 7.65f, 4.00f), new Vector3(130f, 35f, 130f));
             var probeEmbankment = CreateDistrictProbe("ReflectionProbe — Embankment", new Vector3(13.43f, -6.54f, 4.00f), new Vector3(150f, 40f, 140f));
+            var probeRiver = CreateDistrictProbe("ReflectionProbe — Moscow River", new Vector3(158.24f, -12.62f, 3.00f), new Vector3(420f, 60f, 420f));
+            probeRiver.farClipPlane = 450f;
 
             // PERF-002: LightProbeGroup along F1-F8 walk routes (lightweight ambient sampling, no Lightmapping.Bake())
             var lpgGo = new GameObject("District LightProbeGroup");
@@ -676,7 +694,7 @@ namespace Dorogomilovo.Editor
 
             var nightCtrl = new GameObject("SeasonNightGlowController").AddComponent<SeasonNightGlowController>();
             nightCtrl.mainDirectionalLight = light;
-            nightCtrl.reflectionProbes = new[] { probeCourtyard, probeEmbankment };
+            nightCtrl.reflectionProbes = new[] { probeCourtyard, probeEmbankment, probeRiver };
             nightCtrl.eveningLightsRoot = eveningLightsRoot;
             nightCtrl.postProcessVolume = ppVol;
             nightCtrl.CaptureInitialState();
@@ -864,6 +882,7 @@ namespace Dorogomilovo.Editor
                 ("PLAY073_F6_NorthGate2A", new Vector3(16.17f, 61.41f, 0f)),
                 ("PLAY073_F7_RiverBaxter", new Vector3(-4.20f, -35.62f, 0f)),
                 ("PLAY073_F8_EuropeSq", new Vector3(49.98f, 50.86f, 0f)),
+                ("ENV003C_Promenade", new Vector3(58.14f, -35.07f, 0f)),
             };
             int blockedWalkPts = 0;
             foreach (var wp in walkCheckPoints)
@@ -872,7 +891,7 @@ namespace Dorogomilovo.Editor
                 Vector3 pBot = g + Vector3.up * 0.45f;
                 Vector3 pTop = g + Vector3.up * 1.45f;
                 var hits = Physics.OverlapCapsule(pBot, pTop, 0.28f);
-                var blockers = hits.Where(c => c.name != "District Ground" && c.name != "District Asphalt" && c.name != "District Paving" && c.name != "District Grass" && c.name != "House4 facade — Paving" && c.name != "House4 facade — Asphalt" && c.name != "House4 facade — Grass" && !c.name.Contains("Courtyard Central Lawn") && !c.name.Contains("Garage Apron Asphalt") && !c.name.Contains("Expanded dog park lawn") && !c.name.Contains("Palisadnik Base Lawn")).ToArray();
+                var blockers = hits.Where(c => c.name != "District Ground" && c.name != "District Asphalt" && c.name != "District Paving" && c.name != "District Grass" && c.name != "House4 facade — Paving" && c.name != "House4 facade — Asphalt" && c.name != "House4 facade — Grass" && !c.name.Contains("Courtyard Central Lawn") && !c.name.Contains("Garage Apron Asphalt") && !c.name.Contains("Expanded dog park lawn") && !c.name.Contains("Palisadnik Base Lawn") && !c.name.Contains("ENV003C :: Berezhkovskaya Promenade") && !c.name.Contains("ENV003C :: Berezhkovskaya Bridge Granite Stairs")).ToArray();
                 if (blockers.Length > 0)
                 {
                     blockedWalkPts++;
@@ -1033,6 +1052,13 @@ namespace Dorogomilovo.Editor
             CaptureBlenderView(new Vector3(26.82f, -7.43f, 2.00f), new Vector3(3.64f, -5.44f, 11.00f), 56f, "unity-s16-winter-evening-river.png");
             CaptureBlenderView(new Vector3(-33.98f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 2.20f), 52f, "unity-s16-winter-evening-courtyard.png");
             CaptureBlenderView(new Vector3(49.98f, 50.86f, 1.85f), new Vector3(61.75f, 99.60f, 6.00f), 56f, "unity-s16-winter-evening-europe.png");
+            // 14. Sprint 19 Embankment, River Water & 6-Lane Roadway QA views (Winter Day & Summer Day)
+            seasonCtrl.ApplySeason(SeasonKind.Winter);
+            nightCtrl.ApplyEveningState(false);
+            CaptureBlenderView(new Vector3(58.14f, -35.07f, 2.20f), new Vector3(145.0f, 30.0f, -1.50f), 58f, "unity-s19-embankment-winter.png");
+            CaptureBlenderView(new Vector3(36.0f, -15.0f, 2.50f), new Vector3(85.0f, 55.0f, 1.80f), 56f, "unity-s19-roadway-winter.png");
+            seasonCtrl.ApplySeason(SeasonKind.Summer);
+            CaptureBlenderView(new Vector3(58.14f, -35.07f, 2.20f), new Vector3(145.0f, 30.0f, -1.50f), 58f, "unity-s19-embankment-summer.png");
 
             // Strictly restore clean disk .mat assets before SaveScene/SaveAssets (Play Mode starts in Winter_Day via SeasonController.Start!)
             nightCtrl.ApplyEveningState(false);
@@ -1043,6 +1069,7 @@ namespace Dorogomilovo.Editor
             // PERF-002: Switch ReflectionProbes to IndividualFaces time-slicing for smooth runtime F9/F10 transitions
             probeCourtyard.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
             probeEmbankment.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
+            probeRiver.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
 
             // PERF-002: Verify visible ground materials keep single-sided back-face culling (_Cull == 2)
             int groundDoubleSided = 0;
@@ -1079,7 +1106,7 @@ namespace Dorogomilovo.Editor
             AssetDatabase.SaveAssets();
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",
-                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nlod_groups={lodGroups}\nseasonal_nodes={seasonalNodes}\nseasonal_batched={seasonalBatched}\nseasonal_colliders={seasonalColliders}\noccluders={occluderCount}\noccludees={occludeeOnlyCount}\numbra_data_size={umbraSize}\nreflection_probes=2\nlight_probes={lpList.Count}\nground_cull_back={groundCullStatus}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
+                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nlod_groups={lodGroups}\nseasonal_nodes={seasonalNodes}\nseasonal_batched={seasonalBatched}\nseasonal_colliders={seasonalColliders}\noccluders={occluderCount}\noccludees={occludeeOnlyCount}\numbra_data_size={umbraSize}\nreflection_probes=3\nlight_probes={lpList.Count}\nground_cull_back={groundCullStatus}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
             EditorUtility.UnloadUnusedAssetsImmediate();
 
             if (!buildPlayer) return;

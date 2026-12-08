@@ -227,7 +227,7 @@
     },
     "REF-068": {
       "sp": 1,
-      "basis": "10-role PBR (Geodesist): document Berezhkovskaya/Savvinskaya embankment Z-elevation profile in library.json before ENV-003C"
+      "basis": "PBR19 4-agent swarm (Geodesist): 18 positive SI embankment.* records in References/Dimensions/library.json (Z_water=-3.80m, Berezhkovskaya parapet 0.95m, Savvinskaya 2-tier Z_lower=-2.85m, bastion & bridge span) + EMBANKMENT_PROFILE_SURVEY.md + dimension_library.py PASS"
     },
     "YARD-022": {
       "sp": 2,
@@ -263,7 +263,7 @@
     },
     "ENV-003C": {
       "sp": 3,
-      "basis": "10-role PBR (Embankment): asymmetric Moskva river banks (Berezhkovskaya solid granite parapet vs two-level Savvinskaya quay with railings/stairs/chains) & URP water"
+      "basis": "PBR19 4-agent swarm (Embankment Architect): asymmetric banks (Berezhkovskaya solid granite parapet + clean 2025 promenade + bridge stairs vs 2-tier Savvinskaya with oval railings/stairs/chains), fix inverted District Water & Europe fountain normals, Opaque URP MoscowRiverWater shader (_DorogomilovoWinterWeight, 0 Depth/Opaque deps), 3rd ReflectionProbe & Season_Winter_Snow (<=12k tris)"
     },
     "ENV-003D": {
       "sp": 3,
@@ -271,7 +271,7 @@
     },
     "ENV-003E": {
       "sp": 2,
-      "basis": "10-role PBR (Embankment): 6-lane Berezhkovskaya road profile (bus lane A, zebra crossing, traffic lights, buffer lawn & bus stop)"
+      "basis": "PBR19 4-agent swarm (Roadway Engineer): 6-lane Berezhkovskaya profile closing 8m/2.6m/0.75m gaps, lane A + 2 zebras, buffer lawn + vent/manholes, 2 G-signals + 2 ped posts + signs + 10 delineators, 2 real OSM bus stop pavilions (S=157.1 & S=-71.4) with glass & snow cap (<=6k tris, 0 'curb' colliders, F7 safe)"
     },
     "ENV-003F": {
       "sp": 2,
@@ -311,7 +311,7 @@
     },
     "QA-005": {
       "sp": 2,
-      "basis": "10-role PBR (QA): automated post-build Berezhki.exe runtime smoke test (-qa-smoke, 0 Player.log errors, gate delta & non-black/no-magenta frame checks)"
+      "basis": "PBR19 4-agent swarm (Smoke QA Lead): post-build DX11 Berezhki.exe runtime smoke runner (-qa-smoke, runInBackground, A/B Umbra check, F1/F6/F8/F9/F10, 3 InteractiveGates delta, 0 Player.log errors, Pillow/NumPy 6 PNG anti-black/anti-magenta + season diff checks & unittest)"
     },
     "PROCESS-087": {
       "sp": 2,

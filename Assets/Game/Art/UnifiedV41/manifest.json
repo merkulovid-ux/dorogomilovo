@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "cc02e6b1c96abc8dde22f8747967180de90e63d4ee2f620ff7254e318b71c16b",
+  "source_master_sha256": "2ae2a3979eed8b17a71ca1e70d74bc6b03ccf2275ce788981efa8b0c42ec7181",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "7753741c26a1c5842b86b783713d7318123675aaec70a1f9597b3dcc0b066dca",
-  "mesh_count": 563,
+  "geometry_sha256": "2a3e3714dac247b747e8a1327efe71fc169e7d8bdf3c9e1f43cd737e388bfbc6",
+  "mesh_count": 576,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -4530,6 +4530,447 @@
       "original_brick": false
     },
     {
+      "name": "ENV003C :: Berezhkovskaya Promenade Asphalt",
+      "color": [
+        0.23999999463558197,
+        0.25,
+        0.27000001072883606,
+        1.0
+      ],
+      "roughness": 0.8199999928474426,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003C_Granite_Ashlar_BaseColor.png",
+      "courtyard_base_color_sha256": "13941f0ebaca1945e682da52151987d6b4778664f682a1f2d9a9eddc3df308c4",
+      "courtyard_alpha_clip": false,
+      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003C_Granite_Ashlar_Normal.png",
+      "courtyard_normal_sha256": "1b0969b828db50d4eceff591520dc5d8f9b902ceafe1f0fee39ca62af4c942a8",
+      "courtyard_bump_scale": 0.45,
+      "name": "ENV003C :: Moscow Granite Coping",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.6200000047683716,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003C_Granite_Ashlar_BaseColor.png",
+      "courtyard_base_color_sha256": "13941f0ebaca1945e682da52151987d6b4778664f682a1f2d9a9eddc3df308c4",
+      "courtyard_alpha_clip": false,
+      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003C_Granite_Ashlar_Normal.png",
+      "courtyard_normal_sha256": "1b0969b828db50d4eceff591520dc5d8f9b902ceafe1f0fee39ca62af4c942a8",
+      "courtyard_bump_scale": 0.65,
+      "name": "ENV003C :: Moscow Granite Ashlar",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.03999999910593033,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003C_Granite_Ashlar_BaseColor.png",
+      "courtyard_base_color_sha256": "13941f0ebaca1945e682da52151987d6b4778664f682a1f2d9a9eddc3df308c4",
+      "courtyard_alpha_clip": false,
+      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003C_Granite_Ashlar_Normal.png",
+      "courtyard_normal_sha256": "1b0969b828db50d4eceff591520dc5d8f9b902ceafe1f0fee39ca62af4c942a8",
+      "courtyard_bump_scale": 0.55,
+      "name": "ENV003C :: Bridge Granite Stairs",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.7599999904632568,
+      "metallic": 0.03999999910593033,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003C :: Savvinskaya Cast Iron",
+      "color": [
+        0.04500000178813934,
+        0.04800000041723251,
+        0.05400000140070915,
+        1.0
+      ],
+      "roughness": 0.47999998927116394,
+      "metallic": 0.7200000286102295,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003C_Savvinskaya_Railing_Alpha.png",
+      "courtyard_base_color_sha256": "f077fd3998899ea6947691e7541e662f5f70deb5c962a6864db2c94f5cb7eb9d",
+      "courtyard_alpha_clip": true,
+      "name": "ENV003C :: Savvinskaya Oval Railing",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.6499999761581421,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003C :: Winter Snow Cap",
+      "color": [
+        0.8799999952316284,
+        0.8999999761581421,
+        0.9399999976158142,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003C :: River Ice Rim",
+      "color": [
+        0.7599999904632568,
+        0.8199999928474426,
+        0.8799999952316284,
+        1.0
+      ],
+      "roughness": 0.3199999928474426,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Roadway Asphalt",
+      "color": [
+        0.18000000715255737,
+        0.1899999976158142,
+        0.20999999344348907,
+        1.0
+      ],
+      "roughness": 0.8399999737739563,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003E_Bridge_GranitePaving.png",
+      "courtyard_base_color_sha256": "588ef8d33d87d9c2ce3d5b2f735358515ce426efc1e5890e90448409bb05f6d0",
+      "courtyard_alpha_clip": false,
+      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003E_Bridge_GranitePaving_Normal.png",
+      "courtyard_normal_sha256": "9f07458d155b0e99bb28f7cf5c4c764e0f37fbd39b854233381dfbb1e99ddd48",
+      "courtyard_bump_scale": 0.45,
+      "name": "ENV003E :: Bridge Granite Paving",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.7599999904632568,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Road Marking White",
+      "color": [
+        0.8999999761581421,
+        0.8999999761581421,
+        0.8799999952316284,
+        1.0
+      ],
+      "roughness": 0.6499999761581421,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Road Marking Yellow",
+      "color": [
+        0.9200000166893005,
+        0.7200000286102295,
+        0.07999999821186066,
+        1.0
+      ],
+      "roughness": 0.6200000047683716,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Buffer Lawn Grass",
+      "color": [
+        0.14000000059604645,
+        0.2800000011920929,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.8999999761581421,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Granite Lawn Border",
+      "color": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5,
+        1.0
+      ],
+      "roughness": 0.7599999904632568,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Utility Vent Green",
+      "color": [
+        0.11999999731779099,
+        0.25999999046325684,
+        0.14000000059604645,
+        1.0
+      ],
+      "roughness": 0.6200000047683716,
+      "metallic": 0.20000000298023224,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Galvanized Signal Pole",
+      "color": [
+        0.5199999809265137,
+        0.5400000214576721,
+        0.5600000023841858,
+        1.0
+      ],
+      "roughness": 0.4399999976158142,
+      "metallic": 0.6800000071525574,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Signal Housing Anthracite",
+      "color": [
+        0.05999999865889549,
+        0.06499999761581421,
+        0.07199999690055847,
+        1.0
+      ],
+      "roughness": 0.5199999809265137,
+      "metallic": 0.3499999940395355,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Signal Lens Red",
+      "color": [
+        0.8500000238418579,
+        0.07999999821186066,
+        0.05999999865889549,
+        1.0
+      ],
+      "roughness": 0.25,
+      "metallic": 0.10000000149011612,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Signal Lens Green",
+      "color": [
+        0.07999999821186066,
+        0.7799999713897705,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.25,
+      "metallic": 0.10000000149011612,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Delineator Orange",
+      "color": [
+        0.9200000166893005,
+        0.2800000011920929,
+        0.03999999910593033,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003E_Sign_519.png",
+      "courtyard_base_color_sha256": "7d6c52f230c631a42b7e9837840c14639b202bb1f0af874729cea6d512f5137a",
+      "courtyard_alpha_clip": false,
+      "name": "ENV003E :: Sign 519 Crossing",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003E_Sign_514.png",
+      "courtyard_base_color_sha256": "d37f3113682092bd16f1050e908fa7fe98a422d4189e98353a51bd1d66a1bdd5",
+      "courtyard_alpha_clip": false,
+      "name": "ENV003E :: Sign 514 Bus Lane A",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Bus Stop Anthracite Steel",
+      "color": [
+        0.054999999701976776,
+        0.05999999865889549,
+        0.06800000369548798,
+        1.0
+      ],
+      "roughness": 0.4399999976158142,
+      "metallic": 0.6200000047683716,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Bus Stop Canopy Roof",
+      "color": [
+        0.10000000149011612,
+        0.10999999940395355,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.5199999809265137,
+      "metallic": 0.44999998807907104,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Bus Stop Bench Timber",
+      "color": [
+        0.41999998688697815,
+        0.25999999046325684,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.7200000286102295,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003E_BusStop_Sign.png",
+      "courtyard_base_color_sha256": "6df8a37d3378d4ea2d51b17ca160a1376cd6f736b3561e989e1b11fc9b232078",
+      "courtyard_alpha_clip": false,
+      "name": "ENV003E :: Bus Stop Header Sign",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.3499999940395355,
+      "metallic": 0.10000000149011612,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Bus Stop Snow Cap",
+      "color": [
+        0.8799999952316284,
+        0.8999999761581421,
+        0.9399999976158142,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
       "name": "Balcony weathered brown",
       "color": [
         0.2199999988079071,
@@ -5051,6 +5492,39 @@
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_normal_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/ENV003C_RiverWater_Normal.png",
+      "courtyard_normal_sha256": "7e60aefe0209d0b0df7ce87e98dc867bdd4c011bc7a10d8fcbd12701dba11168",
+      "courtyard_bump_scale": 0.6,
+      "name": "ENV003C :: Moscow River Water",
+      "color": [
+        0.10999999940395355,
+        0.20000000298023224,
+        0.2199999988079071,
+        1.0
+      ],
+      "roughness": 0.14000000059604645,
+      "metallic": 0.10000000149011612,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003E :: Bus Stop Tempered Glass",
+      "color": [
+        0.41999998688697815,
+        0.5600000023841858,
+        0.6399999856948853,
+        1.0
+      ],
+      "roughness": 0.05999999865889549,
+      "metallic": 0.15000000596046448,
+      "alpha": 0.2800000011920929,
+      "alpha_mode": "BLEND",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
       "original_brick": false
     },

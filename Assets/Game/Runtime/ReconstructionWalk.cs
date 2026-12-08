@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -12,6 +13,96 @@ namespace Dorogomilovo
         public string label;
         public Vector3 position;
         public Vector3 lookTarget;
+    }
+
+    [Serializable]
+    public sealed class QaSmokePipelineReport
+    {
+        public bool urpActive;
+        public string pipelineName;
+        public string globalRenderPipelineTag;
+        public int invalidShaderRendererCount;
+        public string[] invalidShaderNames;
+    }
+
+    [Serializable]
+    public sealed class QaSmokeUmbraReport
+    {
+        public bool cameraUseOcclusionCulling;
+        public int occlusionAreaCount;
+        public int totalActiveRenderers;
+        public int visibleWithOcclusion;
+        public int visibleWithoutOcclusion;
+        public int culledByUmbraCount;
+        public bool passed;
+    }
+
+    [Serializable]
+    public sealed class QaSmokeWaypointReport
+    {
+        public string key;
+        public string label;
+        public float positionY;
+        public bool grounded;
+        public float moveDeltaM;
+        public string screenshotFile;
+    }
+
+    [Serializable]
+    public sealed class QaSmokeSeasonsReport
+    {
+        public string initialSeason;
+        public bool initialIsEvening;
+        public bool summerApplied;
+        public int summerNodesActive;
+        public bool winterNodesInactiveInSummer;
+        public bool snowStoppedInSummer;
+        public bool eveningApplied;
+        public float nightShaderWeight;
+        public bool eveningLightsActive;
+        public bool audioControllerPresent;
+    }
+
+    [Serializable]
+    public sealed class QaSmokeGateReport
+    {
+        public string name;
+        public string displayName;
+        public string motionKind;
+        public float durationSeconds;
+        public bool isOpenAfter;
+        public float positionDeltaM;
+        public float angleDeltaDeg;
+        public bool passed;
+    }
+
+    [Serializable]
+    public sealed class QaSmokeLogsReport
+    {
+        public int errorCount;
+        public int exceptionCount;
+        public int assertCount;
+        public string[] samples;
+    }
+
+    [Serializable]
+    public sealed class QaSmokeReport
+    {
+        public string schemaVersion;
+        public bool passed;
+        public string timestampUtc;
+        public string unityVersion;
+        public string graphicsDeviceType;
+        public int screenWidth;
+        public int screenHeight;
+        public float durationSeconds;
+        public QaSmokePipelineReport pipeline;
+        public QaSmokeUmbraReport umbra;
+        public QaSmokeWaypointReport[] waypoints;
+        public QaSmokeSeasonsReport seasons;
+        public QaSmokeGateReport[] gates;
+        public QaSmokeLogsReport runtimeLogs;
+        public string[] screenshots;
     }
 
     [RequireComponent(typeof(CharacterController))]
@@ -34,6 +125,13 @@ namespace Dorogomilovo
         GUIStyle barStyle;
         GUIStyle panelStyle;
 
+        bool qaSmokeActive;
+        bool logHooked;
+        int smokeLogErrors;
+        int smokeLogExceptions;
+        int smokeLogAsserts;
+        readonly List<string> smokeLogSamples = new List<string>();
+
         static readonly KeyCode[] WaypointKeys =
         {
             KeyCode.F1, KeyCode.F2, KeyCode.F3, KeyCode.F4,
@@ -49,8 +147,52 @@ namespace Dorogomilovo
                 Teleport(waypoints[0].position, waypoints[0].lookTarget, waypoints[0].label);
             else
                 Teleport(courtyardSpawn);
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-reconstruction-smoke") >= 0)
+
+            var args = Environment.GetCommandLineArgs();
+            if (Array.IndexOf(args, "-qa-smoke") >= 0)
+            {
+                qaSmokeActive = true;
+                Application.runInBackground = true;
+                Application.logMessageReceived += OnSmokeLogMessage;
+                logHooked = true;
+                string outDir = ParseCliValue(args, "-qa-smoke-dir=") ?? Path.GetFullPath("Evidence/SmokeQA");
+                StartCoroutine(QaSmoke(outDir));
+            }
+            else if (Array.IndexOf(args, "-reconstruction-smoke") >= 0)
+            {
                 StartCoroutine(Smoke());
+            }
+        }
+
+        static string ParseCliValue(string[] args, string prefix)
+        {
+            if (args == null) return null;
+            foreach (var a in args)
+            {
+                if (!string.IsNullOrEmpty(a) && a.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    return a.Substring(prefix.Length).Trim('"');
+            }
+            return null;
+        }
+
+        void OnSmokeLogMessage(string condition, string stackTrace, LogType type)
+        {
+            if (type == LogType.Exception) smokeLogExceptions++;
+            else if (type == LogType.Error) smokeLogErrors++;
+            else if (type == LogType.Assert) smokeLogAsserts++;
+            else return;
+
+            if (smokeLogSamples.Count < 20)
+                smokeLogSamples.Add($"[{type}] {condition}");
+        }
+
+        void UnhookSmokeLogs()
+        {
+            if (logHooked)
+            {
+                Application.logMessageReceived -= OnSmokeLogMessage;
+                logHooked = false;
+            }
         }
 
         void Teleport(Vector3 position, Vector3? target = null, string toast = null)
@@ -68,6 +210,10 @@ namespace Dorogomilovo
                     yaw = Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg;
                 pitch = Mathf.Clamp(-Mathf.Asin(Mathf.Clamp(direction.normalized.y, -0.95f, 0.95f)) * Mathf.Rad2Deg, -65f, 65f);
             }
+            // Apply rotation immediately so deterministic QA / same-frame captures look straight at target
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            if (view) view.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+
             if (!string.IsNullOrEmpty(toast))
             {
                 toastMessage = toast;
@@ -77,6 +223,17 @@ namespace Dorogomilovo
 
         void Update()
         {
+            if (qaSmokeActive)
+            {
+                if (toastTimer > 0f) toastTimer -= Time.deltaTime;
+                transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+                if (view) view.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+                if (motor.isGrounded && fall < 0f) fall = -2f;
+                fall += Physics.gravity.y * Time.deltaTime;
+                motor.Move(Vector3.up * (fall * Time.deltaTime));
+                return;
+            }
+
             if (Input.GetKeyDown(KeyCode.Escape)) { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
             if (Input.GetMouseButtonDown(0)) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
             if (Input.GetKeyDown(KeyCode.Tab)) showWaypointsPanel = !showWaypointsPanel;
@@ -159,7 +316,6 @@ namespace Dorogomilovo
                 panelStyle.normal.textColor = new Color(0.95f, 0.97f, 1f, 0.95f);
             }
 
-            // Positioned cleanly below SeasonController HUD bar (y=14..44) — zero overlap!
             string audioTxt = DistrictAudioController.IsMuted ? "Звук: ВЫКЛ [M]" : "Звук: ВКЛ [M]";
             GUI.Box(
                 new Rect(14f, 48f, 680f, 26f),
@@ -177,13 +333,316 @@ namespace Dorogomilovo
 
             if (toastTimer > 0f && !string.IsNullOrEmpty(toastMessage))
             {
-                GUI.Box(new Rect((Screen.width - 420f) * 0.5f, 16f, 420f, 30f), toastMessage, barStyle);
+                GUI.Box(new Rect((Screen.width - 420f) * 0.5f, 82f, 420f, 30f), toastMessage, barStyle);
             }
 
             if (nearestGate != null)
             {
                 GUI.Box(new Rect((Screen.width - 420f) * 0.5f, Screen.height - 80f, 420f, 34f), nearestGate.GetPromptText(), barStyle);
             }
+        }
+
+        // -------------------------------------------------------------------
+        // QA-005: Post-build deterministic DX11 runtime smoke runner (-qa-smoke)
+        // -------------------------------------------------------------------
+        IEnumerator QaSmoke(string smokeDir)
+        {
+            float tStart = Time.realtimeSinceStartup;
+            Directory.CreateDirectory(smokeDir);
+
+            // Step 0: Stabilize Start() of SeasonController, NightGlow, Audio & Gates
+            yield return null;
+            yield return null;
+            yield return new WaitForSeconds(0.6f);
+
+            var seasonCtrl = FindFirstObjectByType<SeasonController>();
+            var nightCtrl = FindFirstObjectByType<SeasonNightGlowController>();
+            var audioCtrl = FindFirstObjectByType<DistrictAudioController>();
+
+            // Pipeline & shader validity check
+            var badShaders = new List<string>();
+            var allRenderers = FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (var r in allRenderers)
+            {
+                if (!r) continue;
+                var mats = r.sharedMaterials;
+                if (mats == null) continue;
+                foreach (var m in mats)
+                {
+                    if (!m || !m.shader || !m.shader.isSupported || m.shader.name.Contains("InternalErrorShader"))
+                    {
+                        if (badShaders.Count < 16)
+                            badShaders.Add(r.name + ":" + (m ? (m.shader ? m.shader.name : "null_shader") : "null_mat"));
+                    }
+                }
+            }
+            var pipeReport = new QaSmokePipelineReport
+            {
+                urpActive = GraphicsSettings.currentRenderPipeline != null && RenderPipelineManager.currentPipeline != null && Shader.globalRenderPipeline == "UniversalPipeline",
+                pipelineName = GraphicsSettings.currentRenderPipeline ? GraphicsSettings.currentRenderPipeline.name : "none",
+                globalRenderPipelineTag = Shader.globalRenderPipeline ?? "",
+                invalidShaderRendererCount = badShaders.Count,
+                invalidShaderNames = badShaders.ToArray(),
+            };
+
+            string initialSeason = seasonCtrl ? seasonCtrl.CurrentSeason.ToString() : "MISSING";
+            bool initialEvening = nightCtrl && nightCtrl.IsEvening;
+
+            var shotNames = new List<string>();
+            var shotPaths = new List<string>();
+            var wpReports = new List<QaSmokeWaypointReport>();
+
+            IEnumerator CaptureNamedShot(string fileName)
+            {
+                string absPath = Path.Combine(smokeDir, fileName);
+                yield return new WaitForEndOfFrame();
+                ScreenCapture.CaptureScreenshot(absPath);
+                yield return null;
+                yield return null;
+                yield return null;
+                shotNames.Add(fileName);
+                shotPaths.Add(absPath);
+            }
+
+            void GoWaypoint(int idx, Vector3 fallbackPos)
+            {
+                if (waypoints != null && idx >= 0 && idx < waypoints.Length)
+                    Teleport(waypoints[idx].position, waypoints[idx].lookTarget, waypoints[idx].label);
+                else
+                    Teleport(fallbackPos);
+            }
+
+            int CountVisibleRenderers()
+            {
+                int vis = 0;
+                var activeR = FindObjectsByType<MeshRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                for (int i = 0; i < activeR.Length; i++)
+                    if (activeR[i] && activeR[i].enabled && activeR[i].isVisible) vis++;
+                return vis;
+            }
+
+            // Step 1: F1 (Winter_Day) + movement + runtime A/B Umbra Occlusion Culling check
+            GoWaypoint(0, courtyardSpawn);
+            yield return new WaitForSeconds(0.4f);
+            Physics.SyncTransforms();
+            bool f1Ground = Physics.Raycast(transform.position + Vector3.up * 0.5f, Vector3.down, 3.5f);
+            var posBeforeMove = transform.position;
+            motor.Move(transform.right * 0.4f);
+            float f1MoveDelta = Vector3.Distance(posBeforeMove, transform.position);
+            GoWaypoint(0, courtyardSpawn);
+            yield return null;
+            yield return null;
+
+            bool camUseOcc = view && view.useOcclusionCulling;
+            int occAreas = FindObjectsByType<OcclusionArea>(FindObjectsSortMode.None).Length;
+            int activeTotal = FindObjectsByType<MeshRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Length;
+            int visWithOcc = CountVisibleRenderers();
+            int visWithoutOcc = visWithOcc;
+            if (view)
+            {
+                view.useOcclusionCulling = false;
+                yield return null;
+                yield return null;
+                visWithoutOcc = CountVisibleRenderers();
+                view.useOcclusionCulling = camUseOcc;
+                yield return null;
+                yield return null;
+            }
+            int culledCount = visWithoutOcc - visWithOcc;
+            var umbraReport = new QaSmokeUmbraReport
+            {
+                cameraUseOcclusionCulling = camUseOcc,
+                occlusionAreaCount = occAreas,
+                totalActiveRenderers = activeTotal,
+                visibleWithOcclusion = visWithOcc,
+                visibleWithoutOcclusion = visWithoutOcc,
+                culledByUmbraCount = culledCount,
+                passed = camUseOcc && occAreas >= 1,
+            };
+
+            yield return CaptureNamedShot("01-f1-winter-day.png");
+            wpReports.Add(new QaSmokeWaypointReport
+            {
+                key = "F1",
+                label = (waypoints != null && waypoints.Length > 0) ? waypoints[0].label : "F1",
+                positionY = transform.position.y,
+                grounded = f1Ground,
+                moveDeltaM = f1MoveDelta,
+                screenshotFile = "01-f1-winter-day.png",
+            });
+
+            // Step 2: F6 (North Gate, 2A & Rotunda, Winter_Day)
+            GoWaypoint(5, courtyardSpawn);
+            yield return new WaitForSeconds(0.4f);
+            Physics.SyncTransforms();
+            bool f6Ground = Physics.Raycast(transform.position + Vector3.up * 0.5f, Vector3.down, 3.5f);
+            yield return CaptureNamedShot("02-f6-2a-rotunda.png");
+            wpReports.Add(new QaSmokeWaypointReport
+            {
+                key = "F6",
+                label = (waypoints != null && waypoints.Length > 5) ? waypoints[5].label : "F6",
+                positionY = transform.position.y,
+                grounded = f6Ground,
+                moveDeltaM = 0f,
+                screenshotFile = "02-f6-2a-rotunda.png",
+            });
+
+            // Step 3: F8 (Embankment, Europe Sq & Bridge, Winter_Day)
+            GoWaypoint(7, riverSpawn);
+            yield return new WaitForSeconds(0.4f);
+            Physics.SyncTransforms();
+            bool f8Ground = Physics.Raycast(transform.position + Vector3.up * 0.5f, Vector3.down, 3.5f);
+            yield return CaptureNamedShot("03-f8-embankment.png");
+            wpReports.Add(new QaSmokeWaypointReport
+            {
+                key = "F8",
+                label = (waypoints != null && waypoints.Length > 7) ? waypoints[7].label : "F8",
+                positionY = transform.position.y,
+                grounded = f8Ground,
+                moveDeltaM = 0f,
+                screenshotFile = "03-f8-embankment.png",
+            });
+
+            // Step 4: F9 (Summer_Day on F1)
+            GoWaypoint(0, courtyardSpawn);
+            if (seasonCtrl) seasonCtrl.ApplySeason(SeasonKind.Summer);
+            yield return new WaitForSeconds(0.65f);
+            bool summerApplied = seasonCtrl && seasonCtrl.CurrentSeason == SeasonKind.Summer;
+            int summerActive = seasonCtrl ? seasonCtrl.SummerNodesActiveCount : 0;
+            bool winterInactive = seasonCtrl && seasonCtrl.WinterNodesActiveCount == 0;
+            bool snowStopped = !seasonCtrl || !seasonCtrl.winterSnowfallParticles || !seasonCtrl.winterSnowfallParticles.isPlaying;
+            yield return CaptureNamedShot("04-f1-summer-day.png");
+
+            // Step 5: F10 (Winter_Evening on F1)
+            if (seasonCtrl) seasonCtrl.ApplySeason(SeasonKind.Winter);
+            if (nightCtrl) nightCtrl.ApplyEveningState(true);
+            yield return new WaitForSeconds(0.65f);
+            bool eveningApplied = nightCtrl && nightCtrl.IsEvening;
+            float nightWeight = Shader.GetGlobalFloat(SeasonNightGlowController.NightWeightShaderId);
+            bool eveningLightsActive = nightCtrl && nightCtrl.eveningLightsRoot && nightCtrl.eveningLightsRoot.activeInHierarchy;
+            yield return CaptureNamedShot("05-f1-winter-evening.png");
+
+            var seasonsReport = new QaSmokeSeasonsReport
+            {
+                initialSeason = initialSeason,
+                initialIsEvening = initialEvening,
+                summerApplied = summerApplied,
+                summerNodesActive = summerActive,
+                winterNodesInactiveInSummer = winterInactive,
+                snowStoppedInSummer = snowStopped,
+                eveningApplied = eveningApplied,
+                nightShaderWeight = nightWeight,
+                eveningLightsActive = eveningLightsActive,
+                audioControllerPresent = audioCtrl != null,
+            };
+
+            // Step 6: F2 (South Gate, Day) + InteractiveGate.Toggle() on all gates
+            if (nightCtrl) nightCtrl.ApplyEveningState(false);
+            GoWaypoint(1, courtyardSpawn);
+            yield return new WaitForSeconds(0.35f);
+
+            var gatesSorted = new List<InteractiveGate>();
+            if (interactiveGates != null)
+            {
+                foreach (var g in interactiveGates) if (g) gatesSorted.Add(g);
+            }
+            gatesSorted.Sort((a, b) => string.Compare(a.name, b.name, StringComparison.Ordinal));
+
+            var posBefore = new Vector3[gatesSorted.Count];
+            var rotBefore = new Quaternion[gatesSorted.Count];
+            float maxDur = 0.5f;
+            for (int i = 0; i < gatesSorted.Count; i++)
+            {
+                posBefore[i] = gatesSorted[i].transform.position;
+                rotBefore[i] = gatesSorted[i].transform.rotation;
+                maxDur = Mathf.Max(maxDur, gatesSorted[i].durationSeconds);
+                gatesSorted[i].Toggle();
+            }
+            yield return new WaitForSeconds(maxDur + 0.55f);
+
+            var gateReports = new List<QaSmokeGateReport>();
+            bool allGatesPassed = gatesSorted.Count >= 1;
+            for (int i = 0; i < gatesSorted.Count; i++)
+            {
+                var g = gatesSorted[i];
+                float pd = Vector3.Distance(posBefore[i], g.transform.position);
+                float ad = Quaternion.Angle(rotBefore[i], g.transform.rotation);
+                bool gPass = g.motionKind == GateMotionKind.SlideWorldOffset ? (pd > 1.0f) : (ad > 45.0f);
+                if (!gPass) allGatesPassed = false;
+                gateReports.Add(new QaSmokeGateReport
+                {
+                    name = g.name,
+                    displayName = g.displayName,
+                    motionKind = g.motionKind.ToString(),
+                    durationSeconds = g.durationSeconds,
+                    isOpenAfter = g.IsOpen,
+                    positionDeltaM = pd,
+                    angleDeltaDeg = ad,
+                    passed = gPass,
+                });
+            }
+            yield return CaptureNamedShot("06-f2-gates-open.png");
+
+            // Step 7: Wait for async ScreenCapture.CaptureScreenshot files to flush to disk (up to 6s)
+            float waitStart = Time.realtimeSinceStartup;
+            while (Time.realtimeSinceStartup - waitStart < 6.0f)
+            {
+                bool allReady = true;
+                foreach (var sp in shotPaths)
+                {
+                    if (!File.Exists(sp) || new FileInfo(sp).Length <= 1024)
+                    {
+                        allReady = false;
+                        break;
+                    }
+                }
+                if (allReady) break;
+                yield return new WaitForSeconds(0.1f);
+            }
+
+            bool waypointsOk = wpReports.Count >= 3;
+            foreach (var w in wpReports)
+            {
+                if (!w.grounded || w.positionY <= -0.5f) waypointsOk = false;
+            }
+            if (f1MoveDelta <= 0.1f) waypointsOk = false;
+
+            bool seasonsOk = initialSeason == "Winter" && !initialEvening && summerApplied && summerActive > 0 &&
+                winterInactive && snowStopped && eveningApplied && nightWeight > 0.99f && eveningLightsActive;
+
+            bool logsOk = smokeLogErrors == 0 && smokeLogExceptions == 0 && smokeLogAsserts == 0;
+            bool overallPass = pipeReport.urpActive && pipeReport.invalidShaderRendererCount == 0 &&
+                umbraReport.passed && waypointsOk && seasonsOk && allGatesPassed && logsOk;
+
+            var report = new QaSmokeReport
+            {
+                schemaVersion = "qa-smoke-v1",
+                passed = overallPass,
+                timestampUtc = DateTime.UtcNow.ToString("o"),
+                unityVersion = Application.unityVersion,
+                graphicsDeviceType = SystemInfo.graphicsDeviceType.ToString(),
+                screenWidth = Screen.width,
+                screenHeight = Screen.height,
+                durationSeconds = Time.realtimeSinceStartup - tStart,
+                pipeline = pipeReport,
+                umbra = umbraReport,
+                waypoints = wpReports.ToArray(),
+                seasons = seasonsReport,
+                gates = gateReports.ToArray(),
+                runtimeLogs = new QaSmokeLogsReport
+                {
+                    errorCount = smokeLogErrors,
+                    exceptionCount = smokeLogExceptions,
+                    assertCount = smokeLogAsserts,
+                    samples = smokeLogSamples.ToArray(),
+                },
+                screenshots = shotNames.ToArray(),
+            };
+
+            File.WriteAllText(Path.Combine(smokeDir, "smoke-result.json"), JsonUtility.ToJson(report, true));
+            Debug.Log($"QA_SMOKE_FINISHED passed={overallPass} umbraCulled={umbraReport.culledByUmbraCount} gates={gateReports.Count} logsErr={smokeLogErrors + smokeLogExceptions}");
+            UnhookSmokeLogs();
+            Application.Quit(overallPass ? 0 : 1);
         }
 
         IEnumerator Smoke()
@@ -227,6 +686,16 @@ namespace Dorogomilovo
             ScreenCapture.CaptureScreenshot(Path.Combine(evidenceDirectory, "player-courtyard.png"));
         }
 
-        void OnDisable() { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+        void OnDisable()
+        {
+            UnhookSmokeLogs();
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        void OnDestroy()
+        {
+            UnhookSmokeLogs();
+        }
     }
 }

@@ -583,10 +583,28 @@ def run_courtyard_proportions_audit(scene, selected):
     if "H4010D :: Courtyard Upper Galleries, Ladders & Roof" not in by_name:
         errors.append("H4010D_upper_courtyard_missing")
 
+    # 16. Sprint 19 (ENV-003C & ENV-003E): Moskva River water at Z~=-3.80m upward normals,
+    #     Berezhkovskaya granite parapet, Savvinskaya 2-tier quay, 6-lane roadway & 2 OSM bus stops
+    env_w = by_name.get("ENV003C :: Moscow River Water")
+    if not env_w:
+        errors.append("ENV003C_river_water_missing")
+    else:
+        _, _, _, _, wz0, wz1 = obj_sdz(env_w)
+        if not (-4.20 <= wz0 <= -3.40 and -4.20 <= wz1 <= -3.40):
+            errors.append(f"ENV003C_water_z_out_of_range=({wz0:.2f},{wz1:.2f})")
+    if "ENV003C :: Berezhkovskaya Granite Wall & Parapet" not in by_name:
+        errors.append("ENV003C_berezhkovskaya_parapet_missing")
+    if "ENV003C :: Savvinskaya Granite Levels & Stairs" not in by_name:
+        errors.append("ENV003C_savvinskaya_levels_missing")
+    if "ENV003E :: Roadway, Markings & Bridge Paving" not in by_name:
+        errors.append("ENV003E_roadway_missing")
+    if "ENV003E :: Bus Stop Pavilions" not in by_name:
+        errors.append("ENV003E_bus_stops_missing")
+
     if errors:
         print(f"COURTYARD_PROPORTIONS_AUDIT_FAIL errors={errors}", flush=True)
         raise RuntimeError(f"PROCESS-084 COURTYARD_PROPORTIONS_AUDIT failed: {errors}")
-    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=15 errors=[]", flush=True)
+    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=16 errors=[]", flush=True)
 
 
 def optimize_scene_for_unity_export(scene, selected):
