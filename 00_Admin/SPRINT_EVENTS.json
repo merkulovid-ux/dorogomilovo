@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 14,
+  "current_sprint": 15,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -440,6 +440,86 @@
       "start_date": "2026-12-04",
       "end_date": "2026-12-18",
       "timezone": "Europe/Moscow"
+    },
+    "15": {
+      "status": "closed",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 34,
+      "committed": [
+        {
+          "sprint_id": "S15-01",
+          "backlog_id": "VIS-004",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S15-02",
+          "backlog_id": "YARD-032",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S15-03",
+          "backlog_id": "H4-012",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S15-04",
+          "backlog_id": "YARD-035",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S15-05",
+          "backlog_id": "YARD-034",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S15-06",
+          "backlog_id": "YARD-033",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S15-07",
+          "backlog_id": "YARD-036",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S15-08",
+          "backlog_id": "YARD-037",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S15-09",
+          "backlog_id": "H4-010E",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S15-10",
+          "backlog_id": "H4-010F",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S15-11",
+          "backlog_id": "ENV-003G",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S15-12",
+          "backlog_id": "ENV-003H",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S15-13",
+          "backlog_id": "SEASON-005",
+          "sp": 2
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "explicit_user_increase_all_13_new_pbr_cards_34sp_vs_velocity_8sp_high_carryover_risk",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-22",
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 34,
+      "carryover_sp": 0,
+      "human_acceptance": "pending"
     }
   },
   "events": [
@@ -1167,6 +1247,67 @@
       "at": "2026-12-08T11:53:00+00:00",
       "artifact": "00_Admin/PBR_BEFORE_SPRINT_15_2026-12-08.md",
       "result": "Example Mapping prepared for Sprint 15 (8 SP): SEASON-002 (3), SEASON-003 (3), YARD-030 (2)"
+    },
+    {
+      "sprint": 15,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "5_agent_video_vs_sprint14_pbr_swarm",
+      "trigger": "User requested full 5-agent video PBR before Sprint 15 Planning",
+      "at": "2026-12-08T13:05:00+00:00",
+      "artifact": "00_Admin/PBR_SWARM_VIDEO_AUDIT_2026-12-08.md",
+      "result": "5-agent swarm compared 7 4K videos (82 frames) vs Sprint 14 Berezhki.exe renders: refined 16 existing cards and added 13 new atomic cards (34 SP, <=3 SP each, 0 duplicates) synced to GitHub Project #5"
+    },
+    {
+      "sprint": 15,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-08T13:14:00+00:00",
+      "artifact": "SPRINT_15.md",
+      "actor": "Scrum Master under explicit user directive",
+      "result": "Sprint 15 planned with all 13 new PBR cards (34 SP explicit user increase vs 8.00 SP rolling velocity; WIP=0 awaiting development start): VIS-004 (2), YARD-032 (3), H4-012 (3), YARD-035 (3), YARD-034 (3), YARD-033 (3), YARD-036 (3), YARD-037 (2), H4-010E (3), H4-010F (2), ENV-003G (3), ENV-003H (2), SEASON-005 (2)"
+    },
+    {
+      "sprint": 15,
+      "kind": "review",
+      "status": "completed",
+      "execution": "full_template_review_with_4_personas_and_sha256_receipts",
+      "trigger": "Sprint 15 34/34 SP implemented across 5 waves (VIS-004, YARD-032..037, H4-012, H4-010E/F, ENV-003G/H, SEASON-005) and verified in Berezhki.exe",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-08T14:30:00+00:00",
+      "artifact": "SPRINT_15_REVIEW.md",
+      "result": "34/34 implementation SP (VIS-004 done, 12 product/visual cards needs_review); COURTYARD_PROPORTIONS_AUDIT 14/14 PASS; VIS004_BARK_SAIL_PRUNED remaining=0; SEASON_GUARD_AUDIT_PASS seasonal_nodes=122 batched=0 colliders=0; THIN_COLLIDER 3/3; WALKABILITY 15/15; Berezhki.exe 302.65 MB EXIT=0; 18 Unity URP renders inspected (4 defects caught & fixed); Senior Code Review PASS; OmniRoute not_run (AI Horde upstream failed)"
+    },
+    {
+      "sprint": 15,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective",
+      "trigger": "After Sprint 15 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-08T14:31:00+00:00",
+      "artifact": "SPRINT_15_RETROSPECTIVE.md",
+      "result": "Batched wave builds saved 7.9GB RAM PC (3m13s final build); logged D- UV rule, sanitized .mat name normalization, subprocess.run Unity runner & return to conservative 8 SP capacity in Sprint 16"
+    },
+    {
+      "sprint": 15,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 15 Review and Retrospective",
+      "at": "2026-12-08T14:32:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 34/34, 11 consecutive sprints 0 carryover, rolling velocity 16.67 SP/cycle (skewed by explicit 34 SP spike; stable median 8.00 SP/cycle), Sprint 16 conservative capacity hypothesis 8 SP"
+    },
+    {
+      "sprint": 16,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "inter_sprint_pbr_example_mapping",
+      "trigger": "Before Sprint 16 Planning",
+      "at": "2026-12-08T14:33:00+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_16_2026-12-08.md",
+      "result": "Example Mapping prepared for Sprint 16 (8 SP): SEASON-002 (3), SEASON-003 (3), plus user choice SEASON-004 (2, Winter Evening + URP Bloom) or YARD-030 (2, 4s2 polish)"
     }
   ]
 }

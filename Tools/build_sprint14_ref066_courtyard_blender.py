@@ -282,10 +282,17 @@ def build_yard029(scene):
     mat_cat_roof = make_pbr_mat("YARD029 :: Cat House Canopy Roof", (0.18, 0.14, 0.12), roughness=0.70, metallic=0.20)
     mat_shed_roof = make_pbr_mat("YARD029 :: Bike Shed Polycarbonate", (0.34, 0.38, 0.36), roughness=0.42, metallic=0.25)
     mat_yellow = bpy.data.materials.get("YARD013 :: Garage Yellow Diamond Panel") or make_pbr_mat(
-        "YARD013 :: Garage Yellow Diamond Panel", (1.0, 1.0, 1.0), roughness=0.52, metallic=0.28,
+        "YARD013 :: Garage Yellow Diamond Panel", (1.0, 1.0, 1.0), roughness=0.74, metallic=0.14,
         alb_path=MAPS_DIR / "Courtyard_Garage_YellowDiamond.png",
         nrm_path=MAPS_DIR / "Courtyard_Garage_YellowDiamond_Normal.png",
-        bump_scale=0.85,
+        bump_scale=0.42,
+    )
+    # YARD-032: enforce matte painted metal roughness & gentle normal bump on existing material
+    make_pbr_mat(
+        "YARD013 :: Garage Yellow Diamond Panel", (1.0, 1.0, 1.0), roughness=0.74, metallic=0.14,
+        alb_path=MAPS_DIR / "Courtyard_Garage_YellowDiamond.png",
+        nrm_path=MAPS_DIR / "Courtyard_Garage_YellowDiamond_Normal.png",
+        bump_scale=0.42,
     )
     mat_pole = make_pbr_mat("YARD029 :: Utility Pole Galvanized", (0.48, 0.50, 0.52), roughness=0.45, metallic=0.65)
 
@@ -336,14 +343,18 @@ def build_yard029(scene):
     add_sd_box(bm, uv, s1 - 0.14, s1 - 0.08, d_west, d_west + 0.06, 0.02, z_w - 0.06, mat_idx=5, tile_m=1.0)
     add_sd_box(bm, uv, 0.5 * (s0 + s1) - 0.02, 0.5 * (s0 + s1) + 0.02, d_west + 0.01, d_west + 0.055, 0.04, z_w - 0.12, mat_idx=5, tile_m=1.0)
 
-    # Yellow-black diagonal hazard corner bumper on SW corner (S=30.15, D=32.65, Z=[0.12, 1.08])
-    hb_c = cf.sd_to_world(s0 - 0.045, d_west + 0.045, 0.60)
+    # YARD-032: 3 subtle vertical metal sheet seams on east gable of green garage (D=26.70)
+    for s_seam in (s0 + 0.80, s0 + 1.60, s0 + 2.40):
+        add_sd_box(bm, uv, s_seam - 0.012, s_seam + 0.012, d_east - 0.018, d_east + 0.005, 0.04, z_e - 0.04, mat_idx=5, tile_m=1.0)
+
+    # Yellow-black diagonal hazard corner bumper flush against SW corner (S=30.15, D=32.65, Z=[0.12, 1.08])
+    hb_c = cf.sd_to_world(s0 - 0.025, d_west + 0.025, 0.60)
     add_box_uv(bm, uv, hb_c, cf.AXIS_ALONG, cf.AXIS_OUT, cf.UP, 0.13, 0.13, 0.96, mat_idx=6, tile_m=0.45)
 
-    # Cat house under sloped canopy in north corner against 4s2 (Q3=A, per 20261204_094208/F0004)
-    # Open on east & north so 2-tier green carpeted cat tree & wooden feeding box are clearly visible!
+    # Cat house under sloped canopy in north corner against 4s2 (Q3=A + YARD-032 per 20261204_094208/F0004)
+    # Left: 2-tier green carpeted cat tree; Right: standalone wooden feeding box flush against 4s2 with bowl on top!
     cs0, cs1 = 33.38, 34.26
-    cd0, cd1 = 28.20, 29.22
+    cd0, cd1 = 28.05, 29.24
     # Sloped canopy roof (higher against garage S=33.38 Z=1.34 -> slopes down toward north S=34.34 Z=1.08)
     p_cr = [
         cf.sd_to_world(cs0 - 0.02, cd0 - 0.06, 1.28), cf.sd_to_world(cs1 + 0.08, cd0 - 0.06, 1.06),
@@ -357,18 +368,20 @@ def build_yard029(scene):
         f.material_index = 9
         for lp, uv_p in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
             lp[uv].uv = uv_p
-    # Back enclosure panel flush with green garage only + thin front support post
+    # Back enclosure panel flush with green garage + thin left support post (leaving feeding box fully unobstructed!)
     add_sd_box(bm, uv, cs0, cs0 + 0.04, cd0, cd1, 0.04, 1.28, mat_idx=7, tile_m=1.0)
-    add_sd_box(bm, uv, cs1 - 0.05, cs1, cd0, cd0 + 0.05, 0.04, 1.08, mat_idx=7, tile_m=1.0)
-    # 2-tier green carpeted cat tree/beds inside (D=[28.28, 28.82])
-    add_sd_box(bm, uv, cs0 + 0.12, cs0 + 0.68, 28.30, 28.82, 0.04, 0.36, mat_idx=7, tile_m=0.5)
-    add_sd_box(bm, uv, cs0 + 0.10, cs0 + 0.70, 28.28, 28.84, 0.36, 0.43, mat_idx=8, tile_m=0.5)
-    add_sd_box(bm, uv, cs0 + 0.10, cs0 + 0.70, 28.28, 28.84, 0.78, 0.85, mat_idx=8, tile_m=0.5)
+    add_sd_box(bm, uv, cs1 - 0.04, cs1, cd0, cd0 + 0.04, 0.04, 1.08, mat_idx=7, tile_m=1.0)
+    # 2-tier green carpeted cat tree/beds on left side (D=[28.14, 28.68])
+    add_sd_box(bm, uv, cs0 + 0.12, cs0 + 0.68, 28.16, 28.66, 0.04, 0.36, mat_idx=7, tile_m=0.5)
+    add_sd_box(bm, uv, cs0 + 0.10, cs0 + 0.70, 28.14, 28.68, 0.36, 0.43, mat_idx=8, tile_m=0.5)
+    add_sd_box(bm, uv, cs0 + 0.10, cs0 + 0.70, 28.14, 28.68, 0.78, 0.85, mat_idx=8, tile_m=0.5)
     for sx_p in (cs0 + 0.16, cs0 + 0.64):
-        for dx_p in (28.34, 28.78):
+        for dx_p in (28.20, 28.62):
             add_cylinder_uv(bm, uv, cf.sd_to_world(sx_p, dx_p, 0.43), cf.sd_to_world(sx_p, dx_p, 0.78), 0.035, 0.035, 8, mat_idx=7)
-    # Wooden feeding box flush against 4s2 wall (D=[28.88, 29.22])
-    add_sd_box(bm, uv, cs0 + 0.10, cs0 + 0.56, 28.88, 29.22, 0.04, 0.46, mat_idx=7, tile_m=0.6)
+    # YARD-032: Standalone wooden feeding box clearly separated right of cat tree, flush against 4s2 wall (D=[28.80, 29.24]) + bowl on top!
+    add_sd_box(bm, uv, cs0 + 0.12, cs0 + 0.66, 28.80, 29.24, 0.04, 0.43, mat_idx=7, tile_m=0.6)
+    add_sd_box(bm, uv, cs0 + 0.10, cs0 + 0.68, 28.78, 29.25, 0.43, 0.46, mat_idx=4, tile_m=0.5)  # flat light lid
+    add_cylinder_uv(bm, uv, cf.sd_to_world(cs0 + 0.39, 29.02, 0.46), cf.sd_to_world(cs0 + 0.39, 29.02, 0.51), 0.10, 0.085, 12, mat_idx=4)  # feeding bowl on top
 
     obj_gar, tris_gar = finalize_bmesh_object(
         "YARD029 :: Green Garage A07 & Cat House",
@@ -423,9 +436,10 @@ def build_yard029(scene):
     # 2nd yellow diamond panel adjacent right (north) of 1st A-01 panel (which is at t=1.65, w=2.75 -> ends at 3.025)
     y2_center = wall_p_south + wall_dir * 4.55 + wn * 0.048 + cf.UP * 1.18
     cf.add_solid_panel_slab(bm_f2, uv_f2, y2_center, cf.right_for_outward_normal(wn), wn, 2.75, 2.20, 0.045, front_mat_idx=0, back_mat_idx=1)
-    # Canopy/visor over the 2nd bay (per 20261203_202434/F0006!)
+    # Canopy/visor over the 2nd bay (per 20261203_202434/F0006!) — VIS-004 dedicated roof mat for safe winter swap
+    mat_f2_canopy = make_pbr_mat("YARD029 :: Face2 Canopy Roof", (0.12, 0.13, 0.14), roughness=0.52, metallic=0.58)
     can_c = wall_p_south + wall_dir * 4.55 + wn * 0.26 + cf.UP * 2.28
-    add_box_uv(bm_f2, uv_f2, can_c, wall_dir, wn, cf.UP, 2.86, 0.46, 0.14, mat_idx=1, tile_m=1.5)
+    add_box_uv(bm_f2, uv_f2, can_c, wall_dir, wn, cf.UP, 2.86, 0.46, 0.14, mat_idx=3, tile_m=1.5)
     # Utility pole at right corner of 2nd bay (t=6.30, offset +0.55m toward driveway)
     pole_base = wall_p_south + wall_dir * 6.30 + wn * 0.55
     add_cylinder_uv(bm_f2, uv_f2, pole_base, pole_base + cf.UP * 7.20, 0.10, 0.065, 10, mat_idx=2)
@@ -433,16 +447,31 @@ def build_yard029(scene):
     arm_c = pole_base + cf.UP * 6.95 + wn * 0.45
     add_box_uv(bm_f2, uv_f2, arm_c, wall_dir, wn, cf.UP, 0.07, 0.90, 0.07, mat_idx=1, tile_m=1.0)
     add_box_uv(bm_f2, uv_f2, pole_base + cf.UP * 6.88 + wn * 0.85, wall_dir, wn, cf.UP, 0.24, 0.48, 0.12, mat_idx=2, tile_m=1.0)
-    # Overhead utility wire toward 4s2/G-N corner
-    wire_end = cf.sd_to_world(35.0, 35.8, 5.8)
-    add_cylinder_uv(bm_f2, uv_f2, pole_base + cf.UP * 6.6, wire_end, 0.015, 0.015, 6, mat_idx=1)
+    # YARD-032: Connected overhead utility wires (NO mid-air termination! Steel mast bracket on 4s2 roof + west span)
+    mast_base = cf.sd_to_world(34.10, 35.95, 3.25)
+    mast_top = cf.sd_to_world(34.10, 35.95, 4.35)
+    add_cylinder_uv(bm_f2, uv_f2, mast_base, mast_top, 0.04, 0.035, 8, mat_idx=2)
+    wire_start = pole_base + cf.UP * 6.60
+    # Catenary span 1: pole top -> 4s2 roof mast bracket (4 segments, slight sag)
+    for seg in range(4):
+        t0, t1 = seg / 4.0, (seg + 1) / 4.0
+        p0 = wire_start.lerp(mast_top, t0) - cf.UP * (0.28 * 4.0 * t0 * (1.0 - t0))
+        p1 = wire_start.lerp(mast_top, t1) - cf.UP * (0.28 * 4.0 * t1 * (1.0 - t1))
+        add_cylinder_uv(bm_f2, uv_f2, p0, p1, 0.014, 0.014, 6, mat_idx=1)
+    # Catenary span 2: pole top -> west garage fascia anchor (S=23.2, D=50.5, Z=2.55)
+    west_anchor = cf.sd_to_world(23.20, 50.50, 2.55)
+    for seg in range(4):
+        t0, t1 = seg / 4.0, (seg + 1) / 4.0
+        p0 = wire_start.lerp(west_anchor, t0) - cf.UP * (0.35 * 4.0 * t0 * (1.0 - t0))
+        p1 = wire_start.lerp(west_anchor, t1) - cf.UP * (0.35 * 4.0 * t1 * (1.0 - t1))
+        add_cylinder_uv(bm_f2, uv_f2, p0, p1, 0.014, 0.014, 6, mat_idx=1)
 
-    _, tris_f2 = finalize_bmesh_object("YARD029 :: Face2 Second Bay & Utility Pole", bm_f2, [mat_yellow, mat_dark, mat_pole], col)
+    _, tris_f2 = finalize_bmesh_object("YARD029 :: Face2 Second Bay & Utility Pole", bm_f2, [mat_yellow, mat_dark, mat_pole, mat_f2_canopy], col)
 
-    # 4. Repaint G-N northern rear wall behind sports court to ochre matching 4s2 (per 20261203_202434/F0014)
+    # 4. Repaint ALL outer northern/NW rear walls of G-N behind playgrounds/sports court to light ochre matching 4s2 (YARD-032 + 202434/F0014)
     gn_painted = 0
     if g_wall and g_wall.type == "MESH":
-        mat_gn_ochre = make_pbr_mat("YARD029 :: GN Rear Ochre Wall", (0.58, 0.34, 0.14), roughness=0.82)
+        mat_gn_ochre = make_pbr_mat("YARD029 :: GN Rear Ochre Wall", (0.58, 0.37, 0.17), roughness=0.82)
         if mat_gn_ochre.name not in [m.name for m in g_wall.data.materials if m]:
             g_wall.data.materials.append(mat_gn_ochre)
         ochre_idx = [m.name for m in g_wall.data.materials].index(mat_gn_ochre.name)
@@ -451,7 +480,7 @@ def build_yard029(scene):
             n = (mw.to_3x3() @ p.normal).normalized()
             fc = mw @ p.center
             sc, dc, _ = cf.world_to_sdz(fc)
-            if abs(n.z) < 0.25 and n.dot(cf.AXIS_ALONG) > 0.55 and sc > 47.0:
+            if abs(n.z) < 0.25 and n.dot(cf.AXIS_ALONG) > 0.48 and (sc > 46.0 or dc > 50.0):
                 p.material_index = ochre_idx
                 gn_painted += 1
         g_wall.data.update()
@@ -581,10 +610,11 @@ def build_yard031(scene):
             cf.sd_to_world(s_gate + half_in + wall_t + 0.04, d_back + 0.04, z_ceil + 0.09),
             cf.sd_to_world(s_gate - half_in - wall_t - 0.04, d_back + 0.04, z_ceil + 0.03),
         ]
+        mat_hbox_cap = make_pbr_mat("YARD031 :: Gate Housing Cap Roof", (0.14, 0.16, 0.15), roughness=0.48, metallic=0.55)
         vc = [bm_hb.verts.new(p) for p in p_cap]
         for idxs in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (3, 0, 4, 7)):
             f = bm_hb.faces.new([vc[i] for i in idxs])
-            f.material_index = 1
+            f.material_index = 2
             for lp, uv_p in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
                 lp[uv_hb].uv = uv_p
         # Front portal guide posts (LEFT OPEN between s_gate - half_in and s_gate + half_in!)
@@ -593,7 +623,7 @@ def build_yard031(scene):
         # External vertical frame ribs along south face (visible on 184609/F0004)
         for d_rib in (d_port + 1.10, d_port + 2.15, d_port + 3.20):
             add_sd_box(bm_hb, uv_hb, s_gate - half_in - wall_t - 0.025, s_gate - half_in - wall_t, d_rib - 0.02, d_rib + 0.02, z_bot, z_ceil, mat_idx=1, tile_m=1.0)
-        tris_hb = replace_mesh_data(hbox, bm_hb, [mat_green_corr, mat_frame])
+        tris_hb = replace_mesh_data(hbox, bm_hb, [mat_green_corr, mat_frame, mat_hbox_cap])
         print(f"YARD031_HOUSING_BOX_CORRUGATED tris_hb={tris_hb}")
 
     # 4. 3 Vertical signs on right catch post + Backlit keypad with hood (PROCESS-085 3D slabs!)
@@ -680,6 +710,7 @@ def build_yard031(scene):
         nrm_path=MAPS_DIR / "Yard031_GateBox_Corrugated_Normal.png", bump_scale=0.65,
     )
     mat_manhole = make_pbr_mat("YARD031 :: Cast Iron Manhole", (0.14, 0.14, 0.15), roughness=0.68, metallic=0.55)
+    mat_lock_box = make_pbr_mat("YARD031 :: Wicket Lock Box", (0.12, 0.12, 0.13), roughness=0.58, metallic=0.50)
     mat_cleanup = make_pbr_mat(
         "YARD031 :: DogPark Cleanup Sign", (1.0, 1.0, 1.0), roughness=0.38, metallic=0.06,
         alb_path=MAPS_DIR / "Yard031_DogPark_Sign_CleanUp.png",
@@ -689,19 +720,20 @@ def build_yard031(scene):
     uv_dp = bm_dp.loops.layers.uv.new("UVMap")
     # Solid dark-brown sheet inside eastern fence from housing box (s_south + 0.24) almost to NE corner (s_north - 0.16)
     add_sd_box(bm_dp, uv_dp, s_south + 0.24, s_north - 0.16, d_east + 0.032, d_east + 0.056, 0.06, 2.16, mat_idx=0, tile_m=1.2)
-    # Round cast-iron manhole on footpath right in front of NE wicket (S=3.45, D=10.62)
-    add_cylinder_uv(bm_dp, uv_dp, cf.sd_to_world(3.45, 10.62, 0.035), cf.sd_to_world(3.45, 10.62, 0.062), 0.36, 0.35, 16, mat_idx=1)
-    # Black lock housing box on latch post right of NE wicket (S=2.87, D=11.24, Z=[1.06, 1.26])
-    add_sd_box(bm_dp, uv_dp, s_north - 0.05, s_north + 0.05, wick_d1 + 0.02, wick_d1 + 0.12, 1.06, 1.26, mat_idx=1, tile_m=0.5)
+    # YARD-032: Round cast-iron manhole raised +22mm above paving with bevelled rim (ZERO Z-fighting!)
+    add_cylinder_uv(bm_dp, uv_dp, cf.sd_to_world(3.45, 10.62, 0.042), cf.sd_to_world(3.45, 10.62, 0.076), 0.39, 0.38, 18, mat_idx=1)
+    add_cylinder_uv(bm_dp, uv_dp, cf.sd_to_world(3.45, 10.62, 0.076), cf.sd_to_world(3.45, 10.62, 0.086), 0.35, 0.34, 18, mat_idx=1)
+    # Black lock housing box on latch post right of NE wicket (S=2.87, D=11.24, Z=[1.06, 1.26]) — VIS-004 dedicated mat!
+    add_sd_box(bm_dp, uv_dp, s_north - 0.05, s_north + 0.05, wick_d1 + 0.02, wick_d1 + 0.12, 1.06, 1.26, mat_idx=3, tile_m=0.5)
     # White cleanup sign mounted on north fence right of wicket (facing north +AXIS_ALONG toward approaching pedestrians)
     n_wick = cf.AXIS_ALONG
     r_wick = cf.right_for_outward_normal(n_wick)
     cs_c = cf.sd_to_world(s_north + 0.042, wick_d1 + 0.56, 1.66)
-    cf.add_solid_panel_slab(bm_dp, uv_dp, cs_c, r_wick, n_wick, 0.44, 0.34, 0.020, front_mat_idx=2, back_mat_idx=1)
+    cf.add_solid_panel_slab(bm_dp, uv_dp, cs_c, r_wick, n_wick, 0.44, 0.34, 0.020, front_mat_idx=2, back_mat_idx=3)
 
     _, tris_dp_det = finalize_bmesh_object(
         "YARD031 :: DogPark East Screen & NE Wicket Details",
-        bm_dp, [mat_brown_screen, mat_manhole, mat_cleanup], col,
+        bm_dp, [mat_brown_screen, mat_manhole, mat_cleanup, mat_lock_box], col,
     )
 
     # 8. Rebuild Square Wooden Gazebo inside Dog Park (per 20261203_210725/F0006!)

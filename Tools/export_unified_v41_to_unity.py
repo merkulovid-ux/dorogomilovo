@@ -257,9 +257,10 @@ def decimate_mesh_datablock(me, ratio: float):
     return new_me
 
 
-def split_and_decimate_sapling(me, bark_ratio: float = 0.10, leaf_keep_step: int = 2):
-    """PROCESS-084 + SEASON-001 (ADR-0002): Decimate Sapling bark with COLLAPSE while preserving whole leaf quads,
-    and return SEPARATE (bark_mesh, leaves_mesh) so leaves live under Season_Summer_Foliage without mutating .blend!"""
+def split_and_decimate_sapling(me, bark_ratio: float = 0.45, leaf_keep_step: int = 2):
+    """PROCESS-084 + SEASON-001 + VIS-004 (ADR-0002): Decimate Sapling bark with COLLAPSE while pruning
+    degenerate cross-branch 'sail' triangles, preserve whole leaf quads, and return SEPARATE
+    (bark_mesh, leaves_mesh) so leaves live under Season_Summer_Foliage without mutating .blend!"""
     leaf_mat_indices = {
         idx for idx, m in enumerate(me.materials)
         if m and any(k in m.name.lower() for k in ("leaf", "foliage", "leaves"))
@@ -276,14 +277,46 @@ def split_and_decimate_sapling(me, bark_ratio: float = 0.10, leaf_keep_step: int
     loose_vb = [v for v in bm_bark.verts if not v.link_faces]
     if loose_vb:
         bmesh.ops.delete(bm_bark, geom=loose_vb, context="VERTS")
+
+    # VIS-004: Record raw branch segment edge/area envelope BEFORE decimation (scale-invariant!)
+    raw_max_edge = max((max(e.calc_length() for e in f.edges) for f in bm_bark.faces), default=0.05)
+    raw_max_area = max((f.calc_area() for f in bm_bark.faces), default=0.001)
+
     tmp_bark = bpy.data.meshes.new("_sapling_bark_tmp")
     bm_bark.to_mesh(tmp_bark)
     bm_bark.free()
     for m in me.materials:
         tmp_bark.materials.append(m)
     dec_bark = decimate_mesh_datablock(tmp_bark, bark_ratio)
-    dec_bark.name = me.name + "_bark_opt"
     bpy.data.meshes.remove(tmp_bark)
+
+    # VIS-004: Prune any cross-branch 'sail' triangles created by COLLAPSE decimation
+    max_allowed_edge = max(raw_max_edge * 2.2, 0.085)
+    max_allowed_area = max(raw_max_area * 5.0, 0.004)
+    bm_clean = bmesh.new()
+    bm_clean.from_mesh(dec_bark)
+    sail_faces = [
+        f for f in bm_clean.faces
+        if max(e.calc_length() for e in f.edges) > max_allowed_edge or f.calc_area() > max_allowed_area
+    ]
+    pruned_sails = len(sail_faces)
+    if sail_faces:
+        bmesh.ops.delete(bm_clean, geom=sail_faces, context="FACES")
+        loose_vc = [v for v in bm_clean.verts if not v.link_faces]
+        if loose_vc:
+            bmesh.ops.delete(bm_clean, geom=loose_vc, context="VERTS")
+        bm_clean.to_mesh(dec_bark)
+        dec_bark.update()
+    # Hard invariant: zero sail faces remaining!
+    remaining_sails = sum(
+        1 for f in bm_clean.faces
+        if max(e.calc_length() for e in f.edges) > max_allowed_edge or f.calc_area() > max_allowed_area
+    )
+    bm_clean.free()
+    if remaining_sails > 0:
+        raise RuntimeError(f"VIS004_BARK_SAIL_AUDIT_FAIL mesh={me.name} remaining={remaining_sails}")
+    dec_bark.name = me.name + "_bark_opt"
+    print(f"VIS004_BARK_SAIL_PRUNED mesh={me.name} pruned={pruned_sails} remaining=0 max_edge_lim={max_allowed_edge:.4f}", flush=True)
 
     # 2. Leaves-only mesh (SEASONAL — toggled off in Winter, on in Spring/Summer)
     bm_leaves = bmesh.new()
@@ -533,37 +566,93 @@ def optimize_scene_for_unity_export(scene, selected):
     3. Merge small single-material static detail objects per collection+material, keeping Season_* unmerged from STATIC."""
     run_courtyard_proportions_audit(scene, selected)
 
-    # Step 1: Decimate shared mesh datablocks & split Sapling Bark vs Season_Summer_Foliage Leaves
+    # Step 1: Decimate shared mesh datablocks, split Sapling Bark vs Season_Summer_Foliage Leaves,
+    # and separate deciduous shrub/foliage materials (VIS-004) while keeping Evergreen Thuja STATIC!
     decimated_cache = {}
     decimated_count = 0
     sapling_bark_split = 0
+    shrub_submesh_splits = 0
     extra_seasonal_objs = []
+    summer_shrub_mat_tokens = ("courtyard low shrub", "mural flowerbed shrub")
+
     for obj in list(selected):
         me = obj.data
         poly_count = len(me.polygons)
         cname = obj.users_collection[0].name if obj.users_collection else ""
-        # Tag summer-only small foliage/blossoms meshes for SEASON-001 (ADR-0002)
         mat_names_low = [m.name.lower() for m in me.materials if m]
-        if (
+        is_thuja_only = any("thuja" in mn for mn in mat_names_low) and len(mat_names_low) == 1
+
+        # VIS-004: Split deciduous shrub faces out of multi-material static meshes (keeping Thuja/walls/paths STATIC!)
+        if len(me.materials) > 1 and not obj.name.startswith("Season_"):
+            shrub_idxs = {
+                idx for idx, m in enumerate(me.materials)
+                if m and any(tok in m.name.lower() for tok in summer_shrub_mat_tokens) and "thuja" not in m.name.lower()
+            }
+            if shrub_idxs and len(shrub_idxs) < len(me.materials):
+                bm_keep = bmesh.new()
+                bm_keep.from_mesh(me)
+                del_sh = [f for f in bm_keep.faces if f.material_index in shrub_idxs]
+                if del_sh:
+                    bmesh.ops.delete(bm_keep, geom=del_sh, context="FACES")
+                    bmesh.ops.delete(bm_keep, geom=[v for v in bm_keep.verts if not v.link_faces], context="VERTS")
+                    keep_me = bpy.data.meshes.new(me.name + "_static_no_shrub")
+                    bm_keep.to_mesh(keep_me)
+                    for m in me.materials:
+                        keep_me.materials.append(m)
+                    obj.data = keep_me
+                bm_keep.free()
+
+                bm_sh = bmesh.new()
+                bm_sh.from_mesh(me)
+                del_non = [f for f in bm_sh.faces if f.material_index not in shrub_idxs]
+                if del_non:
+                    bmesh.ops.delete(bm_sh, geom=del_non, context="FACES")
+                    bmesh.ops.delete(bm_sh, geom=[v for v in bm_sh.verts if not v.link_faces], context="VERTS")
+                if len(bm_sh.faces) > 0:
+                    sh_me = bpy.data.meshes.new(me.name + "_summer_shrubs")
+                    bm_sh.to_mesh(sh_me)
+                    for m in me.materials:
+                        sh_me.materials.append(m)
+                    sh_obj = bpy.data.objects.new(f"Season_Summer_Foliage :: {obj.name} :: Shrubs", sh_me)
+                    sh_obj.matrix_world = obj.matrix_world.copy()
+                    scene.collection.objects.link(sh_obj)
+                    extra_seasonal_objs.append(sh_obj)
+                    shrub_submesh_splits += 1
+                bm_sh.free()
+                me = obj.data
+                poly_count = len(me.polygons)
+                mat_names_low = [m.name.lower() for m in me.materials if m]
+
+        # Tag single-purpose summer-only foliage/blossoms/shrubs/icosphere-leaves for SEASON-001 + VIS-004
+        is_single_deciduous = (
             not obj.name.startswith("Season_")
+            and not is_thuja_only
             and (
-                "planter foliage" in obj.name.lower()
+                obj.name.startswith("CC0 :: Shrub")
+                or "planter foliage" in obj.name.lower()
                 or "hosta blossoms" in obj.name.lower()
-                or any("planter foliage" in mn or "hosta blossoms" in mn for mn in mat_names_low)
+                or any(
+                    "planter foliage" in mn
+                    or "hosta blossoms" in mn
+                    or mn == "leaves"
+                    or mn == "shrub_01"
+                    for mn in mat_names_low
+                )
             )
-        ):
+        )
+        if is_single_deciduous:
             obj.name = f"Season_Summer_Foliage :: {obj.name}"
 
         if poly_count < 10000:
             continue
         ratio = None
         is_sapling_tree = False
-        if obj.name.startswith("CC0 :: Shrub"):
+        if obj.name.startswith("CC0 :: Shrub") or obj.name.startswith("Season_Summer_Foliage :: CC0 :: Shrub"):
             ratio = 0.035
         elif "Leaves" in obj.name:
             ratio = 0.30
         elif "Sapling" in cname or "Maple" in obj.name or "Birch" in obj.name:
-            ratio = 0.10
+            ratio = 0.45
             is_sapling_tree = True
         elif obj.name.startswith("CC0 :: "):
             ratio = 0.22
@@ -588,6 +677,7 @@ def optimize_scene_for_unity_export(scene, selected):
             sapling_bark_split += 1
 
     selected.extend(extra_seasonal_objs)
+    print(f"VIS004_SEASONAL_SHRUB_SPLITS count={shrub_submesh_splits}", flush=True)
 
     # Step 2: Merge small single-material static detail meshes per (collection, material)
     protected_exact = {

@@ -161,6 +161,7 @@ namespace Dorogomilovo.Editor
             Directory.CreateDirectory(MatDir);
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (!shader) throw new InvalidOperationException("URP Lit shader missing");
+            var windowNightShader = Shader.Find("Dorogomilovo/WindowNightEmission");
 
             var brickRecords = ReconstructionMaterialLibrary.Load().materials.ToDictionary(m => m.name, StringComparer.Ordinal);
             var mats = manifest.materials.ToDictionary(m => m.name, m =>
@@ -173,12 +174,28 @@ namespace Dorogomilovo.Editor
                     mat = new Material(shader);
                     AssetDatabase.CreateAsset(mat, path);
                 }
+                bool isNightWindowMat = windowNightShader != null && (
+                    m.name == "Glass" || m.name == "Glass pale" || m.name == "Glass dark" || m.name == "Curtain"
+                );
                 if (m.original_brick && brickRecords.TryGetValue(m.name, out var brick))
                 {
+                    mat.shader = shader;
                     ReconstructionMaterialLibrary.Apply(mat, brick);
+                }
+                else if (isNightWindowMat)
+                {
+                    mat.shader = windowNightShader;
+                    var bc = m.color != null && m.color.Length >= 3
+                        ? new Color(m.color[0], m.color[1], m.color[2], 1f)
+                        : new Color(0.12f, 0.16f, 0.22f, 1f);
+                    mat.SetColor("_BaseColor", bc);
+                    mat.SetFloat("_Smoothness", Mathf.Clamp01(1f - m.roughness));
+                    mat.SetFloat("_Metallic", Mathf.Clamp01(m.metallic));
+                    mat.SetFloat("_NightEmissionWeight", 0f);
                 }
                 else
                 {
+                    mat.shader = shader;
                     ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
                     if (!string.IsNullOrEmpty(m.courtyard_base_color_texture) || !string.IsNullOrEmpty(m.courtyard_normal_texture))
                         ApplyCourtyardTexture(mat, m);
@@ -257,13 +274,25 @@ namespace Dorogomilovo.Editor
                 {
                     try
                     {
-                        var lodLevels = new[]
-                        {
-                            new LODLevel(0.35f, 1.0f),
-                            new LODLevel(0.14f, 0.40f),
-                            new LODLevel(0.03f, 0.15f)
-                        };
-                        LODGenerator.GenerateLODs(renderer.gameObject, lodLevels, false, SimplificationOptions.Default);
+                        // VIS-004: Disable SmartLink so UnityMeshSimplifier NEVER bridges distant birch/maple twigs into white sail triangles!
+                        var simpOpts = SimplificationOptions.Default;
+                        simpOpts.EnableSmartLink = false;
+                        simpOpts.PreserveBorderEdges = true;
+                        bool isTreeBark = renderer.name.Contains("Birch") || renderer.name.Contains("Maple") || renderer.name.Contains("Tree");
+                        var lodLevels = isTreeBark
+                            ? new[]
+                            {
+                                new LODLevel(0.18f, 1.0f),
+                                new LODLevel(0.07f, 0.55f),
+                                new LODLevel(0.015f, 0.25f)
+                            }
+                            : new[]
+                            {
+                                new LODLevel(0.35f, 1.0f),
+                                new LODLevel(0.14f, 0.40f),
+                                new LODLevel(0.03f, 0.15f)
+                            };
+                        LODGenerator.GenerateLODs(renderer.gameObject, lodLevels, false, simpOpts);
                         lodGroups++;
                     }
                     catch (Exception ex)
@@ -310,6 +339,7 @@ namespace Dorogomilovo.Editor
                     renderer.name.Contains("H4010A :: River Storefront Base") ||
                     renderer.name.Contains("H4010A :: South Orange Slope") ||
                     renderer.name.Contains("H4010B :: North Gable Basement") ||
+                    renderer.name.Contains("H4010F :: South Gable Plinth") ||
                     renderer.name.Contains("ENV003B :: Building 2A Shell") ||
                     renderer.name.Contains("ENV003B :: Rotunda Shell") ||
                     renderer.name.Contains("YARD031 :: DogPark Square Gazebo") ||
@@ -462,6 +492,30 @@ namespace Dorogomilovo.Editor
             RenderSettings.fogColor = new Color(0.67f, 0.75f, 0.82f);
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogDensity = 0.0008f;
+
+            // SEASON-005: ReflectionProbes (courtyard + embankment) & SeasonNightGlowController (F10 Day <-> Evening)
+            ReflectionProbe CreateDistrictProbe(string probeName, Vector3 blenderPos, Vector3 boxSize)
+            {
+                var pGo = new GameObject(probeName);
+                pGo.transform.position = Map(blenderPos.x, blenderPos.y, blenderPos.z);
+                var rp = pGo.AddComponent<ReflectionProbe>();
+                rp.mode = ReflectionProbeMode.Realtime;
+                rp.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
+                rp.timeSlicingMode = ReflectionProbeTimeSlicingMode.NoTimeSlicing;
+                rp.clearFlags = ReflectionProbeClearFlags.SolidColor;
+                rp.backgroundColor = new Color(0.58f, 0.68f, 0.80f);
+                rp.size = boxSize;
+                rp.resolution = 128;
+                rp.RenderProbe();
+                return rp;
+            }
+            var probeCourtyard = CreateDistrictProbe("ReflectionProbe — Courtyard", new Vector3(-24.62f, 7.65f, 4.00f), new Vector3(130f, 35f, 130f));
+            var probeEmbankment = CreateDistrictProbe("ReflectionProbe — Embankment", new Vector3(13.43f, -6.54f, 4.00f), new Vector3(150f, 40f, 140f));
+            var nightCtrl = new GameObject("SeasonNightGlowController").AddComponent<SeasonNightGlowController>();
+            nightCtrl.mainDirectionalLight = light;
+            nightCtrl.reflectionProbes = new[] { probeCourtyard, probeEmbankment };
+            nightCtrl.CaptureInitialState();
+            Debug.Log("SEASON005_NIGHT_CONTROLLER_CONFIGURED shader=" + (windowNightShader != null ? windowNightShader.name : "MISSING"));
 
             var actor = new GameObject("Player — reconstruction walk");
             var controller = actor.AddComponent<CharacterController>();
@@ -685,6 +739,21 @@ namespace Dorogomilovo.Editor
             CaptureBlenderView(new Vector3(-47.17f, -52.16f, 1.64f), new Vector3(-44.54f, -45.70f, 1.25f), 52f, "unity-yard031-gate-console.png");
             CaptureBlenderView(new Vector3(-49.57f, -25.01f, 1.64f), new Vector3(-59.71f, -27.29f, 1.35f), 54f, "unity-yard031-dogpark-gazebo.png");
             CaptureBlenderView(new Vector3(-37.02f, -29.71f, 1.64f), new Vector3(-40.83f, -33.84f, 1.20f), 52f, "unity-yard031-dogpark-wicket.png");
+            // 12. Sprint 15 Wave 2-5 QA views (H4-012, YARD-035, YARD-037, H4-010E/F, ENV-003G/H, SEASON-005)
+            CaptureBlenderView(new Vector3(-33.98f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 2.20f), 52f, "unity-entrances-row.png");
+            CaptureBlenderView(new Vector3(31.25f, 62.42f, 1.65f), new Vector3(40.06f, 56.67f, 1.45f), 54f, "unity-yard035-ne-gate-inside.png");
+            CaptureBlenderView(new Vector3(48.00f, 51.44f, 1.75f), new Vector3(40.29f, 57.47f, 1.45f), 54f, "unity-yard035-ne-gate-outside.png");
+            CaptureBlenderView(new Vector3(5.82f, 67.48f, 1.75f), new Vector3(-8.80f, 63.30f, 1.45f), 54f, "unity-yard037-nw-workout.png");
+            CaptureBlenderView(new Vector3(-4.20f, -35.62f, 1.65f), new Vector3(-13.77f, -38.70f, 1.85f), 52f, "unity-h4010e-river-baxter.png");
+            CaptureBlenderView(new Vector3(-36.88f, -68.62f, 1.80f), new Vector3(-31.76f, -52.96f, 9.50f), 58f, "unity-h4010f-south-upper.png");
+            CaptureBlenderView(new Vector3(5.40f, 74.67f, 1.80f), new Vector3(10.34f, 94.96f, 2.20f), 54f, "unity-env003g-north-retaining.png");
+            CaptureBlenderView(new Vector3(47.06f, 50.83f, 1.70f), new Vector3(25.90f, 66.14f, 1.60f), 54f, "unity-env003g-trio-drive.png");
+            CaptureBlenderView(new Vector3(49.98f, 50.86f, 1.85f), new Vector3(61.75f, 99.60f, 6.00f), 54f, "unity-env003h-europe-sq.png");
+            CaptureBlenderView(new Vector3(72.28f, 176.88f, 3.00f), new Vector3(26.30f, 213.12f, 10.50f), 46f, "unity-env003h-christmas-tree.png");
+            // SEASON-005 evening preview capture (toggle Evening -> capture -> cleanly restore Day before saving scene!)
+            nightCtrl.ApplyEveningState(true);
+            CaptureBlenderView(new Vector3(26.82f, -7.43f, 2.00f), new Vector3(3.64f, -5.44f, 11.00f), 56f, "unity-season005-evening-preview.png");
+            nightCtrl.ApplyEveningState(false);
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",

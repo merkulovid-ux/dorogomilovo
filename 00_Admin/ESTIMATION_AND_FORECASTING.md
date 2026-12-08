@@ -155,3 +155,12 @@ Committed `8 SP` (`QA-003` `1 SP` + `YARD-029` `2 SP` + `YARD-031` `3 SP` + `SEA
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_14
+
+## После Sprint 15 Review/Retro — 08.12.2026
+Committed `34 SP` (`explicit user increase`: `VIS-004` `2` + `YARD-032` `3` + `H4-012` `3` + `YARD-035` `3` + `YARD-034` `3` + `YARD-033` `3` + `YARD-036` `3` + `YARD-037` `2` + `H4-010E` `3` + `H4-010F` `2` + `ENV-003G` `3` + `ENV-003H` `2` + `SEASON-005` `2`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 34 SP`, `carryover = 0 SP` (`VIS-004` `done` — ликвидированы белые треугольные «паруса» крон берёз `VIS004_BARK_SAIL_PRUNED remaining=0` и `EnableSmartLink=false`, дотегированы кусты до `122` сезонных узлов `SEASON_GUARD_AUDIT_PASS batched=0 colliders=0`; 12 продуктовых/визуальных карточек `YARD-032..037`, `H4-012`, `H4-010E/F`, `ENV-003G/H`, `SEASON-005` `needs_review` с `technical_verification: PASS`, `COURTYARD_PROPORTIONS_AUDIT_PASS checks=14 errors=[]`, `THIN_COLLIDER_AUDIT 3/3`, `WALKABILITY_AUDIT_PASS checked=15 blocked=0`, `UNITY_EXIT_CODE=0`, `Berezhki.exe 302.65 MB`, все 18 свежих Unity 6 URP кадров осмотрены глазами, 4 дефекта пойманы и закрыты до финала, Senior Code Review PASS).
+- **Rolling implementation velocity (последние 3 завершённых цикла — Sprint 13/14/15):** `(8 + 8 + 34) / 3 = 16.67 SP/цикл` (искажено разовым `explicit user increase` `34 SP`; базовая устойчивая медиана S10–S14 = **`8.00 SP/цикл`**, по 15 циклам `8.20 SP/цикл`; **одиннадцать спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `2 SP` (`VIS-004`) закрыты инструментально; `32 SP` Sprint 15 (`YARD-032..037`, `H4-012`, `H4-010E/F`, `ENV-003G/H`, `SEASON-005`) + `42 SP` прошлых спринтов (`74 SP` суммарно) ожидают живой приёмки пользователя в `Builds/DistrictUnifiedV41/Berezhki.exe` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 16:** **`8 SP`** (возврат к устойчивой медиане после разового 34-SP рывка; все карточки ≤ `3 SP` по `PROCESS-076`: `SEASON-002` `3 SP` + `SEASON-003` `3 SP` + на выбор пользователя `SEASON-004` `2 SP` [Вечерняя Зима + URP Bloom к `F10`] или `YARD-030` `2 SP` [доводка `4с2`]).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_15
