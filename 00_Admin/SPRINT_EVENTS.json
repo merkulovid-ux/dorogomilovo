@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 16,
+  "current_sprint": 17,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -544,6 +544,41 @@
       ],
       "stretch": [],
       "capacity_basis": "conservative_return_to_8sp_median_full_winter_and_evening_cycle",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-22",
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "pending"
+    },
+    "17": {
+      "status": "closed",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S17-01",
+          "backlog_id": "YARD-030",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S17-02",
+          "backlog_id": "VIS-002",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S17-03",
+          "backlog_id": "PLAY-073",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S17-04",
+          "backlog_id": "AUDIO-001",
+          "sp": 2
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "conservative_8sp_median_4agent_pbr_swarm_selected",
       "start_date": "2026-12-08",
       "end_date": "2026-12-22",
       "timezone": "Europe/Moscow",
@@ -1379,6 +1414,57 @@
       "at": "2026-12-08T18:12:00+00:00",
       "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
       "result": "implementation 8/8, 12 consecutive sprints 0 carryover, stable median 8.00 SP/cycle, Sprint 17 conservative capacity hypothesis 8 SP"
+    },
+    {
+      "sprint": 17,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "4_agent_inter_sprint_pbr_swarm",
+      "trigger": "Before Sprint 17 Planning",
+      "at": "2026-12-08T18:18:00+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_17_2026-12-08.md",
+      "result": "4-agent PBR swarm audited Courtyard, Facades/Context, Gameplay/UX and Perf/QA; selected 8 SP: YARD-030 (2), VIS-002 (2), PLAY-073 (2), AUDIO-001 (2); queued PERF-002+H4-010D+YARD-022 for S18 and REF-068+ENV-003C+E+QA-005 for S19"
+    },
+    {
+      "sprint": 17,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-08T18:19:00+00:00",
+      "artifact": "SPRINT_17.md",
+      "actor": "Scrum Master + 4-agent PBR Swarm",
+      "result": "Sprint 17 planned (8 SP): YARD-030 (2), VIS-002 (2), PLAY-073 (2), AUDIO-001 (2)"
+    },
+    {
+      "sprint": 17,
+      "kind": "review",
+      "status": "completed",
+      "execution": "full_template_review_with_4_personas",
+      "trigger": "Sprint 17 8/8 SP implemented (YARD-030, VIS-002, PLAY-073, AUDIO-001)",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-08T18:30:00+00:00",
+      "artifact": "SPRINT_17_REVIEW.md",
+      "result": "8/8 implementation SP (needs_review); COURTYARD_PROPORTIONS_AUDIT 14/14; VIS002_SSAO_ADDED; SEASON_GUARD 126/0/0; WALKABILITY 23/23; Berezhki.exe 312.46 MB EXIT=0"
+    },
+    {
+      "sprint": 17,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective",
+      "trigger": "After Sprint 17 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-08T18:31:00+00:00",
+      "artifact": "SPRINT_17_RETROSPECTIVE.md",
+      "result": "13th consecutive 0-carryover sprint; 23-point walkability audit validated F1-F8; logged legacy Thuja cone cleanup & PERF-002 priority for Sprint 18"
+    },
+    {
+      "sprint": 17,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 17 Review and Retrospective",
+      "at": "2026-12-08T18:32:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, 13 consecutive sprints 0 carryover, median 8.00 SP/cycle, Sprint 18 capacity hypothesis 8 SP"
     }
   ]
 }

@@ -72,6 +72,7 @@ namespace Dorogomilovo
         {
             InitializeIfNeeded();
             isOpen = !isOpen;
+            DistrictAudioController.PlayGateSfx(GetInteractionWorldPoint(), motionKind, isOpen);
             float target = isOpen ? 1f : 0f;
             float remaining = Mathf.Abs(target - progress);
             float moveTime = Mathf.Max(0.15f, durationSeconds * remaining);

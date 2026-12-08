@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "af8d958e5a214b23d2a1d71ab57ebfa98d39dc506680bd1fe702d9dd780c1a42",
+  "source_master_sha256": "a4d389406d3733c06d26c5277a5a6adbafd0704fa9d599bfa700f69d94853c2c",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "b91fe673a65f198e503d962122945eb2018f0396e31699b554ef8db725d90a98",
-  "mesh_count": 562,
+  "geometry_sha256": "87d543c5ed001b7aa4f93cf83d37fe1da43a501f9a61649c93ebb2624a0e272d",
+  "mesh_count": 564,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -708,51 +708,6 @@
       ],
       "roughness": 0.8199999928474426,
       "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "YARD010B :: 4s2 Dark Plinth",
-      "color": [
-        0.20000000298023224,
-        0.07999999821186066,
-        0.03999999910593033,
-        1.0
-      ],
-      "roughness": 0.8799999952316284,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "YARD010B :: 4s2 Window White Frame",
-      "color": [
-        0.8199999928474426,
-        0.8199999928474426,
-        0.800000011920929,
-        1.0
-      ],
-      "roughness": 0.44999998807907104,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "YARD010B :: 4s2 Window Dark Glass",
-      "color": [
-        0.03999999910593033,
-        0.05999999865889549,
-        0.07999999821186066,
-        1.0
-      ],
-      "roughness": 0.11999999731779099,
-      "metallic": 0.15000000596046448,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4179,6 +4134,171 @@
       "original_brick": false
     },
     {
+      "name": "YARD030 :: 4s2 Chocolate Plinth",
+      "color": [
+        0.23999999463558197,
+        0.1599999964237213,
+        0.10999999940395355,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD030 :: 4s2 Frosted Glass Blocks",
+      "color": [
+        0.800000011920929,
+        0.8199999928474426,
+        0.8299999833106995,
+        1.0
+      ],
+      "roughness": 0.3799999952316284,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD030 :: 4s2 Window Dark Vent",
+      "color": [
+        0.07999999821186066,
+        0.05999999865889549,
+        0.05000000074505806,
+        1.0
+      ],
+      "roughness": 0.8500000238418579,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD030 :: 4s2 White Grille & Trim",
+      "color": [
+        0.8600000143051147,
+        0.8700000047683716,
+        0.8600000143051147,
+        1.0
+      ],
+      "roughness": 0.5199999809265137,
+      "metallic": 0.18000000715255737,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD030 :: 4s2 Grey Electrical Cabinet",
+      "color": [
+        0.47999998927116394,
+        0.5,
+        0.5199999809265137,
+        1.0
+      ],
+      "roughness": 0.5799999833106995,
+      "metallic": 0.3199999928474426,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD030 :: 4s2 Canopy & Deflector Dark",
+      "color": [
+        0.14000000059604645,
+        0.15000000596046448,
+        0.1599999964237213,
+        1.0
+      ],
+      "roughness": 0.47999998927116394,
+      "metallic": 0.550000011920929,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD030 :: 4s2 Concrete Pit",
+      "color": [
+        0.46000000834465027,
+        0.46000000834465027,
+        0.4399999976158142,
+        1.0
+      ],
+      "roughness": 0.8999999761581421,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD030 :: 4s2 Multistem Tree Bark",
+      "color": [
+        0.1599999964237213,
+        0.14000000059604645,
+        0.10999999940395355,
+        1.0
+      ],
+      "roughness": 0.9200000166893005,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD030 :: Radisson Dome Support Drum",
+      "color": [
+        0.47999998927116394,
+        0.4699999988079071,
+        0.44999998807907104,
+        1.0
+      ],
+      "roughness": 0.6800000071525574,
+      "metallic": 0.11999999731779099,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD030 :: Radisson Drum Rib Glass",
+      "color": [
+        0.1599999964237213,
+        0.20000000298023224,
+        0.25,
+        1.0
+      ],
+      "roughness": 0.18000000715255737,
+      "metallic": 0.25,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD030 :: 4s2 Multistem Summer Leaves",
+      "color": [
+        0.11999999731779099,
+        0.2800000011920929,
+        0.07999999821186066,
+        1.0
+      ],
+      "roughness": 0.8399999737739563,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
       "name": "Balcony weathered brown",
       "color": [
         0.2199999988079071,
@@ -4271,12 +4391,12 @@
     {
       "name": "4s2 terracotta plaster - photo candidate",
       "color": [
-        0.47999998927116394,
-        0.1599999964237213,
-        0.05999999865889549,
+        0.6200000047683716,
+        0.38999998569488525,
+        0.20000000298023224,
         1.0
       ],
-      "roughness": 0.8199999928474426,
+      "roughness": 0.8600000143051147,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",

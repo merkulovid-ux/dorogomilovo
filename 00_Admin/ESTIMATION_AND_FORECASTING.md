@@ -173,3 +173,12 @@ Committed `8 SP` (`SEASON-003` `3 SP` + `SEASON-002` `3 SP` + `SEASON-004` `2 SP
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_16
+
+## После Sprint 17 Review/Retro — 08.12.2026
+Committed `8 SP` (`YARD-030` `2` + `VIS-002` `2` + `PLAY-073` `2` + `AUDIO-001` `2`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (все 4 карточки `needs_review` с `technical_verification: PASS`, `COURTYARD_PROPORTIONS_AUDIT_PASS 14/14`, `VIS002_SSAO_ADDED`, `SEASON_GUARD_AUDIT_PASS 126/0/0`, `THIN_COLLIDER_AUDIT 3/3`, **`WALKABILITY_AUDIT_PASS checked=23 blocked=0`**, `Berezhki.exe 312.46 MB`, `UNITY_EXIT_CODE=0`, свежие рендеры `4с2` Зима/Лето и подкупольник Radisson проверены глазами, Senior Code Review APPROVED).
+- **Rolling implementation velocity (Sprint 15/16/17):** `(34 + 8 + 8) / 3 = 16.67 SP/цикл` (устойчивая рабочая медиана = **`8.00 SP/цикл`**, по 17 циклам `8.18 SP/цикл`; **тринадцать спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `8 SP` Sprint 17 + `82 SP` прошлых спринтов (`90 SP` суммарно) ожидают живой приёмки пользователя в `Berezhki.exe` (`release_decision: dev_build_verified`).
+- **Консервативная гипотеза capacity на Sprint 18:** **`8 SP`** (уточняется 4-агентным межспринтовым PBR-роем; базовый ориентир — `PERF-002` `3` + `H4-010D` `3` + `YARD-022` `2`).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_17

@@ -512,16 +512,36 @@ namespace Dorogomilovo.Editor
             var probeCourtyard = CreateDistrictProbe("ReflectionProbe — Courtyard", new Vector3(-24.62f, 7.65f, 4.00f), new Vector3(130f, 35f, 130f));
             var probeEmbankment = CreateDistrictProbe("ReflectionProbe — Embankment", new Vector3(13.43f, -6.54f, 4.00f), new Vector3(150f, 40f, 140f));
 
-            // SEASON-004: Ensure URP Renderer has PostProcessData + HDR enabled for Bloom & Tonemapping
+            // SEASON-004 + VIS-002: Ensure URP Renderer has PostProcessData & ScreenSpaceAmbientOcclusion (SSAO)
             var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>("Assets/Game/Settings/DistrictRenderer.asset");
-            if (rendererData != null && rendererData.postProcessData == null)
+            if (rendererData != null)
             {
-                var ppData = AssetDatabase.LoadAssetAtPath<PostProcessData>("Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
-                if (ppData != null)
+                bool rendererDirty = false;
+                if (rendererData.postProcessData == null)
                 {
-                    rendererData.postProcessData = ppData;
-                    EditorUtility.SetDirty(rendererData);
+                    var ppData = AssetDatabase.LoadAssetAtPath<PostProcessData>("Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
+                    if (ppData != null) { rendererData.postProcessData = ppData; rendererDirty = true; }
                 }
+                bool hasSsao = rendererData.rendererFeatures != null &&
+                    rendererData.rendererFeatures.Any(f => f != null && f.GetType().Name.Contains("AmbientOcclusion"));
+                if (!hasSsao)
+                {
+                    var ssaoType = typeof(UniversalRendererData).Assembly.GetType("UnityEngine.Rendering.Universal.ScreenSpaceAmbientOcclusion");
+                    if (ssaoType != null)
+                    {
+                        var ssao = ScriptableObject.CreateInstance(ssaoType) as ScriptableRendererFeature;
+                        if (ssao != null)
+                        {
+                            ssao.name = "DistrictSSAO";
+                            AssetDatabase.AddObjectToAsset(ssao, rendererData);
+                            rendererData.rendererFeatures.Add(ssao);
+                            rendererData.SetDirty();
+                            rendererDirty = true;
+                            Debug.Log("VIS002_SSAO_ADDED");
+                        }
+                    }
+                }
+                if (rendererDirty) EditorUtility.SetDirty(rendererData);
             }
             // Global Post-Processing Volume (ACES Tonemapping + Bloom controlled by SeasonNightGlowController)
             var volGo = new GameObject("Global PostProcess Volume");
@@ -611,6 +631,46 @@ namespace Dorogomilovo.Editor
             if (mainCamData != null) mainCamData.renderPostProcessing = true;
             cameraObject.AddComponent<AudioListener>();
 
+            // VIS-002: Gentle falling winter snow ParticleSystem attached to Player (auto-toggled by SeasonController in Winter only)
+            var snowGo = new GameObject("WinterSnowfall");
+            snowGo.transform.SetParent(actor.transform, false);
+            snowGo.transform.localPosition = new Vector3(0f, 9f, 0f);
+            var snowPs = snowGo.AddComponent<ParticleSystem>();
+            var mainPs = snowPs.main;
+            mainPs.loop = true;
+            mainPs.prewarm = true;
+            mainPs.startLifetime = 5.5f;
+            mainPs.startSpeed = 1.6f;
+            mainPs.startSize = new ParticleSystem.MinMaxCurve(0.035f, 0.085f);
+            mainPs.startColor = new Color(0.95f, 0.97f, 1.0f, 0.82f);
+            mainPs.maxParticles = 450;
+            mainPs.simulationSpace = ParticleSystemSimulationSpace.World;
+            var em = snowPs.emission;
+            em.rateOverTime = 75f;
+            var sh = snowPs.shape;
+            sh.shapeType = ParticleSystemShapeType.Box;
+            sh.scale = new Vector3(28f, 1f, 28f);
+            var vel = snowPs.velocityOverLifetime;
+            vel.enabled = true;
+            vel.x = new ParticleSystem.MinMaxCurve(-0.35f, 0.35f);
+            vel.y = new ParticleSystem.MinMaxCurve(-1.4f, -0.9f);
+            vel.z = new ParticleSystem.MinMaxCurve(-0.35f, 0.35f);
+            var psRend = snowGo.GetComponent<ParticleSystemRenderer>();
+            var particleShader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Sprites/Default");
+            if (psRend && particleShader)
+            {
+                string snowMatPath = "Assets/Game/Art/Seasons/WinterSnowflake.mat";
+                var snowMat = AssetDatabase.LoadAssetAtPath<Material>(snowMatPath);
+                if (!snowMat)
+                {
+                    snowMat = new Material(particleShader);
+                    snowMat.SetColor("_BaseColor", new Color(0.96f, 0.98f, 1.0f, 0.85f));
+                    AssetDatabase.CreateAsset(snowMat, snowMatPath);
+                }
+                psRend.sharedMaterial = snowMat;
+            }
+            seasonCtrl.winterSnowfallParticles = snowPs;
+
             var v41Renderers = renderers.Where(r => r.name.StartsWith("V41 :: ", StringComparison.Ordinal)).ToArray();
             if (v41Renderers.Length == 0)
                 throw new InvalidOperationException("Missing V41 courtyard facade meshes in Unified V41 FBX");
@@ -662,7 +722,33 @@ namespace Dorogomilovo.Editor
             }
             walk.courtyardSpawn = Ground(walk.courtyardSpawn);
             walk.riverSpawn = Ground(walk.riverSpawn);
-            actor.transform.position = walk.courtyardSpawn;
+
+            // PLAY-073: 8 verified route waypoints (F1-F8) — all automatically checked in WALKABILITY_AUDIT below!
+            var wpSpecs = new (string label, Vector3 bPos, Vector3 bLook)[]
+            {
+                ("F1 · Центр двора / Подъезд 5 (V41)", new Vector3(-31.07f, -15.22f, 0f), new Vector3(-21.13f, -21.98f, 2.20f)),
+                ("F2 · Южный въезд и консольные ворота", new Vector3(-49.07f, -49.88f, 0f), new Vector3(-47.33f, -43.94f, 1.80f)),
+                ("F3 · Собачья площадка и палисадник", new Vector3(-42.80f, -26.32f, 0f), new Vector3(-59.43f, -27.00f, 1.50f)),
+                ("F4 · Гаражи, мурал A07 и котельная 4с2", new Vector3(-39.95f, -10.60f, 0f), new Vector3(-40.10f, 3.98f, 1.80f)),
+                ("F5 · Спортплощадка и аллея A-08", new Vector3(-12.42f, 22.53f, 0f), new Vector3(-29.11f, 27.67f, 2.20f)),
+                ("F6 · Северный выезд, 2А и ротонда", new Vector3(16.17f, 61.41f, 0f), new Vector3(39.45f, 57.61f, 1.80f)),
+                ("F7 · Речной фасад: ТРИО и Baxter", new Vector3(-4.20f, -35.62f, 0f), new Vector3(-13.77f, -38.70f, 2.00f)),
+                ("F8 · Набережная, пл. Европы и мост", new Vector3(49.98f, 50.86f, 0f), new Vector3(61.75f, 99.60f, 6.00f)),
+            };
+            walk.waypoints = wpSpecs.Select(w => new WalkWaypoint
+            {
+                label = w.label,
+                position = Ground(Map(w.bPos.x, w.bPos.y, 0f)),
+                lookTarget = Map(w.bLook.x, w.bLook.y, w.bLook.z),
+            }).ToArray();
+            actor.transform.position = walk.waypoints[0].position;
+
+            // AUDIO-001: Procedural PCM ambient + seasonal footsteps + 3D gate SFX (M mute)
+            var audioCtrl = actor.AddComponent<DistrictAudioController>();
+            audioCtrl.seasonController = seasonCtrl;
+            audioCtrl.nightGlowController = nightCtrl;
+            audioCtrl.houseCenterWorld = body.bounds.center;
+            audioCtrl.embankmentOutwardDir = -outward;
 
             // Automated walkability audit: verify player CharacterController capsule (r=0.30, h=1.76) is NOT blocked
             // along key courtyard routes (spawn, booth approach, dog park gate approach, garage road turn, Ballerinas, Mural)
@@ -683,6 +769,14 @@ namespace Dorogomilovo.Editor
                 ("SouthGableBaxterWalk", new Vector3(-32.36f, -57.94f, 0f)),
                 ("NorthGableSidewalk", new Vector3(42.11f, 57.21f, 0f)),
                 ("NorthCourtyardTo2A", new Vector3(4.63f, 49.63f, 0f)),
+                ("PLAY073_F1_CourtyardV41", new Vector3(-31.07f, -15.22f, 0f)),
+                ("PLAY073_F2_SouthGate", new Vector3(-49.07f, -49.88f, 0f)),
+                ("PLAY073_F3_DogPark", new Vector3(-42.80f, -26.32f, 0f)),
+                ("PLAY073_F4_MuralA07_4s2", new Vector3(-39.95f, -10.60f, 0f)),
+                ("PLAY073_F5_SportsCourt", new Vector3(-12.42f, 22.53f, 0f)),
+                ("PLAY073_F6_NorthGate2A", new Vector3(16.17f, 61.41f, 0f)),
+                ("PLAY073_F7_RiverBaxter", new Vector3(-4.20f, -35.62f, 0f)),
+                ("PLAY073_F8_EuropeSq", new Vector3(49.98f, 50.86f, 0f)),
             };
             int blockedWalkPts = 0;
             foreach (var wp in walkCheckPoints)
@@ -830,18 +924,20 @@ namespace Dorogomilovo.Editor
             if (qaCamData != null) qaCamData.renderPostProcessing = true;
             qaCam.clearFlags = CameraClearFlags.Skybox;
 
-            // 13. Sprint 16 Paired Seasonal & Evening QA views (SEASON-002/003/004: Winter Day vs Summer Day vs Winter Evening + Bloom)
+            // 13. Sprint 16-17 Paired Seasonal, 4s2 & Evening QA views
             seasonCtrl.ApplySeason(SeasonKind.Winter);
             nightCtrl.ApplyEveningState(false);
             CaptureBlenderView(new Vector3(-33.98f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 2.20f), 52f, "unity-s16-winter-day-courtyard.png");
             CaptureBlenderView(new Vector3(-43.58f, -7.89f, 1.64f), new Vector3(-43.09f, 2.84f, 1.35f), 54f, "unity-s16-winter-day-a07.png");
             CaptureBlenderView(new Vector3(-49.57f, -25.01f, 1.64f), new Vector3(-59.71f, -27.29f, 1.35f), 54f, "unity-s16-winter-day-dogpark.png");
             CaptureBlenderView(new Vector3(-4.20f, -35.62f, 1.65f), new Vector3(-13.77f, -38.70f, 1.85f), 52f, "unity-s16-winter-day-river.png");
+            CaptureBlenderView(new Vector3(-20.0f, -4.0f, 1.75f), new Vector3(-35.5f, 11.5f, 1.65f), 48f, "unity-s17-4s2-winter.png");
 
             // Summer Day via F9 logic (foliage restored, snow & Christmas tree hidden)
             seasonCtrl.ApplySeason(SeasonKind.Summer);
             nightCtrl.ApplyEveningState(false);
             CaptureBlenderView(new Vector3(-33.98f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 2.20f), 52f, "unity-s16-summer-day-courtyard.png");
+            CaptureBlenderView(new Vector3(-20.0f, -4.0f, 1.75f), new Vector3(-35.5f, 11.5f, 1.65f), 48f, "unity-s17-4s2-summer.png");
 
             // Winter Evening via F10 logic (selective windows + storefront/signage Bloom + 8 local Point Lights + bridge/Radisson accents)
             seasonCtrl.ApplySeason(SeasonKind.Winter);

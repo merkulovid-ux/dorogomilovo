@@ -22,6 +22,7 @@ namespace Dorogomilovo
         public Light mainDirectionalLight;
         public Material overcastSkyMaterial;
         public SeasonNightGlowController nightGlowController;
+        public ParticleSystem winterSnowfallParticles;
 
         public Texture2D winterSnowCover;
         public Texture2D winterAsphaltSlush;
@@ -227,6 +228,18 @@ namespace Dorogomilovo
                 if (go) go.SetActive(showSummer);
             foreach (var go in winterSnowNodes)
                 if (go) go.SetActive(showWinter);
+
+            if (winterSnowfallParticles)
+            {
+                if (showWinter)
+                {
+                    if (!winterSnowfallParticles.isPlaying) winterSnowfallParticles.Play();
+                }
+                else
+                {
+                    winterSnowfallParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                }
+            }
 
             ApplyMaterialsForSeason(season);
             ApplyAtmosphereForSeason(season);
