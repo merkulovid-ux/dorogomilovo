@@ -164,15 +164,17 @@ namespace Dorogomilovo.Editor
             var windowNightShader = Shader.Find("Dorogomilovo/WindowNightEmission");
             var riverWaterShader = Shader.Find("Dorogomilovo/MoscowRiverWater");
             var weatherLitShader = Shader.Find("Dorogomilovo/DistrictWeatherLit");
+            var wallWeatheringShader = Shader.Find("Dorogomilovo/WallWeatheringLit");
             var windFoliageShader = Shader.Find("Dorogomilovo/WindFoliage");
             var atmosphericSkyShader = Shader.Find("Dorogomilovo/AtmosphericOvercastSky");
 
-            // VIS-005: Hard build-time shader compilation gate (0 pink/unsupported shaders allowed!)
+            // VIS-005 + VIS-006: Hard build-time shader compilation gate (0 pink/unsupported shaders allowed!)
             var requiredShaders = new (string name, Shader sh)[]
             {
                 ("Dorogomilovo/WindowNightEmission", windowNightShader),
                 ("Dorogomilovo/MoscowRiverWater", riverWaterShader),
                 ("Dorogomilovo/DistrictWeatherLit", weatherLitShader),
+                ("Dorogomilovo/WallWeatheringLit", wallWeatheringShader),
                 ("Dorogomilovo/WindFoliage", windFoliageShader),
                 ("Dorogomilovo/AtmosphericOvercastSky", atmosphericSkyShader),
             };
@@ -181,7 +183,20 @@ namespace Dorogomilovo.Editor
                 if (rs.sh == null || !rs.sh.isSupported || ShaderUtil.ShaderHasError(rs.sh))
                     throw new InvalidOperationException($"VIS005_SHADER_COMPILE_FAIL shader={rs.name} found={rs.sh != null} supported={rs.sh != null && rs.sh.isSupported} hasErr={rs.sh != null && ShaderUtil.ShaderHasError(rs.sh)}");
             }
-            Debug.Log("VIS005_SHADER_COMPILE_PASS shaders=5");
+            Debug.Log("VIS005_SHADER_COMPILE_PASS shaders=6");
+
+            static bool IsWallWeatheringMat(string name)
+            {
+                if (string.IsNullOrEmpty(name)) return false;
+                string n = name.Replace('_', ' ');
+                string[] blocked = { "Glass", "Curtain", "LED", "Sign", "Plaque", "Mural", "Light brick", "Ochre brick", "Peach brick", "Roof", "Canopy", "Asphalt", "Grass", "Lawn", "Snow" };
+                foreach (var b in blocked)
+                    if (n.IndexOf(b, StringComparison.OrdinalIgnoreCase) >= 0) return false;
+                string[] allowed = { "Plinth", "Green Garage", "GN Rear Ochre Wall", "Garage Yellow Diamond", "Garage Panel Metal", "Retaining Wall Concrete", "Muted Pink Ramp Wall", "Trio Rear White Panel", "4s2 terracotta plaster", "4s2 Concrete Pit", "Concrete Curb", "Curb Concrete", "Sidewalk Curb Grey" };
+                foreach (var a in allowed)
+                    if (n.IndexOf(a, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                return false;
+            }
 
             static bool IsSafeWeatherLitMat(string name)
             {
@@ -208,6 +223,7 @@ namespace Dorogomilovo.Editor
 
             var brickRecords = ReconstructionMaterialLibrary.Load().materials.ToDictionary(m => m.name, StringComparer.Ordinal);
             int weatherLitMatCount = 0;
+            int wallWeatheringMatCount = 0;
             int windFoliageMatCount = 0;
             var mats = manifest.materials.ToDictionary(m => m.name, m =>
             {
@@ -227,6 +243,8 @@ namespace Dorogomilovo.Editor
                 {
                     mat.shader = shader;
                     ReconstructionMaterialLibrary.Apply(mat, brick);
+                    // VIS-006: Matte brick smoothness = 0.15 (physical roughness contrast vs damp asphalt 0.62)
+                    mat.SetFloat("_Smoothness", 0.15f);
                 }
                 else if (isRiverWaterMat)
                 {
@@ -254,10 +272,10 @@ namespace Dorogomilovo.Editor
                 }
                 else if (windFoliageShader != null && IsWindFoliageMat(m.name))
                 {
-                    mat.shader = windFoliageShader;
                     ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
                     if (!string.IsNullOrEmpty(m.courtyard_base_color_texture) || !string.IsNullOrEmpty(m.courtyard_normal_texture))
                         ApplyCourtyardTexture(mat, m);
+                    mat.shader = windFoliageShader;
                     bool isLeaf = m.name.IndexOf("Leaf", StringComparison.OrdinalIgnoreCase) >= 0 ||
                                   m.name.IndexOf("Leaves", StringComparison.OrdinalIgnoreCase) >= 0 ||
                                   m.name.IndexOf("Foliage", StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -270,15 +288,31 @@ namespace Dorogomilovo.Editor
                     mat.SetFloat("_WindMode", 0f);
                     windFoliageMatCount++;
                 }
-                else if (weatherLitShader != null && IsSafeWeatherLitMat(m.name))
+                else if (wallWeatheringShader != null && IsWallWeatheringMat(m.name))
                 {
-                    mat.shader = weatherLitShader;
                     ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
                     if (!string.IsNullOrEmpty(m.courtyard_base_color_texture) || !string.IsNullOrEmpty(m.courtyard_normal_texture))
                         ApplyCourtyardTexture(mat, m);
+                    mat.shader = wallWeatheringShader;
+                    bool isWhitePanel = m.name.IndexOf("Trio Rear White", StringComparison.OrdinalIgnoreCase) >= 0;
+                    mat.SetFloat("_Smoothness", 0.15f);
+                    mat.SetFloat("_SlushHeight", 0.42f);
+                    mat.SetFloat("_SlushStrength", isWhitePanel ? 0.45f : 0.58f);
+                    mat.SetFloat("_MacroDirtStrength", isWhitePanel ? 0.18f : 0.26f);
+                    mat.SetFloat("_DripStrength", isWhitePanel ? 0.16f : 0.22f);
+                    wallWeatheringMatCount++;
+                }
+                else if (weatherLitShader != null && IsSafeWeatherLitMat(m.name))
+                {
+                    ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
+                    if (!string.IsNullOrEmpty(m.courtyard_base_color_texture) || !string.IsNullOrEmpty(m.courtyard_normal_texture))
+                        ApplyCourtyardTexture(mat, m);
+                    mat.shader = weatherLitShader;
                     bool isAsphalt = m.name.IndexOf("Asphalt", StringComparison.OrdinalIgnoreCase) >= 0;
                     mat.SetFloat("_SnowMaskScale", isAsphalt ? 0.36f : 0.72f);
                     mat.SetFloat("_WetnessMaskScale", isAsphalt ? 0.90f : 0.55f);
+                    // VIS-009: Raise asphalt albedo floor so evening roadway never crushes into #000000
+                    mat.SetFloat("_AlbedoFloor", isAsphalt ? 0.055f : 0.0f);
                     mat.SetColor("_SnowColor", new Color(0.90f, 0.93f, 0.97f, 1f));
                     weatherLitMatCount++;
                 }
@@ -298,7 +332,7 @@ namespace Dorogomilovo.Editor
                 EditorUtility.SetDirty(mat);
                 return mat;
             }, StringComparer.Ordinal);
-            Debug.Log($"VIS005_VIS008_MATS weather_lit={weatherLitMatCount} wind_foliage={windFoliageMatCount}");
+            Debug.Log($"VIS005_VIS008_MATS weather_lit={weatherLitMatCount} wall_weathering={wallWeatheringMatCount} wind_foliage={windFoliageMatCount}");
 
             var matsBySanitized = new System.Collections.Generic.Dictionary<string, Material>(StringComparer.Ordinal);
             foreach (var kv in mats)
@@ -787,15 +821,17 @@ namespace Dorogomilovo.Editor
             grain.intensity.overrideState = true; grain.intensity.value = 0.12f;
             grain.response.overrideState = true; grain.response.value = 0.80f;
             var bloom = EnsureVolumeComponent<Bloom>();
-            bloom.threshold.overrideState = true; bloom.threshold.value = 1.10f;
-            bloom.intensity.overrideState = true; bloom.intensity.value = 0.10f;
-            bloom.scatter.overrideState = true; bloom.scatter.value = 0.62f;
-            bloom.highQualityFiltering.overrideState = true; bloom.highQualityFiltering.value = false;
+            bloom.threshold.overrideState = true; bloom.threshold.value = 0.95f;
+            bloom.intensity.overrideState = true; bloom.intensity.value = 0.28f;
+            bloom.scatter.overrideState = true; bloom.scatter.value = 0.68f;
+            bloom.highQualityFiltering.overrideState = true; bloom.highQualityFiltering.value = true;
+            var lgg = EnsureVolumeComponent<LiftGammaGain>();
+            lgg.lift.overrideState = true; lgg.lift.value = new Vector4(0.012f, 0.015f, 0.022f, 0.015f);
             EditorUtility.SetDirty(volProfile);
             AssetDatabase.SaveAssets();
             ppVol.sharedProfile = volProfile;
             int validVolComps = volProfile.components.Count(c => c != null);
-            if (validVolComps < 5)
+            if (validVolComps < 6)
                 throw new InvalidOperationException($"VIS007_POSTPROCESS_FAIL valid_components={validVolComps}");
             Debug.Log($"VIS007_POSTPROCESS_PASS components={validVolComps}");
 
@@ -886,8 +922,12 @@ namespace Dorogomilovo.Editor
             AddEveningLight("EveningLight — NorthTrioGate Warm", new Vector3(34.27f, 60.65f, 4.20f), new Color(1.0f, 0.78f, 0.50f), 14f, 18f);
             AddEveningLight("EveningLight — RiverStorefront Warm", new Vector3(0.87f, -20.04f, 4.20f), new Color(1.0f, 0.85f, 0.65f), 18f, 24f);
             AddEveningLight("EveningLight — EconomikaDogPark CoolLED", new Vector3(-62.34f, -27.03f, 5.20f), new Color(0.75f, 0.88f, 1.0f), 16f, 22f);
-            AddEveningLight("EveningLight — EuropeBridge GreenLED", new Vector3(60.67f, 70.09f, 2.20f), new Color(0.30f, 1.0f, 0.52f), 14f, 20f);
+            AddEveningLight("EveningLight — EuropeBridge GreenLED", new Vector3(60.67f, 70.09f, 2.20f), new Color(0.30f, 1.0f, 0.52f), 11f, 20f);
             AddEveningLight("EveningLight — RadissonAtrium Purple", new Vector3(21.91f, 87.02f, 14.00f), new Color(0.78f, 0.42f, 1.0f), 28f, 36f);
+            // VIS-009: Warm 2500K evening pools on Europe Sq 5-globe streetlamps (unity-pbr20-14)
+            AddEveningLight("EveningLight — EuropeSq Lamp South", new Vector3(53.03f, 62.98f, 4.92f), new Color(1.0f, 0.72f, 0.38f), 18f, 22f);
+            AddEveningLight("EveningLight — EuropeSq Lamp Mid", new Vector3(60.11f, 75.06f, 4.92f), new Color(1.0f, 0.72f, 0.38f), 18f, 22f);
+            AddEveningLight("EveningLight — EuropeSq Lamp East", new Vector3(69.30f, 65.03f, 4.92f), new Color(1.0f, 0.72f, 0.38f), 16f, 22f);
             eveningLightsRoot.SetActive(false);
 
             var nightCtrl = new GameObject("SeasonNightGlowController").AddComponent<SeasonNightGlowController>();
@@ -1055,6 +1095,14 @@ namespace Dorogomilovo.Editor
             spVel.x = new ParticleSystem.MinMaxCurve(1.4f, 2.6f);
             spVel.y = new ParticleSystem.MinMaxCurve(-0.04f, 0.09f);
             spVel.z = new ParticleSystem.MinMaxCurve(0.3f, 0.9f);
+            // VIS-009: Smooth fade-in/out so spindrift never pops
+            var spCol = spindriftPs.colorOverLifetime; spCol.enabled = true;
+            var spGrad = new Gradient();
+            spGrad.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.18f), new GradientAlphaKey(1f, 0.72f), new GradientAlphaKey(0f, 1f) }
+            );
+            spCol.color = new ParticleSystem.MinMaxGradient(spGrad);
             var spRend = spindriftGo.GetComponent<ParticleSystemRenderer>();
             if (spRend && softPuffMat) { spRend.sharedMaterial = softPuffMat; spRend.maxParticleSize = 0.12f; }
             seasonCtrl.winterSpindriftParticles = spindriftPs;
@@ -1087,12 +1135,10 @@ namespace Dorogomilovo.Editor
             drizzlePs.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             seasonCtrl.springDrizzleParticles = drizzlePs;
 
-            // VIS-008: Soft boiler steam plume above 4s2 roof vents (maxParticles=32, Winter + cool Spring)
+            // VIS-008 + VIS-009: Soft boiler steam plume pinned strictly to north roof deflector of 4s2 (-36.21, 17.93, 4.85)
             var boiler4s2Renderer = renderers.FirstOrDefault(r => r.name.IndexOf("Boilerhouse", StringComparison.OrdinalIgnoreCase) >= 0 || r.name.IndexOf("YARD030", StringComparison.OrdinalIgnoreCase) >= 0);
             Vector3 boilerCenterW = boiler4s2Renderer != null ? boiler4s2Renderer.bounds.center : Map(-33.5f, 13.5f, 1.8f);
-            Vector3 boilerSteamW = boiler4s2Renderer != null
-                ? new Vector3(boiler4s2Renderer.bounds.center.x, boiler4s2Renderer.bounds.max.y + 0.15f, boiler4s2Renderer.bounds.center.z)
-                : Map(-33.5f, 13.5f, 4.6f);
+            Vector3 boilerSteamW = Map(-36.21f, 17.93f, 4.85f);
             var steamGo = new GameObject("Boiler4s2Steam");
             steamGo.transform.position = boilerSteamW;
             var steamPs = steamGo.AddComponent<ParticleSystem>();
@@ -1101,17 +1147,24 @@ namespace Dorogomilovo.Editor
             stMain.startLifetime = new ParticleSystem.MinMaxCurve(4.5f, 6.2f);
             stMain.startSpeed = new ParticleSystem.MinMaxCurve(0.45f, 0.70f);
             stMain.startSize = new ParticleSystem.MinMaxCurve(0.55f, 1.10f);
-            stMain.startColor = new Color(0.92f, 0.94f, 0.97f, 0.17f);
+            stMain.startColor = new Color(0.92f, 0.94f, 0.97f, 0.22f);
             stMain.maxParticles = 32;
             stMain.simulationSpace = ParticleSystemSimulationSpace.World;
             var stEm = steamPs.emission; stEm.rateOverTime = 5.5f;
-            var stSh = steamPs.shape; stSh.shapeType = ParticleSystemShapeType.Circle; stSh.radius = 0.25f; stSh.rotation = new Vector3(-90f, 0f, 0f);
+            var stSh = steamPs.shape; stSh.shapeType = ParticleSystemShapeType.Circle; stSh.radius = 0.18f; stSh.rotation = new Vector3(-90f, 0f, 0f);
             var stVel = steamPs.velocityOverLifetime; stVel.enabled = true;
             stVel.x = new ParticleSystem.MinMaxCurve(0.55f, 0.95f);
             stVel.y = new ParticleSystem.MinMaxCurve(0.40f, 0.65f);
             stVel.z = new ParticleSystem.MinMaxCurve(0.10f, 0.30f);
             var stSize = steamPs.sizeOverLifetime; stSize.enabled = true;
             stSize.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.55f), new Keyframe(1f, 2.25f)));
+            var stCol = steamPs.colorOverLifetime; stCol.enabled = true;
+            var stGrad = new Gradient();
+            stGrad.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.15f), new GradientAlphaKey(0.85f, 0.58f), new GradientAlphaKey(0f, 1f) }
+            );
+            stCol.color = new ParticleSystem.MinMaxGradient(stGrad);
             var stRend = steamGo.GetComponent<ParticleSystemRenderer>();
             if (stRend && softPuffMat) { stRend.sharedMaterial = softPuffMat; stRend.maxParticleSize = 0.16f; }
             seasonCtrl.boilerSteamParticles = steamPs;
@@ -1633,6 +1686,11 @@ namespace Dorogomilovo.Editor
             CaptureView(new Vector3(-29.34f, 9.49f, 1.64f), new Vector3(-32.88f, 15.11f, 2.05f), 48f, "unity-pbr20-11-4s2-canopy-close.png");
             CaptureView(new Vector3(-31.80f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 4.50f), 54f, "unity-pbr20-12-winter-snow-sky.png");
 
+            // Sprint 22 (H4-010C + VIS-006): 3 new Winter_Day QA views (river facade wide/detail + plinth slush closeup)
+            CaptureView(new Vector3(39.31f, -21.71f, 1.85f), new Vector3(5.41f, -1.83f, 16.50f), 58f, "unity-pbr22-15-river-facade-wide.png");
+            CaptureView(new Vector3(21.76f, -16.06f, 1.85f), new Vector3(5.66f, -1.99f, 10.50f), 50f, "unity-pbr22-16-river-central-detail.png");
+            CaptureView(new Vector3(-28.50f, -15.50f, 1.55f), new Vector3(-22.80f, -18.80f, 1.10f), 50f, "unity-pbr22-17-plinth-slush-closeup.png");
+
             // QA-006 + VIS-007: 2 Winter_Evening GPU QA views (35MM Look, aerial perspective, warm entrance pools)
             nightCtrl.ApplyEveningState(true);
             qaCam.backgroundColor = new Color(0.19f, 0.18f, 0.21f);
@@ -1644,7 +1702,7 @@ namespace Dorogomilovo.Editor
             seasonCtrl.ApplySeason(SeasonKind.Summer);
             seasonCtrl.RestoreOriginalMaterials();
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
-            Debug.Log("PBR20_WINTER_QA_CAPTURE_PASS count=14 (day=12 evening=2)");
+            Debug.Log("PBR20_WINTER_QA_CAPTURE_PASS count=17 (day=15 evening=2)");
         }
     }
 }

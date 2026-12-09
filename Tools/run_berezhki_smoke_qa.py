@@ -162,6 +162,13 @@ def validate_smoke_artifacts(smoke_dir: Path, exit_code: int) -> dict:
                 errors.append(f"vis007_35mm_look_failed={atm}")
             if not (int(atm.get("spatialEmitterCount", 0)) >= 2 and atm.get("boilerHumEmitterPresent") and int(atm.get("steamParticleCount", 0)) >= 1 and atm.get("spindriftParticlePresent") and atm.get("windShaderActive") and float(atm.get("maxSpatialAudioPeak", 1.0)) <= 0.30):
                 errors.append(f"vis008_micro_motion_audio_failed={atm}")
+            if "smoothedFps" in atm:
+                if float(atm.get("smoothedFps", 0.0)) <= 0.0 or not (0 <= int(atm.get("qualityTier", -1)) <= 3):
+                    errors.append(f"vis009_fps_governor_telemetry_failed={atm}")
+            if "hasLiftGammaGain" in atm and not atm.get("hasLiftGammaGain"):
+                errors.append("vis009_lift_gamma_gain_missing")
+            if "wallWeatheringActive" in atm and not atm.get("wallWeatheringActive"):
+                errors.append("vis006_wall_weathering_inactive")
 
     png_reports = []
     for name in EXPECTED_SHOTS:

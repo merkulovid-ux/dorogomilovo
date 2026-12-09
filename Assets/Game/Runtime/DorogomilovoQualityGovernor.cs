@@ -44,6 +44,10 @@ namespace Dorogomilovo
             {
                 initialRenderScale = Mathf.Clamp(urpAsset.renderScale, 0.85f, 1.0f);
                 initialShadowDistance = urpAsset.shadowDistance;
+                // VIS-009: Sync starting tier with actual URP asset renderScale so governor never steps wrong direction
+                if (initialRenderScale <= 0.87f) currentTier = 2;
+                else if (initialRenderScale <= 0.95f) currentTier = 1;
+                else currentTier = 0;
             }
 
             if (managedParticles != null && managedParticles.Length > 0)

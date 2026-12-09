@@ -341,7 +341,8 @@ namespace Dorogomilovo
                         case MaterialSeasonCategory.Asphalt:
                             if (rec.hasBaseMap && winterAsphaltSlush) rec.material.SetTexture(BaseMapId, winterAsphaltSlush);
                             if (rec.hasBaseColor) rec.material.SetColor(BaseColorId, new Color(0.84f, 0.87f, 0.92f, 1f));
-                            if (rec.hasSmoothness) rec.material.SetFloat(SmoothnessId, 0.48f);
+                            // VIS-006: Inside/35MM physical roughness contrast (matte brick 0.15 vs damp slush asphalt 0.62)
+                            if (rec.hasSmoothness) rec.material.SetFloat(SmoothnessId, 0.62f);
                             break;
                         case MaterialSeasonCategory.PavingOrSteps:
                             if (rec.hasBaseMap && winterPavingDusted) rec.material.SetTexture(BaseMapId, winterPavingDusted);
@@ -540,9 +541,19 @@ namespace Dorogomilovo
                 bloom.threshold.overrideState = true;
                 bloom.intensity.overrideState = true;
                 bloom.scatter.overrideState = true;
-                bloom.threshold.value = isEvening ? 0.90f : 1.10f;
-                bloom.intensity.value = isEvening ? 0.48f : 0.10f;
-                bloom.scatter.value = 0.62f;
+                bloom.highQualityFiltering.overrideState = true;
+                bloom.highQualityFiltering.value = true;
+                bloom.threshold.value = isEvening ? 0.95f : 1.05f;
+                bloom.intensity.value = isEvening ? 0.28f : 0.14f;
+                bloom.scatter.value = 0.68f;
+            }
+            if (profile.TryGet<LiftGammaGain>(out var lgg))
+            {
+                // VIS-009: Filmic toe lift eliminates digital crushed blacks on evening asphalt & dark facades
+                lgg.lift.overrideState = true;
+                lgg.lift.value = isEvening
+                    ? new Vector4(0.015f, 0.018f, 0.028f, 0.022f)
+                    : new Vector4(0.008f, 0.010f, 0.015f, 0.010f);
             }
         }
 

@@ -86,6 +86,29 @@ MonoBehaviour:
   - {fileID: -7082155504013996754}
   - {fileID: 7246510749380260084}
   - {fileID: 4820402778073371667}
+  - {fileID: 840592808276463448}
+--- !u!114 &840592808276463448
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5485954d14dfb9a4c8ead8edb0ded5b1, type: 3}
+  m_Name: LiftGammaGain
+  m_EditorClassIdentifier: 
+  active: 1
+  lift:
+    m_OverrideState: 1
+    m_Value: {x: 0.012, y: 0.015, z: 0.022, w: 0.015}
+  gamma:
+    m_OverrideState: 1
+    m_Value: {x: 1, y: 1, z: 1, w: 0}
+  gain:
+    m_OverrideState: 1
+    m_Value: {x: 1, y: 1, z: 1, w: 0}
 --- !u!114 &1722025598618320750
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -132,13 +155,13 @@ MonoBehaviour:
     m_Value: 1
   threshold:
     m_OverrideState: 1
-    m_Value: 1.1
+    m_Value: 0.95
   intensity:
     m_OverrideState: 1
-    m_Value: 0.1
+    m_Value: 0.28
   scatter:
     m_OverrideState: 1
-    m_Value: 0.62
+    m_Value: 0.68
   clamp:
     m_OverrideState: 1
     m_Value: 65472
@@ -147,7 +170,7 @@ MonoBehaviour:
     m_Value: {r: 1, g: 1, b: 1, a: 1}
   highQualityFiltering:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   downscale:
     m_OverrideState: 1
     m_Value: 0

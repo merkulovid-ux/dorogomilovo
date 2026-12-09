@@ -440,6 +440,10 @@
     "QA-006": {
       "sp": 1,
       "basis": "Sprint 20 Review minor polish (RT warmup + 2 evening GPU QA cameras, E4 orphan poly & 4s2 cabinet/snow ridge in Blender, winter Thuja desaturation, HUD toast y=96) + Smoke QA atmosphere assertions for VIS-005/007/008"
+    },
+    "VIS-009": {
+      "sp": 2,
+      "basis": "Sprint 21 4-role Review Swarm remediation: unified SRP Batcher CBUFFER in DistrictWeatherLit + 2nd noise octave + asphalt albedo floor, LiftGammaGain + 35MM Bloom + warm 2500K Europe Sq lamps, WindFoliage ShadowCaster, 4s2 deflector steam fade, audio OnDestroy cleanup & QualityGovernor smoothedFps telemetry"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

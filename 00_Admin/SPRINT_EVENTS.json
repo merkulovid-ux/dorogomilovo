@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 21,
+  "current_sprint": 22,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -714,6 +714,36 @@
       ],
       "stretch": [],
       "capacity_basis": "conservative_8sp_median_4agent_pbr21_swarm_weather_noskov_atmosphere",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-23",
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "pending"
+    },
+    "22": {
+      "status": "closed",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S22-01",
+          "backlog_id": "VIS-009",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S22-02",
+          "backlog_id": "VIS-006",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S22-03",
+          "backlog_id": "H4-010C",
+          "sp": 3
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "conservative_8sp_median_4agent_pbr22_swarm_noskov_weathering_river_facade",
       "start_date": "2026-12-09",
       "end_date": "2026-12-23",
       "timezone": "Europe/Moscow",
@@ -1804,6 +1834,57 @@
       "at": "2026-12-09T22:22:00+00:00",
       "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
       "result": "implementation 8/8, 17 consecutive sprints 0 carryover, rolling velocity 8.00 SP/cycle (S19-S21), Sprint 22 capacity hypothesis 8 SP (VIS-006 + Sprint 21 review polish + H4-010C or ENV-003D)"
+    },
+    {
+      "sprint": 22,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "4_agent_inter_sprint_pbr_swarm_with_skills",
+      "trigger": "Before Sprint 22 Planning",
+      "at": "2026-12-09T22:29:00+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_22_2026-12-09.md",
+      "result": "4-agent PBR22 swarm engineered VIS-009 (100% SRP Batcher CBUFFER, LiftGammaGain, 35MM Bloom, 2500K Europe Sq lamps, WindFoliage ShadowCaster, exact 4s2 deflector steam & smoothedFps), VIS-006 (WallWeatheringLit 0-0.45m plinth slush/Macro Dirt, Roughness contrast, tire tracks/footpaths/weathered signs + exact Blender root causes for inverted 4s2 snow normals & E4/E5 coplanar bench legs), and H4-010C (House 4 river facade 2-8F <= 12000 tris)"
+    },
+    {
+      "sprint": 22,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-09T22:30:00+00:00",
+      "artifact": "SPRINT_22.md",
+      "actor": "Scrum Master + 4-agent PBR22 Swarm",
+      "result": "Sprint 22 planned (8 SP): VIS-009 (2), VIS-006 (3), H4-010C (3); 17 GPU Winter QA views, live DX11 Smoke QA with crushed_black_ratio & smoothedFps, 4-role Review Swarm"
+    },
+    {
+      "sprint": 22,
+      "kind": "review",
+      "status": "completed",
+      "execution": "4_role_team_swarm_review_with_4_personas_17_winter_gpu_renders_and_live_dx11_smoke",
+      "trigger": "Sprint 22 8/8 SP implemented (VIS-009, VIS-006, H4-010C)",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-09T23:16:00+00:00",
+      "artifact": "SPRINT_22_REVIEW.md",
+      "result": "8/8 implementation SP (VIS-009, VIS-006, H4-010C needs_review, technical_verification=PASS_WITH_WARNINGS, ai_review=CONCERNS_FOR_SPRINT23, human_acceptance=pending); fixed ApplyConstant shader overwrite activating 54 custom mats; VIS005_SHADER_COMPILE_PASS shaders=6; VIS007_POSTPROCESS_PASS components=6; H4010C_RIVER_FACADE_PASS 3944 tris; VIS006_4S2_SNOW_NORMALS_PASS; 17 GPU PNGs inspected; live DX11 SMOKE_QA_PASS dur=30.98s wallWeatheringActive=true smoothedFps=11.9 player.log=0 errors"
+    },
+    {
+      "sprint": 22,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective_with_4_role_swarm_findings",
+      "trigger": "After Sprint 22 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-09T23:17:00+00:00",
+      "artifact": "SPRINT_22_RETROSPECTIVE.md",
+      "result": "18th consecutive 0-carryover sprint; Smoke QA gate caught ApplyConstant shader reset; mapped exact Sprint 23 plan (PERF-003 11.9->30+ FPS on Intel UHD, H4-010C-FIX 2F dish/downspouts/piers, VIS-010 E5 bench clipping/direct specular/Europe Sq HDR globes); updated 00_Admin/CODEX_HANDOFF.md"
+    },
+    {
+      "sprint": 22,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 22 Review and Retrospective",
+      "at": "2026-12-09T23:18:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, 18 consecutive sprints 0 carryover, rolling velocity 8.00 SP/cycle (S20-S22), Sprint 23 capacity hypothesis 8 SP (PERF-003, H4-010C-FIX, VIS-010)"
     }
   ]
 }

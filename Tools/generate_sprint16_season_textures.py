@@ -47,34 +47,52 @@ def save_rgb(name, arr):
 
 def main():
     sz = 1024
-    # 1. Winter_Snow_Cover.png — dense crisp Moscow courtyard snow with subtle blue-grey shadows & footprints
+    # 1. Winter_Snow_Cover.png — dense crisp Moscow courtyard snow with subtle blue-grey shadows & trodden footpath (VIS-006)
     n1 = tileable_noise(sz, (4, 12, 32, 96), (0.45, 0.30, 0.16, 0.09), seed=1601)
-    r = 216 + n1 * 32
-    g = 222 + n1 * 28
-    b = 232 + n1 * 22
+    ys, xs = np.mgrid[0:sz, 0:sz].astype(np.float32)
+    u = xs / sz
+    v = ys / sz
+    path_center = 0.50 + 0.045 * np.sin(2.0 * np.pi * v) + 0.018 * np.cos(4.0 * np.pi * v + 0.7)
+    path_dist = np.abs(u - path_center)
+    footpath = np.clip(1.0 - path_dist / 0.11, 0.0, 1.0) ** 1.6
+    # Subtle soft boot print depressions along trodden snow path
+    step_wave = 0.5 + 0.5 * np.sin(2.0 * np.pi * v * 14.0)
+    foot_dark = footpath * (0.11 + 0.05 * step_wave)
+    r = (216 + n1 * 32) * (1.0 - foot_dark)
+    g = (222 + n1 * 28) * (1.0 - foot_dark * 0.92)
+    b = (232 + n1 * 22) * (1.0 - foot_dark * 0.78)
     save_rgb("Winter_Snow_Cover.png", np.stack([r, g, b], axis=-1))
 
-    # 2. Winter_Asphalt_Slush.png — dark damp winter asphalt with light salted snow patches & tire grain
+    # 2. Winter_Asphalt_Slush.png — damp winter asphalt with 2 realistic car tire tracks & salted slush ridges (VIS-006)
     n2 = tileable_noise(sz, (6, 18, 64, 128), (0.40, 0.30, 0.20, 0.10), seed=1602)
-    slush = np.clip((n2 - 0.56) * 2.8, 0.0, 1.0)
-    base_a = 44 + n2 * 24
-    r = base_a * (1 - slush * 0.55) + 195 * (slush * 0.55)
-    g = (base_a + 2) * (1 - slush * 0.55) + 200 * (slush * 0.55)
-    b = (base_a + 6) * (1 - slush * 0.55) + 208 * (slush * 0.55)
+    jitter = 0.014 * np.sin(2.0 * np.pi * v * 2.0 + 0.4)
+    track_l = np.exp(-(((u - (0.26 + jitter)) / 0.068) ** 2))
+    track_r = np.exp(-(((u - (0.74 + jitter)) / 0.068) ** 2))
+    tracks = np.clip(track_l + track_r, 0.0, 1.0)
+    # Slush accumulates along outer/inner shoulders of tire tracks
+    ridge_l = np.exp(-(((np.abs(u - (0.26 + jitter)) - 0.095) / 0.045) ** 2))
+    ridge_r = np.exp(-(((np.abs(u - (0.74 + jitter)) - 0.095) / 0.045) ** 2))
+    slush = np.clip(((n2 - 0.52) * 2.4 + (ridge_l + ridge_r) * 0.55) * (1.0 - tracks * 0.85), 0.0, 1.0)
+    tread = 0.5 + 0.5 * np.sin(2.0 * np.pi * v * 96.0)
+    base_a = 52 + n2 * 26 - tracks * (14.0 + 3.0 * tread)
+    r = base_a * (1 - slush * 0.58) + 188 * (slush * 0.58)
+    g = (base_a + 2) * (1 - slush * 0.58) + 193 * (slush * 0.58)
+    b = (base_a + 6) * (1 - slush * 0.58) + 202 * (slush * 0.58)
     save_rgb("Winter_Asphalt_Slush.png", np.stack([r, g, b], axis=-1))
 
-    # 3. Winter_Paving_Dusted.png — sidewalk paving tiles dusted with snow in seams
+    # 3. Winter_Paving_Dusted.png — sidewalk paving with trodden darker wet center & snow-dusted borders (VIS-006)
     n3 = tileable_noise(sz, (8, 24, 64), (0.45, 0.35, 0.20), seed=1603)
-    ys, xs = np.mgrid[0:sz, 0:sz]
-    seam = ((xs % 128) < 5) | ((ys % 64) < 5)
-    dust = np.clip((n3 - 0.40) * 1.9, 0.0, 1.0)
-    base_p = 112 + n3 * 36
-    r = base_p * (1 - dust * 0.65) + 225 * (dust * 0.65)
-    g = (base_p + 2) * (1 - dust * 0.65) + 229 * (dust * 0.65)
+    ysi, xsi = np.mgrid[0:sz, 0:sz]
+    seam = ((xsi % 128) < 5) | ((ysi % 64) < 5)
+    center_wear = np.clip(1.0 - np.abs(u - 0.50) / 0.26, 0.0, 1.0)
+    dust = np.clip((n3 - 0.36) * 1.95 * (1.0 - center_wear * 0.55), 0.0, 1.0)
+    base_p = 114 + n3 * 36 - center_wear * 22.0
+    r = base_p * (1 - dust * 0.65) + 224 * (dust * 0.65)
+    g = (base_p + 2) * (1 - dust * 0.65) + 228 * (dust * 0.65)
     b = (base_p + 6) * (1 - dust * 0.65) + 236 * (dust * 0.65)
-    r = np.where(seam, np.minimum(245, r + 42), r)
-    g = np.where(seam, np.minimum(247, g + 44), g)
-    b = np.where(seam, np.minimum(252, b + 48), b)
+    r = np.where(seam, np.minimum(245, r + 40), r)
+    g = np.where(seam, np.minimum(247, g + 42), g)
+    b = np.where(seam, np.minimum(252, b + 46), b)
     save_rgb("Winter_Paving_Dusted.png", np.stack([r, g, b], axis=-1))
 
     # 4. Spring_Grass_Thaw.png — damp April soil, thawed ochre-green grass & rare remaining snow specks

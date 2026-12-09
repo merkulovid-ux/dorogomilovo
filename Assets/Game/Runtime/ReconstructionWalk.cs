@@ -94,6 +94,8 @@ namespace Dorogomilovo
     {
         public bool fpsGovernorPresent;
         public float renderScale;
+        public float smoothedFps;
+        public int qualityTier;
         public bool fogEnabled;
         public float winterWeightWinter;
         public float winterWeightSummer;
@@ -101,6 +103,7 @@ namespace Dorogomilovo
         public bool postProcessVolumePresent;
         public bool mainCameraPostProcessing;
         public bool hasTonemapping;
+        public bool hasLiftGammaGain;
         public float vignetteIntensity;
         public float filmGrainIntensity;
         public bool hasBloom;
@@ -111,6 +114,7 @@ namespace Dorogomilovo
         public int steamParticleCount;
         public bool spindriftParticlePresent;
         public bool windShaderActive;
+        public bool wallWeatheringActive;
     }
 
     [Serializable]
@@ -577,24 +581,31 @@ namespace Dorogomilovo
             var ppVol = FindFirstObjectByType<Volume>();
             var ppProf = ppVol ? (ppVol.profile ? ppVol.profile : ppVol.sharedProfile) : null;
             bool hasTone = ppProf && ppProf.TryGet<Tonemapping>(out _);
+            bool hasLgg = ppProf && ppProf.TryGet<LiftGammaGain>(out _);
             bool hasBloom = ppProf && ppProf.TryGet<Bloom>(out _);
             float vigInt = (ppProf && ppProf.TryGet<Vignette>(out var vigComp)) ? vigComp.intensity.value : 0f;
             float grainInt = (ppProf && ppProf.TryGet<FilmGrain>(out var grainComp)) ? grainComp.intensity.value : 0f;
             var mainCamData = view ? view.GetUniversalAdditionalCameraData() : null;
             bool windActive = false;
+            bool wallWeatherActive = false;
             foreach (var r in allRenderers)
             {
                 if (!r || r.sharedMaterials == null) continue;
                 foreach (var m in r.sharedMaterials)
-                    if (m && m.shader && m.shader.name == "Dorogomilovo/WindFoliage" && m.shader.isSupported)
-                    { windActive = true; break; }
-                if (windActive) break;
+                {
+                    if (!m || !m.shader || !m.shader.isSupported) continue;
+                    if (m.shader.name == "Dorogomilovo/WindFoliage") windActive = true;
+                    if (m.shader.name == "Dorogomilovo/WallWeatheringLit") wallWeatherActive = true;
+                }
+                if (windActive && wallWeatherActive) break;
             }
             var urpCurrent = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             var atmosphereReport = new QaSmokeAtmosphereReport
             {
                 fpsGovernorPresent = govCtrl != null,
                 renderScale = urpCurrent ? urpCurrent.renderScale : 1f,
+                smoothedFps = govCtrl ? Mathf.Round(govCtrl.SmoothedFps * 10f) / 10f : 0f,
+                qualityTier = govCtrl ? govCtrl.CurrentTier : -1,
                 fogEnabled = RenderSettings.fog,
                 winterWeightWinter = winterWeightInWinter,
                 winterWeightSummer = winterWeightInSummer,
@@ -602,6 +613,7 @@ namespace Dorogomilovo
                 postProcessVolumePresent = ppVol != null && ppProf != null,
                 mainCameraPostProcessing = mainCamData != null && mainCamData.renderPostProcessing,
                 hasTonemapping = hasTone,
+                hasLiftGammaGain = hasLgg,
                 vignetteIntensity = vigInt,
                 filmGrainIntensity = grainInt,
                 hasBloom = hasBloom,
@@ -612,6 +624,7 @@ namespace Dorogomilovo
                 steamParticleCount = (seasonCtrl && seasonCtrl.boilerSteamParticles) ? 1 : 0,
                 spindriftParticlePresent = seasonCtrl && seasonCtrl.winterSpindriftParticles != null,
                 windShaderActive = windActive,
+                wallWeatheringActive = wallWeatherActive,
             };
 
             // Step 6: F2 (South Gate, Day) + InteractiveGate.Toggle() on all gates

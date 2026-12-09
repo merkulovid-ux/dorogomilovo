@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "24fa0b051f602f9f662166fa349e79c0794028dd44079b22b0df2f0b594ce8f1",
+  "source_master_sha256": "1803cf5aa8a14180fb7f3b244da1fed7f92d70fcf752789ac3618630bade9428",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "ccb494ad2e4f7559820fcfc3a358f8897f7bbd25d7c7303ea73d07186b9dbb09",
-  "mesh_count": 585,
+  "geometry_sha256": "2401b758fa92094d97a04116b12271699efe67d6f47ab74b33dfc463da3646be",
+  "mesh_count": 586,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -4989,6 +4989,186 @@
       "original_brick": false
     },
     {
+      "name": "H4010C :: Balcony Dark Graphite Parapet",
+      "color": [
+        0.08500000089406967,
+        0.09000000357627869,
+        0.09799999743700027,
+        1.0
+      ],
+      "roughness": 0.550000011920929,
+      "metallic": 0.11999999731779099,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: Balcony Warm Brown Parapet",
+      "color": [
+        0.14000000059604645,
+        0.08500000089406967,
+        0.054999999701976776,
+        1.0
+      ],
+      "roughness": 0.6200000047683716,
+      "metallic": 0.05000000074505806,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: Balcony Light Grey Parapet",
+      "color": [
+        0.6600000262260437,
+        0.6800000071525574,
+        0.699999988079071,
+        1.0
+      ],
+      "roughness": 0.6499999761581421,
+      "metallic": 0.019999999552965164,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: Balcony Cold Glass",
+      "color": [
+        0.10999999940395355,
+        0.15000000596046448,
+        0.1899999976158142,
+        1.0
+      ],
+      "roughness": 0.14000000059604645,
+      "metallic": 0.20000000298023224,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: Balcony Visor Metal",
+      "color": [
+        0.14000000059604645,
+        0.15000000596046448,
+        0.17000000178813934,
+        1.0
+      ],
+      "roughness": 0.41999998688697815,
+      "metallic": 0.550000011920929,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: Attic Vent Dark",
+      "color": [
+        0.05000000074505806,
+        0.054999999701976776,
+        0.05999999865889549,
+        1.0
+      ],
+      "roughness": 0.75,
+      "metallic": 0.10000000149011612,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: Dark Steel Coping",
+      "color": [
+        0.1599999964237213,
+        0.17000000178813934,
+        0.1899999976158142,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.6499999761581421,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: River Dark Downspout",
+      "color": [
+        0.10999999940395355,
+        0.11500000208616257,
+        0.125,
+        1.0
+      ],
+      "roughness": 0.4399999976158142,
+      "metallic": 0.6000000238418579,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: AC Condenser OffWhite",
+      "color": [
+        0.7599999904632568,
+        0.75,
+        0.7200000286102295,
+        1.0
+      ],
+      "roughness": 0.5199999809265137,
+      "metallic": 0.11999999731779099,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: AC Fan Dark Grille",
+      "color": [
+        0.09000000357627869,
+        0.0949999988079071,
+        0.10000000149011612,
+        1.0
+      ],
+      "roughness": 0.6800000071525574,
+      "metallic": 0.25,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: Gas Pipe Yellow",
+      "color": [
+        0.8199999928474426,
+        0.6600000262260437,
+        0.11999999731779099,
+        1.0
+      ],
+      "roughness": 0.41999998688697815,
+      "metallic": 0.15000000596046448,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "H4010C :: Satellite Dish White",
+      "color": [
+        0.8199999928474426,
+        0.8299999833106995,
+        0.8500000238418579,
+        1.0
+      ],
+      "roughness": 0.3799999952316284,
+      "metallic": 0.10000000149011612,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
       "name": "Balcony weathered brown",
       "color": [
         0.2199999988079071,
@@ -5009,21 +5189,6 @@
         0.3400000035762787,
         0.33000001311302185,
         0.28999999165534973,
-        1.0
-      ],
-      "roughness": 0.800000011920929,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "Corner blue parapet",
-      "color": [
-        0.23999999463558197,
-        0.27000001072883606,
-        0.36000001430511475,
         1.0
       ],
       "roughness": 0.800000011920929,

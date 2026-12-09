@@ -193,11 +193,7 @@ namespace Dorogomilovo
             if (eveningLightsRoot)
                 eveningLightsRoot.SetActive(evening);
 
-            if (postProcessVolume && postProcessVolume.profile && postProcessVolume.profile.TryGet<Bloom>(out var bloom))
-            {
-                bloom.intensity.value = evening ? 0.62f : 0.08f;
-                bloom.threshold.value = evening ? 0.92f : 1.15f;
-            }
+            // VIS-009: Bloom & LiftGammaGain are managed centrally by SeasonController.ApplyPostProcessLook (no double overwrite!)
 
             if (mainDirectionalLight)
             {

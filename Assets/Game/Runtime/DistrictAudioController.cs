@@ -122,6 +122,11 @@ namespace Dorogomilovo
         void OnDestroy()
         {
             if (instance == this) instance = null;
+            // VIS-009: Destroy root spatial AudioSource GameObjects cleanly (prevent orphan leaks on scene reload)
+            if (boilerHumSource) { Destroy(boilerHumSource.gameObject); boilerHumSource = null; }
+            if (canopyWindSource) { Destroy(canopyWindSource.gameObject); canopyWindSource = null; }
+            if (metalCreakSource) { Destroy(metalCreakSource.gameObject); metalCreakSource = null; }
+            if (distantTrainSource) { Destroy(distantTrainSource.gameObject); distantTrainSource = null; }
         }
 
         void Update()
@@ -154,7 +159,11 @@ namespace Dorogomilovo
             float windSeasonMul = summer ? 0.55f : 1.0f;
 
             if (boilerHumSource)
-                boilerHumSource.volume = muteMul * 0.26f;
+            {
+                // VIS-009: Match boiler hum to summer season when 4s2 steam is off
+                float boilerSeasonMul = summer ? 0.35f : 1.0f;
+                boilerHumSource.volume = muteMul * boilerSeasonMul * 0.26f;
+            }
 
             if (canopyWindSource)
             {

@@ -218,3 +218,12 @@ Committed `8 SP` (`QA-006` `1` + `VIS-005` `3` + `VIS-007` `2` + `VIS-008` `2`),
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_21
+
+## После Sprint 22 Review/Retro — 09.12.2026
+Committed `8 SP` (`VIS-009` `2` + `VIS-006` `3` + `H4-010C` `3`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (все 3 карточки `needs_review` с `technical_verification: PASS_WITH_WARNINGS`, `ai_review: CONCERNS_FOR_SPRINT23`, `human_acceptance: pending`; `VIS005_SHADER_COMPILE_PASS shaders=6`, `VIS005_VIS008_MATS weather_lit=18 wall_weathering=21 wind_foliage=15`, `VIS007_POSTPROCESS_PASS components=6`, `SEASON_WALL_GUARD_PASS unsafe_count=0`, `H4010C_RIVER_FACADE_PASS total_tris=3944 ds_window_hits=0`, `VIS006_4S2_SNOW_NORMALS_PASS`, `PBR20_WINTER_QA_CAPTURE_PASS count=17`, живой DX11 **`SMOKE_QA_PASS exit=0 dur=30.98s shots=6/6 gates=3/3 diffs={'winter_vs_summer': 23.026, 'winter_vs_evening': 34.544} wallWeatheringActive=true windShaderActive=true hasLiftGammaGain=true smoothedFps=11.9`**, `0` ошибок `player.log`, unit-тесты `4/4 OK`).
+- **Rolling implementation velocity (Sprint 20/21/22):** `(8 + 8 + 8) / 3 = 8.00 SP/цикл` (по 22 циклам `8.14 SP/цикл`; **восемнадцать спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `24 SP` Sprint 20–22 (`human_acceptance: pending`, `release_decision: hold_for_human_acceptance`) ожидают живой проверки пользователя в `Builds/DistrictUnifiedV41/Berezhki.exe`.
+- **Консервативная гипотеза capacity на Sprint 23:** **`8 SP`** (фокус: `PERF-003` `3 SP` [оптимизация `11.9 → 30+ FPS` на `Intel UHD 0x4628` + Umbra] + `H4-010C-FIX` `2 SP` [2F тарелка/короба, водостоки вне балконов, стык пилонов] + `VIS-010` `3 SP` [клиппинг скамейки E5, direct specular, HDR плафоны пл. Европы, замена `nDrip` на текстуру шума]).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_22

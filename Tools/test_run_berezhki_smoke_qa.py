@@ -107,13 +107,13 @@ class TestRunBerezhkiSmokeQa(unittest.TestCase):
                 _save_png(tdp / name, img)
 
             valid_atm = {
-                "fpsGovernorPresent": True, "renderScale": 1.0, "fogEnabled": True,
+                "fpsGovernorPresent": True, "renderScale": 1.0, "smoothedFps": 38.5, "qualityTier": 0, "fogEnabled": True,
                 "winterWeightWinter": 1.0, "winterWeightSummer": 0.0, "precipDomeActive": True,
                 "postProcessVolumePresent": True, "mainCameraPostProcessing": True,
-                "hasTonemapping": True, "vignetteIntensity": 0.20, "filmGrainIntensity": 0.12, "hasBloom": True,
+                "hasTonemapping": True, "hasLiftGammaGain": True, "vignetteIntensity": 0.20, "filmGrainIntensity": 0.12, "hasBloom": True,
                 "spatialEmitterCount": 4, "spatialAudioClipCount": 4, "maxSpatialAudioPeak": 0.25,
                 "boilerHumEmitterPresent": True, "steamParticleCount": 1, "spindriftParticlePresent": True,
-                "windShaderActive": True,
+                "windShaderActive": True, "wallWeatheringActive": True,
             }
             smoke_json = {
                 "passed": True,
