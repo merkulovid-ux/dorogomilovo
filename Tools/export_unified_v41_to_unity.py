@@ -601,10 +601,65 @@ def run_courtyard_proportions_audit(scene, selected):
     if "ENV003E :: Bus Stop Pavilions" not in by_name:
         errors.append("ENV003E_bus_stops_missing")
 
+    # 17. Sprint 20 (BUG-002..004): Unified Light brick on House 4, zero low orphan polygons in House4 facade — Roof,
+    #     zero active duplicate Small pitched canopy on 4s2, wicket signs/keypad D >= 5.01, and zero downspout-window hits
+    h4_shell = by_name.get("Бережковская набережная 4")
+    if h4_shell:
+        bad_h4_mats = [
+            (h4_shell.data.materials[p.material_index].name if p.material_index < len(h4_shell.data.materials) and h4_shell.data.materials[p.material_index] else "NONE")
+            for p in h4_shell.data.polygons
+            if not (p.material_index < len(h4_shell.data.materials) and h4_shell.data.materials[p.material_index] and h4_shell.data.materials[p.material_index].name == "Light brick")
+        ]
+        if bad_h4_mats:
+            errors.append(f"BUG004_house4_shell_not_light_brick={bad_h4_mats[:4]}")
+    h4_roof = by_name.get("House4 facade — Roof")
+    if h4_roof:
+        mw_rf = h4_roof.matrix_world
+        low_rf = sum(1 for p in h4_roof.data.polygons if (mw_rf @ p.center).z < 10.0)
+        if low_rf > 0:
+            errors.append(f"BUG002_orphan_low_roof_polygons={low_rf}")
+    if "Small pitched canopy" in by_name:
+        errors.append("BUG003_duplicate_4s2_small_pitched_canopy_still_visible")
+    wk_signs = by_name.get("YARD031 :: Gate Catch Post Signs & Keypad")
+    if wk_signs:
+        _, _, wd0, _, _, _ = obj_sdz(wk_signs)
+        if wd0 < 5.01:
+            errors.append(f"BUG003_wicket_signs_encroach_leaf_D0={wd0:.3f}")
+    ds_obj = by_name.get("H4010D :: Courtyard Balconies & Downspouts")
+    if ds_obj:
+        # Collect galvanized downspout vertex S centers (material slot 7: Galvanized Steel)
+        mw_ds = ds_obj.matrix_world
+        galv_s = []
+        for p in ds_obj.data.polygons:
+            mname = ds_obj.data.materials[p.material_index].name if p.material_index < len(ds_obj.data.materials) and ds_obj.data.materials[p.material_index] else ""
+            if "Galvanized" in mname:
+                cs, cd, cz = cf.world_to_sdz(mw_ds @ p.center)
+                if 4.0 <= cz <= 28.0 and -0.35 <= cd <= 0.45:
+                    galv_s.append(cs)
+        win_ranges = []
+        for wn in ("House4 facade — Glass", "House4 facade — Glass dark", "House4 facade — Glass pale"):
+            wo = by_name.get(wn)
+            if not wo:
+                continue
+            mw_w = wo.matrix_world
+            for p in wo.data.polygons:
+                pts_sdz = [cf.world_to_sdz(mw_w @ wo.data.vertices[vi].co) for vi in p.vertices]
+                dm = sum(x[1] for x in pts_sdz) / len(pts_sdz)
+                zm = sum(x[2] for x in pts_sdz) / len(pts_sdz)
+                if -0.50 <= dm <= 0.50 and 0.8 <= zm <= 30.0:
+                    win_ranges.append((min(x[0] for x in pts_sdz), max(x[0] for x in pts_sdz)))
+        for gs in galv_s:
+            for ws0, ws1 in win_ranges:
+                if (ws0 - 0.05) <= gs <= (ws1 + 0.05):
+                    errors.append(f"BUG004_downspout_hits_window_S={gs:.2f}_in_[{ws0:.2f},{ws1:.2f}]")
+                    break
+            if any(e.startswith("BUG004_downspout") for e in errors):
+                break
+
     if errors:
         print(f"COURTYARD_PROPORTIONS_AUDIT_FAIL errors={errors}", flush=True)
         raise RuntimeError(f"PROCESS-084 COURTYARD_PROPORTIONS_AUDIT failed: {errors}")
-    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=16 errors=[]", flush=True)
+    print("COURTYARD_PROPORTIONS_AUDIT_PASS checks=17 errors=[]", flush=True)
 
 
 def optimize_scene_for_unity_export(scene, selected):

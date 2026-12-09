@@ -200,3 +200,12 @@ Committed `8 SP` (`REF-068` `1` + `ENV-003C` `3` + `ENV-003E` `2` + `QA-005` `2`
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_19
+
+## После Sprint 20 Review/Retro — 09.12.2026
+Committed `8 SP` (`BUG-001` `2` + `BUG-002` `2` + `BUG-003` `2` + `BUG-004` `2`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (все 4 P0-карточки `needs_review` с `technical_verification: PASS`, `ai_review: PASS_WITH_REMARKS` от 4-ролевого ревью-роя, `SEASON_WALL_GUARD_PASS unsafe_count=0`, `COURTYARD_PROPORTIONS_AUDIT_PASS 17/17`, `EXPORT_MATERIAL_AUDIT_PASS fallback_assigned=0`, `SEASON_GUARD_AUDIT_PASS 131/0/0`, `WALKABILITY_AUDIT_PASS 24/24`, `PERF002_UMBRA_BAKE occAssetBytes=1042264`, `UNITY_EXIT_CODE=0`, 12 зимних рендеров Blender + 12 зимних GPU-рендеров Unity осмотрены глазами, **`SMOKE_QA_PASS exit=0 dur=55.49s shots=6/6 gates=3/3 snowClipCount=6 maxSnowPeak=0.33 footstepGainScale=0.22`**, `0` ошибок `player.log`, Senior Code Review APPROVED).
+- **Rolling implementation velocity (Sprint 18/19/20):** `(8 + 8 + 8) / 3 = 8.00 SP/цикл` (по 20 циклам `8.15 SP/цикл`; **шестнадцать спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** живая сборка Sprint 15–19 была отклонена (`human_acceptance: rejected`); P0-реабилитация Sprint 20 (`8 SP`) находится в статусе `human_acceptance: pending`, `release_decision: hold_for_human_acceptance` и ожидает живой проверки пользователя в `Berezhki.exe`.
+- **Консервативная гипотеза capacity на Sprint 21:** **`8 SP`** (уточняется 4-агентным межспринтовым PBR-роем; базовый ориентир — `VIS-005` `3` + `VIS-007` `2` + `VIS-008` `2` + `QA-006` `1` — погода, освещение под `Intel UHD Graphics 0x4628`, приёмы Сергея Носкова и 4 минорные полировки из Sprint 20 Review).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_20

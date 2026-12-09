@@ -82,6 +82,20 @@ class TestRunBerezhkiSmokeQa(unittest.TestCase):
             val2 = sqa.validate_smoke_artifacts(tdp, exit_code=0)
             self.assertFalse(val2["passed"])
 
+            # Restore Umbra and validate audio snow step guard (BUG-001)
+            smoke_json["umbra"]["cameraUseOcclusionCulling"] = True
+            smoke_json["umbra"]["passed"] = True
+            smoke_json["seasons"]["snowClipCount"] = 6
+            smoke_json["seasons"]["maxSnowPeak"] = 0.33
+            smoke_json["seasons"]["footstepGainScale"] = 0.22
+            (tdp / "smoke-result.json").write_text(json.dumps(smoke_json), encoding="utf-8")
+            self.assertTrue(sqa.validate_smoke_artifacts(tdp, exit_code=0)["passed"])
+
+            smoke_json["seasons"]["snowClipCount"] = 1
+            smoke_json["seasons"]["maxSnowPeak"] = 0.90
+            (tdp / "smoke-result.json").write_text(json.dumps(smoke_json), encoding="utf-8")
+            self.assertFalse(sqa.validate_smoke_artifacts(tdp, exit_code=0)["passed"])
+
 
 if __name__ == "__main__":
     unittest.main()

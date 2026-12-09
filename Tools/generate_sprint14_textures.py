@@ -178,11 +178,11 @@ def gen_gate_signs_triple():
     dr.text((W // 2, 165), "У ВОРОТ", fill=(250, 250, 250), font=f_big, anchor="mm")
     dr.text((W // 2, 254), "ЗАПРЕЩЕНА!!", fill=(250, 250, 250), font=get_font(48, True), anchor="mm")
 
-    # 2. Middle Blue: Телефоны охраны
+    # 2. Middle Blue: Пост охраны / диспетчерская (privacy-safe, zero XX/XXX placeholders!)
     dr.rectangle([16, 356, W - 16, 670], fill=(38, 72, 134), outline=(240, 240, 240), width=6)
-    dr.text((W // 2, 418), "Телефоны охраны:", fill=(242, 245, 250), font=get_font(40, True), anchor="mm")
-    dr.text((W // 2, 508), "8 (495) 240-XX-XX", fill=(250, 250, 250), font=get_font(40, True), anchor="mm")
-    dr.text((W // 2, 594), "8 (936) XXX-21-5X", fill=(250, 250, 250), font=get_font(40, True), anchor="mm")
+    dr.text((W // 2, 422), "ПОСТ ОХРАНЫ КПП:", fill=(242, 245, 250), font=get_font(38, True), anchor="mm")
+    dr.text((W // 2, 512), "ДЕЖУРНЫЙ ПОСТ № 1", fill=(250, 250, 250), font=get_font(36, True), anchor="mm")
+    dr.text((W // 2, 594), "ДИСПЕТЧЕРСКАЯ 24/7", fill=(224, 234, 248), font=get_font(34, True), anchor="mm")
 
     # 3. Bottom White: No-honking road sign
     dr.rectangle([16, 696, W - 16, H - 16], fill=(242, 244, 246), outline=(180, 184, 190), width=6)

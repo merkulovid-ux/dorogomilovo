@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 19,
+  "current_sprint": 20,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -650,6 +650,41 @@
       "implementation_done_sp": 8,
       "carryover_sp": 0,
       "human_acceptance": "REF-068_and_QA-005_done_ENV-003C_and_ENV-003E_pending"
+    },
+    "20": {
+      "status": "closed",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S20-01",
+          "backlog_id": "BUG-001",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S20-02",
+          "backlog_id": "BUG-002",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S20-03",
+          "backlog_id": "BUG-003",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S20-04",
+          "backlog_id": "BUG-004",
+          "sp": 2
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "p0_live_user_rejection_remediation_8sp_4agent_forensic_pbr_swarm",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-23",
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "pending"
     }
   },
   "events": [
@@ -1632,6 +1667,57 @@
       "at": "2026-12-08T22:34:00+00:00",
       "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
       "result": "implementation 8/8, 15 consecutive sprints 0 carryover, rolling velocity 8.00 SP/cycle (S17-S19), Sprint 20 capacity hypothesis 8 SP"
+    },
+    {
+      "sprint": 20,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "4_agent_forensic_pbr_swarm_after_user_live_rejection",
+      "trigger": "User live Berezhki.exe rejection (12 screenshots + snow audio feedback) + Unity Top-10 & Sergey Noskov study",
+      "at": "2026-12-09T05:56:00+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_20_2026-12-09.md",
+      "result": "4-agent PBR swarm diagnosed all 12 screenshots + snow audio to exact vertices/lines (9 SeasonController false snow swaps, giant floating garage snow AABB, Cat House white cube, orphan poly[0] in House4 facade Roof, floating Radisson drum/dome/purple arch/beam, cylinder V-trees on tiles, rotated 4s2 wall mismatch & duplicate canopy, wicket keypad on leaf, 6/7 H4010D downspouts hitting windows, Ochre vs Light brick seam, missing .gamma on 1F windows, raw white-noise step audio) + added BUG-001..004, VIS-005 (Unity 6 APV/weather for Intel UHD Graphics) & VIS-006 (Sergey Noskov 35MM/Top-10 Unity atmosphere)"
+    },
+    {
+      "sprint": 20,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-09T05:57:00+00:00",
+      "artifact": "SPRINT_20.md",
+      "actor": "Scrum Master + 4-agent PBR Swarm",
+      "result": "Sprint 20 planned (8 SP P0 Quality Remediation): BUG-001 (2), BUG-002 (2), BUG-003 (2), BUG-004 (2); mandatory 12 Blender + 12 Winter_Day Unity QA cameras & team-role swarm Sprint Review"
+    },
+    {
+      "sprint": 20,
+      "kind": "review",
+      "status": "completed",
+      "execution": "4_role_team_swarm_review_with_4_personas_24_winter_renders_and_live_dx11_smoke",
+      "trigger": "Sprint 20 8/8 SP implemented (BUG-001..BUG-004)",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-09T21:35:00+00:00",
+      "artifact": "SPRINT_20_REVIEW.md",
+      "result": "8/8 implementation SP (BUG-001..004 needs_review, technical_verification=PASS, ai_review=PASS_WITH_REMARKS, human_acceptance=pending); SEASON_WALL_GUARD unsafe=0; COURTYARD_PROPORTIONS 17/17; WALKABILITY 24/24; 12 Blender + 12 Winter_Day GPU Unity PNGs inspected; live DX11 SMOKE_QA_PASS dur=55.49s snowClipCount=6 maxSnowPeak=0.33 footstepGainScale=0.22 player.log=0 errors; Senior Code Review APPROVED"
+    },
+    {
+      "sprint": 20,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective_with_4_role_swarm_findings",
+      "trigger": "After Sprint 20 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-09T21:36:00+00:00",
+      "artifact": "SPRINT_20_RETROSPECTIVE.md",
+      "result": "16th consecutive 0-carryover sprint; added PROCESS-089 (12-cam Blender+GPU Unity Winter QA gate, never -nographics), PROCESS-090 (4-role skill swarm on every Sprint Review), PROCESS-091 (Intel UHD 0x4628 no APV GPU voxelization — use baked Light/Reflection Probes + lightweight URP/RenderGraph shaders); queued 4 minor remarks for Sprint 21 QA-006"
+    },
+    {
+      "sprint": 20,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 20 Review and Retrospective",
+      "at": "2026-12-09T21:37:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, 16 consecutive sprints 0 carryover, rolling velocity 8.00 SP/cycle (S18-S20), Sprint 21 capacity hypothesis 8 SP (VIS-005, VIS-007, VIS-008, QA-006)"
     }
   ]
 }

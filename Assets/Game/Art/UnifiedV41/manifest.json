@@ -3,10 +3,10 @@
   "color_space": "linear",
   "material_profile": "fbx_urp_explicit_pbr_v2",
   "source_master": "ArtSource/Blender/District/DorogomilovoUnified.blend",
-  "source_master_sha256": "2ae2a3979eed8b17a71ca1e70d74bc6b03ccf2275ce788981efa8b0c42ec7181",
+  "source_master_sha256": "77fdca5bb485dca807ce131b935c49644fe7ee45b2747fec121b1658d81e5475",
   "fbx_file": "Assets/Game/Art/UnifiedV41/DorogomilovoUnifiedV41.fbx",
-  "geometry_sha256": "2a3e3714dac247b747e8a1327efe71fc169e7d8bdf3c9e1f43cd737e388bfbc6",
-  "mesh_count": 576,
+  "geometry_sha256": "27bf5de38ed5023f8e3d84743e5aa4b752179481a9ceb0e8d29d1a9fa3235af0",
+  "mesh_count": 585,
   "split_plinth_meshes": 2,
   "remapped_light_brick_meshes": 2,
   "brick_materials_source": "Assets/Game/Art/Reconstruction/BrickMaps/brick-materials.json",
@@ -110,13 +110,13 @@
     {
       "name": "Glass",
       "color": [
-        0.10000000149011612,
-        0.18000000715255737,
-        0.2199999988079071,
+        0.14000000059604645,
+        0.20999999344348907,
+        0.27000001072883606,
         1.0
       ],
-      "roughness": 0.2199999988079071,
-      "metallic": 0.4000000059604645,
+      "roughness": 0.11999999731779099,
+      "metallic": 0.2800000011920929,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -221,13 +221,13 @@
     {
       "name": "Glass pale",
       "color": [
-        0.27000001072883606,
-        0.3400000035762787,
-        0.36000001430511475,
+        0.2800000011920929,
+        0.3499999940395355,
+        0.4000000059604645,
         1.0
       ],
-      "roughness": 0.800000011920929,
-      "metallic": 0.0,
+      "roughness": 0.18000000715255737,
+      "metallic": 0.18000000715255737,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -251,13 +251,13 @@
     {
       "name": "Glass dark",
       "color": [
-        0.054999999701976776,
-        0.0949999988079071,
-        0.11999999731779099,
+        0.09000000357627869,
+        0.14000000059604645,
+        0.1899999976158142,
         1.0
       ],
-      "roughness": 0.800000011920929,
-      "metallic": 0.0,
+      "roughness": 0.14000000059604645,
+      "metallic": 0.2199999988079071,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -2703,21 +2703,6 @@
       "original_brick": false
     },
     {
-      "name": "YARD029 :: Bike Shed Polycarbonate",
-      "color": [
-        0.3400000035762787,
-        0.3799999952316284,
-        0.36000001430511475,
-        1.0
-      ],
-      "roughness": 0.41999998688697815,
-      "metallic": 0.25,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
       "name": "YARD029 :: Utility Pole Galvanized",
       "color": [
         0.47999998927116394,
@@ -2748,36 +2733,15 @@
       "original_brick": false
     },
     {
-      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Yard031_GateSigns_Triple.png",
-      "courtyard_base_color_sha256": "5a01874ceda1f5c60134c89c59494db92de927f1764ff21619056e43385925b6",
-      "courtyard_alpha_clip": false,
-      "name": "YARD031 :: Gate Catch Post Signs",
+      "name": "YARD029 :: Bike Shed Polycarbonate",
       "color": [
-        1.0,
-        1.0,
-        1.0,
+        0.5799999833106995,
+        0.6499999761581421,
+        0.699999988079071,
         1.0
       ],
-      "roughness": 0.36000001430511475,
-      "metallic": 0.07999999821186066,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Yard031_Keypad_Backlit.png",
-      "courtyard_base_color_sha256": "b973e414a5fc6d15305bcc9c62220de24d63e3fb5f8cfa512713abc404fc5e3e",
-      "courtyard_alpha_clip": false,
-      "name": "YARD031 :: Wicket Backlit Keypad",
-      "color": [
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "roughness": 0.30000001192092896,
-      "metallic": 0.15000000596046448,
+      "roughness": 0.2199999988079071,
+      "metallic": 0.05000000074505806,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -2925,6 +2889,57 @@
       ],
       "roughness": 0.3799999952316284,
       "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Yard031_GateSigns_Triple.png",
+      "courtyard_base_color_sha256": "641a6ffe0b1f6bbbf1eebf913cb59823036640663f08b254d74809c0f3925185",
+      "courtyard_alpha_clip": false,
+      "name": "YARD031 :: Gate Triple Warning Signs",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.3799999952316284,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Yard031_Keypad_Backlit.png",
+      "courtyard_base_color_sha256": "b973e414a5fc6d15305bcc9c62220de24d63e3fb5f8cfa512713abc404fc5e3e",
+      "courtyard_alpha_clip": false,
+      "name": "YARD031 :: Wicket Backlit Keypad",
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness": 0.2800000011920929,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "YARD031 :: Keypad Hood Dark Steel",
+      "color": [
+        0.14000000059604645,
+        0.15000000596046448,
+        0.17000000178813934,
+        1.0
+      ],
+      "roughness": 0.44999998807907104,
+      "metallic": 0.6200000047683716,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -3942,15 +3957,15 @@
       "original_brick": false
     },
     {
-      "name": "ENV003H :: Lamp & Canopy Dark Metal",
+      "name": "ENV003H :: Esplanade Lamp Dark Iron",
       "color": [
-        0.07000000029802322,
-        0.07500000298023224,
-        0.0820000022649765,
+        0.07999999821186066,
+        0.08500000089406967,
+        0.0949999988079071,
         1.0
       ],
       "roughness": 0.41999998688697815,
-      "metallic": 0.6499999761581421,
+      "metallic": 0.6800000071525574,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -3989,13 +4004,13 @@
     {
       "name": "ENV003H :: Radisson Portal Stone",
       "color": [
-        0.5199999809265137,
-        0.5,
+        0.5400000214576721,
+        0.5099999904632568,
         0.4699999988079071,
         1.0
       ],
-      "roughness": 0.7799999713897705,
-      "metallic": 0.10000000149011612,
+      "roughness": 0.7599999904632568,
+      "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4028,7 +4043,7 @@
         1.0
       ],
       "roughness": 0.3199999928474426,
-      "metallic": 0.10000000149011612,
+      "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4037,13 +4052,28 @@
     {
       "name": "ENV003H :: Bridge Hedge Twigs",
       "color": [
-        0.14000000059604645,
+        0.18000000715255737,
+        0.15000000596046448,
         0.11999999731779099,
-        0.10000000149011612,
         1.0
       ],
       "roughness": 0.9200000166893005,
-      "metallic": 0.10000000149011612,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "ENV003H :: Radisson PortCochere Roof",
+      "color": [
+        0.14000000059604645,
+        0.15000000596046448,
+        0.1599999964237213,
+        1.0
+      ],
+      "roughness": 0.47999998927116394,
+      "metallic": 0.550000011920929,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4052,13 +4082,13 @@
     {
       "name": "ENV003H :: Christmas Tree Pine",
       "color": [
+        0.03999999910593033,
+        0.12999999523162842,
         0.05000000074505806,
-        0.1599999964237213,
-        0.05999999865889549,
         1.0
       ],
-      "roughness": 0.8399999737739563,
-      "metallic": 0.10000000149011612,
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4067,28 +4097,13 @@
     {
       "name": "ENV003H :: Christmas Tree Gold Lights",
       "color": [
-        0.9800000190734863,
-        0.8399999737739563,
-        0.3199999928474426,
-        1.0
-      ],
-      "roughness": 0.25,
-      "metallic": 0.3499999940395355,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "SEASON003 :: Winter Fresh Snow",
-      "color": [
-        0.8999999761581421,
-        0.9200000166893005,
         0.9599999785423279,
+        0.800000011920929,
+        0.2800000011920929,
         1.0
       ],
-      "roughness": 0.7799999713897705,
-      "metallic": 0.0,
+      "roughness": 0.2800000011920929,
+      "metallic": 0.3499999940395355,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4103,6 +4118,21 @@
         1.0
       ],
       "roughness": 0.8399999737739563,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alpha_mode": "OPAQUE",
+      "alpha_source": "Principled BSDF Alpha/Transmission profile",
+      "original_brick": false
+    },
+    {
+      "name": "SEASON003 :: Winter Fresh Snow",
+      "color": [
+        0.8999999761581421,
+        0.9200000166893005,
+        0.9599999785423279,
+        1.0
+      ],
+      "roughness": 0.7799999713897705,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
@@ -4142,12 +4172,12 @@
     {
       "name": "SEASON004 :: Radisson Purple Arch LED",
       "color": [
-        0.3400000035762787,
-        0.20000000298023224,
-        0.4399999976158142,
+        0.23999999463558197,
+        0.18000000715255737,
+        0.2800000011920929,
         1.0
       ],
-      "roughness": 0.3799999952316284,
+      "roughness": 0.44999998807907104,
       "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
@@ -4157,13 +4187,13 @@
     {
       "name": "SEASON004 :: Radisson Gold Dome LED",
       "color": [
-        0.6800000071525574,
-        0.5600000023841858,
+        0.6600000262260437,
+        0.5400000214576721,
         0.23999999463558197,
         1.0
       ],
       "roughness": 0.3400000035762787,
-      "metallic": 0.3499999940395355,
+      "metallic": 0.3799999952316284,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4193,7 +4223,7 @@
         1.0
       ],
       "roughness": 0.8799999952316284,
-      "metallic": 0.05000000074505806,
+      "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4223,7 +4253,7 @@
         1.0
       ],
       "roughness": 0.8500000238418579,
-      "metallic": 0.05000000074505806,
+      "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4260,7 +4290,7 @@
       "original_brick": false
     },
     {
-      "name": "YARD030 :: 4s2 Canopy & Deflector Dark",
+      "name": "YARD030 :: 4s2 Bracket & Pipe Dark Iron",
       "color": [
         0.14000000059604645,
         0.15000000596046448,
@@ -4283,22 +4313,25 @@
         1.0
       ],
       "roughness": 0.8999999761581421,
-      "metallic": 0.05000000074505806,
+      "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
       "original_brick": false
     },
     {
-      "name": "YARD030 :: 4s2 Multistem Tree Bark",
+      "courtyard_base_color_texture": "Assets/Game/Art/Reconstruction/CourtyardMaps/Yard030_4s2_DoorPlaque.png",
+      "courtyard_base_color_sha256": "81e6317cd5e6ca7be0a004e56e398f3bf48037a240dd1cb1946799d2dff06840",
+      "courtyard_alpha_clip": false,
+      "name": "YARD030 :: 4s2 Technical Door Plaque",
       "color": [
-        0.1599999964237213,
-        0.14000000059604645,
-        0.10999999940395355,
+        1.0,
+        1.0,
+        1.0,
         1.0
       ],
-      "roughness": 0.9200000166893005,
-      "metallic": 0.05000000074505806,
+      "roughness": 0.3799999952316284,
+      "metallic": 0.0,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -4329,21 +4362,6 @@
       ],
       "roughness": 0.18000000715255737,
       "metallic": 0.25,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "YARD030 :: 4s2 Multistem Summer Leaves",
-      "color": [
-        0.11999999731779099,
-        0.2800000011920929,
-        0.07999999821186066,
-        1.0
-      ],
-      "roughness": 0.8399999737739563,
-      "metallic": 0.05000000074505806,
       "alpha": 1.0,
       "alpha_mode": "OPAQUE",
       "alpha_source": "Principled BSDF Alpha/Transmission profile",
@@ -5441,21 +5459,6 @@
         0.1599999964237213,
         0.12999999523162842,
         0.10999999940395355,
-        1.0
-      ],
-      "roughness": 0.5,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alpha_mode": "OPAQUE",
-      "alpha_source": "Principled BSDF Alpha/Transmission profile",
-      "original_brick": false
-    },
-    {
-      "name": "Small pitched canopy",
-      "color": [
-        0.550000011920929,
-        0.5299999713897705,
-        0.47999998927116394,
         1.0
       ],
       "roughness": 0.5,

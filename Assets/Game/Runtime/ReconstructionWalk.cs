@@ -61,6 +61,9 @@ namespace Dorogomilovo
         public float nightShaderWeight;
         public bool eveningLightsActive;
         public bool audioControllerPresent;
+        public int snowClipCount;
+        public float maxSnowPeak;
+        public float footstepGainScale;
     }
 
     [Serializable]
@@ -534,6 +537,9 @@ namespace Dorogomilovo
                 nightShaderWeight = nightWeight,
                 eveningLightsActive = eveningLightsActive,
                 audioControllerPresent = audioCtrl != null,
+                snowClipCount = audioCtrl ? audioCtrl.SnowClipCount : 0,
+                maxSnowPeak = audioCtrl ? audioCtrl.MaxSnowPeak : 0f,
+                footstepGainScale = audioCtrl ? audioCtrl.FootstepGainScale : 0f,
             };
 
             // Step 6: F2 (South Gate, Day) + InteractiveGate.Toggle() on all gates

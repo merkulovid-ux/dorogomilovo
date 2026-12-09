@@ -102,6 +102,18 @@ namespace Dorogomilovo
             "WindowNightEmission",
             "Winter Fresh Snow",
             "Winter Packed Drift",
+            "Brick",
+            "Plinth",
+            "Wall",
+            "Facade",
+            "Plaster",
+            "Border",
+            "Curb",
+            "Lamp",
+            "Deflector",
+            "Flashing",
+            "Vents",
+            "North Ramp Metal",
         };
 
         void Start()
@@ -217,7 +229,7 @@ namespace Dorogomilovo
 
             if (ContainsAny(norm, "Conical Thuja", "Evergreen Thuja"))
                 return MaterialSeasonCategory.EvergreenThuja;
-            if (ContainsAny(norm, "Grass", "Lawn", "Sand", "Soil", "Rubber Surface", "Burgundy rubber", "Ground"))
+            if (ContainsAny(norm, "Grass", "Lawn", "Natural Sand", "REF025 :: sand", "REF025   sand", "Soil", "Rubber Surface", "Burgundy rubber", "Ground"))
                 return MaterialSeasonCategory.GrassOrSoil;
             if (ContainsAny(norm, "Asphalt"))
                 return MaterialSeasonCategory.Asphalt;
@@ -386,6 +398,29 @@ namespace Dorogomilovo
                 if (rec.hasSmoothness) rec.material.SetFloat(SmoothnessId, rec.originalSmoothness);
             }
             RenderSettings.skybox = originalSkybox;
+        }
+
+        public List<string> FindUnsafeWallOrFixtureSnowMaterials()
+        {
+            InitializeIfNeeded();
+            var bad = new List<string>();
+            string[] forbidden = { "Brick", "Plinth", "Wall", "Facade", "Plaster", "Border", "Curb", "Lamp", "Deflector", "Flashing", "Vents" };
+            foreach (var rec in materialRecords)
+            {
+                if (!rec.material) continue;
+                if (rec.category != MaterialSeasonCategory.GrassOrSoil && rec.category != MaterialSeasonCategory.RoofOrCanopy)
+                    continue;
+                string norm = rec.material.name.Replace('_', ' ');
+                foreach (var tok in forbidden)
+                {
+                    if (norm.IndexOf(tok, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        bad.Add($"{rec.material.name} ({rec.category})");
+                        break;
+                    }
+                }
+            }
+            return bad;
         }
     }
 }

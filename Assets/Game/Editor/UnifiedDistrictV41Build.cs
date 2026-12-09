@@ -199,9 +199,10 @@ namespace Dorogomilovo.Editor
                 else if (isNightWindowMat)
                 {
                     mat.shader = windowNightShader;
+                    // BUG-004 (DEF-09c): manifest.json exports linear RGB; convert via .gamma just like ApplyConstant!
                     var bc = m.color != null && m.color.Length >= 3
-                        ? new Color(m.color[0], m.color[1], m.color[2], 1f)
-                        : new Color(0.12f, 0.16f, 0.22f, 1f);
+                        ? new Color(m.color[0], m.color[1], m.color[2], 1f).gamma
+                        : new Color(0.14f, 0.21f, 0.27f, 1f).gamma;
                     mat.SetColor("_BaseColor", bc);
                     mat.SetFloat("_Smoothness", Mathf.Clamp01(1f - m.roughness));
                     mat.SetFloat("_Metallic", Mathf.Clamp01(m.metallic));
@@ -712,7 +713,10 @@ namespace Dorogomilovo.Editor
             seasonCtrl.springGrassThaw = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/Seasons/Textures/Spring_Grass_Thaw.png");
             seasonCtrl.springAsphaltWet = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/Seasons/Textures/Spring_Asphalt_Wet.png");
             seasonCtrl.InitializeIfNeeded();
-            Debug.Log($"SEASON002_CONTROLLER_CONFIGURED summer_nodes={seasonCtrl.SummerNodeCount} winter_nodes={seasonCtrl.WinterNodeCount} seasonal_mats={seasonCtrl.TrackedMaterialCount}");
+            var unsafeSnowMats = seasonCtrl.FindUnsafeWallOrFixtureSnowMaterials();
+            if (unsafeSnowMats.Count > 0)
+                throw new InvalidOperationException("SEASON_WALL_GUARD FAILED — walls/plinths/lamps classified as snow: " + string.Join(", ", unsafeSnowMats));
+            Debug.Log($"SEASON_WALL_GUARD_PASS unsafe_count=0 summer_nodes={seasonCtrl.SummerNodeCount} winter_nodes={seasonCtrl.WinterNodeCount} seasonal_mats={seasonCtrl.TrackedMaterialCount}");
 
             var actor = new GameObject("Player — reconstruction walk");
             var controller = actor.AddComponent<CharacterController>();
@@ -764,14 +768,41 @@ namespace Dorogomilovo.Editor
             var particleShader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Sprites/Default");
             if (psRend && particleShader)
             {
+                string snowTexPath = "Assets/Game/Art/Seasons/Textures/Winter_Snowflake_Soft.png";
+                var snowImporter = AssetImporter.GetAtPath(snowTexPath) as TextureImporter;
+                if (snowImporter != null && (!snowImporter.alphaIsTransparency || snowImporter.wrapMode != TextureWrapMode.Clamp))
+                {
+                    snowImporter.alphaIsTransparency = true;
+                    snowImporter.wrapMode = TextureWrapMode.Clamp;
+                    snowImporter.SaveAndReimport();
+                }
+                var snowflakeTex = AssetDatabase.LoadAssetAtPath<Texture2D>(snowTexPath);
                 string snowMatPath = "Assets/Game/Art/Seasons/WinterSnowflake.mat";
                 var snowMat = AssetDatabase.LoadAssetAtPath<Material>(snowMatPath);
                 if (!snowMat)
                 {
                     snowMat = new Material(particleShader);
-                    snowMat.SetColor("_BaseColor", new Color(0.96f, 0.98f, 1.0f, 0.85f));
                     AssetDatabase.CreateAsset(snowMat, snowMatPath);
                 }
+                snowMat.shader = particleShader;
+                snowMat.SetColor("_BaseColor", new Color(0.96f, 0.98f, 1.0f, 0.85f));
+                if (snowflakeTex != null)
+                {
+                    snowMat.SetTexture("_BaseMap", snowflakeTex);
+                    snowMat.mainTexture = snowflakeTex;
+                }
+                // BUG-001 (DEF-10): Force Transparent Alpha Blend on URP Particles/Unlit so snowflakes are soft circles, never opaque squares!
+                snowMat.SetFloat("_Surface", 1f);
+                snowMat.SetFloat("_Blend", 0f);
+                snowMat.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                snowMat.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+                snowMat.SetFloat("_ZWrite", 0f);
+                snowMat.SetFloat("_AlphaClip", 0f);
+                snowMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                snowMat.DisableKeyword("_ALPHATEST_ON");
+                snowMat.SetOverrideTag("RenderType", "Transparent");
+                snowMat.renderQueue = (int)RenderQueue.Transparent;
+                EditorUtility.SetDirty(snowMat);
                 psRend.sharedMaterial = snowMat;
             }
             seasonCtrl.winterSnowfallParticles = snowPs;
@@ -1055,8 +1086,24 @@ namespace Dorogomilovo.Editor
             // 14. Sprint 19 Embankment, River Water & 6-Lane Roadway QA views (Winter Day & Summer Day)
             seasonCtrl.ApplySeason(SeasonKind.Winter);
             nightCtrl.ApplyEveningState(false);
+            qaCam.backgroundColor = new Color(0.57f, 0.70f, 0.82f);
             CaptureBlenderView(new Vector3(58.14f, -35.07f, 2.20f), new Vector3(145.0f, 30.0f, -1.50f), 58f, "unity-s19-embankment-winter.png");
             CaptureBlenderView(new Vector3(36.0f, -15.0f, 2.50f), new Vector3(85.0f, 55.0f, 1.80f), 56f, "unity-s19-roadway-winter.png");
+
+            // 15. Sprint 20 (BUG-004 / DEF-12): Mandatory 12-Angle Winter_Day User Feedback QA Suite (strictly in Winter_Day!)
+            CaptureBlenderView(new Vector3(-1.93f, 45.36f, 1.85f), new Vector3(-11.43f, 77.59f, 5.20f), 56f, "unity-pbr20-01-2a-winter.png");
+            CaptureBlenderView(new Vector3(-11.26f, 26.48f, 1.75f), new Vector3(21.91f, 87.02f, 18.00f), 60f, "unity-pbr20-02-radisson-sky.png");
+            CaptureBlenderView(new Vector3(33.89f, 64.93f, 1.75f), new Vector3(21.93f, 60.35f, 2.80f), 54f, "unity-pbr20-03-north-gable.png");
+            CaptureBlenderView(new Vector3(49.98f, 50.86f, 1.85f), new Vector3(61.75f, 99.60f, 6.00f), 56f, "unity-pbr20-04-europe-sq.png");
+            CaptureBlenderView(new Vector3(-44.30f, -52.50f, 1.76f), new Vector3(-40.60f, -44.50f, 1.35f), 48f, "unity-pbr20-05-south-wicket.png");
+            CaptureBlenderView(new Vector3(-18.50f, 5.23f, 1.75f), new Vector3(-7.47f, 1.31f, 4.20f), 54f, "unity-pbr20-06-h4-downspouts-1f.png");
+            CaptureBlenderView(new Vector3(-37.02f, -29.71f, 1.64f), new Vector3(-40.83f, -33.84f, 1.20f), 52f, "unity-pbr20-07-dogpark-entry.png");
+            CaptureBlenderView(new Vector3(-54.22f, -16.14f, 1.64f), new Vector3(-58.50f, -10.39f, 1.20f), 50f, "unity-pbr20-08-bike-shed.png");
+            CaptureBlenderView(new Vector3(-33.26f, 5.77f, 2.15f), new Vector3(-50.92f, -3.59f, 2.80f), 58f, "unity-pbr20-09-garages-roof-4s2.png");
+            CaptureBlenderView(new Vector3(-39.50f, -5.50f, 3.20f), new Vector3(-14.15f, -10.08f, 9.50f), 58f, "unity-pbr20-10-courtyard-v41-full.png");
+            CaptureBlenderView(new Vector3(-29.34f, 9.49f, 1.64f), new Vector3(-32.88f, 15.11f, 2.05f), 48f, "unity-pbr20-11-4s2-canopy-close.png");
+            CaptureBlenderView(new Vector3(-31.80f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 4.50f), 54f, "unity-pbr20-12-winter-snow-sky.png");
+
             seasonCtrl.ApplySeason(SeasonKind.Summer);
             CaptureBlenderView(new Vector3(58.14f, -35.07f, 2.20f), new Vector3(145.0f, 30.0f, -1.50f), 58f, "unity-s19-embankment-summer.png");
 
@@ -1123,6 +1170,64 @@ namespace Dorogomilovo.Editor
             if (report.summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException("Unified V41 Windows build failed");
             Debug.Log("UNIFIED_V41_BUILD_PASS " + report.summary.totalSize);
+        }
+
+        [MenuItem("Dorogomilovo/Capture PBR-20 Winter QA Views Only")]
+        public static void CapturePbr20WinterViewsOnly()
+        {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                throw new InvalidOperationException("CapturePbr20WinterViewsOnly requires a real GPU (run WITHOUT -nographics)!");
+
+            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var seasonCtrl = UnityEngine.Object.FindFirstObjectByType<SeasonController>();
+            var nightCtrl = UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
+            if (seasonCtrl == null || nightCtrl == null)
+                throw new InvalidOperationException("SeasonController or SeasonNightGlowController missing in DistrictUnifiedV41.unity");
+
+            seasonCtrl.InitializeIfNeeded();
+            var unsafeSnowMats = seasonCtrl.FindUnsafeWallOrFixtureSnowMaterials();
+            if (unsafeSnowMats.Count > 0)
+                throw new InvalidOperationException("SEASON_WALL_GUARD FAILED: " + string.Join(", ", unsafeSnowMats));
+
+            seasonCtrl.ApplySeason(SeasonKind.Winter);
+            nightCtrl.ApplyEveningState(false);
+
+            var qaCam = new GameObject("PBR20 Winter QA Camera").AddComponent<Camera>();
+            qaCam.clearFlags = CameraClearFlags.Skybox;
+            qaCam.backgroundColor = new Color(0.57f, 0.70f, 0.82f);
+            qaCam.nearClipPlane = 0.08f;
+            qaCam.farClipPlane = 2000f;
+            var qaCamData = qaCam.GetUniversalAdditionalCameraData();
+            if (qaCamData != null) qaCamData.renderPostProcessing = true;
+
+            Vector3 Map(float bx, float by, float bz) => new Vector3(-bx, bz, -by);
+            void CaptureView(Vector3 pos, Vector3 look, float fov, string file)
+            {
+                qaCam.transform.position = Map(pos.x, pos.y, pos.z);
+                qaCam.transform.LookAt(Map(look.x, look.y, look.z));
+                qaCam.fieldOfView = fov;
+                ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/" + file, 1200, 960);
+            }
+
+            Directory.CreateDirectory("Evidence/UnityUnifiedV41");
+            CaptureView(new Vector3(-1.93f, 45.36f, 1.85f), new Vector3(-11.43f, 77.59f, 5.20f), 56f, "unity-pbr20-01-2a-winter.png");
+            CaptureView(new Vector3(-11.26f, 26.48f, 1.75f), new Vector3(21.91f, 87.02f, 18.00f), 60f, "unity-pbr20-02-radisson-sky.png");
+            CaptureView(new Vector3(33.89f, 64.93f, 1.75f), new Vector3(21.93f, 60.35f, 2.80f), 54f, "unity-pbr20-03-north-gable.png");
+            CaptureView(new Vector3(49.98f, 50.86f, 1.85f), new Vector3(61.75f, 99.60f, 6.00f), 56f, "unity-pbr20-04-europe-sq.png");
+            CaptureView(new Vector3(-44.30f, -52.50f, 1.76f), new Vector3(-40.60f, -44.50f, 1.35f), 48f, "unity-pbr20-05-south-wicket.png");
+            CaptureView(new Vector3(-18.50f, 5.23f, 1.75f), new Vector3(-7.47f, 1.31f, 4.20f), 54f, "unity-pbr20-06-h4-downspouts-1f.png");
+            CaptureView(new Vector3(-37.02f, -29.71f, 1.64f), new Vector3(-40.83f, -33.84f, 1.20f), 52f, "unity-pbr20-07-dogpark-entry.png");
+            CaptureView(new Vector3(-54.22f, -16.14f, 1.64f), new Vector3(-58.50f, -10.39f, 1.20f), 50f, "unity-pbr20-08-bike-shed.png");
+            CaptureView(new Vector3(-33.26f, 5.77f, 2.15f), new Vector3(-50.92f, -3.59f, 2.80f), 58f, "unity-pbr20-09-garages-roof-4s2.png");
+            CaptureView(new Vector3(-39.50f, -5.50f, 3.20f), new Vector3(-14.15f, -10.08f, 9.50f), 58f, "unity-pbr20-10-courtyard-v41-full.png");
+            CaptureView(new Vector3(-29.34f, 9.49f, 1.64f), new Vector3(-32.88f, 15.11f, 2.05f), 48f, "unity-pbr20-11-4s2-canopy-close.png");
+            CaptureView(new Vector3(-31.80f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 4.50f), 54f, "unity-pbr20-12-winter-snow-sky.png");
+
+            nightCtrl.ApplyEveningState(false);
+            seasonCtrl.ApplySeason(SeasonKind.Summer);
+            seasonCtrl.RestoreOriginalMaterials();
+            UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
+            Debug.Log("PBR20_WINTER_QA_CAPTURE_PASS count=12");
         }
     }
 }

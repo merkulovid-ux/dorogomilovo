@@ -422,14 +422,26 @@ def build_h4010d_upper() -> tuple:
             if fi == 6:
                 add_sloped_visor(bm_b, uv_b, s0 - 0.08, s1 + 0.08, -0.11, 1.15, zs + 3.16, zs + 2.94, thickness=0.05, mat_idx=5)
 
-    # 7 Galvanized vertical courtyard downspouts (strictly outside V41, canopies sc+-2.30, vent kiosks S=31,52)
-    downspout_axes = (-9.80, 6.20, 27.60, 48.20, 69.50, 90.20, 114.80)
+    # 7 Galvanized vertical courtyard downspouts strictly centered on verified solid brick piers (BUG-004 / DEF-09a: 0 window hits!)
+    downspout_axes = (-10.48, 8.15, 27.10, 49.34, 77.81, 91.00, 115.70)
+    trio_piers = {27.10, 49.34, 77.81}
     for sd in downspout_axes:
-        add_cylinder_sdz(bm_b, uv_b, sd, 0.07, 0.40, 31.45, radius=0.055, segs=6, mat_idx=7)
+        d_upper = -0.03
+        if sd in trio_piers:
+            d_lower = 0.16
+            add_cylinder_sdz(bm_b, uv_b, sd, d_upper, 3.35, 31.45, radius=0.052, segs=6, mat_idx=7)
+            add_box_sdz(bm_b, uv_b, sd - 0.052, sd + 0.052, d_upper - 0.03, d_lower + 0.04, 3.12, 3.38, mat_idx=7)
+            add_cylinder_sdz(bm_b, uv_b, sd, d_lower, 0.40, 3.15, radius=0.052, segs=6, mat_idx=7)
+        else:
+            d_lower = 0.03
+            add_cylinder_sdz(bm_b, uv_b, sd, d_lower, 0.40, 31.45, radius=0.052, segs=6, mat_idx=7)
+        # 3 wall mounting collars tying pipe cleanly into brick face D=-0.12
+        for zc in (8.0, 18.0, 28.0):
+            add_box_sdz(bm_b, uv_b, sd - 0.068, sd + 0.068, -0.12, max(d_upper, d_lower) + 0.04, zc - 0.03, zc + 0.03, mat_idx=7)
         # Upper collector hopper
-        add_box_sdz(bm_b, uv_b, sd - 0.11, sd + 0.11, -0.06, 0.14, 31.30, 31.65, mat_idx=7)
+        add_box_sdz(bm_b, uv_b, sd - 0.11, sd + 0.11, -0.11, 0.10, 31.30, 31.65, mat_idx=7)
         # Lower discharge elbow at Z=0.25..0.44
-        add_box_sdz(bm_b, uv_b, sd - 0.06, sd + 0.06, 0.02, 0.24, 0.25, 0.42, mat_idx=7)
+        add_box_sdz(bm_b, uv_b, sd - 0.06, sd + 0.06, d_lower - 0.04, d_lower + 0.18, 0.25, 0.42, mat_idx=7)
 
     _, t_b = finalize_bmesh_object("H4010D :: Courtyard Balconies & Downspouts", bm_b, mats_b, col)
     total_tris = t_a + t_b

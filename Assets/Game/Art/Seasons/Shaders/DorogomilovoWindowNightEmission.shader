@@ -101,11 +101,20 @@ Shader "Dorogomilovo/WindowNightEmission"
                 half NdotL = saturate(dot(N, mainLight.direction));
                 half fresnel = pow(1.0h - saturate(dot(N, V)), 3.0h);
 
-                // Reflective glass look using sky/ambient + specular highlight
+                // Reflective architectural glass look using sky/ambient reflection + subtle horizon gradient + main-light specular
                 half3 R = reflect(-V, N);
                 half3 envReflect = GlossyEnvironmentReflection(R, 1.0h - _Smoothness, 1.0h);
-                half3 diffuse = _BaseColor.rgb * (mainLight.color * NdotL * 0.45h + SampleSH(N) * 0.55h);
-                half3 litColor = lerp(diffuse, envReflect, saturate(0.28h + fresnel * 0.58h * _Smoothness));
+                half skyGrad = saturate(R.y * 0.5h + 0.5h);
+                half3 skyFallback = lerp(half3(0.20h, 0.23h, 0.27h), half3(0.56h, 0.62h, 0.70h), skyGrad);
+                envReflect = max(envReflect, skyFallback * (half)(0.42h * _Smoothness));
+
+                float3 H = normalize(mainLight.direction + V);
+                half specPow = exp2(6.0h + 5.0h * _Smoothness);
+                half3 spec = mainLight.color * pow(saturate(dot(N, H)), specPow) * (half)(0.22h * _Smoothness * NdotL);
+
+                half3 diffuse = _BaseColor.rgb * (mainLight.color * NdotL * 0.45h + SampleSH(N) * 0.68h);
+                half reflWeight = saturate(0.32h + fresnel * 0.62h * _Smoothness);
+                half3 litColor = lerp(diffuse, envReflect, reflWeight) + spec;
 
                 // SEASON-005 deterministic world-space cell hash (~28% warm 2800K + ~7% cool 5000K)
                 // Preserves Static Batching without splitting any window meshes!

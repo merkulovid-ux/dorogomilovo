@@ -41,13 +41,33 @@ PRESETS = {
     "yard031_gate_console": ((-47.17, -52.16, EYE_Z), (-44.54, -45.70, 1.25)),
     "yard031_dogpark_gazebo": ((-49.57, -25.01, EYE_Z), (-59.71, -27.29, 1.35)),
     "yard031_dogpark_wicket": ((-37.02, -29.71, EYE_Z), (-40.83, -33.84, 1.20)),
+    # PBR-20 Mandatory 12-Angle User Feedback QA Suite (synchronized 1:1 with Unity Winter_Day)
+    "pbr20_01_2a":           (( -1.93,  45.36, 1.85), (-11.43,  77.59, 5.20)),
+    "pbr20_02_radisson_sky": ((-11.26,  26.48, 1.75), ( 21.91,  87.02, 18.00)),
+    "pbr20_03_north_gable":  (( 33.89,  64.93, 1.75), ( 21.93,  60.35, 2.80)),
+    "pbr20_04_europe_sq":    (( 49.98,  50.86, 1.85), ( 61.75,  99.60, 6.00)),
+    "pbr20_05_south_wicket": ((-44.30, -52.50, 1.76), (-40.60, -44.50, 1.35)),
+    "pbr20_06_h4_downspouts":((-18.50,   5.23, 1.75), ( -7.47,   1.31, 4.20)),
+    "pbr20_07_dogpark_entry":((-37.02, -29.71, 1.64), (-40.83, -33.84, 1.20)),
+    "pbr20_08_bike_shed":    ((-54.22, -16.14, 1.64), (-58.50, -10.39, 1.20)),
+    "pbr20_09_garages_roof": ((-33.26,   5.77, 2.15), (-50.92,  -3.59, 2.80)),
+    "pbr20_10_v41_full":     ((-39.50,  -5.50, 3.20), (-14.15, -10.08, 9.50)),
+    "pbr20_11_4s2_close":    ((-29.34,   9.49, 1.64), (-32.88,  15.11, 2.05)),
+    "pbr20_12_courtyard_eye":((-31.80, -25.11, 1.85), (-14.83, -10.84, 4.50)),
 }
+
+PBR20_ALL = [
+    "pbr20_01_2a", "pbr20_02_radisson_sky", "pbr20_03_north_gable", "pbr20_04_europe_sq",
+    "pbr20_05_south_wicket", "pbr20_06_h4_downspouts", "pbr20_07_dogpark_entry", "pbr20_08_bike_shed",
+    "pbr20_09_garages_roof", "pbr20_10_v41_full", "pbr20_11_4s2_close", "pbr20_12_courtyard_eye",
+]
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--presets", default="entry", help="Comma-separated presets: " + ",".join(PRESETS.keys()))
+    parser.add_argument("--presets", default="entry", help="Comma-separated presets (or 'pbr20' for all 12): " + ",".join(PRESETS.keys()))
     parser.add_argument("--out-dir", default="Evidence/EyeLevelQA", help="Output directory for PNGs")
+    parser.add_argument("--winter-mode", action="store_true", help="Show Season_Winter_Snow and hide Season_Summer_Foliage during Blender QA")
     args = parser.parse_args(argv)
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -58,8 +78,48 @@ def main():
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x = 1280
     scene.render.resolution_y = 720
+    if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
+        scene.eevee.taa_render_samples = 16
 
-    names = [n.strip() for n in args.presets.split(",") if n.strip()]
+    if args.winter_mode:
+        for col in bpy.data.collections:
+            if col.name == "Season_Winter_Snow":
+                col.hide_render = False
+                col.hide_viewport = False
+        for o in bpy.data.objects:
+            if o.name.startswith("Season_Summer_Foliage"):
+                o.hide_render = True
+            elif o.name.startswith("Season_Winter_Snow"):
+                o.hide_render = False
+        # Strip Sapling leaf polygons in-memory (never saved!) — 20x faster than alpha-0 overdraw on 1.5M leaf tris!
+        import bmesh
+        seen_meshes = set()
+        for o in bpy.data.objects:
+            if o.type != "MESH" or o.hide_render or o.data.name in seen_meshes:
+                continue
+            leaf_slots = {
+                i for i, m in enumerate(o.data.materials)
+                if m and ("Sapling Leaf" in m.name or "Low Shrub" in m.name or "Flowerbed Shrub" in m.name)
+            }
+            if not leaf_slots:
+                continue
+            seen_meshes.add(o.data.name)
+            bm = bmesh.new()
+            bm.from_mesh(o.data)
+            del_f = [f for f in bm.faces if f.material_index in leaf_slots]
+            if del_f:
+                bmesh.ops.delete(bm, geom=del_f, context="FACES")
+                bm.to_mesh(o.data)
+                o.data.update()
+            bm.free()
+
+    raw_names = [n.strip() for n in args.presets.split(",") if n.strip()]
+    names = []
+    for rn in raw_names:
+        if rn == "pbr20":
+            names.extend(PBR20_ALL)
+        else:
+            names.append(rn)
     for name in names:
         if name not in PRESETS:
             raise ValueError(f"Unknown eye-level preset: {name}")

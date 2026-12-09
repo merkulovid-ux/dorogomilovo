@@ -404,6 +404,38 @@
     "SEASON-005": {
       "sp": 2,
       "basis": "5-agent PBR (LookDev/QA): Evening URP selective window emission shader (~30% warm/cool without breaking Static Batching), Trio storefront/sign/roofline/keypad glow & F10 ReflectionProbe cubemap swap"
+    },
+    "BUG-001": {
+      "sp": 2,
+      "basis": "P0 Live Build Rejection (PBR20): fix 9 SeasonController false snow swaps (2A Sand Brick, House4 Plinth, lamps, 4s2 deflectors) + SEASON_WALL_GUARD, soft transparent WinterSnowfall texture & complete 6-clip 0%-white-noise snow footstep audio overhaul"
+    },
+    "BUG-002": {
+      "sp": 2,
+      "basis": "P0 Live Build Rejection (PBR20): remove giant floating garage snow slab, relocate misplaced Cat House white cube & guard booth snow cap, delete orphan poly[0] in House4 facade Roof (north ramp crooked snow), ground Radisson drum/dome/roofline to real OSM envelopes & fix Europe Sq portal/hedge"
+    },
+    "BUG-003": {
+      "sp": 2,
+      "basis": "P0 Live Build Rejection (PBR20): replace all primitive cylinder V-trees/sticks (2A, dogpark wicket moved off tiles to lawn, 4s2, A-08) with branching Sapling House4 Maple + remove false 2A cone, align 4s2 plinth/canopy/brackets to rotated east wall (archive duplicate canopy), move south wicket signs/keypad onto fixed post without XX/XXX & rebuild A06 open arched bike shelter"
+    },
+    "BUG-004": {
+      "sp": 2,
+      "basis": "P0 Live Build Rejection (PBR20): shift all 7 H4010D downspouts onto solid brick piers with 0-window-hit assert, unify House 4 Light brick with V41 (remove color seam), fix pitch-black 1F windows (.gamma + roughness + sky reflection shader) & add 12 synchronous Blender + Winter_Day Unity QA cameras"
+    },
+    "VIS-005": {
+      "sp": 3,
+      "basis": "User request (Intel UHD Graphics 0x4628 / 8GB RAM profile): modern Unity 6 URP realistic weather & lighting — Adaptive Probe Volumes (APV) with Day/Evening Scenario Blending, single-pass height/gradient frost fog, SRP-Batcher world-normal snow/wetness shader, 14m low-overdraw weather dome & FPS Quality Governor"
+    },
+    "VIS-006": {
+      "sp": 3,
+      "basis": "Sergey Noskov techniques #1 & #7 (35MM / Hail to the Rainbow): macro weathering, 0.25-0.45m plinth slush & sill drips, Inside-style physical roughness contrast, snow footpaths/tire tracks & eye-level 1.5-1.8m lived-in courtyard micro-details"
+    },
+    "VIS-007": {
+      "sp": 2,
+      "basis": "Sergey Noskov techniques #2, #3 & #5: 3-plane aerial perspective & horizon-matched fog, cold 7000K winter vs warm 2500K window/cookie snow light pools, and low-cost URP '35MM Look' post-processing (ACES/Neutral, desaturated accents, Film Grain, vignette)"
+    },
+    "VIS-008": {
+      "sp": 2,
+      "basis": "Sergey Noskov techniques #4 & #6: environmental micro-motion (SRP-Batcher vertex branch wind, sagging cables, ground snow spindrift, 4s2/vent steam) and chamber tactile 'lonely walk' spatial courtyard audio (4s2 hum, canopy wind, creaking metal, distant Kievsky train)"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

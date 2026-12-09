@@ -151,6 +151,9 @@ def validate_smoke_artifacts(smoke_dir: Path, exit_code: int) -> dict:
         seasons = smoke_json.get("seasons", {})
         if not (seasons.get("initialSeason") == "Winter" and seasons.get("summerApplied") and seasons.get("eveningApplied")):
             errors.append(f"seasons_failed={seasons}")
+        if "snowClipCount" in seasons:
+            if int(seasons.get("snowClipCount", 0)) < 6 or float(seasons.get("maxSnowPeak", 1.0)) > 0.45 or float(seasons.get("footstepGainScale", 1.0)) > 0.30:
+                errors.append(f"audio_snow_steps_failed={seasons}")
 
     png_reports = []
     for name in EXPECTED_SHOTS:
