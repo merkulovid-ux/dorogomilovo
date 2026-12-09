@@ -436,6 +436,10 @@
     "VIS-008": {
       "sp": 2,
       "basis": "Sergey Noskov techniques #4 & #6: environmental micro-motion (SRP-Batcher vertex branch wind, sagging cables, ground snow spindrift, 4s2/vent steam) and chamber tactile 'lonely walk' spatial courtyard audio (4s2 hum, canopy wind, creaking metal, distant Kievsky train)"
+    },
+    "QA-006": {
+      "sp": 1,
+      "basis": "Sprint 20 Review minor polish (RT warmup + 2 evening GPU QA cameras, E4 orphan poly & 4s2 cabinet/snow ridge in Blender, winter Thuja desaturation, HUD toast y=96) + Smoke QA atmosphere assertions for VIS-005/007/008"
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

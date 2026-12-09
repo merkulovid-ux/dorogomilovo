@@ -36,6 +36,7 @@ Shader "Dorogomilovo/MoscowRiverWater"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "DorogomilovoAtmosphericFog.hlsl"
 
             TEXTURE2D(_BumpMap);
             SAMPLER(sampler_BumpMap);
@@ -132,7 +133,7 @@ Shader "Dorogomilovo/MoscowRiverWater"
                 half3 diffuse = deepCol * (SampleSH(normalWS) * 0.75h + mainLight.color * (0.25h + 0.35h * NdotL));
 
                 half3 finalCol = lerp(diffuse, reflColor, saturate(fresnel * 0.88h)) + specColor;
-                finalCol = MixFog(finalCol, IN.fogFactor);
+                finalCol = ApplyDorogomilovoHeightFog(finalCol, IN.positionWS, IN.fogFactor);
                 return half4(finalCol, 1.0h);
             }
             ENDHLSL

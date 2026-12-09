@@ -209,3 +209,12 @@ Committed `8 SP` (`BUG-001` `2` + `BUG-002` `2` + `BUG-003` `2` + `BUG-004` `2`)
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_20
+
+## После Sprint 21 Review/Retro — 09.12.2026
+Committed `8 SP` (`QA-006` `1` + `VIS-005` `3` + `VIS-007` `2` + `VIS-008` `2`), stretch `0`. Фактически закрыто по реализации: `implementation_done = 8 SP`, `carryover = 0 SP` (все 4 карточки `needs_review` с `technical_verification: PASS`, `ai_review: PASS_WITH_REMARKS` от 4-ролевого ревью-роя; `VIS005_SHADER_COMPILE_PASS shaders=5`, `VIS007_POSTPROCESS_PASS components=5`, `SEASON_WALL_GUARD_PASS unsafe_count=0`, `SEASON_GUARD_AUDIT_PASS 131/0/0`, `WALKABILITY_AUDIT_PASS 24/24`, `PERF002_UMBRA_BAKE occAssetBytes=1042752 light_probes=88`, `Berezhki.exe 381 096 899` байт, 14 зимних GPU-кадров `12 день + 2 вечер` осмотрены глазами, **`SMOKE_QA_PASS exit=0 dur=36.22s shots=6/6 gates=3/3 diffs={'winter_vs_summer': 19.725, 'winter_vs_evening': 44.324} renderScale=0.92 spatialEmitterCount=4 maxSpatialAudioPeak=0.25`**, `0` ошибок `player.log`, unit-тесты `4/4 OK`).
+- **Rolling implementation velocity (Sprint 19/20/21):** `(8 + 8 + 8) / 3 = 8.00 SP/цикл` (по 21 циклу `8.14 SP/цикл`; **семнадцать спринтов подряд `carryover = 0 SP`**).
+- **Human-accepted / release throughput:** `8 SP` Sprint 20 + `8 SP` Sprint 21 (`human_acceptance: pending`, `release_decision: hold_for_human_acceptance`) ожидают живой проверки пользователя в `Builds/DistrictUnifiedV41/Berezhki.exe`.
+- **Консервативная гипотеза capacity на Sprint 22:** **`8 SP`** (уточняется 4-агентным межспринтовым PBR-роем; базовый ориентир — `VIS-006` `3 SP` [износ поверхностей, слякоть цоколей, контраст Roughness и бытовые микродетали Носкова] + `H4-010C` `3 SP` [речной фасад дома №4] или `ENV-003D` `3 SP` [мост Богдана Хмельницкого + реальный Radisson] + `2 SP` доводка 7 замечаний ревью-роя Sprint 21 [SRP Batcher CBUFFER, `LiftGammaGain` против crushed blacks, `ShadowCaster` в `WindFoliage`, пар `4с2` + осколок скамеек E4/E5]).
+- **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
+
+FORECAST_UPDATED_AFTER_SPRINT_21

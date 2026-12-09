@@ -23,6 +23,7 @@ namespace Dorogomilovo
         public ReflectionProbe[] reflectionProbes;
         public GameObject eveningLightsRoot;
         public Volume postProcessVolume;
+        public SeasonController seasonController;
         public bool startInEvening;
 
         bool isEvening;
@@ -208,12 +209,17 @@ namespace Dorogomilovo
             if (evening)
             {
                 // Warm-grey Moscow urban overcast glow (never pitch-black sky, 202922 / 182941)
+                var eveFog = new Color(0.20f, 0.18f, 0.20f);
                 RenderSettings.ambientSkyColor = new Color(0.20f, 0.19f, 0.21f);
                 RenderSettings.ambientEquatorColor = new Color(0.22f, 0.19f, 0.17f);
                 RenderSettings.ambientGroundColor = new Color(0.12f, 0.11f, 0.10f);
-                RenderSettings.fogColor = new Color(0.20f, 0.19f, 0.20f);
-                RenderSettings.fogDensity = 0.0042f;
-                RenderSettings.skybox = null;
+                RenderSettings.fogColor = eveFog;
+                RenderSettings.fogDensity = 0.0046f;
+                // VIS-005 + VIS-007: Keep AtmosphericOvercastSky active in evening (seamless horizon-to-fog stitch!)
+                RenderSettings.skybox = daySkybox;
+                Shader.SetGlobalColor("_DorogomilovoFogHorizonColor", new Color(eveFog.r, eveFog.g, eveFog.b, 1f));
+                Shader.SetGlobalColor("_DorogomilovoFogRiverColor", new Color(0.17f, 0.18f, 0.22f, 1f));
+                Shader.SetGlobalVector("_DorogomilovoFogParams", new Vector4(2.0f, 0.085f, 0.42f, 1.0f));
                 if (Camera.main) Camera.main.backgroundColor = new Color(0.19f, 0.18f, 0.21f);
             }
             else
@@ -224,6 +230,11 @@ namespace Dorogomilovo
                 RenderSettings.fogColor = dayFogColor;
                 RenderSettings.fogDensity = dayFogDensity;
                 RenderSettings.skybox = daySkybox;
+                var curSeason = seasonController ? seasonController.CurrentSeason : SeasonKind.Winter;
+                var prof = SeasonProfileData.CreateDefault(curSeason);
+                Shader.SetGlobalColor("_DorogomilovoFogHorizonColor", new Color(dayFogColor.r, dayFogColor.g, dayFogColor.b, 1f));
+                Shader.SetGlobalColor("_DorogomilovoFogRiverColor", new Color(prof.riverFogColor.r, prof.riverFogColor.g, prof.riverFogColor.b, 1f));
+                Shader.SetGlobalVector("_DorogomilovoFogParams", new Vector4(2.0f, 0.085f, prof.heightFogDensity, 1.0f));
                 if (Camera.main) Camera.main.backgroundColor = new Color(0.57f, 0.70f, 0.82f);
             }
 
@@ -249,21 +260,53 @@ namespace Dorogomilovo
                 }
             }
 
-            if (reflectionProbes != null)
+            var activeSeason = seasonController ? seasonController.CurrentSeason : SeasonKind.Winter;
+            if (seasonController)
             {
-                foreach (var probe in reflectionProbes)
-                {
-                    if (!probe) continue;
-                    probe.timeSlicingMode = Application.isPlaying
-                        ? ReflectionProbeTimeSlicingMode.IndividualFaces
-                        : ReflectionProbeTimeSlicingMode.NoTimeSlicing;
-                    probe.backgroundColor = evening ? new Color(0.18f, 0.17f, 0.19f) : new Color(0.62f, 0.70f, 0.80f);
-                    probe.intensity = evening ? 0.85f : 1.0f;
-                    probe.RenderProbe();
-                }
+                seasonController.ApplyPostProcessLook(activeSeason, evening);
+                seasonController.ApplyEntranceWarmAccents(activeSeason, evening);
+            }
+            RefreshReflectionProbes(activeSeason, evening);
+            DynamicGI.UpdateEnvironment();
+        }
+
+        public void RefreshReflectionProbes(SeasonKind season, bool evening)
+        {
+            if (reflectionProbes == null) return;
+            Color bg;
+            float baseIntensity;
+            if (evening)
+            {
+                bg = new Color(0.18f, 0.17f, 0.20f);
+                baseIntensity = 0.82f;
+            }
+            else if (season == SeasonKind.Spring)
+            {
+                bg = new Color(0.58f, 0.66f, 0.75f);
+                baseIntensity = 1.12f;
+            }
+            else if (season == SeasonKind.Summer)
+            {
+                bg = new Color(0.56f, 0.70f, 0.84f);
+                baseIntensity = 1.00f;
+            }
+            else
+            {
+                bg = new Color(0.64f, 0.70f, 0.78f);
+                baseIntensity = 0.92f;
             }
 
-            DynamicGI.UpdateEnvironment();
+            foreach (var probe in reflectionProbes)
+            {
+                if (!probe) continue;
+                probe.timeSlicingMode = Application.isPlaying
+                    ? ReflectionProbeTimeSlicingMode.IndividualFaces
+                    : ReflectionProbeTimeSlicingMode.NoTimeSlicing;
+                probe.backgroundColor = bg;
+                bool isRiver = probe.name.IndexOf("River", StringComparison.OrdinalIgnoreCase) >= 0;
+                probe.intensity = (evening && isRiver) ? 0.95f : baseIntensity;
+                probe.RenderProbe();
+            }
         }
     }
 }

@@ -162,8 +162,53 @@ namespace Dorogomilovo.Editor
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (!shader) throw new InvalidOperationException("URP Lit shader missing");
             var windowNightShader = Shader.Find("Dorogomilovo/WindowNightEmission");
+            var riverWaterShader = Shader.Find("Dorogomilovo/MoscowRiverWater");
+            var weatherLitShader = Shader.Find("Dorogomilovo/DistrictWeatherLit");
+            var windFoliageShader = Shader.Find("Dorogomilovo/WindFoliage");
+            var atmosphericSkyShader = Shader.Find("Dorogomilovo/AtmosphericOvercastSky");
+
+            // VIS-005: Hard build-time shader compilation gate (0 pink/unsupported shaders allowed!)
+            var requiredShaders = new (string name, Shader sh)[]
+            {
+                ("Dorogomilovo/WindowNightEmission", windowNightShader),
+                ("Dorogomilovo/MoscowRiverWater", riverWaterShader),
+                ("Dorogomilovo/DistrictWeatherLit", weatherLitShader),
+                ("Dorogomilovo/WindFoliage", windFoliageShader),
+                ("Dorogomilovo/AtmosphericOvercastSky", atmosphericSkyShader),
+            };
+            foreach (var rs in requiredShaders)
+            {
+                if (rs.sh == null || !rs.sh.isSupported || ShaderUtil.ShaderHasError(rs.sh))
+                    throw new InvalidOperationException($"VIS005_SHADER_COMPILE_FAIL shader={rs.name} found={rs.sh != null} supported={rs.sh != null && rs.sh.isSupported} hasErr={rs.sh != null && ShaderUtil.ShaderHasError(rs.sh)}");
+            }
+            Debug.Log("VIS005_SHADER_COMPILE_PASS shaders=5");
+
+            static bool IsSafeWeatherLitMat(string name)
+            {
+                if (string.IsNullOrEmpty(name)) return false;
+                string n = name.Replace('_', ' ');
+                string[] blocked = { "Brick", "Plinth", "Wall", "Facade", "Plaster", "Border", "Curb", "Lamp", "Deflector", "Flashing", "Vents", "North Ramp Metal", "Glass", "Curtain", "Frieze", "Sign", "Plaque", "Mural", "Bark", "Leaf", "Leaves", "Foliage", "Thuja", "Shrub", "Winter Fresh Snow", "Winter Packed Drift", "LED" };
+                foreach (var b in blocked)
+                    if (n.IndexOf(b, StringComparison.OrdinalIgnoreCase) >= 0) return false;
+                string[] allowed = { "Asphalt", "Paving", "Footpath", "Paver", "Flagstone", "Grass", "Lawn", "Ground", "Natural Sand", "Bitumen", "Shingles" };
+                foreach (var a in allowed)
+                    if (n.IndexOf(a, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                return false;
+            }
+
+            static bool IsWindFoliageMat(string name)
+            {
+                if (string.IsNullOrEmpty(name)) return false;
+                string n = name.Replace('_', ' ');
+                string[] tokens = { "Template Birch Bark", "Template Maple Bark", "DoubleTree", "Sapling Leaf", "Courtyard Low Shrub", "Mural Flowerbed Shrub", "Hedge Summer Green Leaves", "Conical Thuja", "Evergreen Thuja", "shrub 01" };
+                foreach (var t in tokens)
+                    if (n.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                return n == "Bark" || n == "Bark.002" || n == "Leaves";
+            }
 
             var brickRecords = ReconstructionMaterialLibrary.Load().materials.ToDictionary(m => m.name, StringComparer.Ordinal);
+            int weatherLitMatCount = 0;
+            int windFoliageMatCount = 0;
             var mats = manifest.materials.ToDictionary(m => m.name, m =>
             {
                 string safe = string.Concat(m.name.Select(c => char.IsLetterOrDigit(c) ? c : '_'));
@@ -177,7 +222,6 @@ namespace Dorogomilovo.Editor
                 bool isNightWindowMat = windowNightShader != null && (
                     m.name == "Glass" || m.name == "Glass pale" || m.name == "Glass dark" || m.name == "Curtain"
                 );
-                var riverWaterShader = Shader.Find("Dorogomilovo/MoscowRiverWater");
                 bool isRiverWaterMat = riverWaterShader != null && m.name == "ENV003C :: Moscow River Water";
                 if (m.original_brick && brickRecords.TryGetValue(m.name, out var brick))
                 {
@@ -208,6 +252,36 @@ namespace Dorogomilovo.Editor
                     mat.SetFloat("_Metallic", Mathf.Clamp01(m.metallic));
                     mat.SetFloat("_NightEmissionWeight", 0f);
                 }
+                else if (windFoliageShader != null && IsWindFoliageMat(m.name))
+                {
+                    mat.shader = windFoliageShader;
+                    ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
+                    if (!string.IsNullOrEmpty(m.courtyard_base_color_texture) || !string.IsNullOrEmpty(m.courtyard_normal_texture))
+                        ApplyCourtyardTexture(mat, m);
+                    bool isLeaf = m.name.IndexOf("Leaf", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                  m.name.IndexOf("Leaves", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                  m.name.IndexOf("Foliage", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                  m.name.IndexOf("Shrub", StringComparison.OrdinalIgnoreCase) >= 0;
+                    mat.SetFloat("_Cull", isLeaf ? 0f : 2f);
+                    mat.SetFloat("_AlphaClip", (!string.IsNullOrEmpty(m.courtyard_base_color_texture) && m.courtyard_base_color_texture.IndexOf("RGBA", StringComparison.OrdinalIgnoreCase) >= 0) ? 1f : 0f);
+                    mat.SetFloat("_WindAmp", isLeaf ? 0.036f : 0.020f);
+                    mat.SetFloat("_WindFreq", 1.35f);
+                    mat.SetFloat("_WindHeightStart", isLeaf ? 0.55f : 1.35f);
+                    mat.SetFloat("_WindMode", 0f);
+                    windFoliageMatCount++;
+                }
+                else if (weatherLitShader != null && IsSafeWeatherLitMat(m.name))
+                {
+                    mat.shader = weatherLitShader;
+                    ReconstructionPbrTransfer.ApplyConstant(mat, m, 2);
+                    if (!string.IsNullOrEmpty(m.courtyard_base_color_texture) || !string.IsNullOrEmpty(m.courtyard_normal_texture))
+                        ApplyCourtyardTexture(mat, m);
+                    bool isAsphalt = m.name.IndexOf("Asphalt", StringComparison.OrdinalIgnoreCase) >= 0;
+                    mat.SetFloat("_SnowMaskScale", isAsphalt ? 0.36f : 0.72f);
+                    mat.SetFloat("_WetnessMaskScale", isAsphalt ? 0.90f : 0.55f);
+                    mat.SetColor("_SnowColor", new Color(0.90f, 0.93f, 0.97f, 1f));
+                    weatherLitMatCount++;
+                }
                 else
                 {
                     mat.shader = shader;
@@ -224,6 +298,7 @@ namespace Dorogomilovo.Editor
                 EditorUtility.SetDirty(mat);
                 return mat;
             }, StringComparer.Ordinal);
+            Debug.Log($"VIS005_VIS008_MATS weather_lit={weatherLitMatCount} wind_foliage={windFoliageMatCount}");
 
             var matsBySanitized = new System.Collections.Generic.Dictionary<string, Material>(StringComparer.Ordinal);
             foreach (var kv in mats)
@@ -585,17 +660,22 @@ namespace Dorogomilovo.Editor
                 rp.RenderProbe();
                 return rp;
             }
-            var probeCourtyard = CreateDistrictProbe("ReflectionProbe — Courtyard", new Vector3(-24.62f, 7.65f, 4.00f), new Vector3(130f, 35f, 130f));
+            var probeCourtyard = CreateDistrictProbe("ReflectionProbe — Courtyard", new Vector3(-34.0f, -14.0f, 4.00f), new Vector3(95f, 35f, 95f));
+            probeCourtyard.blendDistance = 8f;
+            var probeCourtyardNorth = CreateDistrictProbe("ReflectionProbe — Courtyard North 2A", new Vector3(-12.0f, 32.0f, 4.00f), new Vector3(95f, 35f, 95f));
+            probeCourtyardNorth.farClipPlane = 140f;
+            probeCourtyardNorth.blendDistance = 8f;
             var probeEmbankment = CreateDistrictProbe("ReflectionProbe — Embankment", new Vector3(13.43f, -6.54f, 4.00f), new Vector3(150f, 40f, 140f));
             var probeRiver = CreateDistrictProbe("ReflectionProbe — Moscow River", new Vector3(158.24f, -12.62f, 3.00f), new Vector3(420f, 60f, 420f));
             probeRiver.farClipPlane = 450f;
 
-            // PERF-002: LightProbeGroup along F1-F8 walk routes (lightweight ambient sampling, no Lightmapping.Bake())
+            // VIS-005 (PROCESS-091): Expanded LightProbeGroup (~96 probes covering entrances 1-6, visors, garages, 4s2, gates & embankment — zero APV GPU voxelization!)
             var lpgGo = new GameObject("District LightProbeGroup");
             var lpg = lpgGo.AddComponent<LightProbeGroup>();
             var lpList = new System.Collections.Generic.List<Vector3>();
             var lpAnchors = new[]
             {
+                // Courtyard main routes & gates
                 new Vector3(-31.07f, -15.22f, 0f), new Vector3(-49.07f, -49.88f, 0f), new Vector3(-42.80f, -26.32f, 0f),
                 new Vector3(-39.95f, -10.60f, 0f), new Vector3(-12.42f, 22.53f, 0f), new Vector3(16.17f, 61.41f, 0f),
                 new Vector3(-4.20f, -35.62f, 0f), new Vector3(49.98f, 50.86f, 0f), new Vector3(-20.0f, -15.0f, 0f),
@@ -603,11 +683,26 @@ namespace Dorogomilovo.Editor
                 new Vector3(9.54f, -4.27f, 0f), new Vector3(34.27f, 60.65f, 0f), new Vector3(-52.46f, -30.10f, 0f),
                 new Vector3(-18.0f, 42.0f, 0f), new Vector3(26.0f, 20.0f, 0f), new Vector3(-35.0f, 2.0f, 0f),
                 new Vector3(0.0f, 30.0f, 0f), new Vector3(42.0f, 57.0f, 0f),
+                // Entrances 1-6 niches & visor exterior steps along House 4 courtyard facade
+                new Vector3(-30.5f, -37.0f, 0f), new Vector3(-34.0f, -35.5f, 0f),
+                new Vector3(-23.0f, -19.5f, 0f), new Vector3(-26.5f, -18.0f, 0f),
+                new Vector3(-15.5f, -2.0f, 0f),  new Vector3(-19.0f, -0.5f, 0f),
+                new Vector3(-8.0f, 15.5f, 0f),   new Vector3(-11.5f, 17.0f, 0f),
+                new Vector3(-0.5f, 33.0f, 0f),   new Vector3(-4.0f, 34.5f, 0f),
+                new Vector3(7.0f, 50.5f, 0f),    new Vector3(3.5f, 52.0f, 0f),
+                // Garages, Mural A07, Boilerhouse 4s2, Bike Shed A06, Palisadnik, DogPark
+                new Vector3(-46.0f, -12.0f, 0f), new Vector3(-54.0f, -14.0f, 0f),
+                new Vector3(-38.0f, 14.0f, 0f),  new Vector3(-24.0f, 28.0f, 0f),
+                new Vector3(-47.0f, -40.0f, 0f), new Vector3(-56.0f, -24.0f, 0f),
+                // River storefronts & Embankment
+                new Vector3(1.5f, -18.0f, 0f),   new Vector3(10.0f, 4.0f, 0f),
+                new Vector3(18.0f, 24.0f, 0f),   new Vector3(26.0f, 42.0f, 0f),
+                new Vector3(55.0f, -20.0f, 0f),  new Vector3(62.0f, 25.0f, 0f),
             };
             foreach (var a in lpAnchors)
             {
-                lpList.Add(Map(a.x, a.y, 1.8f));
-                lpList.Add(Map(a.x, a.y, 6.0f));
+                lpList.Add(Map(a.x, a.y, 1.6f));
+                lpList.Add(Map(a.x, a.y, 5.2f));
             }
             lpg.probePositions = lpList.ToArray();
 
@@ -648,7 +743,7 @@ namespace Dorogomilovo.Editor
                 }
                 if (rendererDirty) EditorUtility.SetDirty(rendererData);
             }
-            // Global Post-Processing Volume (ACES Tonemapping + Bloom controlled by SeasonNightGlowController)
+            // VIS-007: Global Post-Processing Volume ('35MM Look' — fixes missing AddObjectToAsset serialization bug!)
             var volGo = new GameObject("Global PostProcess Volume");
             var ppVol = volGo.AddComponent<Volume>();
             ppVol.isGlobal = true;
@@ -660,14 +755,116 @@ namespace Dorogomilovo.Editor
                 volProfile = ScriptableObject.CreateInstance<VolumeProfile>();
                 AssetDatabase.CreateAsset(volProfile, volProfilePath);
             }
-            if (!volProfile.TryGet<Bloom>(out var bloom)) bloom = volProfile.Add<Bloom>(true);
-            bloom.threshold.overrideState = true; bloom.threshold.value = 1.15f;
-            bloom.intensity.overrideState = true; bloom.intensity.value = 0.08f;
-            bloom.scatter.overrideState = true; bloom.scatter.value = 0.65f;
-            if (!volProfile.TryGet<Tonemapping>(out var tone)) tone = volProfile.Add<Tonemapping>(true);
+            // Strip any broken {fileID: 0} null slots left over from previous builds
+            volProfile.components.RemoveAll(c => c == null);
+            T EnsureVolumeComponent<T>() where T : VolumeComponent
+            {
+                if (!volProfile.TryGet<T>(out var comp) || comp == null)
+                {
+                    comp = volProfile.Add<T>(true);
+                    AssetDatabase.AddObjectToAsset(comp, volProfile);
+                }
+                else if (string.IsNullOrEmpty(AssetDatabase.GetAssetPath(comp)))
+                {
+                    AssetDatabase.AddObjectToAsset(comp, volProfile);
+                }
+                comp.active = true;
+                return comp;
+            }
+            var tone = EnsureVolumeComponent<Tonemapping>();
             tone.mode.overrideState = true; tone.mode.value = TonemappingMode.ACES;
+            var colorAdj = EnsureVolumeComponent<ColorAdjustments>();
+            colorAdj.postExposure.overrideState = true; colorAdj.postExposure.value = 0.18f;
+            colorAdj.contrast.overrideState = true; colorAdj.contrast.value = 8f;
+            colorAdj.saturation.overrideState = true; colorAdj.saturation.value = -13f;
+            colorAdj.colorFilter.overrideState = true; colorAdj.colorFilter.value = new Color(0.97f, 0.99f, 1.02f);
+            var vig = EnsureVolumeComponent<Vignette>();
+            vig.intensity.overrideState = true; vig.intensity.value = 0.20f;
+            vig.smoothness.overrideState = true; vig.smoothness.value = 0.45f;
+            vig.color.overrideState = true; vig.color.value = new Color(0.04f, 0.05f, 0.07f);
+            var grain = EnsureVolumeComponent<FilmGrain>();
+            grain.type.overrideState = true; grain.type.value = FilmGrainLookup.Thin1;
+            grain.intensity.overrideState = true; grain.intensity.value = 0.12f;
+            grain.response.overrideState = true; grain.response.value = 0.80f;
+            var bloom = EnsureVolumeComponent<Bloom>();
+            bloom.threshold.overrideState = true; bloom.threshold.value = 1.10f;
+            bloom.intensity.overrideState = true; bloom.intensity.value = 0.10f;
+            bloom.scatter.overrideState = true; bloom.scatter.value = 0.62f;
+            bloom.highQualityFiltering.overrideState = true; bloom.highQualityFiltering.value = false;
             EditorUtility.SetDirty(volProfile);
+            AssetDatabase.SaveAssets();
             ppVol.sharedProfile = volProfile;
+            int validVolComps = volProfile.components.Count(c => c != null);
+            if (validVolComps < 5)
+                throw new InvalidOperationException($"VIS007_POSTPROCESS_FAIL valid_components={validVolComps}");
+            Debug.Log($"VIS007_POSTPROCESS_PASS components={validVolComps}");
+
+            // VIS-007: 6 warm non-shadow entrance canopy lights (2500K) + soft Fake Snow Bounce light pools
+            var entranceWarmLightsRoot = new GameObject("EntranceWarmLightsRoot");
+            var entranceLightPoolsRoot = new GameObject("EntranceLightPoolsRoot");
+            string poolTexPath = "Assets/Game/Art/Seasons/Textures/WarmLightPool_Soft.png";
+            var poolImp = AssetImporter.GetAtPath(poolTexPath) as TextureImporter;
+            if (poolImp != null && (!poolImp.alphaIsTransparency || poolImp.wrapMode != TextureWrapMode.Clamp))
+            {
+                poolImp.alphaIsTransparency = true; poolImp.wrapMode = TextureWrapMode.Clamp; poolImp.SaveAndReimport();
+            }
+            var poolTex = AssetDatabase.LoadAssetAtPath<Texture2D>(poolTexPath);
+            string poolMatPath = "Assets/Game/Art/Seasons/WarmLightPool.mat";
+            var poolMat = AssetDatabase.LoadAssetAtPath<Material>(poolMatPath);
+            var unlitShader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (!poolMat && unlitShader) { poolMat = new Material(unlitShader); AssetDatabase.CreateAsset(poolMat, poolMatPath); }
+            if (poolMat && unlitShader)
+            {
+                poolMat.shader = unlitShader;
+                poolMat.SetColor("_BaseColor", new Color(1.0f, 0.72f, 0.36f, 0.18f));
+                if (poolTex) { poolMat.SetTexture("_BaseMap", poolTex); poolMat.mainTexture = poolTex; }
+                poolMat.SetFloat("_Surface", 1f);
+                poolMat.SetFloat("_Blend", 2f); // Additive
+                poolMat.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                poolMat.SetFloat("_DstBlend", (float)BlendMode.One);
+                poolMat.SetFloat("_ZWrite", 0f);
+                poolMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                poolMat.SetOverrideTag("RenderType", "Transparent");
+                poolMat.renderQueue = (int)RenderQueue.Transparent;
+                EditorUtility.SetDirty(poolMat);
+            }
+            var entranceAnchorsB = new[]
+            {
+                new Vector3(-31.2f, -36.5f, 2.65f),
+                new Vector3(-23.8f, -19.2f, 2.65f),
+                new Vector3(-16.2f, -1.8f, 2.65f),
+                new Vector3(-8.8f, 15.8f, 2.65f),
+                new Vector3(-1.3f, 33.2f, 2.65f),
+                new Vector3(6.2f, 50.6f, 2.65f),
+            };
+            for (int ei = 0; ei < entranceAnchorsB.Length; ei++)
+            {
+                var bp = entranceAnchorsB[ei];
+                var lGo = new GameObject($"EntranceWarmLight_{ei + 1}");
+                lGo.transform.SetParent(entranceWarmLightsRoot.transform, false);
+                lGo.transform.position = Map(bp.x, bp.y, bp.z);
+                var pt = lGo.AddComponent<Light>();
+                pt.type = LightType.Point;
+                pt.color = new Color(1.0f, 0.74f, 0.40f);
+                pt.intensity = 3.2f;
+                pt.range = 5.5f;
+                pt.shadows = LightShadows.None;
+
+                if (poolMat)
+                {
+                    var qGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                    qGo.name = $"EntranceLightPool_{ei + 1}";
+                    UnityEngine.Object.DestroyImmediate(qGo.GetComponent<Collider>());
+                    qGo.transform.SetParent(entranceLightPoolsRoot.transform, false);
+                    qGo.transform.position = Map(bp.x - 1.2f, bp.y + 0.5f, 0.04f);
+                    qGo.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                    qGo.transform.localScale = new Vector3(4.2f, 4.2f, 1f);
+                    var qr = qGo.GetComponent<MeshRenderer>();
+                    qr.sharedMaterial = poolMat;
+                    qr.shadowCastingMode = ShadowCastingMode.Off;
+                    qr.receiveShadows = false;
+                }
+            }
 
             // SEASON-004: 8 local evening URP Point Lights (off by day, enabled on F10 Evening)
             var eveningLightsRoot = new GameObject("EveningLightsRoot");
@@ -695,18 +892,40 @@ namespace Dorogomilovo.Editor
 
             var nightCtrl = new GameObject("SeasonNightGlowController").AddComponent<SeasonNightGlowController>();
             nightCtrl.mainDirectionalLight = light;
-            nightCtrl.reflectionProbes = new[] { probeCourtyard, probeEmbankment, probeRiver };
+            nightCtrl.reflectionProbes = new[] { probeCourtyard, probeCourtyardNorth, probeEmbankment, probeRiver };
             nightCtrl.eveningLightsRoot = eveningLightsRoot;
             nightCtrl.postProcessVolume = ppVol;
             nightCtrl.CaptureInitialState();
             Debug.Log("SEASON005_NIGHT_CONTROLLER_CONFIGURED shader=" + (windowNightShader != null ? windowNightShader.name : "MISSING") + " emissive_mats=" + nightCtrl.EmissiveMaterialCount);
+
+            // VIS-005 + VIS-007: Configure AtmosphericOvercastSky material (seamless horizon-to-fog stitch day & evening)
+            string skyMatPath = "Assets/Game/Art/Lighting/OvercastSky.mat";
+            Directory.CreateDirectory("Assets/Game/Art/Lighting");
+            var overcastSkyMat = AssetDatabase.LoadAssetAtPath<Material>(skyMatPath);
+            if (!overcastSkyMat)
+            {
+                overcastSkyMat = new Material(atmosphericSkyShader);
+                AssetDatabase.CreateAsset(overcastSkyMat, skyMatPath);
+            }
+            overcastSkyMat.shader = atmosphericSkyShader;
+            overcastSkyMat.SetColor("_ZenithColor", new Color(0.46f, 0.54f, 0.66f, 1f));
+            overcastSkyMat.SetColor("_HorizonColor", new Color(0.72f, 0.77f, 0.84f, 1f));
+            overcastSkyMat.SetColor("_GroundColor", new Color(0.64f, 0.69f, 0.76f, 1f));
+            overcastSkyMat.SetColor("_CloudTint", new Color(0.86f, 0.90f, 0.95f, 1f));
+            overcastSkyMat.SetFloat("_CloudAmount", 0.45f);
+            overcastSkyMat.SetFloat("_HorizonBlendHeight", 0.18f);
+            EditorUtility.SetDirty(overcastSkyMat);
 
             // SEASON-002: SeasonController (Winter_Day default, F9 Winter->Spring->Summer, zero .mat dirt)
             var seasonCtrl = new GameObject("SeasonController").AddComponent<SeasonController>();
             seasonCtrl.defaultSeason = SeasonKind.Winter;
             seasonCtrl.mainDirectionalLight = light;
             seasonCtrl.nightGlowController = nightCtrl;
-            seasonCtrl.overcastSkyMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Game/Art/Lighting/OvercastSky.mat");
+            nightCtrl.seasonController = seasonCtrl;
+            seasonCtrl.postProcessVolume = ppVol;
+            seasonCtrl.overcastSkyMaterial = overcastSkyMat;
+            seasonCtrl.entranceWarmLightsRoot = entranceWarmLightsRoot;
+            seasonCtrl.entranceLightPoolsRoot = entranceLightPoolsRoot;
             seasonCtrl.winterSnowCover = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/Seasons/Textures/Winter_Snow_Cover.png");
             seasonCtrl.winterAsphaltSlush = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/Seasons/Textures/Winter_Asphalt_Slush.png");
             seasonCtrl.winterPavingDusted = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Game/Art/Seasons/Textures/Winter_Paving_Dusted.png");
@@ -740,72 +959,225 @@ namespace Dorogomilovo.Editor
             if (mainCamData != null) mainCamData.renderPostProcessing = true;
             cameraObject.AddComponent<AudioListener>();
 
-            // VIS-002: Gentle falling winter snow ParticleSystem attached to Player (auto-toggled by SeasonController in Winter only)
+            // VIS-005 + VIS-008: 14m 2-layer Winter Snowfall (2x2 atlas) + Ground Spindrift + Spring Drizzle + Boiler 4s2 Steam
             var snowGo = new GameObject("WinterSnowfall");
             snowGo.transform.SetParent(actor.transform, false);
-            snowGo.transform.localPosition = new Vector3(0f, 9f, 0f);
+            snowGo.transform.localPosition = new Vector3(0f, 8.5f, 0f);
             var snowPs = snowGo.AddComponent<ParticleSystem>();
             var mainPs = snowPs.main;
             mainPs.loop = true;
             mainPs.prewarm = true;
             mainPs.startLifetime = 5.5f;
-            mainPs.startSpeed = 1.6f;
-            mainPs.startSize = new ParticleSystem.MinMaxCurve(0.035f, 0.085f);
-            mainPs.startColor = new Color(0.95f, 0.97f, 1.0f, 0.82f);
-            mainPs.maxParticles = 450;
+            mainPs.startSpeed = 1.4f;
+            mainPs.startSize = new ParticleSystem.MinMaxCurve(0.03f, 0.075f);
+            mainPs.startColor = new Color(0.95f, 0.97f, 1.0f, 0.80f);
+            mainPs.maxParticles = 320;
             mainPs.simulationSpace = ParticleSystemSimulationSpace.World;
             var em = snowPs.emission;
-            em.rateOverTime = 75f;
+            em.rateOverTime = 55f;
             var sh = snowPs.shape;
             sh.shapeType = ParticleSystemShapeType.Box;
-            sh.scale = new Vector3(28f, 1f, 28f);
+            sh.scale = new Vector3(28f, 1.5f, 28f);
             var vel = snowPs.velocityOverLifetime;
             vel.enabled = true;
-            vel.x = new ParticleSystem.MinMaxCurve(-0.35f, 0.35f);
-            vel.y = new ParticleSystem.MinMaxCurve(-1.4f, -0.9f);
+            vel.x = new ParticleSystem.MinMaxCurve(-0.35f, 0.45f);
+            vel.y = new ParticleSystem.MinMaxCurve(-1.35f, -0.85f);
             vel.z = new ParticleSystem.MinMaxCurve(-0.35f, 0.35f);
+            var snowNoise = snowPs.noise;
+            snowNoise.enabled = true;
+            snowNoise.quality = ParticleSystemNoiseQuality.Low;
+            snowNoise.strength = 0.32f;
+            snowNoise.frequency = 0.45f;
+            snowNoise.scrollSpeed = 0.20f;
+            var tsa = snowPs.textureSheetAnimation;
+            tsa.enabled = true;
+            tsa.mode = ParticleSystemAnimationMode.Grid;
+            tsa.numTilesX = 2;
+            tsa.numTilesY = 2;
+            tsa.startFrame = new ParticleSystem.MinMaxCurve(0f, 0.99f);
+            tsa.frameOverTime = new ParticleSystem.MinMaxCurve(0f);
+
             var psRend = snowGo.GetComponent<ParticleSystemRenderer>();
             var particleShader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Sprites/Default");
+            Material MakeSoftParticleMat(string matPath, string texPath, Color col)
+            {
+                var imp = AssetImporter.GetAtPath(texPath) as TextureImporter;
+                if (imp != null && (!imp.alphaIsTransparency || imp.wrapMode != TextureWrapMode.Clamp))
+                {
+                    imp.alphaIsTransparency = true; imp.wrapMode = TextureWrapMode.Clamp; imp.SaveAndReimport();
+                }
+                var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
+                var m = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+                if (!m) { m = new Material(particleShader); AssetDatabase.CreateAsset(m, matPath); }
+                m.shader = particleShader;
+                m.SetColor("_BaseColor", col);
+                if (tex != null) { m.SetTexture("_BaseMap", tex); m.mainTexture = tex; }
+                m.SetFloat("_Surface", 1f);
+                m.SetFloat("_Blend", 0f);
+                m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                m.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+                m.SetFloat("_ZWrite", 0f);
+                m.SetFloat("_AlphaClip", 0f);
+                m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                m.DisableKeyword("_ALPHATEST_ON");
+                m.SetOverrideTag("RenderType", "Transparent");
+                m.renderQueue = (int)RenderQueue.Transparent;
+                EditorUtility.SetDirty(m);
+                return m;
+            }
+            Material snowAtlasMat = null;
+            Material softPuffMat = null;
             if (psRend && particleShader)
             {
-                string snowTexPath = "Assets/Game/Art/Seasons/Textures/Winter_Snowflake_Soft.png";
-                var snowImporter = AssetImporter.GetAtPath(snowTexPath) as TextureImporter;
-                if (snowImporter != null && (!snowImporter.alphaIsTransparency || snowImporter.wrapMode != TextureWrapMode.Clamp))
-                {
-                    snowImporter.alphaIsTransparency = true;
-                    snowImporter.wrapMode = TextureWrapMode.Clamp;
-                    snowImporter.SaveAndReimport();
-                }
-                var snowflakeTex = AssetDatabase.LoadAssetAtPath<Texture2D>(snowTexPath);
-                string snowMatPath = "Assets/Game/Art/Seasons/WinterSnowflake.mat";
-                var snowMat = AssetDatabase.LoadAssetAtPath<Material>(snowMatPath);
-                if (!snowMat)
-                {
-                    snowMat = new Material(particleShader);
-                    AssetDatabase.CreateAsset(snowMat, snowMatPath);
-                }
-                snowMat.shader = particleShader;
-                snowMat.SetColor("_BaseColor", new Color(0.96f, 0.98f, 1.0f, 0.85f));
-                if (snowflakeTex != null)
-                {
-                    snowMat.SetTexture("_BaseMap", snowflakeTex);
-                    snowMat.mainTexture = snowflakeTex;
-                }
-                // BUG-001 (DEF-10): Force Transparent Alpha Blend on URP Particles/Unlit so snowflakes are soft circles, never opaque squares!
-                snowMat.SetFloat("_Surface", 1f);
-                snowMat.SetFloat("_Blend", 0f);
-                snowMat.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
-                snowMat.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
-                snowMat.SetFloat("_ZWrite", 0f);
-                snowMat.SetFloat("_AlphaClip", 0f);
-                snowMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-                snowMat.DisableKeyword("_ALPHATEST_ON");
-                snowMat.SetOverrideTag("RenderType", "Transparent");
-                snowMat.renderQueue = (int)RenderQueue.Transparent;
-                EditorUtility.SetDirty(snowMat);
-                psRend.sharedMaterial = snowMat;
+                snowAtlasMat = MakeSoftParticleMat("Assets/Game/Art/Seasons/WinterSnowflake.mat", "Assets/Game/Art/Seasons/Textures/Winter_Snowflake_Atlas2x2.png", new Color(0.96f, 0.98f, 1.0f, 0.85f));
+                softPuffMat = MakeSoftParticleMat("Assets/Game/Art/Seasons/SoftAtmospherePuff.mat", "Assets/Game/Art/Seasons/Textures/Winter_Snowflake_Soft.png", new Color(0.94f, 0.96f, 0.99f, 0.35f));
+                psRend.sharedMaterial = snowAtlasMat;
+                psRend.maxParticleSize = 0.045f;
             }
             seasonCtrl.winterSnowfallParticles = snowPs;
+
+            // VIS-008: Low ground snow spindrift (0.05..0.55m height, maxParticles=60, Winter only)
+            var spindriftGo = new GameObject("WinterGroundSpindrift");
+            spindriftGo.transform.SetParent(actor.transform, false);
+            spindriftGo.transform.localPosition = new Vector3(0f, 0.30f, 0f);
+            var spindriftPs = spindriftGo.AddComponent<ParticleSystem>();
+            var spMain = spindriftPs.main;
+            spMain.loop = true; spMain.prewarm = true;
+            spMain.startLifetime = new ParticleSystem.MinMaxCurve(2.6f, 3.8f);
+            spMain.startSpeed = 0.25f;
+            spMain.startSize = new ParticleSystem.MinMaxCurve(0.35f, 0.78f);
+            spMain.startColor = new Color(0.92f, 0.95f, 0.99f, 0.14f);
+            spMain.maxParticles = 60;
+            spMain.simulationSpace = ParticleSystemSimulationSpace.World;
+            var spEm = spindriftPs.emission; spEm.rateOverTime = 14f;
+            var spSh = spindriftPs.shape; spSh.shapeType = ParticleSystemShapeType.Box; spSh.scale = new Vector3(16f, 0.48f, 16f);
+            var spVel = spindriftPs.velocityOverLifetime; spVel.enabled = true;
+            spVel.x = new ParticleSystem.MinMaxCurve(1.4f, 2.6f);
+            spVel.y = new ParticleSystem.MinMaxCurve(-0.04f, 0.09f);
+            spVel.z = new ParticleSystem.MinMaxCurve(0.3f, 0.9f);
+            var spRend = spindriftGo.GetComponent<ParticleSystemRenderer>();
+            if (spRend && softPuffMat) { spRend.sharedMaterial = softPuffMat; spRend.maxParticleSize = 0.12f; }
+            seasonCtrl.winterSpindriftParticles = spindriftPs;
+
+            // VIS-005: Spring Drizzle (active only in Spring, StretchedBillboard, maxParticles=240)
+            var drizzleGo = new GameObject("SpringDrizzle");
+            drizzleGo.transform.SetParent(actor.transform, false);
+            drizzleGo.transform.localPosition = new Vector3(0f, 9.5f, 0f);
+            var drizzlePs = drizzleGo.AddComponent<ParticleSystem>();
+            var drMain = drizzlePs.main;
+            drMain.loop = true; drMain.prewarm = false;
+            drMain.startLifetime = 1.4f; drMain.startSpeed = 0.2f;
+            drMain.startSize = 0.014f;
+            drMain.startColor = new Color(0.84f, 0.89f, 0.95f, 0.32f);
+            drMain.maxParticles = 240;
+            drMain.simulationSpace = ParticleSystemSimulationSpace.World;
+            var drEm = drizzlePs.emission; drEm.rateOverTime = 70f;
+            var drSh = drizzlePs.shape; drSh.shapeType = ParticleSystemShapeType.Box; drSh.scale = new Vector3(24f, 1f, 24f);
+            var drVel = drizzlePs.velocityOverLifetime; drVel.enabled = true;
+            drVel.x = new ParticleSystem.MinMaxCurve(0.2f, 0.5f);
+            drVel.y = new ParticleSystem.MinMaxCurve(-9.2f, -7.4f);
+            drVel.z = new ParticleSystem.MinMaxCurve(-0.2f, 0.2f);
+            var drRend = drizzleGo.GetComponent<ParticleSystemRenderer>();
+            if (drRend && softPuffMat)
+            {
+                drRend.sharedMaterial = softPuffMat;
+                drRend.renderMode = ParticleSystemRenderMode.Stretch;
+                drRend.lengthScale = 6.0f;
+            }
+            drizzlePs.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            seasonCtrl.springDrizzleParticles = drizzlePs;
+
+            // VIS-008: Soft boiler steam plume above 4s2 roof vents (maxParticles=32, Winter + cool Spring)
+            var boiler4s2Renderer = renderers.FirstOrDefault(r => r.name.IndexOf("Boilerhouse", StringComparison.OrdinalIgnoreCase) >= 0 || r.name.IndexOf("YARD030", StringComparison.OrdinalIgnoreCase) >= 0);
+            Vector3 boilerCenterW = boiler4s2Renderer != null ? boiler4s2Renderer.bounds.center : Map(-33.5f, 13.5f, 1.8f);
+            Vector3 boilerSteamW = boiler4s2Renderer != null
+                ? new Vector3(boiler4s2Renderer.bounds.center.x, boiler4s2Renderer.bounds.max.y + 0.15f, boiler4s2Renderer.bounds.center.z)
+                : Map(-33.5f, 13.5f, 4.6f);
+            var steamGo = new GameObject("Boiler4s2Steam");
+            steamGo.transform.position = boilerSteamW;
+            var steamPs = steamGo.AddComponent<ParticleSystem>();
+            var stMain = steamPs.main;
+            stMain.loop = true; stMain.prewarm = true;
+            stMain.startLifetime = new ParticleSystem.MinMaxCurve(4.5f, 6.2f);
+            stMain.startSpeed = new ParticleSystem.MinMaxCurve(0.45f, 0.70f);
+            stMain.startSize = new ParticleSystem.MinMaxCurve(0.55f, 1.10f);
+            stMain.startColor = new Color(0.92f, 0.94f, 0.97f, 0.17f);
+            stMain.maxParticles = 32;
+            stMain.simulationSpace = ParticleSystemSimulationSpace.World;
+            var stEm = steamPs.emission; stEm.rateOverTime = 5.5f;
+            var stSh = steamPs.shape; stSh.shapeType = ParticleSystemShapeType.Circle; stSh.radius = 0.25f; stSh.rotation = new Vector3(-90f, 0f, 0f);
+            var stVel = steamPs.velocityOverLifetime; stVel.enabled = true;
+            stVel.x = new ParticleSystem.MinMaxCurve(0.55f, 0.95f);
+            stVel.y = new ParticleSystem.MinMaxCurve(0.40f, 0.65f);
+            stVel.z = new ParticleSystem.MinMaxCurve(0.10f, 0.30f);
+            var stSize = steamPs.sizeOverLifetime; stSize.enabled = true;
+            stSize.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.55f), new Keyframe(1f, 2.25f)));
+            var stRend = steamGo.GetComponent<ParticleSystemRenderer>();
+            if (stRend && softPuffMat) { stRend.sharedMaterial = softPuffMat; stRend.maxParticleSize = 0.16f; }
+            seasonCtrl.boilerSteamParticles = steamPs;
+
+            // VIS-008: 4 subtle catenary courtyard wires (estimate between 4s2/garages/lamps, < 300 tris, 0 colliders, WindFoliage _WindMode=1)
+            if (windFoliageShader != null)
+            {
+                string wireMatPath = "Assets/Game/Art/Seasons/CatenaryWire.mat";
+                var wireMat = AssetDatabase.LoadAssetAtPath<Material>(wireMatPath);
+                if (!wireMat) { wireMat = new Material(windFoliageShader); AssetDatabase.CreateAsset(wireMat, wireMatPath); }
+                wireMat.shader = windFoliageShader;
+                wireMat.SetColor("_BaseColor", new Color(0.06f, 0.06f, 0.07f, 1f));
+                wireMat.SetFloat("_Cull", 0f);
+                wireMat.SetFloat("_AlphaClip", 0f);
+                wireMat.SetFloat("_WindAmp", 0.025f);
+                wireMat.SetFloat("_WindFreq", 1.15f);
+                wireMat.SetFloat("_WindMode", 1f);
+                EditorUtility.SetDirty(wireMat);
+
+                var wiresRoot = new GameObject("CourtyardCatenaryWires");
+                void AddCatenarySpan(string wName, Vector3 aB, Vector3 bB, float sag)
+                {
+                    Vector3 aW = Map(aB.x, aB.y, aB.z);
+                    Vector3 bW = Map(bB.x, bB.y, bB.z);
+                    const int segs = 10;
+                    const float radius = 0.014f;
+                    var verts = new System.Collections.Generic.List<Vector3>();
+                    var norms = new System.Collections.Generic.List<Vector3>();
+                    var uvs = new System.Collections.Generic.List<Vector2>();
+                    var tris = new System.Collections.Generic.List<int>();
+                    Vector3 side = Vector3.Cross((bW - aW).normalized, Vector3.up).normalized;
+                    if (side.sqrMagnitude < 0.01f) side = Vector3.right;
+                    for (int s = 0; s <= segs; s++)
+                    {
+                        float t = (float)s / segs;
+                        Vector3 p = Vector3.Lerp(aW, bW, t);
+                        p.y -= 4f * sag * t * (1f - t);
+                        verts.Add(p - side * radius); norms.Add(Vector3.up); uvs.Add(new Vector2(t, 0f));
+                        verts.Add(p + side * radius); norms.Add(Vector3.up); uvs.Add(new Vector2(t, 1f));
+                        verts.Add(p + Vector3.up * radius); norms.Add(side); uvs.Add(new Vector2(t, 0.5f));
+                        if (s < segs)
+                        {
+                            int i0 = s * 3;
+                            int i1 = (s + 1) * 3;
+                            tris.Add(i0); tris.Add(i1); tris.Add(i0 + 1);
+                            tris.Add(i0 + 1); tris.Add(i1); tris.Add(i1 + 1);
+                            tris.Add(i0 + 1); tris.Add(i1 + 1); tris.Add(i0 + 2);
+                            tris.Add(i0 + 2); tris.Add(i1 + 1); tris.Add(i1 + 2);
+                        }
+                    }
+                    var mesh = new Mesh { name = wName };
+                    mesh.SetVertices(verts); mesh.SetNormals(norms); mesh.SetUVs(0, uvs); mesh.SetTriangles(tris, 0);
+                    mesh.RecalculateBounds();
+                    var wGo = new GameObject(wName);
+                    wGo.transform.SetParent(wiresRoot.transform, false);
+                    wGo.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    var mr = wGo.AddComponent<MeshRenderer>();
+                    mr.sharedMaterial = wireMat;
+                    mr.shadowCastingMode = ShadowCastingMode.Off;
+                    GameObjectUtility.SetStaticEditorFlags(wGo, StaticEditorFlags.OccludeeStatic);
+                }
+                AddCatenarySpan("CatenaryWire_4s2_SouthPole", new Vector3(-34.5f, 10.5f, 3.85f), new Vector3(-40.5f, -4.5f, 5.20f), 0.35f);
+                AddCatenarySpan("CatenaryWire_4s2_GarageNorth", new Vector3(-36.0f, 15.0f, 3.85f), new Vector3(-45.5f, 4.0f, 3.45f), 0.28f);
+                AddCatenarySpan("CatenaryWire_Drive_Lamp1_2", new Vector3(-40.5f, -4.5f, 5.20f), new Vector3(-34.0f, -24.0f, 5.20f), 0.40f);
+                AddCatenarySpan("CatenaryWire_North_4s2_Lamp", new Vector3(-31.0f, 18.0f, 3.85f), new Vector3(-18.0f, 28.0f, 5.20f), 0.38f);
+            }
 
             var v41Renderers = renderers.Where(r => r.name.StartsWith("V41 :: ", StringComparison.Ordinal)).ToArray();
             if (v41Renderers.Length == 0)
@@ -879,12 +1251,24 @@ namespace Dorogomilovo.Editor
             }).ToArray();
             actor.transform.position = walk.waypoints[0].position;
 
-            // AUDIO-001: Procedural PCM ambient + seasonal footsteps + 3D gate SFX (M mute)
+            // AUDIO-001 + VIS-008: Procedural PCM ambient + seasonal footsteps + 4-layer spatial courtyard audio (M mute)
             var audioCtrl = actor.AddComponent<DistrictAudioController>();
             audioCtrl.seasonController = seasonCtrl;
             audioCtrl.nightGlowController = nightCtrl;
             audioCtrl.houseCenterWorld = body.bounds.center;
             audioCtrl.embankmentOutwardDir = -outward;
+            audioCtrl.boiler4s2WorldPos = boilerCenterW;
+            audioCtrl.metalCreakAnchors = new[]
+            {
+                Map(-44.0f, -48.0f, 1.6f),
+                Map(-40.5f, -31.0f, 1.4f),
+                boilerCenterW,
+            };
+            audioCtrl.kievskyDirWorld = (Map(60f, 210f, 0f) - body.bounds.center).normalized;
+
+            // VIS-005: Intel UHD Graphics FPS Quality Governor (renderScale 0.85..1.0, zero disk .asset dirt)
+            var gov = actor.AddComponent<DorogomilovoQualityGovernor>();
+            gov.managedParticles = new[] { snowPs, spindriftPs, drizzlePs };
 
             // Automated walkability audit: verify player CharacterController capsule (r=0.30, h=1.76) is NOT blocked
             // along key courtyard routes (spawn, booth approach, dog park gate approach, garage road turn, Ballerinas, Mural)
@@ -1115,6 +1499,7 @@ namespace Dorogomilovo.Editor
 
             // PERF-002: Switch ReflectionProbes to IndividualFaces time-slicing for smooth runtime F9/F10 transitions
             probeCourtyard.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
+            probeCourtyardNorth.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
             probeEmbankment.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
             probeRiver.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
 
@@ -1153,7 +1538,7 @@ namespace Dorogomilovo.Editor
             AssetDatabase.SaveAssets();
 
             File.WriteAllText("Evidence/UnityUnifiedV41/import-result.txt",
-                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nlod_groups={lodGroups}\nseasonal_nodes={seasonalNodes}\nseasonal_batched={seasonalBatched}\nseasonal_colliders={seasonalColliders}\noccluders={occluderCount}\noccludees={occludeeOnlyCount}\numbra_data_size={umbraSize}\nreflection_probes=3\nlight_probes={lpList.Count}\nground_cull_back={groundCullStatus}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
+                $"IMPORT_PASS\nmeshes={renderers.Length}\nv41_meshes={v41Renderers.Length}\ntriangles={triangles}\ncolliders={colliders}\nlod_groups={lodGroups}\nseasonal_nodes={seasonalNodes}\nseasonal_batched={seasonalBatched}\nseasonal_colliders={seasonalColliders}\noccluders={occluderCount}\noccludees={occludeeOnlyCount}\numbra_data_size={umbraSize}\nreflection_probes=4\nlight_probes={lpList.Count}\nground_cull_back={groundCullStatus}\nhouse_bounds={body.bounds}\nv41_bounds={v41Bounds}\n");
             EditorUtility.UnloadUnusedAssetsImmediate();
 
             if (!buildPlayer) return;
@@ -1192,24 +1577,49 @@ namespace Dorogomilovo.Editor
             seasonCtrl.ApplySeason(SeasonKind.Winter);
             nightCtrl.ApplyEveningState(false);
 
+            var mainCam = Camera.main;
+            if (mainCam != null)
+            {
+                mainCam.allowHDR = true;
+                var mainCamData = mainCam.GetUniversalAdditionalCameraData();
+                if (mainCamData != null) mainCamData.renderPostProcessing = true;
+            }
+
             var qaCam = new GameObject("PBR20 Winter QA Camera").AddComponent<Camera>();
             qaCam.clearFlags = CameraClearFlags.Skybox;
             qaCam.backgroundColor = new Color(0.57f, 0.70f, 0.82f);
             qaCam.nearClipPlane = 0.08f;
             qaCam.farClipPlane = 2000f;
+            qaCam.allowHDR = true;
             var qaCamData = qaCam.GetUniversalAdditionalCameraData();
             if (qaCamData != null) qaCamData.renderPostProcessing = true;
 
             Vector3 Map(float bx, float by, float bz) => new Vector3(-bx, bz, -by);
+            void WarmupRenderTarget(Vector3 pos, Vector3 look, float fov)
+            {
+                qaCam.transform.position = Map(pos.x, pos.y, pos.z);
+                qaCam.transform.LookAt(Map(look.x, look.y, look.z));
+                qaCam.fieldOfView = fov;
+                VolumeManager.instance.Update(qaCam.transform, 1 << qaCam.gameObject.layer);
+                var prevRt = RenderTexture.active;
+                var prevTarget = qaCam.targetTexture;
+                var warmRt = new RenderTexture(1200, 960, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+                warmRt.Create();
+                try { qaCam.targetTexture = warmRt; qaCam.Render(); }
+                finally { qaCam.targetTexture = prevTarget; RenderTexture.active = prevRt; warmRt.Release(); UnityEngine.Object.DestroyImmediate(warmRt); }
+            }
             void CaptureView(Vector3 pos, Vector3 look, float fov, string file)
             {
                 qaCam.transform.position = Map(pos.x, pos.y, pos.z);
                 qaCam.transform.LookAt(Map(look.x, look.y, look.z));
                 qaCam.fieldOfView = fov;
+                VolumeManager.instance.Update(qaCam.transform, 1 << qaCam.gameObject.layer);
                 ReconstructionMaterialReview.Capture(qaCam, "Evidence/UnityUnifiedV41/" + file, 1200, 960);
             }
 
             Directory.CreateDirectory("Evidence/UnityUnifiedV41");
+            // QA-006: Warm up 1 dummy frame before unity-pbr20-01 so cold RenderTexture never corrupts shot 01
+            WarmupRenderTarget(new Vector3(-1.93f, 45.36f, 1.85f), new Vector3(-11.43f, 77.59f, 5.20f), 56f);
             CaptureView(new Vector3(-1.93f, 45.36f, 1.85f), new Vector3(-11.43f, 77.59f, 5.20f), 56f, "unity-pbr20-01-2a-winter.png");
             CaptureView(new Vector3(-11.26f, 26.48f, 1.75f), new Vector3(21.91f, 87.02f, 18.00f), 60f, "unity-pbr20-02-radisson-sky.png");
             CaptureView(new Vector3(33.89f, 64.93f, 1.75f), new Vector3(21.93f, 60.35f, 2.80f), 54f, "unity-pbr20-03-north-gable.png");
@@ -1223,11 +1633,18 @@ namespace Dorogomilovo.Editor
             CaptureView(new Vector3(-29.34f, 9.49f, 1.64f), new Vector3(-32.88f, 15.11f, 2.05f), 48f, "unity-pbr20-11-4s2-canopy-close.png");
             CaptureView(new Vector3(-31.80f, -25.11f, 1.85f), new Vector3(-14.83f, -10.84f, 4.50f), 54f, "unity-pbr20-12-winter-snow-sky.png");
 
+            // QA-006 + VIS-007: 2 Winter_Evening GPU QA views (35MM Look, aerial perspective, warm entrance pools)
+            nightCtrl.ApplyEveningState(true);
+            qaCam.backgroundColor = new Color(0.19f, 0.18f, 0.21f);
+            WarmupRenderTarget(new Vector3(-39.50f, -5.50f, 3.20f), new Vector3(-14.15f, -10.08f, 9.50f), 58f);
+            CaptureView(new Vector3(-39.50f, -5.50f, 3.20f), new Vector3(-14.15f, -10.08f, 9.50f), 58f, "unity-pbr20-13-courtyard-v41-evening.png");
+            CaptureView(new Vector3(49.98f, 50.86f, 1.85f), new Vector3(61.75f, 99.60f, 6.00f), 56f, "unity-pbr20-14-europe-sq-evening.png");
+
             nightCtrl.ApplyEveningState(false);
             seasonCtrl.ApplySeason(SeasonKind.Summer);
             seasonCtrl.RestoreOriginalMaterials();
             UnityEngine.Object.DestroyImmediate(qaCam.gameObject);
-            Debug.Log("PBR20_WINTER_QA_CAPTURE_PASS count=12");
+            Debug.Log("PBR20_WINTER_QA_CAPTURE_PASS count=14 (day=12 evening=2)");
         }
     }
 }

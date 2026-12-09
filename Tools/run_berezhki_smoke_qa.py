@@ -154,6 +154,14 @@ def validate_smoke_artifacts(smoke_dir: Path, exit_code: int) -> dict:
         if "snowClipCount" in seasons:
             if int(seasons.get("snowClipCount", 0)) < 6 or float(seasons.get("maxSnowPeak", 1.0)) > 0.45 or float(seasons.get("footstepGainScale", 1.0)) > 0.30:
                 errors.append(f"audio_snow_steps_failed={seasons}")
+        if "atmosphere" in smoke_json and isinstance(smoke_json["atmosphere"], dict):
+            atm = smoke_json["atmosphere"]
+            if not (atm.get("fpsGovernorPresent") and 0.75 <= float(atm.get("renderScale", 0.0)) <= 1.0 and atm.get("fogEnabled") and float(atm.get("winterWeightWinter", 0.0)) >= 0.99 and float(atm.get("winterWeightSummer", 1.0)) <= 0.01 and atm.get("precipDomeActive")):
+                errors.append(f"vis005_atmosphere_failed={atm}")
+            if not (atm.get("postProcessVolumePresent") and atm.get("mainCameraPostProcessing") and atm.get("hasTonemapping") and 0.10 <= float(atm.get("vignetteIntensity", 0.0)) <= 0.30 and 0.05 <= float(atm.get("filmGrainIntensity", 0.0)) <= 0.25 and atm.get("hasBloom")):
+                errors.append(f"vis007_35mm_look_failed={atm}")
+            if not (int(atm.get("spatialEmitterCount", 0)) >= 2 and atm.get("boilerHumEmitterPresent") and int(atm.get("steamParticleCount", 0)) >= 1 and atm.get("spindriftParticlePresent") and atm.get("windShaderActive") and float(atm.get("maxSpatialAudioPeak", 1.0)) <= 0.30):
+                errors.append(f"vis008_micro_motion_audio_failed={atm}")
 
     png_reports = []
     for name in EXPECTED_SHOTS:

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace Dorogomilovo
 {
@@ -17,12 +18,24 @@ namespace Dorogomilovo
         static readonly int BaseMapId = Shader.PropertyToID("_BaseMap");
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         static readonly int SmoothnessId = Shader.PropertyToID("_Smoothness");
+        static readonly int WinterWeightId = Shader.PropertyToID("_DorogomilovoWinterWeight");
+        static readonly int WetnessId = Shader.PropertyToID("_DorogomilovoWetness");
+        static readonly int WindStrengthId = Shader.PropertyToID("_DorogomilovoWindStrength");
+        static readonly int FogHorizonColorId = Shader.PropertyToID("_DorogomilovoFogHorizonColor");
+        static readonly int FogRiverColorId = Shader.PropertyToID("_DorogomilovoFogRiverColor");
+        static readonly int FogParamsId = Shader.PropertyToID("_DorogomilovoFogParams");
 
         public SeasonKind defaultSeason = SeasonKind.Winter;
         public Light mainDirectionalLight;
         public Material overcastSkyMaterial;
         public SeasonNightGlowController nightGlowController;
+        public Volume postProcessVolume;
         public ParticleSystem winterSnowfallParticles;
+        public ParticleSystem winterSpindriftParticles;
+        public ParticleSystem springDrizzleParticles;
+        public ParticleSystem boilerSteamParticles;
+        public GameObject entranceWarmLightsRoot;
+        public GameObject entranceLightPoolsRoot;
 
         public Texture2D winterSnowCover;
         public Texture2D winterAsphaltSlush;
@@ -256,26 +269,51 @@ namespace Dorogomilovo
 
             bool showSummer = season != SeasonKind.Winter;
             bool showWinter = season == SeasonKind.Winter;
-            Shader.SetGlobalFloat("_DorogomilovoWinterWeight", showWinter ? 1f : (season == SeasonKind.Spring ? 0.35f : 0f));
+            bool showSpring = season == SeasonKind.Spring;
+            var prof = SeasonProfileData.CreateDefault(season);
+
+            Shader.SetGlobalFloat(WinterWeightId, prof.winterWeight);
+            Shader.SetGlobalFloat(WetnessId, prof.wetness);
+            Shader.SetGlobalFloat(WindStrengthId, prof.windStrength);
+
             foreach (var go in summerFoliageNodes)
                 if (go) go.SetActive(showSummer);
             foreach (var go in winterSnowNodes)
                 if (go) go.SetActive(showWinter);
 
-            if (winterSnowfallParticles)
+            ToggleParticleSystem(winterSnowfallParticles, showWinter);
+            ToggleParticleSystem(winterSpindriftParticles, showWinter);
+            ToggleParticleSystem(springDrizzleParticles, showSpring);
+            if (boilerSteamParticles)
             {
-                if (showWinter)
+                bool showSteam = showWinter || showSpring;
+                if (showSteam)
                 {
-                    if (!winterSnowfallParticles.isPlaying) winterSnowfallParticles.Play();
+                    var em = boilerSteamParticles.emission;
+                    em.rateOverTime = showWinter ? 5.5f : 3.0f;
+                    if (!boilerSteamParticles.isPlaying) boilerSteamParticles.Play();
                 }
                 else
                 {
-                    winterSnowfallParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    boilerSteamParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
                 }
             }
 
             ApplyMaterialsForSeason(season);
             ApplyAtmosphereForSeason(season);
+        }
+
+        static void ToggleParticleSystem(ParticleSystem ps, bool active)
+        {
+            if (!ps) return;
+            if (active)
+            {
+                if (!ps.isPlaying) ps.Play();
+            }
+            else
+            {
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
         }
 
         void ApplyMaterialsForSeason(SeasonKind season)
@@ -322,8 +360,14 @@ namespace Dorogomilovo
                             break;
                         case MaterialSeasonCategory.EvergreenThuja:
                             if (rec.hasBaseMap) rec.material.SetTexture(BaseMapId, rec.originalBaseMap);
-                            if (rec.hasBaseColor) rec.material.SetColor(BaseColorId, Color.Lerp(rec.originalBaseColor, new Color(0.52f, 0.60f, 0.58f, 1f), 0.28f));
-                            if (rec.hasSmoothness) rec.material.SetFloat(SmoothnessId, 0.18f);
+                            if (rec.hasBaseColor)
+                            {
+                                // QA-006: Desaturate & cool winter thuja foliage so it never glows summer-bright in January
+                                float luma = rec.originalBaseColor.grayscale;
+                                var desat = Color.Lerp(rec.originalBaseColor, new Color(luma, luma, luma, 1f), 0.55f);
+                                rec.material.SetColor(BaseColorId, Color.Lerp(desat, new Color(0.20f, 0.25f, 0.23f, 1f), 0.50f));
+                            }
+                            if (rec.hasSmoothness) rec.material.SetFloat(SmoothnessId, 0.14f);
                             break;
                     }
                 }
@@ -354,18 +398,21 @@ namespace Dorogomilovo
         public void ApplyAtmosphereForSeason(SeasonKind season)
         {
             var prof = SeasonProfileData.CreateDefault(season);
+            Material activeSky = (prof.useOvercastSky && overcastSkyMaterial) ? overcastSkyMaterial : originalSkybox;
+
             // Update Day baseline inside nightGlowController so F10 Evening <-> Day always returns to active season!
             if (nightGlowController)
             {
                 nightGlowController.SetDayBaseline(
                     prof.sunColor, prof.sunIntensity, prof.shadowStrength,
                     prof.ambientSky, prof.ambientEquator, prof.ambientGround,
-                    prof.fogColor, prof.fogDensity,
-                    prof.useOvercastSky && overcastSkyMaterial ? overcastSkyMaterial : originalSkybox
+                    prof.fogColor, prof.fogDensity, activeSky
                 );
                 if (nightGlowController.IsEvening)
                 {
                     nightGlowController.ApplyEveningState(true);
+                    ApplyPostProcessLook(season, true);
+                    ApplyEntranceWarmAccents(season, true);
                     return;
                 }
             }
@@ -384,8 +431,119 @@ namespace Dorogomilovo
             RenderSettings.fogColor = prof.fogColor;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogDensity = prof.fogDensity;
-            RenderSettings.skybox = (prof.useOvercastSky && overcastSkyMaterial) ? overcastSkyMaterial : originalSkybox;
+            RenderSettings.skybox = activeSky;
+
+            // VIS-005 + VIS-007: Synchronize global horizon & river height-mist fog 1:1 with skybox
+            Shader.SetGlobalColor(FogHorizonColorId, new Color(prof.fogColor.r, prof.fogColor.g, prof.fogColor.b, 1f));
+            Shader.SetGlobalColor(FogRiverColorId, new Color(prof.riverFogColor.r, prof.riverFogColor.g, prof.riverFogColor.b, 1f));
+            Shader.SetGlobalVector(FogParamsId, new Vector4(2.0f, 0.085f, prof.heightFogDensity, 1.0f));
+
+            ApplyPostProcessLook(season, false);
+            ApplyEntranceWarmAccents(season, false);
+            if (nightGlowController) nightGlowController.RefreshReflectionProbes(season, false);
             DynamicGI.UpdateEnvironment();
+        }
+
+        public void ApplyEntranceWarmAccents(SeasonKind season, bool isEvening)
+        {
+            bool enable = (season == SeasonKind.Winter) || isEvening;
+            if (entranceWarmLightsRoot)
+            {
+                entranceWarmLightsRoot.SetActive(enable);
+                if (enable)
+                {
+                    var lights = entranceWarmLightsRoot.GetComponentsInChildren<Light>(true);
+                    float intensity = isEvening ? 8.8f : 3.2f;
+                    float range = isEvening ? 9.0f : 5.5f;
+                    foreach (var l in lights)
+                    {
+                        if (!l) continue;
+                        l.intensity = intensity;
+                        l.range = range;
+                    }
+                }
+            }
+            if (entranceLightPoolsRoot)
+            {
+                entranceLightPoolsRoot.SetActive(enable);
+            }
+        }
+
+        public void ApplyPostProcessLook(SeasonKind season, bool isEvening)
+        {
+            var vol = postProcessVolume ? postProcessVolume : (nightGlowController ? nightGlowController.postProcessVolume : null);
+            if (!vol) return;
+            // In Play Mode use runtime profile instance so disk .asset stays 100% clean; in Editor QA use sharedProfile
+            var profile = Application.isPlaying ? vol.profile : vol.sharedProfile;
+            if (!profile) return;
+
+            if (profile.TryGet<Tonemapping>(out var tone))
+            {
+                tone.mode.overrideState = true;
+                tone.mode.value = TonemappingMode.ACES;
+            }
+            if (profile.TryGet<ColorAdjustments>(out var ca))
+            {
+                ca.postExposure.overrideState = true;
+                ca.contrast.overrideState = true;
+                ca.saturation.overrideState = true;
+                ca.colorFilter.overrideState = true;
+                if (isEvening)
+                {
+                    ca.postExposure.value = 0.06f;
+                    ca.contrast.value = 11f;
+                    ca.saturation.value = -8f;
+                    ca.colorFilter.value = new Color(0.98f, 0.96f, 1.00f);
+                }
+                else if (season == SeasonKind.Winter)
+                {
+                    ca.postExposure.value = 0.18f;
+                    ca.contrast.value = 8f;
+                    ca.saturation.value = -13f;
+                    ca.colorFilter.value = new Color(0.97f, 0.99f, 1.02f);
+                }
+                else if (season == SeasonKind.Spring)
+                {
+                    ca.postExposure.value = 0.12f;
+                    ca.contrast.value = 6f;
+                    ca.saturation.value = -6f;
+                    ca.colorFilter.value = new Color(1.00f, 1.00f, 0.99f);
+                }
+                else
+                {
+                    ca.postExposure.value = 0.10f;
+                    ca.contrast.value = 5f;
+                    ca.saturation.value = 2f;
+                    ca.colorFilter.value = new Color(1.01f, 1.00f, 0.98f);
+                }
+            }
+            if (profile.TryGet<Vignette>(out var vig))
+            {
+                vig.intensity.overrideState = true;
+                vig.smoothness.overrideState = true;
+                vig.color.overrideState = true;
+                vig.intensity.value = isEvening ? 0.24f : 0.20f;
+                vig.smoothness.value = 0.45f;
+                vig.color.value = new Color(0.04f, 0.05f, 0.07f);
+            }
+            if (profile.TryGet<FilmGrain>(out var grain))
+            {
+                grain.type.overrideState = true;
+                grain.intensity.overrideState = true;
+                grain.response.overrideState = true;
+                grain.type.value = FilmGrainLookup.Thin1;
+                grain.intensity.value = isEvening ? 0.15f : 0.12f;
+                grain.response.value = 0.80f;
+            }
+            if (profile.TryGet<Bloom>(out var bloom))
+            {
+                bloom.threshold.overrideState = true;
+                bloom.intensity.overrideState = true;
+                bloom.scatter.overrideState = true;
+                bloom.threshold.value = isEvening ? 0.90f : 1.10f;
+                bloom.intensity.value = isEvening ? 0.48f : 0.10f;
+                bloom.scatter.value = 0.62f;
+            }
         }
 
         public void RestoreOriginalMaterials()

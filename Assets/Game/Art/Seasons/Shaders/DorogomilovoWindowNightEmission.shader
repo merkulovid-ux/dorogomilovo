@@ -36,6 +36,7 @@ Shader "Dorogomilovo/WindowNightEmission"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "DorogomilovoAtmosphericFog.hlsl"
 
             float _DorogomilovoNightWeight;
 
@@ -144,7 +145,7 @@ Shader "Dorogomilovo/WindowNightEmission"
                     emission = winCol * (half)(nightW * floorMask * vGrad) * _EmissionIntensity;
                 }
 
-                half3 finalCol = MixFog(litColor + emission, IN.fogCoord);
+                half3 finalCol = ApplyDorogomilovoHeightFog(litColor + emission, IN.positionWS, IN.fogCoord);
                 return half4(finalCol, 1.0h);
             }
             ENDHLSL

@@ -21,6 +21,9 @@ namespace Dorogomilovo
         public SeasonNightGlowController nightGlowController;
         public Vector3 houseCenterWorld;
         public Vector3 embankmentOutwardDir = Vector3.right;
+        public Vector3 boiler4s2WorldPos = new Vector3(33.5f, 1.8f, -13.5f);
+        public Vector3[] metalCreakAnchors;
+        public Vector3 kievskyDirWorld = new Vector3(-0.35f, 0f, -0.93f);
         public float masterVolume = 0.25f;
 
         static DistrictAudioController instance;
@@ -28,6 +31,10 @@ namespace Dorogomilovo
         AudioSource courtyardAmbience;
         AudioSource embankmentAmbience;
         AudioSource footstepSource;
+        AudioSource boilerHumSource;
+        AudioSource canopyWindSource;
+        AudioSource metalCreakSource;
+        AudioSource distantTrainSource;
         CharacterController motor;
 
         AudioClip[] snowStepClips;
@@ -36,6 +43,10 @@ namespace Dorogomilovo
         AudioClip[] woodStepClips;
         AudioClip slidingGateClip;
         AudioClip wicketClip;
+        AudioClip boilerHumClip;
+        AudioClip canopyWindClip;
+        AudioClip metalCreakClip;
+        AudioClip distantTrainClip;
 
         bool isMuted;
         bool initialized;
@@ -46,12 +57,20 @@ namespace Dorogomilovo
         float nextStrideJitter = 1.0f;
         float lastStepTime = -10f;
         float maxSnowPeakMeasured;
+        float maxSpatialPeakMeasured;
+        float windGustTimer = 11f;
+        float metalCreakTimer = 28f;
+        float distantTrainTimer = 42f;
         Vector3 lastPos;
 
         public static bool IsMuted => instance != null && instance.isMuted;
         public int SnowClipCount => snowStepClips != null ? snowStepClips.Length : 0;
         public float MaxSnowPeak => maxSnowPeakMeasured;
         public float FootstepGainScale => DefaultFootstepGainScale;
+        public int SpatialAudioClipCount => (boilerHumClip ? 1 : 0) + (canopyWindClip ? 1 : 0) + (metalCreakClip ? 1 : 0) + (distantTrainClip ? 1 : 0);
+        public float MaxSpatialAudioPeak => maxSpatialPeakMeasured;
+        public bool BoilerHumSourcePresent => boilerHumSource != null;
+        public int SpatialEmitterCount => (boilerHumSource ? 1 : 0) + (canopyWindSource ? 1 : 0) + (metalCreakSource ? 1 : 0) + (distantTrainSource ? 1 : 0);
 
         void Start()
         {
@@ -73,8 +92,31 @@ namespace Dorogomilovo
             footstepSource.spatialBlend = 0f;
             footstepSource.playOnAwake = false;
 
+            // VIS-008: 4 reusable chamber 3D spatial audio sources (0 GC in Update, all respect M mute)
+            boilerHumSource = CreateSpatialSource("SpatialAudio — Boiler 4s2 Hum", boiler4s2WorldPos, boilerHumClip, 1.0f, 2.5f, 18f, true);
+            canopyWindSource = CreateSpatialSource("SpatialAudio — Canopy Wind Gust", transform.position + new Vector3(6f, 5f, 4f), canopyWindClip, 0.75f, 4f, 28f, false);
+            metalCreakSource = CreateSpatialSource("SpatialAudio — Metal Gate Creak", boiler4s2WorldPos, metalCreakClip, 1.0f, 2f, 22f, false);
+            distantTrainSource = CreateSpatialSource("SpatialAudio — Kievsky Distant Train", transform.position + kievskyDirWorld.normalized * 28f, distantTrainClip, 0.85f, 12f, 65f, false);
+
             lastPos = transform.position;
             initialized = true;
+        }
+
+        AudioSource CreateSpatialSource(string childName, Vector3 worldPos, AudioClip clip, float spatialBlend, float minDist, float maxDist, bool loop)
+        {
+            var go = new GameObject(childName);
+            go.transform.position = worldPos;
+            var src = go.AddComponent<AudioSource>();
+            src.clip = clip;
+            src.loop = loop;
+            src.playOnAwake = false;
+            src.spatialBlend = spatialBlend;
+            src.rolloffMode = AudioRolloffMode.Logarithmic;
+            src.minDistance = minDist;
+            src.maxDistance = maxDist;
+            src.volume = 0f;
+            if (loop && clip) src.Play();
+            return src;
         }
 
         void OnDestroy()
@@ -101,7 +143,61 @@ namespace Dorogomilovo
             if (embankmentAmbience)
                 embankmentAmbience.volume = muteMul * eveningMul * Mathf.Lerp(0.06f, 0.32f, riverBlend);
 
+            UpdateSpatialCourtyardAudio(muteMul, eveningMul);
             UpdateFootsteps(muteMul);
+        }
+
+        void UpdateSpatialCourtyardAudio(float muteMul, float eveningMul)
+        {
+            float dt = Time.deltaTime;
+            bool summer = seasonController && seasonController.CurrentSeason == SeasonKind.Summer;
+            float windSeasonMul = summer ? 0.55f : 1.0f;
+
+            if (boilerHumSource)
+                boilerHumSource.volume = muteMul * 0.26f;
+
+            if (canopyWindSource)
+            {
+                canopyWindSource.volume = muteMul * windSeasonMul * 0.22f;
+                windGustTimer -= dt;
+                if (windGustTimer <= 0f && muteMul > 0.001f && canopyWindClip)
+                {
+                    windGustTimer = UnityEngine.Random.Range(11f, 22f);
+                    float ang = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
+                    float dist = UnityEngine.Random.Range(5f, 12f);
+                    canopyWindSource.transform.position = transform.position + new Vector3(Mathf.Cos(ang) * dist, UnityEngine.Random.Range(4f, 7f), Mathf.Sin(ang) * dist);
+                    canopyWindSource.pitch = UnityEngine.Random.Range(0.88f, 1.12f);
+                    canopyWindSource.PlayOneShot(canopyWindClip, 1f);
+                }
+            }
+
+            if (metalCreakSource)
+            {
+                metalCreakSource.volume = muteMul * 0.16f;
+                metalCreakTimer -= dt;
+                if (metalCreakTimer <= 0f && muteMul > 0.001f && metalCreakClip)
+                {
+                    metalCreakTimer = UnityEngine.Random.Range(28f, 55f);
+                    if (metalCreakAnchors != null && metalCreakAnchors.Length > 0)
+                        metalCreakSource.transform.position = metalCreakAnchors[UnityEngine.Random.Range(0, metalCreakAnchors.Length)];
+                    metalCreakSource.pitch = UnityEngine.Random.Range(0.92f, 1.08f);
+                    metalCreakSource.PlayOneShot(metalCreakClip, 1f);
+                }
+            }
+
+            if (distantTrainSource)
+            {
+                distantTrainSource.volume = muteMul * eveningMul * 0.20f;
+                distantTrainTimer -= dt;
+                if (distantTrainTimer <= 0f && muteMul > 0.001f && distantTrainClip)
+                {
+                    distantTrainTimer = UnityEngine.Random.Range(45f, 85f);
+                    Vector3 dir = kievskyDirWorld.sqrMagnitude > 0.01f ? kievskyDirWorld.normalized : Vector3.forward;
+                    distantTrainSource.transform.position = transform.position + dir * 28f;
+                    distantTrainSource.pitch = UnityEngine.Random.Range(0.96f, 1.04f);
+                    distantTrainSource.PlayOneShot(distantTrainClip, 1f);
+                }
+            }
         }
 
         void UpdateFootsteps(float muteMul)
@@ -242,6 +338,142 @@ namespace Dorogomilovo
 
             slidingGateClip = BuildGateClip("Gate_Slide", 1.85f, 145f, 1721);
             wicketClip = BuildGateClip("Gate_Wicket", 0.65f, 340f, 1722);
+
+            // VIS-008: Chamber spatial courtyard audio clips (0% raw white noise, strict peak <= 0.28f)
+            maxSpatialPeakMeasured = 0f;
+            boilerHumClip = BuildBoilerHumLoop("Boiler_4s2_Hum", 6.0f, 3101, out float pk1);
+            canopyWindClip = BuildCanopyWindGust("Canopy_Wind_Gust", 3.8f, 3102, out float pk2);
+            metalCreakClip = BuildMetalCreak("Metal_Gate_Creak", 1.15f, 3103, out float pk3);
+            distantTrainClip = BuildDistantTrain("Kievsky_Distant_Train", 5.5f, 3104, out float pk4);
+            maxSpatialPeakMeasured = Mathf.Max(Mathf.Max(pk1, pk2), Mathf.Max(pk3, pk4));
+        }
+
+        static AudioClip BuildBoilerHumLoop(string name, float seconds, int seed, out float measuredPeak)
+        {
+            const int sr = 22050;
+            int count = Mathf.RoundToInt(sr * seconds);
+            var data = new float[count];
+            var rng = new System.Random(seed);
+            float aLp = Mathf.Clamp01(2f * Mathf.PI * 95f / sr);
+            float aHp = Mathf.Clamp01(2f * Mathf.PI * 35f / sr);
+            float lp1 = 0f, lp2 = 0f, lp3 = 0f, hpLp = 0f, rawPeak = 1e-4f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = (float)i / sr;
+                float n = (float)(rng.NextDouble() * 2.0 - 1.0);
+                lp1 += aLp * (n - lp1); lp2 += aLp * (lp1 - lp2); lp3 += aLp * (lp2 - lp3);
+                hpLp += aHp * (lp3 - hpLp);
+                float burner = lp3 - hpLp;
+                float mains = Mathf.Sin(2f * Mathf.PI * 50f * t) * 0.45f
+                            + Mathf.Sin(2f * Mathf.PI * 100f * t + 0.6f) * 0.25f
+                            + Mathf.Sin(2f * Mathf.PI * 150f * t + 1.1f) * 0.10f;
+                float s = mains * 0.55f + burner * 2.4f;
+                data[i] = s;
+                float a = Mathf.Abs(s); if (a > rawPeak) rawPeak = a;
+            }
+            const float target = 0.24f;
+            measuredPeak = 0f;
+            for (int i = 0; i < count; i++) { data[i] *= target / rawPeak; float a = Mathf.Abs(data[i]); if (a > measuredPeak) measuredPeak = a; }
+            int fade = Mathf.RoundToInt(sr * 0.45f);
+            for (int i = 0; i < fade; i++)
+            {
+                float u = (float)i / fade;
+                data[count - fade + i] = data[count - fade + i] * Mathf.Cos(0.5f * Mathf.PI * u) + data[i] * Mathf.Sin(0.5f * Mathf.PI * u);
+            }
+            var clip = AudioClip.Create(name, count, 1, sr, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        static AudioClip BuildCanopyWindGust(string name, float seconds, int seed, out float measuredPeak)
+        {
+            const int sr = 22050;
+            int count = Mathf.RoundToInt(sr * seconds);
+            var data = new float[count];
+            var rng = new System.Random(seed);
+            float aHp = Mathf.Clamp01(2f * Mathf.PI * 160f / sr);
+            float hpLp = 0f, lp1 = 0f, lp2 = 0f, rawPeak = 1e-4f;
+            for (int i = 0; i < count; i++)
+            {
+                float tNorm = (float)i / count;
+                float env = Mathf.Sin(Mathf.PI * tNorm); env *= env;
+                float cutoff = Mathf.Lerp(340f, 620f, env);
+                float aLp = Mathf.Clamp01(2f * Mathf.PI * cutoff / sr);
+                float n = (float)(rng.NextDouble() * 2.0 - 1.0);
+                hpLp += aHp * (n - hpLp);
+                float hp = n - hpLp;
+                lp1 += aLp * (hp - lp1); lp2 += aLp * (lp1 - lp2);
+                float s = lp2 * env;
+                data[i] = s;
+                float a = Mathf.Abs(s); if (a > rawPeak) rawPeak = a;
+            }
+            const float target = 0.25f;
+            measuredPeak = 0f;
+            for (int i = 0; i < count; i++) { data[i] *= target / rawPeak; float a = Mathf.Abs(data[i]); if (a > measuredPeak) measuredPeak = a; }
+            var clip = AudioClip.Create(name, count, 1, sr, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        static AudioClip BuildMetalCreak(string name, float seconds, int seed, out float measuredPeak)
+        {
+            const int sr = 22050;
+            int count = Mathf.RoundToInt(sr * seconds);
+            var data = new float[count];
+            float p1 = 0f, p2 = 0f, lp = 0f, rawPeak = 1e-4f;
+            float aLp = Mathf.Clamp01(2f * Mathf.PI * 1100f / sr);
+            for (int i = 0; i < count; i++)
+            {
+                float t = (float)i / sr;
+                float u = (float)i / count;
+                float f1 = Mathf.Lerp(640f, 600f, u) * (1f + 0.03f * Mathf.Sin(2f * Mathf.PI * 8.5f * t));
+                float f2 = Mathf.Lerp(860f, 810f, u);
+                p1 += 2f * Mathf.PI * f1 / sr;
+                p2 += 2f * Mathf.PI * f2 / sr;
+                float env = Mathf.Sin(Mathf.PI * u) * (0.65f + 0.35f * Mathf.Sin(2f * Mathf.PI * 9.0f * t));
+                float s = (Mathf.Sin(p1) * 0.65f + Mathf.Sin(p2) * 0.35f) * env;
+                lp += aLp * (s - lp);
+                data[i] = lp;
+                float a = Mathf.Abs(lp); if (a > rawPeak) rawPeak = a;
+            }
+            const float target = 0.22f;
+            measuredPeak = 0f;
+            for (int i = 0; i < count; i++) { data[i] *= target / rawPeak; float a = Mathf.Abs(data[i]); if (a > measuredPeak) measuredPeak = a; }
+            var clip = AudioClip.Create(name, count, 1, sr, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        static AudioClip BuildDistantTrain(string name, float seconds, int seed, out float measuredPeak)
+        {
+            const int sr = 22050;
+            int count = Mathf.RoundToInt(sr * seconds);
+            var data = new float[count];
+            var rng = new System.Random(seed);
+            float aRail = Mathf.Clamp01(2f * Mathf.PI * 180f / sr);
+            float aHorn = Mathf.Clamp01(2f * Mathf.PI * 480f / sr);
+            float lp1 = 0f, lp2 = 0f, hLp = 0f, rawPeak = 1e-4f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = (float)i / sr;
+                float u = (float)i / count;
+                float env = Mathf.Sin(Mathf.PI * u);
+                float n = (float)(rng.NextDouble() * 2.0 - 1.0);
+                lp1 += aRail * (n - lp1); lp2 += aRail * (lp1 - lp2);
+                float clack = 0.65f + 0.35f * Mathf.Pow(Mathf.Max(0f, Mathf.Sin(2f * Mathf.PI * 2.2f * t)), 4f);
+                float hornEnv = (t > 1.4f && t < 3.2f) ? Mathf.Sin(Mathf.PI * (t - 1.4f) / 1.8f) : 0f;
+                float hornRaw = (Mathf.Sin(2f * Mathf.PI * 295f * t) * 0.55f + Mathf.Sin(2f * Mathf.PI * 370f * t) * 0.45f) * hornEnv * 0.32f;
+                hLp += aHorn * (hornRaw - hLp);
+                float s = (lp2 * clack * 1.8f + hLp) * env;
+                data[i] = s;
+                float a = Mathf.Abs(s); if (a > rawPeak) rawPeak = a;
+            }
+            const float target = 0.25f;
+            measuredPeak = 0f;
+            for (int i = 0; i < count; i++) { data[i] *= target / rawPeak; float a = Mathf.Abs(data[i]); if (a > measuredPeak) measuredPeak = a; }
+            var clip = AudioClip.Create(name, count, 1, sr, false);
+            clip.SetData(data, 0);
+            return clip;
         }
 
         /// <summary>

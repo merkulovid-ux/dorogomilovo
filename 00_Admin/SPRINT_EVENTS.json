@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 20,
+  "current_sprint": 21,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -679,6 +679,41 @@
       ],
       "stretch": [],
       "capacity_basis": "p0_live_user_rejection_remediation_8sp_4agent_forensic_pbr_swarm",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-23",
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 8,
+      "carryover_sp": 0,
+      "human_acceptance": "pending"
+    },
+    "21": {
+      "status": "closed",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 8,
+      "committed": [
+        {
+          "sprint_id": "S21-01",
+          "backlog_id": "QA-006",
+          "sp": 1
+        },
+        {
+          "sprint_id": "S21-02",
+          "backlog_id": "VIS-005",
+          "sp": 3
+        },
+        {
+          "sprint_id": "S21-03",
+          "backlog_id": "VIS-007",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S21-04",
+          "backlog_id": "VIS-008",
+          "sp": 2
+        }
+      ],
+      "stretch": [],
+      "capacity_basis": "conservative_8sp_median_4agent_pbr21_swarm_weather_noskov_atmosphere",
       "start_date": "2026-12-09",
       "end_date": "2026-12-23",
       "timezone": "Europe/Moscow",
@@ -1718,6 +1753,57 @@
       "at": "2026-12-09T21:37:00+00:00",
       "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
       "result": "implementation 8/8, 16 consecutive sprints 0 carryover, rolling velocity 8.00 SP/cycle (S18-S20), Sprint 21 capacity hypothesis 8 SP (VIS-005, VIS-007, VIS-008, QA-006)"
+    },
+    {
+      "sprint": 21,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "4_agent_inter_sprint_pbr_swarm_with_skills",
+      "trigger": "Before Sprint 21 Planning",
+      "at": "2026-12-09T21:48:00+00:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_21_2026-12-09.md",
+      "result": "4-agent PBR21 swarm audited Intel UHD 0x4628 constraints (no APV GPU voxelization -> LightProbeGroup ~95 + 4 ReflectionProbes + AtmosphericOvercastSky + DistrictWeatherLit + 2x2 snowflake atlas + QualityGovernor), uncovered critical DistrictPostProcessProfile.asset {fileID:0} serialization bug for VIS-007, designed WindFoliage + spindrift + 4s2 steam + 4-layer spatial audio for VIS-008, and mapped 4 Sprint 20 minor polish items into QA-006 (1 SP)"
+    },
+    {
+      "sprint": 21,
+      "kind": "planning",
+      "status": "completed",
+      "at": "2026-12-09T21:49:00+00:00",
+      "artifact": "SPRINT_21.md",
+      "actor": "Scrum Master + 4-agent PBR21 Swarm",
+      "result": "Sprint 21 planned (8 SP): QA-006 (1), VIS-005 (3), VIS-007 (2), VIS-008 (2); mandatory Blender + 14 Winter GPU Unity QA cameras (12 day + 2 evening), live DX11 Smoke QA & 4-role Review Swarm"
+    },
+    {
+      "sprint": 21,
+      "kind": "review",
+      "status": "completed",
+      "execution": "4_role_team_swarm_review_with_4_personas_14_winter_gpu_renders_and_live_dx11_smoke",
+      "trigger": "Sprint 21 8/8 SP implemented (QA-006, VIS-005, VIS-007, VIS-008)",
+      "template": "00_Admin/SPRINT_REVIEW_TEMPLATE.md",
+      "at": "2026-12-09T22:20:00+00:00",
+      "artifact": "SPRINT_21_REVIEW.md",
+      "result": "8/8 implementation SP (QA-006, VIS-005, VIS-007, VIS-008 needs_review, technical_verification=PASS, ai_review=PASS_WITH_REMARKS, human_acceptance=pending); VIS005_SHADER_COMPILE_PASS shaders=5; VIS007_POSTPROCESS_PASS components=5; SEASON_WALL_GUARD unsafe=0; WALKABILITY 24/24; light_probes=88; 14 GPU Winter PNGs inspected; live DX11 SMOKE_QA_PASS dur=36.22s renderScale=0.92 spatialEmitterCount=4 maxSpatialAudioPeak=0.25 player.log=0 errors"
+    },
+    {
+      "sprint": 21,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "full_template_retrospective_with_4_role_swarm_findings",
+      "trigger": "After Sprint 21 Review",
+      "template": "00_Admin/SPRINT_RETROSPECTIVE_TEMPLATE.md",
+      "at": "2026-12-09T22:21:00+00:00",
+      "artifact": "SPRINT_21_RETROSPECTIVE.md",
+      "result": "17th consecutive 0-carryover sprint; fixed Unity Start-Process -Wait rule in PowerShell, logged 7 specific shader/LookDev/bench polish items for Sprint 22, created 00_Admin/CODEX_HANDOFF.md"
+    },
+    {
+      "sprint": 21,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actuals_recalculated",
+      "trigger": "After Sprint 21 Review and Retrospective",
+      "at": "2026-12-09T22:22:00+00:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "implementation 8/8, 17 consecutive sprints 0 carryover, rolling velocity 8.00 SP/cycle (S19-S21), Sprint 22 capacity hypothesis 8 SP (VIS-006 + Sprint 21 review polish + H4-010C or ENV-003D)"
     }
   ]
 }

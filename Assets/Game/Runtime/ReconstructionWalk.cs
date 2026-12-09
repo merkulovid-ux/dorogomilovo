@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace Dorogomilovo
 {
@@ -89,6 +90,30 @@ namespace Dorogomilovo
     }
 
     [Serializable]
+    public sealed class QaSmokeAtmosphereReport
+    {
+        public bool fpsGovernorPresent;
+        public float renderScale;
+        public bool fogEnabled;
+        public float winterWeightWinter;
+        public float winterWeightSummer;
+        public bool precipDomeActive;
+        public bool postProcessVolumePresent;
+        public bool mainCameraPostProcessing;
+        public bool hasTonemapping;
+        public float vignetteIntensity;
+        public float filmGrainIntensity;
+        public bool hasBloom;
+        public int spatialEmitterCount;
+        public int spatialAudioClipCount;
+        public float maxSpatialAudioPeak;
+        public bool boilerHumEmitterPresent;
+        public int steamParticleCount;
+        public bool spindriftParticlePresent;
+        public bool windShaderActive;
+    }
+
+    [Serializable]
     public sealed class QaSmokeReport
     {
         public string schemaVersion;
@@ -103,6 +128,7 @@ namespace Dorogomilovo
         public QaSmokeUmbraReport umbra;
         public QaSmokeWaypointReport[] waypoints;
         public QaSmokeSeasonsReport seasons;
+        public QaSmokeAtmosphereReport atmosphere;
         public QaSmokeGateReport[] gates;
         public QaSmokeLogsReport runtimeLogs;
         public string[] screenshots;
@@ -336,7 +362,8 @@ namespace Dorogomilovo
 
             if (toastTimer > 0f && !string.IsNullOrEmpty(toastMessage))
             {
-                GUI.Box(new Rect((Screen.width - 420f) * 0.5f, 82f, 420f, 30f), toastMessage, barStyle);
+                // QA-006: Clean 22px vertical clearance below top control bar (y=74 -> y=96)
+                GUI.Box(new Rect((Screen.width - 420f) * 0.5f, 96f, 420f, 30f), toastMessage, barStyle);
             }
 
             if (nearestGate != null)
@@ -361,6 +388,9 @@ namespace Dorogomilovo
             var seasonCtrl = FindFirstObjectByType<SeasonController>();
             var nightCtrl = FindFirstObjectByType<SeasonNightGlowController>();
             var audioCtrl = FindFirstObjectByType<DistrictAudioController>();
+            var govCtrl = FindFirstObjectByType<DorogomilovoQualityGovernor>();
+            float winterWeightInWinter = Shader.GetGlobalFloat("_DorogomilovoWinterWeight");
+            bool precipDomeInWinter = seasonCtrl && seasonCtrl.winterSnowfallParticles && seasonCtrl.winterSnowfallParticles.isPlaying;
 
             // Pipeline & shader validity check
             var badShaders = new List<string>();
@@ -511,6 +541,7 @@ namespace Dorogomilovo
             if (seasonCtrl) seasonCtrl.ApplySeason(SeasonKind.Summer);
             yield return new WaitForSeconds(0.65f);
             bool summerApplied = seasonCtrl && seasonCtrl.CurrentSeason == SeasonKind.Summer;
+            float winterWeightInSummer = Shader.GetGlobalFloat("_DorogomilovoWinterWeight");
             int summerActive = seasonCtrl ? seasonCtrl.SummerNodesActiveCount : 0;
             bool winterInactive = seasonCtrl && seasonCtrl.WinterNodesActiveCount == 0;
             bool snowStopped = !seasonCtrl || !seasonCtrl.winterSnowfallParticles || !seasonCtrl.winterSnowfallParticles.isPlaying;
@@ -540,6 +571,47 @@ namespace Dorogomilovo
                 snowClipCount = audioCtrl ? audioCtrl.SnowClipCount : 0,
                 maxSnowPeak = audioCtrl ? audioCtrl.MaxSnowPeak : 0f,
                 footstepGainScale = audioCtrl ? audioCtrl.FootstepGainScale : 0f,
+            };
+
+            // Sprint 21 (QA-006 / VIS-005 / VIS-007 / VIS-008): Atmosphere & Micro-Motion telemetry
+            var ppVol = FindFirstObjectByType<Volume>();
+            var ppProf = ppVol ? (ppVol.profile ? ppVol.profile : ppVol.sharedProfile) : null;
+            bool hasTone = ppProf && ppProf.TryGet<Tonemapping>(out _);
+            bool hasBloom = ppProf && ppProf.TryGet<Bloom>(out _);
+            float vigInt = (ppProf && ppProf.TryGet<Vignette>(out var vigComp)) ? vigComp.intensity.value : 0f;
+            float grainInt = (ppProf && ppProf.TryGet<FilmGrain>(out var grainComp)) ? grainComp.intensity.value : 0f;
+            var mainCamData = view ? view.GetUniversalAdditionalCameraData() : null;
+            bool windActive = false;
+            foreach (var r in allRenderers)
+            {
+                if (!r || r.sharedMaterials == null) continue;
+                foreach (var m in r.sharedMaterials)
+                    if (m && m.shader && m.shader.name == "Dorogomilovo/WindFoliage" && m.shader.isSupported)
+                    { windActive = true; break; }
+                if (windActive) break;
+            }
+            var urpCurrent = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+            var atmosphereReport = new QaSmokeAtmosphereReport
+            {
+                fpsGovernorPresent = govCtrl != null,
+                renderScale = urpCurrent ? urpCurrent.renderScale : 1f,
+                fogEnabled = RenderSettings.fog,
+                winterWeightWinter = winterWeightInWinter,
+                winterWeightSummer = winterWeightInSummer,
+                precipDomeActive = precipDomeInWinter,
+                postProcessVolumePresent = ppVol != null && ppProf != null,
+                mainCameraPostProcessing = mainCamData != null && mainCamData.renderPostProcessing,
+                hasTonemapping = hasTone,
+                vignetteIntensity = vigInt,
+                filmGrainIntensity = grainInt,
+                hasBloom = hasBloom,
+                spatialEmitterCount = audioCtrl ? audioCtrl.SpatialEmitterCount : 0,
+                spatialAudioClipCount = audioCtrl ? audioCtrl.SpatialAudioClipCount : 0,
+                maxSpatialAudioPeak = audioCtrl ? audioCtrl.MaxSpatialAudioPeak : 0f,
+                boilerHumEmitterPresent = audioCtrl && audioCtrl.BoilerHumSourcePresent,
+                steamParticleCount = (seasonCtrl && seasonCtrl.boilerSteamParticles) ? 1 : 0,
+                spindriftParticlePresent = seasonCtrl && seasonCtrl.winterSpindriftParticles != null,
+                windShaderActive = windActive,
             };
 
             // Step 6: F2 (South Gate, Day) + InteractiveGate.Toggle() on all gates
@@ -634,6 +706,7 @@ namespace Dorogomilovo
                 umbra = umbraReport,
                 waypoints = wpReports.ToArray(),
                 seasons = seasonsReport,
+                atmosphere = atmosphereReport,
                 gates = gateReports.ToArray(),
                 runtimeLogs = new QaSmokeLogsReport
                 {
