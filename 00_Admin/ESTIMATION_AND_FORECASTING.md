@@ -233,3 +233,9 @@ FORECAST_UPDATED_AFTER_SPRINT_22
 8 SP committed, 0 SP принято по DoD, carryover 8 SP. Диагностические артефакты и частичная реализация света имеют собственные receipts. Rolling implementation velocity S21–23 = (8 + 8 + 0)/3 = 5,33 SP. Предварительная capacity 5 SP. Два независимых инкремента: свет 2 SP, первый замер и одна проверяемая оптимизация PERF-003 3 SP. Три геометрические карточки ждут источника и не занимают WIP. Human-accepted capacity not_measured.
 
 FORECAST_UPDATED_AFTER_SPRINT_23
+
+## После Sprint 24 · 12.12.2026
+
+S22–24 дают (8 + 0 + 0) / 3 = 2,67 SP. Рабочий прогноз 2 SP с учётом досрочного завершения. Вернуть 5 SP на уточнение. Приоритет одного прохода E5 в штатном Player. Пользовательская скорость не измерена.
+
+FORECAST_UPDATED_AFTER_SPRINT_24

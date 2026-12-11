@@ -373,3 +373,17 @@ DEF-23-04: два рендера чернового контура −4,5 м п�
 Sprint 23 закрыт с переносом после Review и Retro. Три карточки waiting_source, свет переносится в следующую итерацию. Forecast 5 SP.
 
 Next Scrum event: Sprint 24 Planning
+
+Sprint 24 открыт после gate, capacity 5 SP. WIP 1 — DEF-23-02; затем PERF-003.
+
+Next Scrum event: Sprint 24 Development
+
+## Sprint 24 закрыт · 12.12.2026
+
+WIP 0. Перенос 5 SP, приёмка pending, выпуск удержан. Открой SPRINT_24_REVIEW.md, SPRINT_24_RETROSPECTIVE.md и 00_Admin/GPT63_ASTRA.md. Следующее событие — Planning 25. Прогноз 2 SP. До выбора объёма отдели проверку E5 от обхода всех входов.
+
+1. Проверь git status, процессы Unity и Blender и SHA256.txt в Evidence/Sprint24/DEF-23-02/synchronized-perf. Смотри pairs.jpg и player.log. Не публикуй исходные снимки и сборки.
+2. DEF-23-02. В UnifiedDistrictV41Build и SeasonNightGlowController есть кандидат замены стекла. Сравни штатную сцену с Assets/TemporaryEntryLightQA/Editor/TemporaryEntryLightQABuild.cs. Не переноси тестовый контроллер в игру. Сохрани рабочую версию, собери рядом штатным методом. Проверь E5 с подхода и снизу, соседний вход, Courtyard 01 на двух дистанциях без ForceLOD, день → вечер → день. Откат при исчезновении света или дневном свечении.
+3. PERF-003 после интеграции. Сравни обычные интервалы DX11 на том же маршруте. 80 м оставить базой. CSV измеряет синхронный рендер, F5 ухудшился по медиане. Проверь Governor отдельно. Геометрию DEF-23-03/04/07 оставить waiting_source.
+
+Next Scrum event: Sprint 25 Planning

@@ -477,7 +477,10 @@ namespace Dorogomilovo.Editor
                                 new LODLevel(0.14f, 0.40f),
                                 new LODLevel(0.03f, 0.15f)
                             };
-                        LODGenerator.GenerateLODs(renderer.gameObject, lodLevels, false, simpOpts);
+                        // The levels above do not supply explicit renderer arrays.
+                        // Collect this fixture's renderer so its glass and bulb reach the LODs.
+                        bool collectLampRenderer = renderer.name == "CC0 :: StreetLamp Courtyard 01";
+                        LODGenerator.GenerateLODs(renderer.gameObject, lodLevels, collectLampRenderer, simpOpts);
                         lodGroups++;
                     }
                     catch (Exception ex)
@@ -934,6 +937,19 @@ namespace Dorogomilovo.Editor
             nightCtrl.mainDirectionalLight = light;
             nightCtrl.reflectionProbes = new[] { probeCourtyard, probeCourtyardNorth, probeEmbankment, probeRiver };
             nightCtrl.eveningLightsRoot = eveningLightsRoot;
+            if (unlitShader)
+            {
+                string path = MatDir + "CourtyardLampEveningGlass.mat";
+                var glass = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (!glass)
+                {
+                    glass = new Material(unlitShader);
+                    AssetDatabase.CreateAsset(glass, path);
+                }
+                glass.SetColor("_BaseColor", new Color(1f, 0.66f, 0.36f));
+                EditorUtility.SetDirty(glass);
+                nightCtrl.courtyardLampEveningGlass = glass;
+            }
             nightCtrl.postProcessVolume = ppVol;
             nightCtrl.CaptureInitialState();
             Debug.Log("SEASON005_NIGHT_CONTROLLER_CONFIGURED shader=" + (windowNightShader != null ? windowNightShader.name : "MISSING") + " emissive_mats=" + nightCtrl.EmissiveMaterialCount);

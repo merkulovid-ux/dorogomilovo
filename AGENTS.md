@@ -58,8 +58,8 @@ Use targeted reads and bounded output; brief updates only on meaningful findings
 
 При выборе и запуске инструментов применять [00_Admin/TOOL_USAGE_RULES.md](00_Admin/TOOL_USAGE_RULES.md). Проверенный статус версий и ограничения среды ведутся в Evidence/ToolSurveyInstall20261123/INSTALLATION.md.
 
-## Профиль GPT-6.2
-Для постановки задач и выбора промпта роли используй [профиль DorogomilovoUnity](.ai-workspace/supplemental-standards/workspace_standards/DOROGOMILOVO_GPT62_WORKING_PROFILE.md).
+## Работа с GPT-6.3 Astra
+[Профиль GPT-6.3 Astra](00_Admin/GPT63_ASTRA.md) задаёт формат задачи, поручения ролям и проверку результата.
 
 ## GitHub и правила синхронизации спринтов — перенесено из Dogapp 2026-11-30
 - Репозиторий `https://github.com/merkulovid-ux/dorogomilovo` — **публичный**. Применять `00_Admin/GIT_TRACKING_POLICY.md` и `00_Admin/SPRINT_CLOSE_GIT_HYGIENE.md`: запрещено пушить секреты, `/References/`, `/ArtSource/`, `/Evidence/`, `/Builds/`, `.venv`, бинарники `.blend`/`.fbx`/`.png`/`.exe`/`.dll`.

@@ -22,6 +22,7 @@ namespace Dorogomilovo
         public Light mainDirectionalLight;
         public ReflectionProbe[] reflectionProbes;
         public GameObject eveningLightsRoot;
+        public Material courtyardLampEveningGlass;
         public Volume postProcessVolume;
         public SeasonController seasonController;
         public bool startInEvening;
@@ -50,6 +51,8 @@ namespace Dorogomilovo
         }
 
         readonly List<EmissiveEntry> emissiveEntries = new List<EmissiveEntry>();
+        readonly List<(MeshRenderer renderer, Material[] day, Material[] evening)> courtyardGlass =
+            new List<(MeshRenderer, Material[], Material[])>();
 
         static readonly (string token, Color color, bool useBaseMap)[] EveningMaterialTargets =
         {
@@ -93,6 +96,7 @@ namespace Dorogomilovo
         {
             Shader.SetGlobalFloat(NightWeightShaderId, 0f);
             RestoreEmissiveMaterials();
+            ApplyCourtyardGlass(false);
         }
 
         public void SetDayBaseline(
@@ -157,14 +161,27 @@ namespace Dorogomilovo
         void CollectEmissiveMaterials()
         {
             emissiveEntries.Clear();
+            courtyardGlass.Clear();
             var seen = new HashSet<Material>();
             var renderers = FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            var courtyardLamp = Application.isPlaying ? GameObject.Find("CC0 :: StreetLamp Courtyard 01") : null;
+            var courtyardLamp = Application.isPlaying || courtyardLampEveningGlass
+                ? GameObject.Find("CC0 :: StreetLamp Courtyard 01") : null;
             foreach (var r in renderers)
             {
                 if (!r) continue;
                 var mats = Application.isPlaying ? r.materials : r.sharedMaterials;
                 if (mats == null) continue;
+                bool isCourtyardLamp = courtyardLamp && r.transform.IsChildOf(courtyardLamp.transform);
+                if (isCourtyardLamp && courtyardLampEveningGlass)
+                {
+                    int slot = Array.FindIndex(mats, IsCourtyardLampGlass);
+                    if (slot >= 0)
+                    {
+                        var evening = (Material[])mats.Clone();
+                        evening[slot] = courtyardLampEveningGlass;
+                        courtyardGlass.Add((r, mats, evening));
+                    }
+                }
                 foreach (var mat in mats)
                 {
                     if (!mat || !seen.Add(mat)) continue;
@@ -173,16 +190,16 @@ namespace Dorogomilovo
                         RegisterEmissive(mat, new Color(2.60f, 1.90f, 1.15f), false);
                         continue;
                     }
-                    if (courtyardLamp && r.transform.IsChildOf(courtyardLamp.transform) &&
+                    if (Application.isPlaying && isCourtyardLamp &&
                         mat.name.StartsWith("street_lamp_01_bulb", StringComparison.Ordinal))
                     {
                         RegisterEmissive(mat, new Color(2.30f, 1.75f, 1.05f), false);
                         continue;
                     }
-                    if (courtyardLamp && r.transform.IsChildOf(courtyardLamp.transform) &&
-                        mat.name.StartsWith("street_lamp_01_glass", StringComparison.Ordinal))
+                    if (isCourtyardLamp && IsCourtyardLampGlass(mat))
                     {
-                        RegisterEmissive(mat, new Color(1.45f, 1.10f, 0.68f), false);
+                        if (!courtyardLampEveningGlass)
+                            RegisterEmissive(mat, new Color(1.45f, 1.10f, 0.68f), false);
                         continue;
                     }
                     string normName = mat.name.Replace('_', ' ');
@@ -197,6 +214,16 @@ namespace Dorogomilovo
                     }
                 }
             }
+        }
+
+        static bool IsCourtyardLampGlass(Material material) =>
+            material && material.name.StartsWith("street_lamp_01_glass", StringComparison.Ordinal);
+
+        void ApplyCourtyardGlass(bool evening)
+        {
+            foreach (var entry in courtyardGlass)
+                if (entry.renderer)
+                    entry.renderer.sharedMaterials = evening ? entry.evening : entry.day;
         }
 
         void RegisterEmissive(Material material, Color color, bool useBaseMap)
@@ -235,6 +262,7 @@ namespace Dorogomilovo
 
             if (eveningLightsRoot)
                 eveningLightsRoot.SetActive(evening);
+            ApplyCourtyardGlass(evening);
 
             // VIS-009: Bloom & LiftGammaGain are managed centrally by SeasonController.ApplyPostProcessLook (no double overwrite!)
 

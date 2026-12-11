@@ -460,6 +460,10 @@
     "DEF-23-02": {
       "sp": 2,
       "basis": "Сопоставить свет пятого подъезда и одного ближайшего фонаря в парных кадрах день и вечер, затем проверить переключение режимов."
+    },
+    "PERF-003": {
+      "sp": 3,
+      "basis": "Sprint 24 initial fixed-route profiling and one verified optimization. Other experiments remain in backlog until the baseline discriminates."
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

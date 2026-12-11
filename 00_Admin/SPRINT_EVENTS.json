@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 23,
+  "current_sprint": 24,
   "sprints": {
     "1": {
       "status": "closed_with_carryover",
@@ -785,6 +785,31 @@
       "implementation_done_sp": 0,
       "human_acceptance": "pending",
       "carryover_sp": 8
+    },
+    "24": {
+      "status": "closed_with_carryover",
+      "phase": "awaiting_next_planning",
+      "capacity_sp": 5,
+      "capacity_basis": "sprint23_forecast_5_33_and_pbr24",
+      "committed": [
+        {
+          "sprint_id": "S24-01",
+          "backlog_id": "DEF-23-02",
+          "sp": 2
+        },
+        {
+          "sprint_id": "S24-02",
+          "backlog_id": "PERF-003",
+          "sp": 3
+        }
+      ],
+      "stretch": [],
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-25",
+      "timezone": "Europe/Moscow",
+      "implementation_done_sp": 0,
+      "human_acceptance": "pending",
+      "carryover_sp": 5
     }
   },
   "events": [
@@ -1965,6 +1990,51 @@
       "at": "2026-12-11T08:55:09.107746+03:00",
       "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
       "result": "Rolling implementation velocity 5.33 SP, next hypothesis 5 SP"
+    },
+    {
+      "sprint": 24,
+      "kind": "refinement",
+      "status": "completed",
+      "execution": "evidence_based_pbr_and_planning",
+      "at": "2026-12-11T08:57:37.950748+03:00",
+      "artifact": "00_Admin/PBR_BEFORE_SPRINT_24_2026-12-11.md",
+      "result": "Three independent follow-up reviewers plus prior independent PO recommendation; 5 SP, source-blocked geometry retained"
+    },
+    {
+      "sprint": 24,
+      "kind": "planning",
+      "status": "completed",
+      "execution": "evidence_based_pbr_and_planning",
+      "at": "2026-12-11T08:57:37.950766+03:00",
+      "artifact": "SPRINT_24.md",
+      "result": "DEF-23-02 2 SP, PERF-003 3 SP, WIP 1; reversible integration and same-route profiling"
+    },
+    {
+      "sprint": 24,
+      "kind": "review",
+      "status": "completed",
+      "execution": "actual_evidence_review",
+      "at": "2026-12-12T00:09:43.171695+03:00",
+      "artifact": "SPRINT_24_REVIEW.md",
+      "result": "Isolated warm lamp and five paired views reviewed. Hold. 0/5 SP."
+    },
+    {
+      "sprint": 24,
+      "kind": "retrospective",
+      "status": "completed",
+      "execution": "actual_evidence_review",
+      "at": "2026-12-12T00:09:43.174170+03:00",
+      "artifact": "SPRINT_24_RETROSPECTIVE.md",
+      "result": "Separate frame intervals and synchronized render costs. Split broad DoD before commitment."
+    },
+    {
+      "sprint": 24,
+      "kind": "forecast",
+      "status": "completed",
+      "execution": "actual_evidence_review",
+      "at": "2026-12-12T00:09:43.182677+03:00",
+      "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
+      "result": "2.67 SP rolling, 2 SP recommended"
     }
   ]
 }

@@ -4,6 +4,8 @@ PROCESS-061, 11.11.2026. Форма цикла перенесена из Dogapp;
 
 ## Источники истины
 
+[Профиль GPT-6.3 Astra](GPT63_ASTRA.md) задаёт формат задачи, поручения ролям и проверку результата.
+
 `AGENTS.md` и иерархия инструкций → `BACKLOG.md`/активный sprint → `00_Admin/TEAM_RULES.md` → `.ai-workspace/RECONSTRUCTION_WORKFLOW.md` → только релевантные источники/размеры/код. Managed `.ai-workspace/rules` обслуживаются штатным механизмом; их вручную не менять.
 
 ## Intake → Plan → Implement → Verify → Handoff
