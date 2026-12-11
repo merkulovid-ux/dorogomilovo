@@ -2,8 +2,9 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 24,
+  "current_sprint": 25,
   "sprints": {
+    "25": {"status": "active", "phase": "development", "capacity_sp": 2, "capacity_basis": "S24 forecast", "committed": [{"sprint_id": "S25-01", "backlog_id": "LIGHT-025", "sp": 2}], "stretch": [], "start_date": "2026-12-12", "end_date": "2026-12-26", "timezone": "Europe/Moscow", "implementation_done_sp": 0, "human_acceptance": "pending"},
     "1": {
       "status": "closed_with_carryover",
       "capacity_sp": 8,
@@ -2035,6 +2036,8 @@
       "at": "2026-12-12T00:09:43.182677+03:00",
       "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md",
       "result": "2.67 SP rolling, 2 SP recommended"
-    }
+    },
+    {"sprint": 25, "kind": "refinement", "status": "completed", "execution": "local_evidence_review", "at": "2026-12-12T00:18:57.974180+03:00", "artifact": "00_Admin/PBR_BEFORE_SPRINT_25.md", "result": "Split integrated route from district sweep"},
+    {"sprint": 25, "kind": "planning", "status": "completed", "execution": "local_evidence_review", "at": "2026-12-12T00:18:57.974471+03:00", "artifact": "SPRINT_25.md", "result": "LIGHT-025 2 SP"}
   ]
 }

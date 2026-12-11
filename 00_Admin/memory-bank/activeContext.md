@@ -387,3 +387,6 @@ WIP 0. Перенос 5 SP, приёмка pending, выпуск удержан.
 3. PERF-003 после интеграции. Сравни обычные интервалы DX11 на том же маршруте. 80 м оставить базой. CSV измеряет синхронный рендер, F5 ухудшился по медиане. Проверь Governor отдельно. Геометрию DEF-23-03/04/07 оставить waiting_source.
 
 Next Scrum event: Sprint 25 Planning
+
+Sprint 25 · LIGHT-025 · WIP 1 · Unity Engineer. Проверить штатный Player отдельно.
+Next Scrum event: Sprint 25 Development

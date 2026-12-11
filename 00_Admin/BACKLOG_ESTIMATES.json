@@ -10,6 +10,7 @@
   ],
   "source_of_truth": "SP only; task status remains BACKLOG.json",
   "estimates": {
+    "LIGHT-025": {"sp": 2, "basis": "E5 and Courtyard 01 production scene roundtrip with E4 control"},
     "EXPORT-060": {
       "sp": 5,
       "basis": "Cross-tool comparison with actual import, materials, update stability and profile automation.",
