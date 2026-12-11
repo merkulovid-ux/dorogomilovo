@@ -131,8 +131,27 @@ namespace Dorogomilovo
             if (reflectionProbes == null || reflectionProbes.Length == 0)
                 reflectionProbes = FindObjectsByType<ReflectionProbe>(FindObjectsSortMode.None);
 
+            AlignEntry5Light();
             CollectEmissiveMaterials();
             initialized = true;
+        }
+
+        void AlignEntry5Light()
+        {
+            if (!eveningLightsRoot) return;
+            var entranceLight = eveningLightsRoot.transform.Find("EveningLight — Entry5 Warm");
+            if (!entranceLight) return;
+            foreach (var renderer in FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+            {
+                if (renderer.name != "V41 :: Entry5 lamp frosted face.001") continue;
+                entranceLight.position = renderer.bounds.center - Vector3.up * 0.12f;
+                if (entranceLight.TryGetComponent<Light>(out var light))
+                {
+                    light.intensity = 4f;
+                    light.range = 6f;
+                }
+                return;
+            }
         }
 
         void CollectEmissiveMaterials()
@@ -140,6 +159,7 @@ namespace Dorogomilovo
             emissiveEntries.Clear();
             var seen = new HashSet<Material>();
             var renderers = FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var courtyardLamp = Application.isPlaying ? GameObject.Find("CC0 :: StreetLamp Courtyard 01") : null;
             foreach (var r in renderers)
             {
                 if (!r) continue;
@@ -148,26 +168,49 @@ namespace Dorogomilovo
                 foreach (var mat in mats)
                 {
                     if (!mat || !seen.Add(mat)) continue;
+                    if (Application.isPlaying && r.name == "V41 :: Entry5 lamp frosted face.001")
+                    {
+                        RegisterEmissive(mat, new Color(2.60f, 1.90f, 1.15f), false);
+                        continue;
+                    }
+                    if (courtyardLamp && r.transform.IsChildOf(courtyardLamp.transform) &&
+                        mat.name.StartsWith("street_lamp_01_bulb", StringComparison.Ordinal))
+                    {
+                        RegisterEmissive(mat, new Color(2.30f, 1.75f, 1.05f), false);
+                        continue;
+                    }
+                    if (courtyardLamp && r.transform.IsChildOf(courtyardLamp.transform) &&
+                        mat.name.StartsWith("street_lamp_01_glass", StringComparison.Ordinal))
+                    {
+                        RegisterEmissive(mat, new Color(1.45f, 1.10f, 0.68f), false);
+                        continue;
+                    }
                     string normName = mat.name.Replace('_', ' ');
                     while (normName.Contains("  ")) normName = normName.Replace("  ", " ");
                     foreach (var target in EveningMaterialTargets)
                     {
                         if (normName.IndexOf(target.token, StringComparison.OrdinalIgnoreCase) >= 0)
                         {
-                            emissiveEntries.Add(new EmissiveEntry
-                            {
-                                material = mat,
-                                eveningEmission = target.color,
-                                originalEmission = mat.HasProperty(EmissionColorId) ? mat.GetColor(EmissionColorId) : Color.black,
-                                originalEmissionMap = mat.HasProperty(EmissionMapId) ? mat.GetTexture(EmissionMapId) : null,
-                                useBaseMapAsEmission = target.useBaseMap,
-                                originallyEnabled = mat.IsKeywordEnabled("_EMISSION")
-                            });
+                            RegisterEmissive(mat, target.color, target.useBaseMap);
                             break;
                         }
                     }
                 }
             }
+        }
+
+        void RegisterEmissive(Material material, Color color, bool useBaseMap)
+        {
+            if (!material.HasProperty(EmissionColorId)) return;
+            emissiveEntries.Add(new EmissiveEntry
+            {
+                material = material,
+                eveningEmission = color,
+                originalEmission = material.GetColor(EmissionColorId),
+                originalEmissionMap = material.HasProperty(EmissionMapId) ? material.GetTexture(EmissionMapId) : null,
+                useBaseMapAsEmission = useBaseMap,
+                originallyEnabled = material.IsKeywordEnabled("_EMISSION")
+            });
         }
 
         void RestoreEmissiveMaterials()

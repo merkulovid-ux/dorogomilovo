@@ -182,7 +182,13 @@ namespace Dorogomilovo
                 Teleport(courtyardSpawn);
 
             var args = Environment.GetCommandLineArgs();
-            if (Array.IndexOf(args, "-qa-smoke") >= 0)
+            if (ParseCliValue(args, "-qa-fence-dir=") is string fenceDirectory)
+            {
+                qaSmokeActive = true;
+                Application.runInBackground = true;
+                StartCoroutine(CaptureFenceReview(fenceDirectory));
+            }
+            else if (Array.IndexOf(args, "-qa-smoke") >= 0)
             {
                 qaSmokeActive = true;
                 Application.runInBackground = true;
@@ -195,6 +201,56 @@ namespace Dorogomilovo
             {
                 StartCoroutine(Smoke());
             }
+        }
+
+        IEnumerator CaptureFenceReview(string directory)
+        {
+            Directory.CreateDirectory(directory);
+            yield return null;
+            FindFirstObjectByType<SeasonController>()?.ApplySeason(SeasonKind.Winter);
+            FindFirstObjectByType<SeasonNightGlowController>()?.ApplyEveningState(false);
+            view.fieldOfView = 46.4f;
+            var along = new Vector2(53.57f, 91.37f).normalized;
+            var outward = new Vector2(-along.y, along.x);
+            Vector3 Map(float s, float d, float z)
+            {
+                var point = new Vector2(-31.85f, -40.27f) + along * s + outward * d;
+                return new Vector3(-point.x, z, -point.y);
+            }
+
+            var frames = new[]
+            {
+                ("from_a07", Map(27.5f, 28.5f, 1.64f), Map(2.87f, 30f, 1.05f)),
+                ("along_fence", Map(11.8f, 41.5f, 1.64f), Map(2.87f, 24f, 1.05f)),
+                ("from_a06", Map(14f, 31.5f, 1.64f), Map(2.87f, 30f, 1.05f)),
+            };
+            foreach (var (name, eye, target) in frames)
+            {
+                Teleport(eye - Vector3.up * view.transform.localPosition.y, target);
+                yield return new WaitForSecondsRealtime(0.7f);
+                view.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(target - eye));
+                var previous = RenderTexture.active;
+                var previousTarget = view.targetTexture;
+                var targetTexture = RenderTexture.GetTemporary(900, 600, 24);
+                var frame = new Texture2D(900, 600, TextureFormat.RGB24, false);
+                try
+                {
+                    view.targetTexture = targetTexture;
+                    view.Render();
+                    RenderTexture.active = targetTexture;
+                    frame.ReadPixels(new Rect(0, 0, 900, 600), 0, 0);
+                    File.WriteAllBytes(Path.Combine(directory, $"player-{name}.png"), frame.EncodeToPNG());
+                }
+                finally
+                {
+                    view.targetTexture = previousTarget;
+                    RenderTexture.active = previous;
+                    RenderTexture.ReleaseTemporary(targetTexture);
+                    Destroy(frame);
+                }
+            }
+            Debug.Log($"DEF23_FENCE_PLAYER frames={frames.Length} occlusion={view.useOcclusionCulling}");
+            Application.Quit();
         }
 
         static string ParseCliValue(string[] args, string prefix)

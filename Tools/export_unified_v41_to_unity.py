@@ -249,10 +249,8 @@ def decimate_mesh_datablock(me, ratio: float):
     depsgraph = bpy.context.evaluated_depsgraph_get()
     eval_obj = tmp_obj.evaluated_get(depsgraph)
     new_me = bpy.data.meshes.new_from_object(eval_obj, depsgraph=depsgraph)
-    # Preserve materials cleanly
-    new_me.materials.clear()
-    for m in me.materials:
-        new_me.materials.append(m)
+    # The evaluated mesh carries the source slots and face indices.
+    # Clearing the slots resets every face to slot zero.
     bpy.data.objects.remove(tmp_obj, do_unlink=True)
     return new_me
 

@@ -357,3 +357,19 @@ Next Scrum event: Sprint 22 Development
 ## Закрытие Sprint 22 + Актуализация `CODEX_HANDOFF.md` · 09.12.2026
 Sprint 22 (`8 / 8 SP`, `carryover = 0 SP` — **восемнадцатый спринт подряд**, `WIP = 0`) официально завершён (`SPRINT_22_REVIEW.md`, `SPRINT_22_RETROSPECTIVE.md`, `FORECAST_UPDATED_AFTER_SPRINT_22`, `00_Admin/CODEX_HANDOFF.md`): выполнены `VIS-009` (`2 SP`), `VIS-006` (`3 SP`), `H4-010C` (`3 SP`) (`technical_verification: PASS_WITH_WARNINGS`, `ai_review: CONCERNS_FOR_SPRINT23`, `human_acceptance: pending`). Пойман и исправлен критический баг перезаписи `mat.shader` в `ApplyConstant()`, активировавший все `54` кастомных материала (`21 WallWeatheringLit` + `18 DistrictWeatherLit` + `15 WindFoliage`); `VIS005_SHADER_COMPILE_PASS shaders=6`, `VIS007_POSTPROCESS_PASS components=6`, `H4010C_RIVER_FACADE_PASS 3944 tris`, `VIS006_4S2_SNOW_NORMALS_PASS`, `PBR20_WINTER_QA_CAPTURE_PASS count=17`, живой DX11 **`SMOKE_QA_PASS`** (`dur=30.98s`, `wallWeatheringActive=true`, `windShaderActive=true`, `hasLiftGammaGain=true`, `smoothedFps=11.9`, `0` ошибок `player.log`). Актуализирован `00_Admin/CODEX_HANDOFF.md` с точным планом Sprint 23 (`PERF-003` + `H4-010C-FIX` + `VIS-010`).
 Next Scrum event: Sprint 23 Planning
+
+## Sprint 23 · 11.12.2026
+
+PBR и Planning проведены. Спринт открыт на 8 SP; DEF-23-03 в работе, WIP=1. Первый результат: северный пролёт найден в Blender и FBX. Причина замечания уточняется по ракурсу от гаражей.
+
+Next Scrum event: Sprint 23 Development
+
+DEF-23-03 переведена в waiting_source после проверки Player. Для изменения заполнения нужен видимый стык у шкафа и велонавеса. WIP=1, активна DEF-23-07.
+
+DEF-23-07 ожидает ракурс лишней стены после проверки 216 капсул в Unity-сцене. WIP=1, активна DEF-23-04.
+
+DEF-23-04: два рендера чернового контура −4,5 м показали зазор 0,37 м до цоколя и риск для подхода. Сдвиг в мастер не внесён. DEF-23-04 waiting_source, WIP=1 DEF-23-02.
+
+Sprint 23 закрыт с переносом после Review и Retro. Три карточки waiting_source, свет переносится в следующую итерацию. Forecast 5 SP.
+
+Next Scrum event: Sprint 24 Planning

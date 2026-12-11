@@ -227,3 +227,9 @@ Committed `8 SP` (`VIS-009` `2` + `VIS-006` `3` + `H4-010C` `3`), stretch `0`. �
 - **Прогноз в сфокусированных рабочих днях:** `not_estimated`.
 
 FORECAST_UPDATED_AFTER_SPRINT_22
+
+## После Sprint 23 Review/Retro · 11.12.2026
+
+8 SP committed, 0 SP принято по DoD, carryover 8 SP. Диагностические артефакты и частичная реализация света имеют собственные receipts. Rolling implementation velocity S21–23 = (8 + 8 + 0)/3 = 5,33 SP. Предварительная capacity 5 SP. Два независимых инкремента: свет 2 SP, первый замер и одна проверяемая оптимизация PERF-003 3 SP. Три геометрические карточки ждут источника и не занимают WIP. Human-accepted capacity not_measured.
+
+FORECAST_UPDATED_AFTER_SPRINT_23

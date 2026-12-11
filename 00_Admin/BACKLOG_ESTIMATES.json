@@ -444,6 +444,22 @@
     "VIS-009": {
       "sp": 2,
       "basis": "Sprint 21 4-role Review Swarm remediation: unified SRP Batcher CBUFFER in DistrictWeatherLit + 2nd noise octave + asphalt albedo floor, LiftGammaGain + 35MM Bloom + warm 2500K Europe Sq lamps, WindFoliage ShadowCaster, 4s2 deflector steam fade, audio OnDestroy cleanup & QualityGovernor smoothedFps telemetry"
+    },
+    "DEF-23-03": {
+      "sp": 2,
+      "basis": "Проверить ограду от гаражей по кадрам A06/A07 и в Unity. Исправить только диагностированный участок, сохранив единственную калитку."
+    },
+    "DEF-23-07": {
+      "sp": 2,
+      "basis": "Локализовать и исправить один подтверждённый источник лишней стены. Сохранить соединение рядов и свободный проезд."
+    },
+    "DEF-23-04": {
+      "sp": 2,
+      "basis": "Проверить черновой контур баскетбольной коробки по 4с2, гаражной стене и проезду. Корректировать только подтверждённые границы."
+    },
+    "DEF-23-02": {
+      "sp": 2,
+      "basis": "Сопоставить свет пятого подъезда и одного ближайшего фонаря в парных кадрах день и вечер, затем проверить переключение режимов."
     }
   },
   "unestimated_policy": "All absent IDs unestimated; past work not retro-scored."

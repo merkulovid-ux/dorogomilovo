@@ -59,3 +59,5 @@ PROCESS-069A done implementation: автоматический допуск `Too
 | `PROCESS-089` | `qa_gate` | `active_rule` (Sprint 20 Retro) | `QA Lead` | Обязательный 12-камерный зимний GPU QA-гейт Blender ↔ Unity (без `-nographics`, после `ApplySeason(Winter)`, 1 кадр прогрева RenderTexture) до закрытия любого визуального спринта. |
 | `PROCESS-090` | `scrum_review` | `active_rule` (Sprint 20 Retro) | `Scrum Master` | Обязательный 4-ролевой ревью-рой с явными `SKILL.md` на каждом Sprint Review. |
 | `PROCESS-091` | `graphics_perf` | `active_rule` (Sprint 20 Retro) | `Tech Artist` | Профиль `Intel UHD Graphics 0x4628`: без GPU-вокселизации APV (`conservative rasterization` не поддерживается); использовать запечённые Light/Reflection Probes + лёгкие RenderGraph/URP шейдеры + `FPS Quality Governor`. |
+
+| `DEF-23-02` | `qa_gate` | `in_progress` | Tech Artist → QA | Перед интеграцией света требовать ненулевые грани корпуса, стекла и лампы в FBX и на каждом Unity LOD; отдельно сопоставить внешний вид в Player. Sprint 23 Retro. |
