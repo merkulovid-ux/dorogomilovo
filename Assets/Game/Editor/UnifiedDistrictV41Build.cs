@@ -2161,6 +2161,55 @@ namespace Dorogomilovo.Editor
             Debug.Log("S28_SAVED "+folder);
         }
 
+        const string Scene29="Assets/Game/Scenes/Sprint29District.unity";
+        public static void Lens29()
+        {
+            const string asset="Assets/Game/Scenes/DriveLens29.asset";
+            if(File.Exists(Scene29) || File.Exists(asset)) throw new IOException("Preserve Sprint29 candidate");
+            var scene=EditorSceneManager.OpenScene(Scene28,OpenSceneMode.Single);
+            Mesh source=null, candidate=null;
+            for(int i=1;i<=5;i++)
+            {
+                var pole=GameObject.Find("CC0 :: StreetLamp Courtyard 0"+i);
+                var filter=pole.transform.Find("Utility28 LOD2").GetComponent<MeshFilter>();
+                if(i==1)
+                {
+                    source=filter.sharedMesh;
+                    candidate=UnityEngine.Object.Instantiate(source);
+                    candidate.name="DriveLens29";
+                    var v=candidate.vertices;
+                    var glass=candidate.GetTriangles(2).Distinct().ToArray();
+                    if(glass.Length==0 || glass.Intersect(candidate.GetTriangles(0).Concat(candidate.GetTriangles(1))).Any())
+                        throw new InvalidDataException("Glass shares housing vertices");
+                    float top=glass.Max(j=>v[j].y), bottom=glass.Min(j=>v[j].y);
+                    if(Mathf.Abs(top-bottom-.125f)>.001f)throw new InvalidDataException("Unexpected lens height");
+                    // Preserve the mount. Give the distant diffuser at least one raster row at 74 m.
+                    foreach(int j in glass)v[j].y=top-(top-v[j].y)*1.6f;
+                    candidate.vertices=v;
+                    candidate.RecalculateNormals();
+                    candidate.RecalculateBounds();
+                    AssetDatabase.CreateAsset(candidate,asset);
+                }
+                if(filter.sharedMesh!=source)throw new InvalidDataException("Unexpected pole mesh");
+                filter.sharedMesh=candidate;
+            }
+            if(!EditorSceneManager.SaveScene(scene,Scene29,true))throw new IOException(Scene29);
+            EditorSceneManager.OpenScene(Scene29,OpenSceneMode.Single);
+            for(int i=1;i<=5;i++)
+                if(GameObject.Find("CC0 :: StreetLamp Courtyard 0"+i).transform.Find("Utility28 LOD2").GetComponent<MeshFilter>().sharedMesh!=AssetDatabase.LoadAssetAtPath<Mesh>(asset))
+                    throw new InvalidDataException("Lens persistence");
+            Player29Candidate();
+        }
+
+        public static void Player29Candidate()
+        {
+            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                scenes=new[]{Scene29},locationPathName="Builds/Sprint29Candidate/Berezhki.exe",
+                target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
+            if(report.summary.result!=BuildResult.Succeeded)throw new IOException(report.summary.result.ToString());
+            Debug.Log("S29_CANDIDATE_BUILT "+report.summary.totalSize);
+        }
+
         public static void Player29Probe()
         {
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {

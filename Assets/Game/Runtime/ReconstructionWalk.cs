@@ -347,6 +347,16 @@ namespace Dorogomilovo
                         view.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(aim-pos));
                         yield return new WaitForEndOfFrame();
                         if(frame<=0 || frame>=291)
+                        {
+                            var pipeline = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+                            if(pipeline && frame>292 && Array.IndexOf(Environment.GetCommandLineArgs(), "-scale29")>=0)
+                                pipeline.renderScale = frame<=294 || frame>=299 ? 1f : frame<=296 ? 0.92f : 0.85f;
+                            var ray = new Ray(view.transform.position,(aim-view.transform.position).normalized);
+                            var hits = Physics.RaycastAll(ray, Vector3.Distance(view.transform.position,aim));
+                            var blockers = string.Join(",", Array.ConvertAll(hits,h => h.collider.name));
+                            Debug.Log($"TRACE29 {frame} scale={pipeline?.renderScale} hits={blockers} vp={(view.projectionMatrix*view.worldToCameraMatrix).ToString("F6").Replace("\n"," ")}");
+                        }
+                        if(frame<=0 || frame>=291)
                             Debug.Log($"LIGHT026_END {frame} position={view.transform.position} aim={view.WorldToScreenPoint(aim)} bias={QualitySettings.lodBias} fov={view.fieldOfView}");
                         // Probe each LOD separately without changing which mesh Unity selects.
                         // A visible glass slot is the one whose day substitution changes the crop.
