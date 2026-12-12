@@ -104,16 +104,7 @@ namespace Dorogomilovo.Editor
         [MenuItem("Dorogomilovo/2. Build Windows game")]
         public static void BuildWindows()
         {
-            if (!File.Exists(ScenePath)) CreateProjectScene();
-            Directory.CreateDirectory("Builds/Windows");
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
-            {
-                scenes = new[] { ScenePath }, locationPathName = "Builds/Windows/Dorogomilovo.exe",
-                target = BuildTarget.StandaloneWindows64, options = BuildOptions.None
-            });
-            Directory.CreateDirectory("Evidence");
-            File.WriteAllText("Evidence/build-result.txt", report.summary.result + "\nBytes: " + report.summary.totalSize + "\nErrors: " + report.summary.totalErrors);
-            if (report.summary.result != BuildResult.Succeeded) throw new Exception("Windows build failed: " + report.summary.result);
+            UnifiedDistrictV41Build.BuildEntry29();
         }
 
         [MenuItem("Dorogomilovo/3. Capture scene reference")]
