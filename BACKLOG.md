@@ -2,7 +2,7 @@
 
 [Пересмотр фото](References/PhotoAudit20261110/index.html)
 
-Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `REF-066D`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
+Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `VIS-011`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
 
 ## H4-001 — Закрыть текущую правку материалов балконов
 
@@ -1972,7 +1972,9 @@
 
 ## REF-066D — Гаражи, граница собачьей площадки и ориентиры спортплощадки по видео REF-066
 
-Статус: in_progress. Уточнение карты: examples_recorded.
+Статус: needs_review. Уточнение карты: examples_recorded.
+
+🟢 **REF-066D-E29b** [Стык и створки](SPRINT_29.md) · Editor, устранён ложный проход G-SW. 🔴 **REF-066D-Q29b** Сверить в Player, перенести поправку в генератор Blender, проверить третью линию и окружение по видео.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Проверить стык рядов у площадки
 - 🔵 **REF-066D-R29** Проверить стык рядов у площадки.
@@ -2362,7 +2364,7 @@
 
 ## VIS-011 — Сравнить материалы гаражей, фасадов и остекления на контрольных ракурсах
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: in_progress. Уточнение карты: examples_recorded.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Сравнить материалы и стоимость
 - 🔵 **VIS-011-R29** Сравнить материалы и стоимость.

@@ -1971,6 +1971,90 @@ namespace Dorogomilovo.Editor
 
         const string GalleryScene29="Assets/Game/Scenes/Sprint29GalleryB.unity";
         const string ShopScene29="Assets/Game/Scenes/Sprint29Shop.unity";
+        const string GarageScene29="Assets/Game/Scenes/Sprint29Garage.unity";
+        public static void AlignGarage29()
+        {
+            const string folder="Assets/Game/Scenes/Garage29";
+            if(File.Exists(GarageScene29)||Directory.Exists(folder))throw new IOException(GarageScene29);
+            var scene=EditorSceneManager.OpenScene(ShopScene29,OpenSceneMode.Single);
+            AssetDatabase.CreateFolder("Assets/Game/Scenes","Garage29");
+            int count=0;
+            foreach(var r in UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+            {
+                if(!r.name.Contains("Courtyard - garages"))continue;
+                var mf=r.GetComponent<MeshFilter>();
+                var original=mf.sharedMesh;
+                var mesh=UnityEngine.Object.Instantiate(original);
+                var v=mesh.vertices;
+                int moved=0;
+                for(int j=0;j<v.Length;j++)
+                {
+                    var world=r.transform.TransformPoint(v[j]);
+                    var q=Local28(world);
+                    if(q.x>36)continue;
+                    if(q.x<32 || q.y<41.9f || q.y>62.6f)throw new InvalidDataException(r.name);
+                    // Match the revised S15 wall while keeping the leaf and seam relief.
+                    float delta=(34.89602f-30.25f)*(62.538245f-q.y)/(62.538245f-41.97347f);
+                    v[j]=r.transform.InverseTransformPoint(world+new Vector3(53.57f,0,91.37f).normalized*delta);
+                    moved++;
+                }
+                if(moved==0)throw new InvalidDataException(r.name);
+                mesh.vertices=v;
+                mesh.RecalculateNormals();
+                mesh.RecalculateBounds();
+                if(mesh.tangents.Length>0 && mesh.uv.Length==v.Length)mesh.RecalculateTangents();
+                AssetDatabase.CreateAsset(mesh,folder+"/doors"+count+".asset");
+                mf.sharedMesh=mesh;
+                foreach(var collider in r.GetComponents<MeshCollider>())
+                    if(collider.sharedMesh==original)collider.sharedMesh=mesh;
+                Debug.Log($"ALIGN29 {r.name} {moved}");
+                count++;
+            }
+            if(count!=2 || !EditorSceneManager.SaveScene(scene,GarageScene29,true))throw new IOException(GarageScene29);
+            GarageViews29(GarageScene29,"Evidence/Sprint29/Aligned/");
+        }
+
+        public static void GarageAudit29()=>GarageViews29(ShopScene29,"Evidence/Sprint29/Garage/");
+        static void GarageViews29(string path,string dir)
+        {
+            Directory.CreateDirectory(dir);
+            EditorSceneManager.OpenScene(path,OpenSceneMode.Single);
+            using(var output=new StreamWriter(dir+"geometry.csv"))
+            foreach(var r in UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+            {
+                if(!r.name.Contains("Courtyard - garages") && !r.name.StartsWith("YARD013") && !r.name.StartsWith("Garage connected") && !r.name.Contains("Third garage row")
+                    && !r.name.Contains("Green Garage A07") && !r.name.StartsWith("Boilerhouse4s2"))continue;
+                var mesh=r.GetComponent<MeshFilter>().sharedMesh;
+                var vertices=mesh.vertices.Select(v=>Local28(r.transform.TransformPoint(v))).ToArray();
+                var t=mesh.triangles;
+                for(int i=0;i<t.Length;i+=3)
+                {
+                    var x=vertices[t[i]]; var y=vertices[t[i+1]]; var z=vertices[t[i+2]];
+                    output.WriteLine(FormattableString.Invariant($"{r.name};{x.x};{x.y};{x.z};{y.x};{y.y};{y.z};{z.x};{z.y};{z.z}"));
+                }
+            }
+            Vector3 At(float s,float d,float h)=>new Vector3(31.85f,h,40.27f)+
+                new Vector3(-53.57f,0,-91.37f).normalized*s+new Vector3(91.37f,0,-53.57f).normalized*d;
+            var cam=new GameObject("Garage QA").AddComponent<Camera>();
+            cam.fieldOfView=64;
+            cam.nearClipPlane=.1f;
+            void Shot(string name,Vector3 eye,Vector3 target)
+            {
+                cam.transform.position=eye;
+                cam.transform.rotation=Quaternion.LookRotation(target-eye,cam.orthographic?new Vector3(91.37f,0,-53.57f):Vector3.up);
+                ReconstructionMaterialReview.Capture(cam,dir+name+".png",960,720);
+            }
+            Shot("flank",At(32,38,3),At(30,46,1.4f));
+            Shot("third",At(21,40,1.64f),At(16,54,1.4f));
+            Shot("approach",At(37,39,1.64f),At(36,58,1.7f));
+            Shot("reverse",At(36,73,6),At(35,58,2));
+            Shot("inside",At(37,49,1.64f),At(36,58,1.6f));
+            cam.orthographic=true;
+            cam.orthographicSize=25;
+            Shot("plan",At(32,46,70),At(32,46,0));
+            Debug.Log("GARAGE29_OK");
+        }
+
         public static void ShopReview29()
         {
             const string dir="Evidence/Sprint29/ShopReview/";
