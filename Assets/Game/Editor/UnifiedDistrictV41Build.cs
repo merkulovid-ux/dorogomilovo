@@ -2215,6 +2215,71 @@ namespace Dorogomilovo.Editor
         }
 
         const string EntryScene29="Assets/Game/Scenes/Sprint29EntryC.unity";
+        const string YardScene29="Assets/Game/Scenes/Sprint29DriveNeutral.unity";
+        public static void Yard29()
+        {
+            if(File.Exists(YardScene29))throw new IOException(YardScene29);
+            var scene=EditorSceneManager.OpenScene(EntryScene29,OpenSceneMode.Single);
+            var night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
+            var root=night.eveningLightsRoot.transform;
+            var pool=night.eveningLightsRoot.transform.Find("E6 Threshold");
+            const string matPath="Assets/Game/Scenes/Drive29Neutral.mat";
+            if(File.Exists(matPath))throw new IOException(matPath);
+            var roadMat=new Material(pool.GetComponent<MeshRenderer>().sharedMaterial);
+            roadMat.SetColor("_BaseColor",new Color(.83f,.84f,.87f,.14f));
+            AssetDatabase.CreateAsset(roadMat,matPath);
+            for(int i=1;i<=5;i++)
+            {
+                var pole=GameObject.Find("CC0 :: StreetLamp Courtyard 0"+i).transform;
+                var lamp=root.Find("Drive28 "+i).GetComponent<Light>();
+                var pos=pole.TransformPoint(0,0,3.55f);
+                var patch=UnityEngine.Object.Instantiate(pool,root);
+                patch.name="Drive29 road pool "+i;
+                patch.GetComponent<MeshRenderer>().sharedMaterial=roadMat;
+                pos.y=.056f; // raycast asphalt y=.050 m
+                patch.position=pos;
+                patch.rotation=Quaternion.LookRotation(Vector3.down,pole.right);
+                patch.localScale=new Vector3(6.6f,16f,1f);
+                Debug.Log($"DRIVE29 {i} {pos} intensity={lamp.intensity}");
+                foreach(var hit in Physics.RaycastAll(pos+Vector3.up*2,Vector3.down,3))
+                    Debug.Log($"SURFACE29 {hit.collider.name} {hit.point.y}");
+            }
+            if(!EditorSceneManager.SaveScene(scene,YardScene29,true))throw new IOException(YardScene29);
+            PreviewYard29();
+        }
+
+        public static void PreviewYard29()
+        {
+            const string dir="Evidence/Sprint29/DriveNeutral/";
+            Directory.CreateDirectory(dir);
+
+            foreach(var path in new[]{EntryScene29,YardScene29})
+            {
+                EditorSceneManager.OpenScene(path,OpenSceneMode.Single);
+                var night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
+                UnityEngine.Object.FindFirstObjectByType<SeasonController>().ApplySeason(SeasonKind.Winter);
+                night.ApplyEveningState(true);
+                var c=new GameObject("Drive preview").AddComponent<Camera>();
+
+                c.fieldOfView=65f;
+                c.GetUniversalAdditionalCameraData().renderPostProcessing=true;
+                var first=GameObject.Find("CC0 :: StreetLamp Courtyard 01").transform.position;
+                var last=GameObject.Find("CC0 :: StreetLamp Courtyard 05").transform.position;
+                var axis=(first-last).normalized;
+                var side=new Vector3(-axis.z,0,axis.x);
+                foreach(int direction in new[]{1,-1})
+                foreach(int metres in new[]{0,19,40,61,79})
+                {
+                    c.transform.position=(direction==1?last:first)+axis*(metres-4)*direction+side*3.5f+Vector3.up*1.74f;
+                    c.transform.rotation=Quaternion.LookRotation(axis*direction+Vector3.up*.105f);
+                    VolumeManager.instance.Update(c.transform,1<<c.gameObject.layer);
+                    ReconstructionMaterialReview.Capture(c,dir+(path==EntryScene29?"old":"new")+direction+"_"+metres+".png",960,540);
+                }
+                night.ApplyEveningState(false);
+            }
+            Debug.Log("DRIVE29_PREVIEW_OK");
+        }
+
         public static void SaveEntry29()
         {
             if(File.Exists(EntryScene29))throw new IOException(EntryScene29);
