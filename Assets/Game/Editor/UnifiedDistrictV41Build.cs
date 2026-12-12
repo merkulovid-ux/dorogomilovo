@@ -1830,6 +1830,336 @@ namespace Dorogomilovo.Editor
             }
         }
 
+        const string Scene28="Assets/Game/Scenes/Sprint28District.unity";
+        const string Dir28="Evidence/Sprint28/Visual/";
+        static Vector3 Local28(Vector3 w)
+        {
+            var xy=new Vector2(31.85f-w.x,40.27f-w.z);
+            var axis=new Vector2(53.57f,91.37f).normalized;
+            return new Vector3(Vector2.Dot(xy,axis),Vector2.Dot(xy,new Vector2(-axis.y,axis.x)),w.y);
+        }
+
+        static void Gallery28(string folder)
+        {
+            var labels=new[]{"Frame","Brown frame","Frame white","Curtain","Glass","Glass pale","Glass dark","Recess","Doors"};
+            var expected=new[]{48,120,120,12,12,24,12,48,48};
+            for(int i=0;i<labels.Length;i++)
+            {
+                bool door=i==8;
+                var go=GameObject.Find(door?"S27 REF066FDoors":"House4 facade — "+labels[i]);
+                if(!go) throw new InvalidDataException(labels[i]);
+                var mf=go.GetComponent<MeshFilter>();
+                var old=mf.sharedMesh;
+                var mesh=UnityEngine.Object.Instantiate(old);
+                var verts=mesh.vertices;
+                var cut=new bool[verts.Length];
+                int raised=0,removed=0;
+                for(int j=0;j<verts.Length;j++)
+                {
+                    var q=Local28(go.transform.TransformPoint(verts[j]));
+                    if(!door)
+                        cut[j]=((q.x>28.08f && q.x<29.49f)||(q.x>31.10f && q.x<32.82f)) &&
+                               q.y>-.07f && q.y<.27f && ((q.z>24.07f && q.z<25.78f)||(q.z>27.32f && q.z<29.03f));
+                    else
+                    {
+                        float dz=q.z-(q.z<26.5f?23.41f:26.66f);
+                        cut[j]=q.y>.143f && q.y<.20f && Mathf.Abs(Mathf.Abs(dz-.78f)-.027f)<.001f;
+                        if(q.y>.11f && q.y<.161f && Mathf.Abs(dz-.845f)<.001f)
+                        {
+                            verts[j]+=go.transform.InverseTransformVector(Vector3.up*1.38f);
+                            raised++;
+                        }
+                    }
+                }
+                if(door){
+                    if(raised!=16)throw new InvalidDataException("Glass vertices "+raised);
+                    mesh.vertices=verts;
+                }
+                for(int sub=0;sub<mesh.subMeshCount;sub++){
+                    var t=mesh.GetTriangles(sub);
+                    var keep=new System.Collections.Generic.List<int>();
+                    for(int j=0;j<t.Length;j+=3)
+                        if(cut[t[j]] && cut[t[j+1]] && cut[t[j+2]])removed++;
+                        else {keep.Add(t[j]);keep.Add(t[j+1]);keep.Add(t[j+2]);}
+                    mesh.SetTriangles(keep,sub);
+                }
+                Debug.Log("S28_CUT "+labels[i]+" "+removed);
+                if(removed!=expected[i])throw new InvalidDataException(go.name+" triangles "+removed);
+                AssetDatabase.CreateAsset(mesh,folder+"/gallery"+i+".asset");
+                mf.sharedMesh=mesh;
+                foreach(var collider in go.GetComponents<MeshCollider>())
+                    if(collider.sharedMesh==old)collider.sharedMesh=mesh;
+            }
+        }
+
+        static void Storefront28(string folder)
+        {
+            var side=GameObject.Find("S27 REF066HReturn").GetComponent<MeshRenderer>();
+            var shop=GameObject.Find("H4010E :: River Storefront Gallery, Frieze & Baxter").GetComponent<MeshRenderer>();
+            var glass=new Material(Shader.Find("Dorogomilovo/CornerGlass28"));
+            glass.SetColor("_BaseColor",new Color(.83f,.92f,1));
+            AssetDatabase.CreateAsset(glass,folder+"/corner.mat");
+            var materials=shop.sharedMaterials;
+            int index=Array.FindIndex(materials,m=>m.name.Contains("Storefront_Glass"));
+            if(index<0)throw new InvalidDataException(string.Join(",",materials.Select(m=>m.name)));
+            materials[index]=glass;
+
+            var axis=new Vector3(-53.57f,0,-91.37f).normalized;
+            var river=new Vector3(axis.z,0,-axis.x);
+            var position=side.bounds.center + axis*1.35f + river*2.7f;
+            var cube=new Cubemap(256,TextureFormat.RGBA32,true);
+            var camera=new GameObject("Corner capture").AddComponent<Camera>();
+            camera.transform.position=position;
+            camera.nearClipPlane=.1f;
+            camera.farClipPlane=500;
+            camera.clearFlags=CameraClearFlags.SolidColor;
+            camera.backgroundColor=new Color(.55f,.65f,.76f);
+            camera.enabled=false;
+            camera.fieldOfView=90;
+            camera.aspect=1;
+            var axes=new[]{Vector3.right,Vector3.left,Vector3.up,Vector3.down,Vector3.forward,Vector3.back};
+            var rt=RenderTexture.GetTemporary(256,256,24);
+            var prior=RenderTexture.active;
+            var tex=new Texture2D(256,256,TextureFormat.RGBA32,false);
+            camera.targetTexture=rt;
+            for(int i=0;i<6;i++)
+            {
+                camera.transform.rotation=Quaternion.LookRotation(axes[i],i==2?Vector3.back:i==3?Vector3.forward:Vector3.up);
+                camera.Render();
+                RenderTexture.active=rt;
+                tex.ReadPixels(new Rect(0,0,256,256),0,0);
+                tex.Apply();
+                File.WriteAllBytes(Dir28+"env"+i+".png",tex.EncodeToPNG());
+                var pixels=tex.GetPixels();
+                for(int y=0;y<128;y++)
+                    for(int x=0;x<256;x++){
+                        int a=y*256+x,b=(255-y)*256+x;
+                        (pixels[a],pixels[b])=(pixels[b],pixels[a]);
+                    }
+                cube.SetPixels(pixels,(CubemapFace)i);
+            }
+            camera.targetTexture=null;
+            RenderTexture.active=prior;
+            RenderTexture.ReleaseTemporary(rt);
+            UnityEngine.Object.DestroyImmediate(tex);
+            cube.Apply(true,false);
+            UnityEngine.Object.DestroyImmediate(camera.gameObject);
+            AssetDatabase.CreateAsset(cube,folder+"/river.asset");
+            glass.SetTexture("_Environment",cube);
+            EditorUtility.SetDirty(glass);
+            shop.sharedMaterials=materials;
+            side.sharedMaterial=glass;
+        }
+
+        // Trial dimensions, metres. Keep authored positions and three independently testable LODs.
+        static void DriveLights28(string folder,Transform evening)
+        {
+            Material Lit(string key,Color color)
+            {
+                var m=new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                m.color=color;
+                m.SetFloat("_Smoothness",.23f);
+                AssetDatabase.CreateAsset(m,folder+"/"+key+".mat");
+                return m;
+            }
+            var concrete=Lit("pole_concrete",new Color(.58f,.57f,.54f));
+            var steel=Lit("pole_bracket",new Color(.32f,.34f,.35f));
+            var glass=Lit("street_lamp_01_glass_utility",new Color(.78f,.79f,.76f));
+            var models=new Mesh[3];
+            for(int lod=0;lod<3;lod++)
+            {
+                var verts=new System.Collections.Generic.List<Vector3>();
+                var faces=Enumerable.Range(0,3).Select(_=>new System.Collections.Generic.List<int>()).ToArray();
+                int n=new[]{16,10,6}[lod];
+                void Tube(Vector3 a,Vector3 b,float r,float end,int slot,float width=1)
+                {
+                    var t=faces[slot];
+                    var axis=(b-a).normalized;
+                    var u=Vector3.right;
+                    var v=Vector3.Cross(axis,u);
+                    int k=verts.Count;
+                    for(int i=0;i<n;i++){
+                        float phi=2*Mathf.PI*i/n;
+                        var p=u*(Mathf.Cos(phi)*width)+v*Mathf.Sin(phi);
+                        verts.Add(a+r*p);
+                        verts.Add(b+end*p);
+                    }
+                    for(int i=0;i<n;i++){
+                        int j=k+i*2,h=k+((i+1)%n)*2;
+                        t.AddRange(new[]{j,h,j+1,j+1,h,h+1});
+                        if(i>0 && i<n-1)t.AddRange(new[]{k,h,j,k+1,j+1,h+1});
+                    }
+                }
+                Tube(new Vector3(0,-.08f,0),new Vector3(0,7.12f,0),.159f,.087f,0);
+                if(lod<2)
+                    foreach(float y in new[]{.22f,6.42f,6.94f})
+                        Tube(Vector3.up*y,Vector3.up*(y+.047f),y<1?.165f:.1f,y<1?.165f:.1f,1);
+                Tube(new Vector3(0,6.96f,0),new Vector3(0,7.38f,1.42f),.037f,.034f,1);
+                Tube(new Vector3(0,6.43f,0),new Vector3(0,7.26f,1.04f),.022f,.022f,1);
+                Tube(new Vector3(0,7.30f,1.62f),new Vector3(0,7.46f,1.62f),.45f,.29f,1,.46f);
+                Tube(new Vector3(0,7.175f,1.62f),new Vector3(0,7.30f,1.62f),.30f,.432f,2,.48f);
+                var mesh=models[lod]=new Mesh{vertices=verts.ToArray(),subMeshCount=3};
+                for(int s=0;s<3;s++)mesh.SetTriangles(faces[s],s);
+                mesh.RecalculateNormals();
+                AssetDatabase.CreateAsset(mesh,folder+"/drive"+lod+".asset");
+            }
+            for(int i=1;i<=5;i++)
+            {
+                var key="CC0 :: StreetLamp Courtyard 0"+i;
+                var original=GameObject.Find(key);
+                var pos=original.transform.position;
+                original.name="Legacy "+key;
+                original.SetActive(false);
+                var pole=new GameObject(key);
+                pole.transform.position=pos;
+                pole.transform.rotation=Quaternion.LookRotation(new Vector3(-91.37f,0,53.57f));
+                var group=pole.AddComponent<LODGroup>();
+                var levels=new LOD[3];
+                for(int l=0;l<3;l++){
+                    var child=new GameObject("Utility28 LOD"+l);
+                    child.transform.SetParent(pole.transform,false);
+                    child.AddComponent<MeshFilter>().sharedMesh=models[l];
+                    var r=child.AddComponent<MeshRenderer>();
+                    r.sharedMaterials=new[]{concrete,steel,glass};
+                    // V41 baked occlusion predates these taller fixtures.
+                    r.allowOcclusionWhenDynamic=false;
+                    levels[l]=new LOD(new[]{.21f,.09f,.006f}[l],new Renderer[]{r});
+                }
+                group.SetLODs(levels);
+                group.RecalculateBounds();
+                var lamp=new GameObject("Drive28 "+i).AddComponent<Light>();
+                lamp.transform.SetParent(evening,false);
+                lamp.transform.position=pole.transform.TransformPoint(0,7.12f,1.62f);
+                lamp.transform.rotation=Quaternion.LookRotation(Vector3.down,Vector3.forward);
+                lamp.type=LightType.Spot;
+                lamp.range=13;
+                lamp.spotAngle=108;
+                lamp.intensity=39;
+                lamp.color=new Color(.94f,.96f,1);
+            }
+        }
+
+        static void AnchorDriveWire28(string folder)
+        {
+            // Preserve sag, topology, materials and non-drive endpoints.
+            Vector3 Top(int n)=>GameObject.Find("CC0 :: StreetLamp Courtyard 0"+n).transform.position+Vector3.up*6.92f;
+            void MoveEnds(string name,Vector3? start,Vector3? end)
+            {
+                var mf=GameObject.Find(name).GetComponent<MeshFilter>();
+                var m=UnityEngine.Object.Instantiate(mf.sharedMesh);
+                var v=m.vertices;
+                if(v.Length<6 || v.Length%3!=0)throw new InvalidDataException(name);
+                Vector3 Center(int k)=>mf.transform.TransformPoint((v[k]+v[k+1])*.5f);
+                var da=start.HasValue ? start.Value-Center(0) : Vector3.zero;
+                var db=end.HasValue ? end.Value-Center(v.Length-3) : Vector3.zero;
+                for(int i=0;i<v.Length;i++)
+                    v[i]+=mf.transform.InverseTransformVector(Vector3.Lerp(da,db,(float)(i/3)/(v.Length/3-1)));
+                if((start.HasValue && Vector3.Distance(Center(0),start.Value)>.001f) ||
+                   (end.HasValue && Vector3.Distance(Center(v.Length-3),end.Value)>.001f))
+                    throw new InvalidDataException("Anchor mismatch: "+name);
+                m.vertices=v;
+                m.RecalculateBounds();
+                AssetDatabase.CreateAsset(m,folder+"/"+name+".asset");
+                mf.sharedMesh=m;
+                Debug.Log($"S28_WIRE {name} {Center(0)} {Center(v.Length-3)}");
+            }
+            MoveEnds("CatenaryWire_Drive_Lamp1_2",Top(2),Top(1));
+            MoveEnds("CatenaryWire_4s2_SouthPole",null,Top(2));
+            MoveEnds("CatenaryWire_North_4s2_Lamp",null,Top(4));
+        }
+
+        public static void Save28()
+        {
+            var scene=EditorSceneManager.OpenScene(Scene27,OpenSceneMode.Single);
+            var folder=AssetDatabase.GenerateUniqueAssetPath("Assets/Game/Generated/Sprint28");
+            AssetDatabase.CreateFolder("Assets/Game/Generated",Path.GetFileName(folder));
+            Gallery28(folder);
+            Storefront28(folder);
+            var season=UnityEngine.Object.FindFirstObjectByType<SeasonController>();
+            var lenses=UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include,FindObjectsSortMode.None)
+                .Where(r=>r.name.Contains(":: Entry5 lamp frosted face")).OrderBy(r=>Local28(r.bounds.center).x).ToArray();
+            if(lenses.Length!=6)throw new InvalidDataException("Entrance lenses "+lenses.Length);
+            var outward=new Vector3(91.37f,0,-53.57f).normalized;
+            for(int i=0;i<6;i++)
+            {
+                var point=season.entranceWarmLightsRoot.transform.Find("EntranceWarmLight_"+(i+1));
+                var source=lenses[i].bounds.center;
+                Debug.Log($"S28_LENS {lenses[i].name} {Local28(source)} old distance {Vector3.Distance(point.position,source)}");
+                point.position=source+outward*.22f-Vector3.up*.14f;
+                var pool=season.entranceLightPoolsRoot.transform.Find("EntranceLightPool_"+(i+1));
+                var center=source+outward*1.35f;
+                center.y=pool.position.y;
+                pool.position=center;
+            }
+
+            var night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
+            DriveLights28(folder,night.eveningLightsRoot.transform);
+            AnchorDriveWire28(folder);
+            var booth=new GameObject("EveningLight — Booth canopy").AddComponent<Light>();
+            booth.transform.SetParent(night.eveningLightsRoot.transform,false);
+            booth.type=LightType.Spot;
+            booth.transform.position=new Vector3(39.394f,2.15f,46.766f);
+            booth.transform.rotation=Quaternion.LookRotation(new Vector3(3.55f,-2,-.87f));
+            booth.spotAngle=112;
+            booth.range=8;
+            booth.intensity=23;
+            booth.color=new Color(.73f,.86f,1);
+            AssetDatabase.SaveAssets();
+            if(!EditorSceneManager.SaveScene(scene,Scene28,true))throw new IOException(Scene28);
+            var saved=EditorSceneManager.OpenScene(Scene28,OpenSceneMode.Single);
+            if(saved.path!=Scene28)throw new InvalidDataException(saved.path);
+            var src=JsonUtility.FromJson<S26Preview>(File.ReadAllText(Dir27+"views.json"));
+            UnityEngine.Object.FindFirstObjectByType<SeasonController>().ApplySeason(SeasonKind.Winter);
+            UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>().ApplyEveningState(false);
+            var cam=new GameObject("QA28").AddComponent<Camera>();
+            cam.nearClipPlane=.08f;
+            cam.farClipPlane=2000;
+            cam.GetUniversalAdditionalCameraData().renderPostProcessing=true;
+            Vector3 Map(float[] a)=>new Vector3(-a[0],a[2],-a[1]);
+            var polePosition=GameObject.Find("CC0 :: StreetLamp Courtyard 01").transform.position;
+            cam.transform.position=polePosition+new Vector3(6,1.61f,11);
+            cam.transform.LookAt(polePosition+Vector3.up*3.9f);
+            cam.fieldOfView=43;
+            ReconstructionMaterialReview.Capture(cam,Dir28+"u_pole.png",900,720);
+            foreach(var shot in src.views)
+            {
+                cam.transform.position=Map(shot.eye);
+                cam.transform.LookAt(Map(shot.aim));
+                cam.fieldOfView=shot.fov;
+                VolumeManager.instance.Update(cam.transform,1<<cam.gameObject.layer);
+                ReconstructionMaterialReview.Capture(cam,Dir28+"u_"+shot.name+".png",900,720);
+            }
+            night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
+            booth=night.eveningLightsRoot.transform.Find("EveningLight — Booth canopy").GetComponent<Light>();
+            if(booth.isActiveAndEnabled)throw new InvalidDataException("Booth active by day");
+            night.ApplyEveningState(true);
+            if(!booth.isActiveAndEnabled)throw new InvalidDataException("Booth inactive at night");
+            foreach(var shot in src.views.Where(x=>x.name=="A" || x.name=="A_road" || x.name=="C"))
+            {
+                cam.transform.position=Map(shot.eye);
+                cam.transform.LookAt(Map(shot.aim));
+                cam.fieldOfView=shot.fov;
+                VolumeManager.instance.Update(cam.transform,1<<cam.gameObject.layer);
+                foreach(bool active in new[]{true,false}){
+                    booth.enabled=active;
+                    ReconstructionMaterialReview.Capture(cam,Dir28+"u_"+shot.name+(active?"_night":"_off")+".png",900,720);
+                }
+                booth.enabled=true;
+            }
+            night.ApplyEveningState(false);
+            if(booth.isActiveAndEnabled)throw new InvalidDataException("Booth light stuck");
+            Debug.Log("S28_SAVED "+folder);
+        }
+
+        public static void Player28()
+        {
+            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                scenes=new[]{Scene28},locationPathName="Builds/Sprint28/Berezhki.exe",
+                target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
+            if(report.summary.result!=BuildResult.Succeeded)throw new IOException(report.summary.result.ToString());
+            Debug.Log("S28_BUILT "+report.summary.totalSize);
+        }
+
         public static void Player27()
         {
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {

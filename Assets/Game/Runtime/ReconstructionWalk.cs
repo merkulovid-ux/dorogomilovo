@@ -183,6 +183,12 @@ namespace Dorogomilovo
                 Teleport(courtyardSpawn);
 
             var args = Environment.GetCommandLineArgs();
+            if (ParseCliValue(args, "-qa28-dir=") is string directory28)
+            {
+                qaSmokeActive = lightRouteActive = Application.runInBackground = true;
+                StartCoroutine(Capture27(directory28,true));
+                return;
+            }
             if (ParseCliValue(args, "-qa27-dir=") is string directory27)
             {
                 qaSmokeActive = lightRouteActive = Application.runInBackground = true;
@@ -220,11 +226,11 @@ namespace Dorogomilovo
         [Serializable] class Route27 { public Shot27[] views; }
         [Serializable] class Shot27 { public string name; public float[] eye, aim; public float fov; }
 
-        IEnumerator Capture27(string directory)
+        IEnumerator Capture27(string directory,bool sprint28=false)
         {
             yield return new WaitForSecondsRealtime(1);
             var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-            if(scene.name!="Sprint27District" || !GameObject.Find("S27 REF066FDoors")){
+            if(scene.name!=(sprint28?"Sprint28District":"Sprint27District") || !GameObject.Find("S27 REF066FDoors")){
                 Debug.LogError("S27 Wrong scene"); Application.Quit(2); yield break;
             }
             var route=JsonUtility.FromJson<Route27>(File.ReadAllText(Path.Combine(directory,"views.json")));
@@ -244,6 +250,30 @@ namespace Dorogomilovo
                 cam.transform.LookAt(Map(shot.aim));
                 cam.fieldOfView=shot.fov;
                 yield return null;
+                CaptureShot(shot.name);
+            }
+            if(sprint28){
+                var night=FindFirstObjectByType<SeasonNightGlowController>();
+                var lamp=night.eveningLightsRoot.transform.Find("EveningLight — Booth canopy").GetComponent<Light>();
+                if(lamp.isActiveAndEnabled)throw new InvalidDataException("Day booth light");
+                night.ApplyEveningState(true);
+                yield return null;
+                if(!lamp.isActiveAndEnabled)throw new InvalidDataException("Night booth light");
+                foreach(var shot in route.views){
+                    if(shot.name!="A" && shot.name!="A_road" && shot.name!="C" && shot.name!="H_side")continue;
+                    cam.transform.position=Map(shot.eye);
+                    cam.transform.LookAt(Map(shot.aim));
+                    cam.fieldOfView=shot.fov;
+                    yield return null;
+                    CaptureShot(shot.name+"_night");
+                    lamp.enabled=false;
+                    CaptureShot(shot.name+"_off");
+                    lamp.enabled=true;
+                }
+                night.ApplyEveningState(false);
+            }
+            void CaptureShot(string key)
+            {
                 var prev=RenderTexture.active;
                 cam.Render();
                 cam.Render();
@@ -251,12 +281,12 @@ namespace Dorogomilovo
                 tex.ReadPixels(new Rect(0,0,900,720),0,0);
                 tex.Apply();
                 RenderTexture.active=prev;
-                File.WriteAllBytes(Path.Combine(directory,"p_"+shot.name+".png"),tex.EncodeToPNG());
+                File.WriteAllBytes(Path.Combine(directory,"p_"+key+".png"),tex.EncodeToPNG());
             }
             cam.targetTexture=null;
             RenderTexture.ReleaseTemporary(rt);
             Destroy(tex);
-            Debug.Log($"S27_PLAYER_OK {scene.name} {route.views.Length} {SystemInfo.graphicsDeviceType}");
+            Debug.Log((sprint28?"S28":"S27")+$"_PLAYER_OK {scene.name} {route.views.Length} {SystemInfo.graphicsDeviceType}");
             Application.Quit(0);
         }
 
@@ -294,7 +324,10 @@ namespace Dorogomilovo
                 night.ApplyEveningState(true);
                 var target = new RenderTexture(1280,720,24);
                 var crop = new Texture2D(128,128,TextureFormat.RGB24,false);
-                var axis = new Vector3(5,0,15).normalized;
+                // Keep the legacy ray for regression. The drive follows the longitudinal house axis.
+                bool drive28=Array.IndexOf(Environment.GetCommandLineArgs(), "-drive28")>=0;
+                var axis = (drive28 ? new Vector3(-53.57f,0,-91.37f) : new Vector3(5,0,15)).normalized;
+                Debug.Log($"LIGHT026_AXIS drive={drive28} axis={axis}");
                 view.targetTexture = target;
                 var old = RenderTexture.active;
                 using (var csv = new StreamWriter(Path.Combine(directory,"route.csv")))
@@ -307,6 +340,8 @@ namespace Dorogomilovo
                         pos.y = 1.64f;
                         view.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(aim-pos));
                         yield return new WaitForEndOfFrame();
+                        if(frame==0 || frame>=291)
+                            Debug.Log($"LIGHT026_END {frame} position={view.transform.position} aim={view.WorldToScreenPoint(aim)} bias={QualitySettings.lodBias} fov={view.fieldOfView}");
                         // Probe each LOD separately without changing which mesh Unity selects.
                         // A visible glass slot is the one whose day substitution changes the crop.
                         for (int pass=0; pass<=levels.Length; pass++)

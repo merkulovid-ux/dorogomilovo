@@ -198,7 +198,9 @@ namespace Dorogomilovo
                 if (!r) continue;
                 var mats = Application.isPlaying ? r.materials : r.sharedMaterials;
                 if (mats == null) continue;
-                bool isCourtyardLamp = courtyardLamp && r.transform.IsChildOf(courtyardLamp.transform);
+                bool isCourtyardLamp = (courtyardLamp && r.transform.IsChildOf(courtyardLamp.transform)) ||
+                    (r.name.StartsWith("Utility28 LOD", StringComparison.Ordinal) && r.transform.parent &&
+                     r.transform.parent.name.StartsWith("CC0 :: StreetLamp Courtyard ", StringComparison.Ordinal));
                 if (Application.isPlaying && courtyardLampEveningGlass &&
                     r.name == "V41 :: Entry5 lamp frosted face.001" && mats.Length == 1)
                 {

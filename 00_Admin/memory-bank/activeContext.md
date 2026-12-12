@@ -421,4 +421,4 @@ GitHub Issues и Project №5 — основной бэклог. Вначале 
 
 Next Scrum event: Sprint 28 Daily
 
-12.12.2026 · Sprint 28 активен. План 10 задач, WIP 1 — REF-066F. См. SPRINT_28.md и 00_Admin/UNITY_028_AUDIT.md. Локально выбрана Sprint27District, тесты света и обе отрицательные проверки выполнены. Подробности и откат в аудите. Ниже история.
+12.12.2026 · Sprint 28 активен. План 10 задач, WIP 1 — LIGHT-026. См. SPRINT_28.md и 00_Admin/UNITY_028_AUDIT.md. Кандидат Sprint28District. Проверка дальней видимости новых опор в Player, см. SPRINT_28.md. Подробности и откат в аудите. Ниже история.
