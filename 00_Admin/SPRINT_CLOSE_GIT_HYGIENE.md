@@ -31,7 +31,7 @@ git status --short
 python -X utf8 Tools/sprint_process.py current
 node --test Tools/test_github_project_sync.mjs
 ```
-5. Синхронизировать статусы и оценки с GitHub Issues и GitHub Project:
+5. Сначала проверить node Tools/pull_github_backlog.mjs --check. Сверить изменения с GitHub Issues и Project №5. Только для согласованных изменений метаданных выполнить
 ```powershell
 node Tools/sync_github_project.mjs
 ```

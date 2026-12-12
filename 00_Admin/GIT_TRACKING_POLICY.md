@@ -14,7 +14,7 @@
 | Код Unity (Runtime/Editor) | `Assets/Game/Runtime/**/*.cs`, `Assets/Game/Editor/**/*.cs`, `*.asmdef`, `*.meta` | Воспроизводимая логика, экспорт и URP-сборка |
 | Сцены и настройки Unity | `Assets/Game/Scenes/**/*.unity`, `Assets/Game/Settings/**`, `ProjectSettings/**`, `Packages/manifest.json`, `Packages/packages-lock.json` | Конфигурация Unity 6 URP |
 | Инструменты и тесты | `Tools/*.py`, `Tools/*.mjs`, `Tools/*.cjs`, `Tools/*.ps1`, `Tools/*.lock.txt` | Автоматизация Blender, QA и синхронизация GitHub |
-| Бэклог и спринты | `BACKLOG.md`, `SPRINT_*.md`, `SPRINT_*_REVIEW.md`, `SPRINT_*_RETROSPECTIVE.md` | Канонический бэклог и история спринтов |
+| Бэклог и спринты | `BACKLOG.md`, `SPRINT_*.md`, `SPRINT_*_REVIEW.md`, `SPRINT_*_RETROSPECTIVE.md` | Зеркало бэклога и история спринтов |
 | Правила и память проекта | `AGENTS.md`, `00_Admin/**/*.md`, `00_Admin/*.json`, `.ai-workspace/CURRENT_STATE.md`, `.ai-workspace/HANDOFF.md`, `.ai-workspace/RECONSTRUCTION_WORKFLOW.md`, `Dimensions/library.json` | Единый источник правил и оценок |
 
 ## НЕ отслеживать по умолчанию (Do Not Track By Default)
@@ -31,8 +31,8 @@
 
 ## Правила синхронизации Backlog ↔ GitHub Project
 Перенесены из `Dogapp`:
-- Локальный `BACKLOG.md` остаётся единственным источником истины; GitHub Issues и GitHub Project зеркалируют его для прозрачности.
-- Оценки Story Points хранятся в `00_Admin/BACKLOG_ESTIMATES.json` и зеркалируются в поле `Estimate` GitHub Project скриптом `Tools/sync_github_project.mjs`.
+- Основной бэклог — GitHub Issues и Project №5. Перед работой сверить задачи, описания, статусы и метки с GitHub. BACKLOG.md — локальное зеркало. При конфликте между Issue и доской сохранить обе версии и выяснить причину. Не публиковать устаревшие локальные данные. Планировать 10 задач без SP, WIP ≤ 1.
+- Исторические оценки Story Points хранятся в `00_Admin/BACKLOG_ESTIMATES.json` и зеркалируются в поле `Estimate` GitHub Project скриптом `Tools/sync_github_project.mjs`.
 - Соответствие локальных статусов `BACKLOG.md` статусам GitHub Project:
   - `done` → `Done` (`status:done`)
   - `in_progress` / `in-progress` → `In progress` (`status:now`)

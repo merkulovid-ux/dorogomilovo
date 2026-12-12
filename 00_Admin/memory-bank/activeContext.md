@@ -411,6 +411,6 @@ Next Scrum event: Sprint 26 Development
 
 ## Sprint 26 · 12.12.2026 · 1/10
 
-QA-025 завершена, см. 00_Admin/QA025_RESULT.md. В работе LIGHT-026. Проверить естественные переходы в движении на базе run5. Статические точки недостаточны. 10 задач без SP, WIP 1. После PBR, Review и Retro вносить все решения в BACKLOG.md через Example Mapping со ссылками.
+QA-025 завершена, см. 00_Admin/QA025_RESULT.md. В работе LIGHT-026. Проверить естественные переходы в движении на базе run5. Статические точки недостаточны. 10 задач без SP, WIP 1. После PBR, Review и Retro вносить все решения в GitHub Issues через Example Mapping со ссылками. Сверить Project №5 и обновить зеркало BACKLOG.md. Перед продолжением проверить node Tools/pull_github_backlog.mjs --check.
 
 Next Scrum event: Sprint 26 Development

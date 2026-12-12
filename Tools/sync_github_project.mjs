@@ -1,5 +1,5 @@
 /**
- * Mirror canonical BACKLOG.md, 00_Admin/BACKLOG_ESTIMATES.json and 00_Admin/SPRINT_EVENTS.json
+ * Publish reviewed metadata from the local mirror BACKLOG.md, 00_Admin/BACKLOG_ESTIMATES.json and 00_Admin/SPRINT_EVENTS.json
  * to GitHub Issues, Milestones, Labels & Project V2 (100% Dogapp parity — GITHUB-002).
  */
 import { existsSync, readFileSync } from "node:fs";
@@ -72,7 +72,6 @@ export function parseExampleMappingBacklog(filePath = backlogFile) {
     if (!statusMatch) continue;
     const rawStatus = statusMatch[1].trim();
     const mappedStatus = projectStatusByBacklogStatus.get(rawStatus) ?? "Backlog";
-    const rules = [...body.matchAll(/^- 🔵 \*\*([^*]+)\*\*:\s*(.+)$/gm)].map((m) => `- **${m[1]}**: ${m[2].trim()}`);
     const type = id.startsWith("PROCESS-") || id.startsWith("GITHUB-") || id.startsWith("TOOLS-") ? "process" : "product";
 
     statuses.set(id, mappedStatus);
@@ -82,7 +81,7 @@ export function parseExampleMappingBacklog(filePath = backlogFile) {
       type,
       title,
       rawStatus,
-      acceptanceCriteria: rules.length ? rules.slice(0, 5).join("\n") : "См. правила в BACKLOG.md.",
+      acceptanceCriteria: body.split("\n").filter(line => /[🟡🔵🟢🔴]/u.test(line)).join("\n") || "Требуется уточнение Example Mapping.",
     });
   }
   return { statuses, rawStatuses, cards };
@@ -477,7 +476,7 @@ export async function runSync() {
   for (const [name, color, desc] of [
     ["process", "1d76db", "Process and tooling improvement"],
     ["needs-review", "d93f0b", "Technical verification done; awaiting human review"],
-    ["source:local-backlog", "6E7781", "Mirrored from canonical BACKLOG.md"],
+    ["source:local-backlog", "6E7781", "Created from a local draft"],
     ["type:sprint", "5319E7", "Committed sprint item"],
     ["type:backlog", "0969DA", "Product backlog story"],
     ["priority:P0", "B60205", "Critical priority"],
@@ -538,14 +537,13 @@ export async function runSync() {
         const createBody = {
           title: `${card.id}: ${card.title}`,
           body: [
-            `## Статус в BACKLOG.md: \`${card.rawStatus}\``,
             sprintNum ? `**Спринт:** Sprint ${sprintNum}` : "",
             sp ? `**Оценка:** ${sp} SP (${targetSize})` : "",
             "",
             "## Правила / критерии приёмки",
             card.acceptanceCriteria,
             "",
-            "Источник истины: `BACKLOG.md`.",
+            "[Основной бэклог · GitHub Project №5](https://github.com/users/merkulovid-ux/projects/5)",
           ]
             .filter(Boolean)
             .join("\n"),

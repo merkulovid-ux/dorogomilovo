@@ -3,7 +3,7 @@
 
 ## Sprint 26 · 12.12.2026 · 1/10
 
-QA-025 завершена, см. 00_Admin/QA025_RESULT.md. В работе LIGHT-026. Проверить естественные переходы в движении на базе run5. Статические точки недостаточны. 10 задач без SP, WIP 1. После PBR, Review и Retro вносить все решения в BACKLOG.md через Example Mapping со ссылками.
+QA-025 завершена, см. 00_Admin/QA025_RESULT.md. В работе LIGHT-026. Проверить естественные переходы в движении на базе run5. Статические точки недостаточны. 10 задач без SP, WIP 1. После PBR, Review и Retro вносить все решения в GitHub Issues через Example Mapping со ссылками. Сверить Project №5 и обновить зеркало BACKLOG.md. Перед продолжением проверить node Tools/pull_github_backlog.mjs --check.
 
 ## Sprint 25 закрыт · 12.12.2026
 
@@ -62,7 +62,7 @@ WIP 0. Перенос 5 SP, приёмка pending, выпуск удержан.
 - Очередь процессов: `PROCESS-080` (`2 SP`, `todo`) — аудит и перенос дополнительных практик из `C:\Users\U_M16X2\Documents\AI workplace`.
 
 ## 3. Обязательный чек-лист при старте сессии
-1. Сверить `AGENTS.md`, `.ai-workspace/CURRENT_STATE.md`, `.ai-workspace/HANDOFF.md`, `00_Admin/TEAM_RULES.md`, активный `SPRINT_N.md`, канонический `BACKLOG.md` (Example Mapping) и **единый визуальный атлас всех фото** `00_Admin/VISUAL_REFERENCE_ATLAS.md` (`00_Admin/visual_reference_graph.json`, с разделением `STATIC` / `SEMI-STATIC (EPOCH)` / `TRANSIENT` и якорными связками `↔`).
+1. Сверить `AGENTS.md`, `.ai-workspace/CURRENT_STATE.md`, `.ai-workspace/HANDOFF.md`, `00_Admin/TEAM_RULES.md`, активный `SPRINT_N.md`, GitHub Issues + Project №5 и локальное зеркало `BACKLOG.md` (Example Mapping) и **единый визуальный атлас всех фото** `00_Admin/VISUAL_REFERENCE_ATLAS.md` (`00_Admin/visual_reference_graph.json`, с разделением `STATIC` / `SEMI-STATIC (EPOCH)` / `TRANSIENT` и якорными связками `↔`).
 2. Перед любыми 3D-правками обязательно провести `grill-me` / `grilling` (открыть реальные фото и опорные планы, проверить допущения и координаты до геометрии), сверить `References/Dimensions/library.json` (`python -X utf8 Tools/dimension_library.py`), `Tools/projective_controls.py`, `Tools/build_courtyard_reference_plan.py`, `RC-01..RC-12` и `00_Admin/ARCHITECT_ARTIST_WORKFLOW.md`. В Unity экспортировать только после визуального одобрения Blender-рендеров пользователем.
 3. Для независимых проверок использовать бесплатный локальный `OmniRoute` (`127.0.0.1:20128`, `Tools/consultant.ps1`, `maxOutputTokens ≤ 480`, согласие `explicit_AI_Horde_approved` — без фото, адреса, ключей и cookies; ответ показывать дословно в чате).
 4. После изменений в бэклоге/спринте прогонять `python -X utf8 Tools/sprint_process.py current` и синхронизировать GitHub Project #5 (`node --test Tools/test_github_project_sync.mjs` → `node Tools/sync_github_project.mjs`).

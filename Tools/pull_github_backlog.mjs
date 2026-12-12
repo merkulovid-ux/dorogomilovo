@@ -26,7 +26,7 @@ function getToken() {
 
 async function fetchAllIssues() {
   const raw = execSync(
-    `gh issue list --repo ${OWNER}/${REPO} --state all --limit 200 --json number,title,state,labels,body`,
+    `gh issue list --repo ${OWNER}/${REPO} --state all --limit 2000 --json number,title,state,labels,body`,
     { encoding: "utf8", maxBuffer: 10 * 1024 * 1024 }
   );
   return JSON.parse(raw).map((x) => ({
@@ -50,10 +50,19 @@ function parseBacklog(text) {
 }
 
 const issues = await fetchAllIssues();
+const board = JSON.parse(execSync(
+  `gh project item-list 5 --owner ${OWNER} --limit 2000 --format json`,
+  { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }
+));
+if (issues.length >= 2000 || board.items.length !== board.totalCount)
+  throw new Error("Incomplete GitHub snapshot");
+const byNumber = new Map(board.items.filter(x => x.content?.url?.startsWith(
+  `https://github.com/${OWNER}/${REPO}/issues/`)).map(x => [x.content.number, x.status]));
+const conflicts = [], duplicates = [];
 const ghMap = new Map();
 for (const iss of issues) {
   const m = iss.title.match(/^([A-Z0-9]+(?:-[A-Z0-9]+)+)\s*(?:[—:-]\s*)?(.*)$/);
-  if (!m) continue;
+  if (!m) { conflicts.push(iss.number); continue; }
   const id = m[1];
   const cleanTitle = (m[2] || iss.title).trim();
   const labels = (iss.labels || []).map((l) => (typeof l === "string" ? l : l.name));
@@ -62,9 +71,25 @@ for (const iss of issues) {
     if (labels.includes("status:now") || labels.includes("status:in-progress")) expectedStatus = "in_progress";
     else if (labels.includes("status:review") || labels.includes("needs-review") || labels.includes("status:needs-review")) expectedStatus = "needs_review";
   }
+  const expectedBoard = { done: "Done", todo: "Backlog", needs_review: "In review", in_progress: "In progress" };
+  if (labels.filter(l => l.startsWith("status:")).length !== 1 ||
+      byNumber.get(iss.number) !== expectedBoard[expectedStatus] ||
+      (iss.state === "closed") !== labels.includes("status:done")) conflicts.push(iss.number);
+  if (expectedStatus === "todo") {
+    const detail = iss.body?.match(/^Статус: (waiting_source|queued|continuous)\./m);
+    if (detail) expectedStatus = detail[1];
+  }
+  if (ghMap.has(id)) {
+    const prior = ghMap.get(id);
+    duplicates.push([id, prior.number, iss.number]);
+    if (prior.expectedStatus !== expectedStatus || prior.title !== cleanTitle) conflicts.push(iss.number);
+    continue;
+  }
   ghMap.set(id, { id, number: iss.number, state: iss.state, title: cleanTitle, expectedStatus, body: iss.body || "" });
 }
 
+if (conflicts.length || byNumber.size !== issues.length)
+  throw new Error("Check Issues and Project #5 before writing: " + JSON.stringify(conflicts));
 let backlogText = fs.readFileSync(BACKLOG_PATH, "utf8");
 const localMap = parseBacklog(backlogText);
 
@@ -74,7 +99,9 @@ for (const [id, gh] of ghMap.entries()) {
   const loc = localMap.get(id);
   if (!loc) {
     missingInLocal.push(gh);
-  } else if ((gh.state === "closed" && loc.status !== "done") || (gh.state === "open" && loc.status === "done")) {
+  } else if (loc.title !== gh.title) {
+    throw new Error("Title differs, reconcile manually: " + id);
+  } else if (gh.expectedStatus !== loc.status && !(gh.expectedStatus === "todo" && ["waiting_source","queued","continuous"].includes(loc.status))) {
     stateDrift.push({ id, ghState: gh.state, expectedStatus: gh.expectedStatus, localStatus: loc.status });
   }
 }
@@ -84,7 +111,7 @@ console.log(
   JSON.stringify(
     {
       mode,
-      githubIssues: ghMap.size,
+      githubIssues: issues.length, uniqueIds: ghMap.size, duplicates,
       localBacklog: localMap.size,
       missingInLocal: missingInLocal.map((x) => `${x.id} (#${x.number})`),
       extraInLocal,
@@ -97,11 +124,12 @@ console.log(
 
 if (mode === "apply" && (missingInLocal.length > 0 || stateDrift.length > 0)) {
   for (const d of stateDrift) {
-    const re = new RegExp(`(## ${d.id} — [^\\n]+\\n\\nСтатус: )[\\w-]+(\\.)`);
+    const re = new RegExp(`(^## ${d.id} — [\\s\\S]*?^Статус: )[\\w-]+(\\.)`, "m");
+    if (!re.test(backlogText)) throw new Error("Status not found: " + d.id);
     backlogText = backlogText.replace(re, `$1${d.expectedStatus}$2`);
   }
   for (const gh of missingInLocal) {
-    backlogText += `\n\n## ${gh.id} — ${gh.title}\n\nСтатус: ${gh.expectedStatus}. Источник: GitHub Issue #${gh.number}.\n`;
+    backlogText += `\n\n## ${gh.id} — ${gh.title}\n\nСтатус: ${gh.expectedStatus}. Источник: [GitHub #${gh.number}](https://github.com/${OWNER}/${REPO}/issues/${gh.number}).\n\n${gh.body}\n`;
   }
   fs.writeFileSync(BACKLOG_PATH, backlogText, "utf8");
   console.log("BACKLOG.md mirror updated from GitHub.");
