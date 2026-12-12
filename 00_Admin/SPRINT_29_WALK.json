@@ -1,0 +1,113 @@
+{
+  "walk": [
+    {
+      "leg": 0,
+      "metres": 90.3,
+      "drift": 4.481451e-06,
+      "airborne": 0,
+      "side_hits": 0,
+      "frames": 526,
+      "warm_proxy": {
+        "1": [
+          462,
+          0,
+          []
+        ],
+        "2": [
+          292,
+          0,
+          []
+        ],
+        "3": [
+          204,
+          0,
+          []
+        ],
+        "4": [
+          112,
+          0,
+          []
+        ],
+        "5": [
+          0,
+          0,
+          []
+        ]
+      }
+    },
+    {
+      "leg": 1,
+      "metres": 90.3,
+      "drift": 4.481451e-06,
+      "airborne": 0,
+      "side_hits": 0,
+      "frames": 526,
+      "warm_proxy": {
+        "1": [
+          0,
+          0,
+          []
+        ],
+        "2": [
+          162,
+          0,
+          []
+        ],
+        "3": [
+          251,
+          0,
+          []
+        ],
+        "4": [
+          342,
+          0,
+          []
+        ],
+        "5": [
+          462,
+          0,
+          []
+        ]
+      }
+    }
+  ],
+  "day_mae": {
+    "A": 1.003,
+    "A_road": 0.496,
+    "B_bench": 1.084,
+    "B": 0.798,
+    "B_gate": 0.74,
+    "C": 0.725,
+    "C_right": 0.499,
+    "D": 1.223,
+    "E": 0.625,
+    "E_cat": 0.466,
+    "E_box": 0.756,
+    "F": 0.52,
+    "F_close": 0.576,
+    "G": 0.583,
+    "G_top": 0.557,
+    "H": 0.853,
+    "F_face": 0.425,
+    "F_e5": 0.484,
+    "G_side": 0.645,
+    "H_side": 0.586,
+    "E_low": 0.36,
+    "D_reverse": 1.012,
+    "D_plan": 1.175,
+    "D_end": 0.527
+  },
+  "sha256": {
+    "Evidence\\Sprint29\\walk3\\player.log": "aa0b5ffed1b9f157613f7c3278a712c06c73db16caa00904a059d12685eb4cef",
+    "Evidence\\Sprint29\\walk3\\walk.csv": "1dc989f1b05f1c61ed6cf3216404a83cf47744eb3d8edb7a3c4c1c90f668b296",
+    "Evidence\\Sprint29\\walk3\\sheet.jpg": "5b37a624079ed18579fadd9211d0778a590b02b1c61f7f8fc124ff58438a67a8",
+    "Evidence\\Sprint29\\walk3\\exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "Evidence\\Sprint29\\views.sha256": "ba3fc309b89b1e1708d4bbdde7727e95d3928f57033e64c6ac04cab686598a2b",
+    "Evidence\\Sprint29\\Visual\\exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "scene": "44da75e1fc96260f5ce17d99de218da5be439ee49beeb678c0e8830480b58c75  Assets\\Game\\Scenes\\Sprint29District.unity",
+  "player": [
+    "81c6cfc42efaf3cafc013c15d8b3ce95e3919deceb24c87bba2a6f382d238308  Builds\\Sprint29Walk\\Berezhki_Data\\level0",
+    "c5f43fa46cc3bcda7d6d96f3f9c6d6f5b5b95f9977a247f7625071126f64ff28  Builds\\Sprint29Walk\\Berezhki_Data\\Managed\\Assembly-CSharp.dll"
+  ]
+}

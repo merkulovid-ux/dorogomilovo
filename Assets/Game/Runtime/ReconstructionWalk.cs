@@ -183,6 +183,12 @@ namespace Dorogomilovo
                 Teleport(courtyardSpawn);
 
             var args = Environment.GetCommandLineArgs();
+            if (ParseCliValue(args, "-qa29-dir=") is string directory29)
+            {
+                qaSmokeActive = lightRouteActive = Application.runInBackground = true;
+                StartCoroutine(Capture27(directory29,true,true));
+                return;
+            }
             if (ParseCliValue(args, "-qa28-dir=") is string directory28)
             {
                 qaSmokeActive = lightRouteActive = Application.runInBackground = true;
@@ -226,11 +232,11 @@ namespace Dorogomilovo
         [Serializable] class Route27 { public Shot27[] views; }
         [Serializable] class Shot27 { public string name; public float[] eye, aim; public float fov; }
 
-        IEnumerator Capture27(string directory,bool sprint28=false)
+        IEnumerator Capture27(string directory,bool sprint28=false,bool sprint29=false)
         {
             yield return new WaitForSecondsRealtime(1);
             var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-            if(scene.name!=(sprint28?"Sprint28District":"Sprint27District") || !GameObject.Find("S27 REF066FDoors")){
+            if(scene.name!=(sprint29?"Sprint29District":sprint28?"Sprint28District":"Sprint27District") || !GameObject.Find("S27 REF066FDoors")){
                 Debug.LogError("S27 Wrong scene"); Application.Quit(2); yield break;
             }
             var route=JsonUtility.FromJson<Route27>(File.ReadAllText(Path.Combine(directory,"views.json")));
@@ -286,7 +292,81 @@ namespace Dorogomilovo
             cam.targetTexture=null;
             RenderTexture.ReleaseTemporary(rt);
             Destroy(tex);
-            Debug.Log((sprint28?"S28":"S27")+$"_PLAYER_OK {scene.name} {route.views.Length} {SystemInfo.graphicsDeviceType}");
+            Debug.Log((sprint29?"S29":sprint28?"S28":"S27")+$"_PLAYER_OK {scene.name} {route.views.Length} {SystemInfo.graphicsDeviceType}");
+            Application.Quit(0);
+        }
+
+        IEnumerator Walk29(string directory)
+        {
+            var poles=new Transform[5];
+            for(int i=0;i<5;i++)
+                poles[i]=GameObject.Find("CC0 :: StreetLamp Courtyard 0"+(i+1)).transform;
+            var axis=(poles[0].position-poles[4].position).normalized;
+            var side=new Vector3(-axis.z,0,axis.x);
+            var offset=float.Parse(ParseCliValue(Environment.GetCommandLineArgs(),"-offset29=") ?? "3.5",
+                                   System.Globalization.CultureInfo.InvariantCulture);
+            var origin=poles[4].position+side*offset-axis*4f;
+            float length=Vector3.Distance(poles[0].position,poles[4].position)+8f;
+            Teleport(origin+Vector3.up*.25f,origin+axis*20f);
+            var previous=view.targetTexture;
+            var target=new RenderTexture(Screen.width,Screen.height,24);
+            view.targetTexture=target;
+            var image=new Texture2D(Screen.width,Screen.height,TextureFormat.RGBA32,false);
+            var pipeline=GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+            using(var log=new StreamWriter(Path.Combine(directory,"walk.csv")))
+            {
+                log.WriteLine("leg,frame,progress,lateral,eyeY,grounded,flags,scale,lamp,x,y,depth,peak");
+                float vertical=0;
+                for(int leg=0;leg<2;leg++)
+                {
+                    var forward=leg==0?axis:-axis;
+                    transform.rotation=Quaternion.LookRotation(forward);
+                    view.transform.localRotation=Quaternion.Euler(-6f,0,0);
+                    var start=transform.position;
+                    int stalled=0;
+                    for(int i=0;i<1600;i++)
+                    {
+                        const float dt=.05f; // fixed 20 Hz walk samples
+                        vertical=motor.isGrounded?-2f:vertical+Physics.gravity.y*dt;
+                        var before=transform.position;
+                        var flags=motor.Move((forward*(i<10?0f:3.5f)+Vector3.up*vertical)*dt);
+                        yield return new WaitForEndOfFrame();
+                        var progress=Vector3.Dot(transform.position-start,forward);
+                        var lateral=Vector3.Dot(transform.position-origin,side);
+                        var old=RenderTexture.active;
+                        view.Render();
+                        RenderTexture.active=target;
+                        image.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0);
+                        RenderTexture.active=old;
+                        var pixels=image.GetRawTextureData<Color32>();
+                        for(int j=0;j<5;j++)
+                        {
+                            var q=view.WorldToScreenPoint(poles[j].TransformPoint(0,7.2375f,1.62f));
+                            int x=Mathf.RoundToInt(q.x),y=Mathf.RoundToInt(q.y),peak=-1;
+                            if(q.z>0 && x>=6 && y>=6 && x<Screen.width-6 && y<Screen.height-6)
+                                for(int u=-5;u<=5;u++)for(int v=-5;v<=5;v++)
+                                {
+                                    var c=pixels[(y+v)*Screen.width+x+u];
+                                    peak=Mathf.Max(peak,c.r-c.b);
+                                }
+                            log.WriteLine(FormattableString.Invariant($"{leg},{i},{progress},{lateral},{view.transform.position.y},{motor.isGrounded},{(int)flags},{pipeline.renderScale},{j+1},{x},{y},{q.z},{peak}"));
+                        }
+                        stalled=i>10 && Vector3.Dot(transform.position-before,forward)<.001f?stalled+1:0;
+                        if(i%30==0 || progress>=length || stalled>=15)
+                            File.WriteAllBytes(Path.Combine(directory,$"walk{leg}_{i:D4}.jpg"),image.EncodeToJPG(90));
+                        if(progress>=length || stalled>=15 || i==1599)
+                        {
+                            Debug.Log($"WALK29 leg={leg} progress={progress} expected={length} lateral={lateral} stalled={stalled}");
+                            break;
+                        }
+                    }
+                }
+            }
+            view.targetTexture=previous;
+            target.Release();
+            Destroy(target);
+            Destroy(image);
+            Debug.Log("WALK29_COMPLETE");
             Application.Quit(0);
         }
 
@@ -304,6 +384,12 @@ namespace Dorogomilovo
                 yield break;
             }
             FindFirstObjectByType<SeasonController>()?.ApplySeason(SeasonKind.Winter);
+            if(Array.IndexOf(Environment.GetCommandLineArgs(),"-walk29")>=0)
+            {
+                night.ApplyEveningState(true);
+                yield return Walk29(directory);
+                yield break;
+            }
             night.ApplyEveningState(false);
             var slots = new List<(Renderer renderer, int index, Material day)>();
             foreach (var level in group.GetLODs())

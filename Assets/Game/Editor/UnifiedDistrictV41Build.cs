@@ -2116,8 +2116,20 @@ namespace Dorogomilovo.Editor
             booth.color=new Color(.73f,.86f,1);
             AssetDatabase.SaveAssets();
             if(!EditorSceneManager.SaveScene(scene,Scene28,true))throw new IOException(Scene28);
-            var saved=EditorSceneManager.OpenScene(Scene28,OpenSceneMode.Single);
-            if(saved.path!=Scene28)throw new InvalidDataException(saved.path);
+            InspectSavedDistrict(Scene28,Dir28);
+            Debug.Log("S28_SAVED "+folder);
+        }
+
+        public static void Inspect29()
+        {
+            InspectSavedDistrict(Scene29,"Evidence/Sprint29/Visual/");
+            Debug.Log("S29_REOPENED");
+        }
+
+        static void InspectSavedDistrict(string scenePath,string output)
+        {
+            var saved=EditorSceneManager.OpenScene(scenePath,OpenSceneMode.Single);
+            if(saved.path!=scenePath)throw new InvalidDataException(saved.path);
             var src=JsonUtility.FromJson<S26Preview>(File.ReadAllText(Dir27+"views.json"));
             UnityEngine.Object.FindFirstObjectByType<SeasonController>().ApplySeason(SeasonKind.Winter);
             UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>().ApplyEveningState(false);
@@ -2130,17 +2142,17 @@ namespace Dorogomilovo.Editor
             cam.transform.position=polePosition+new Vector3(6,1.61f,11);
             cam.transform.LookAt(polePosition+Vector3.up*3.9f);
             cam.fieldOfView=43;
-            ReconstructionMaterialReview.Capture(cam,Dir28+"u_pole.png",900,720);
+            ReconstructionMaterialReview.Capture(cam,output+"u_pole.png",900,720);
             foreach(var shot in src.views)
             {
                 cam.transform.position=Map(shot.eye);
                 cam.transform.LookAt(Map(shot.aim));
                 cam.fieldOfView=shot.fov;
                 VolumeManager.instance.Update(cam.transform,1<<cam.gameObject.layer);
-                ReconstructionMaterialReview.Capture(cam,Dir28+"u_"+shot.name+".png",900,720);
+                ReconstructionMaterialReview.Capture(cam,output+"u_"+shot.name+".png",900,720);
             }
-            night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
-            booth=night.eveningLightsRoot.transform.Find("EveningLight — Booth canopy").GetComponent<Light>();
+            var night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
+            var booth=night.eveningLightsRoot.transform.Find("EveningLight — Booth canopy").GetComponent<Light>();
             if(booth.isActiveAndEnabled)throw new InvalidDataException("Booth active by day");
             night.ApplyEveningState(true);
             if(!booth.isActiveAndEnabled)throw new InvalidDataException("Booth inactive at night");
@@ -2152,13 +2164,12 @@ namespace Dorogomilovo.Editor
                 VolumeManager.instance.Update(cam.transform,1<<cam.gameObject.layer);
                 foreach(bool active in new[]{true,false}){
                     booth.enabled=active;
-                    ReconstructionMaterialReview.Capture(cam,Dir28+"u_"+shot.name+(active?"_night":"_off")+".png",900,720);
+                    ReconstructionMaterialReview.Capture(cam,output+"u_"+shot.name+(active?"_night":"_off")+".png",900,720);
                 }
                 booth.enabled=true;
             }
             night.ApplyEveningState(false);
             if(booth.isActiveAndEnabled)throw new InvalidDataException("Booth light stuck");
-            Debug.Log("S28_SAVED "+folder);
         }
 
         const string Scene29="Assets/Game/Scenes/Sprint29District.unity";
@@ -2204,7 +2215,8 @@ namespace Dorogomilovo.Editor
         public static void Player29Candidate()
         {
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-                scenes=new[]{Scene29},locationPathName="Builds/Sprint29Candidate/Berezhki.exe",
+                scenes=new[]{Scene29},locationPathName=Array.IndexOf(Environment.GetCommandLineArgs(), "-walk29")>=0
+                    ? "Builds/Sprint29Walk/Berezhki.exe" : "Builds/Sprint29Candidate/Berezhki.exe",
                 target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
             if(report.summary.result!=BuildResult.Succeeded)throw new IOException(report.summary.result.ToString());
             Debug.Log("S29_CANDIDATE_BUILT "+report.summary.totalSize);

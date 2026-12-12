@@ -2,7 +2,7 @@
 
 [Пересмотр фото](References/PhotoAudit20261110/index.html)
 
-Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `PROCESS-092`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
+Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `DEF-23-02`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
 
 ## H4-001 — Закрыть текущую правку материалов балконов
 
@@ -2277,7 +2277,7 @@
 
 ## DEF-23-02 — Восстановить вечернее освещение входов и фонарей двора
 
-Статус: needs_review. Уточнение карты: examples_recorded.
+Статус: in_progress. Уточнение карты: examples_recorded.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Сверить площадку шестого с видео
 - 🔵 **DEF-23-02-R29** Сверить площадку шестого с видео.
@@ -2626,7 +2626,9 @@
 
 ## PROCESS-092 — Проверять оси до детализации и повторять кадры без временной подмены сцены
 
-Статус: in_progress. Уточнение карты: examples_recorded.
+Статус: done. Уточнение карты: examples_recorded.
+
+🟢 **PROCESS-092-E29b** [Сверка](SPRINT_29.md) · 24 пары, 2 × 90,3 м, отрицательные контроли, журналы и хеши. 🔴 **PROCESS-092-Q29b** Проверить яркость проезда по видео в #107.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Проверить оси и непрерывность на пешем пути
 - 🔵 **PROCESS-092-R29** Проверить оси и непрерывность на пешем пути.
