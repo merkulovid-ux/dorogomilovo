@@ -1671,6 +1671,91 @@ namespace Dorogomilovo.Editor
             Debug.Log("UNIFIED_V41_BUILD_PASS " + report.summary.totalSize);
         }
 
+        [Serializable] class S26Part { public float[] rgb; public string mat; public int[] tri; }
+        [Serializable] class S26Mesh { public string name; public float[] xyz; public S26Part[] parts; }
+        [Serializable] class S26View { public string name; public float[] eye, aim; public float fov; }
+        [Serializable] class S26Preview { public S26Mesh[] meshes; public S26View[] views; }
+
+        // Preview only. Do not write to the saved scene or its shared materials.
+        static void Capture26(Camera cam, SeasonNightGlowController night)
+        {
+            const string dir = "Evidence/Sprint26/Visual/";
+            var src = JsonUtility.FromJson<S26Preview>(File.ReadAllText(dir+"preview.json"));
+            Vector3 Map(float[] a,int i=0) => new Vector3(-a[i],a[i+2],-a[i+1]);
+            var cache = new System.Collections.Generic.Dictionary<string,Material>();
+            foreach (var item in src.meshes)
+            {
+                if (!item.name.StartsWith("REF066",StringComparison.Ordinal))
+                {
+                    var existing = GameObject.Find(item.name);
+                    if (!existing) throw new InvalidDataException(item.name);
+                    existing.SetActive(false);
+                }
+                var go = new GameObject("S26 " + item.name);
+                var mesh = new Mesh { indexFormat=IndexFormat.UInt32 };
+                mesh.vertices=Enumerable.Range(0,item.xyz.Length/3).Select(i=>Map(item.xyz,3*i)).ToArray();
+                mesh.subMeshCount=item.parts.Length;
+                var mats=new Material[item.parts.Length];
+                for(int i=0;i<item.parts.Length;i++)
+                {
+                    var part=item.parts[i];
+                    Array.Reverse(part.tri);
+                    mesh.SetTriangles(part.tri,i);
+                    if(!cache.TryGetValue(part.mat,out var mat))
+                    {
+                        mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                        mat.color = new Color(part.rgb[0],part.rgb[1],part.rgb[2]).gamma;
+                        mat.SetFloat("_Smoothness",.27f);
+                        if(part.mat=="S26_e9faff"){
+                            mat.EnableKeyword("_EMISSION");
+                            mat.SetColor("_EmissionColor",new Color(2,3,4));
+                        }
+                        cache.Add(part.mat,mat);
+                    }
+                    mats[i]=mat;
+                }
+                mesh.RecalculateNormals();
+                go.AddComponent<MeshFilter>().sharedMesh=mesh;
+                go.AddComponent<MeshRenderer>().sharedMaterials=mats;
+            }
+            var lamp=new GameObject("QA26 booth").AddComponent<Light>();
+            lamp.type=LightType.Spot;
+            lamp.transform.position=new Vector3(39.394f,2.15f,46.766f);
+            lamp.transform.rotation=Quaternion.LookRotation(new Vector3(3.55f,-2,-.87f));
+            lamp.spotAngle=112;
+            lamp.range=8;
+            lamp.intensity=23;
+            lamp.color=new Color(.73f,.86f,1);
+            lamp.enabled=false;
+            foreach(var shot in src.views)
+            {
+                cam.transform.position=Map(shot.eye);
+                cam.transform.LookAt(Map(shot.aim));
+                cam.fieldOfView=shot.fov;
+                VolumeManager.instance.Update(cam.transform,1<<cam.gameObject.layer);
+                void Save(string key)
+                {
+                    var rt=RenderTexture.GetTemporary(900,720,24);
+                    cam.targetTexture=rt;
+                    cam.Render();
+                    cam.targetTexture=null;
+                    RenderTexture.ReleaseTemporary(rt);
+                    ReconstructionMaterialReview.Capture(cam,dir+"u_"+key+".png",900,720);
+                }
+                Save(shot.name);
+                if(shot.name=="A" || shot.name=="A_road")
+                {
+                    night.ApplyEveningState(true);
+                    Save(shot.name=="A" ? "dark" : "road_dark");
+                    lamp.enabled=true;
+                    Save(shot.name=="A" ? "evening" : "road_evening");
+                    lamp.enabled=false;
+                    night.ApplyEveningState(false);
+                }
+            }
+            Debug.Log("S26_PREVIEW_OK " + src.views.Length);
+        }
+
         [MenuItem("Dorogomilovo/Capture PBR-20 Winter QA Views Only")]
         public static void CapturePbr20WinterViewsOnly()
         {
@@ -1707,6 +1792,12 @@ namespace Dorogomilovo.Editor
             qaCam.allowHDR = true;
             var qaCamData = qaCam.GetUniversalAdditionalCameraData();
             if (qaCamData != null) qaCamData.renderPostProcessing = true;
+
+            if (Environment.GetCommandLineArgs().Contains("-s26-preview"))
+            {
+                Capture26(qaCam,nightCtrl);
+                return;
+            }
 
             Vector3 Map(float bx, float by, float bz) => new Vector3(-bx, bz, -by);
             void WarmupRenderTarget(Vector3 pos, Vector3 look, float fov)

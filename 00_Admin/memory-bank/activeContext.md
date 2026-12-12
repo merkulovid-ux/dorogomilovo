@@ -409,8 +409,10 @@ Next Scrum event: Sprint 26 Planning
 Sprint 26. 10 задач. QA-025 в работе.
 Next Scrum event: Sprint 26 Development
 
-## Sprint 26 · 12.12.2026 · 1/10
+## Sprint 26 закрыт · 12.12.2026
 
-QA-025 завершена, см. 00_Admin/QA025_RESULT.md. LIGHT-026 передана на проверку, см. 00_Admin/LIGHT026_RESULT.md. Образец временный, перед подъездами высокие бетонные опоры (#107). В работе REF-066A (#155), 3D → QA, две грани будки и свет по 184609. 10 задач без SP, WIP 1. После PBR, Review и Retro вносить все решения в GitHub Issues через Example Mapping со ссылками. Сверить Project №5 и обновить зеркало BACKLOG.md. Перед продолжением проверить node Tools/pull_github_backlog.mjs --check.
+GitHub Issues и Project №5 — основной бэклог. Вначале node --test Tools/test_github_project_sync.mjs и node Tools/pull_github_backlog.mjs --check. Нет активной задачи. 1 done, 4 needs_review, 5 частично реализованных D–H в todo. Приёмка ожидается. Не считать предпросмотр новой сборкой. См. SPRINT_26_REVIEW.md и SPRINT_26_RETROSPECTIVE.md. Следующее событие Planning 27, 10 задач, WIP 1.
 
-Next Scrum event: Sprint 26 Development
+Кандидат в Evidence/Sprint26/Visual/District26.blend. Не заменять исходник и не запускать повторно активный процесс. Рядом preview.json, b.jpg, u.jpg, refA–H, manifest.sha256, reopen.log, unity5.log. Проверить python Tools/check_sprint26_visual.py. Условия воспроизведения в обзоре. Не использовать упрощённые материалы Capture26 для выпуска. Для игры перенести проверенные части через штатный экспорт с сохранением стекла фонаря из описания Sprint 25 и повторить маршрут без подмен. До этого устранить пересечение на F, сверить положение выходов, затем стекло и отражения G/H, торец D, корпус E. У входов высокие бетонные опоры, типы по #107. Проверить PROCESS-092. Никаких внешних моделей кроме разрешённого бесплатного OmniRoute, сейчас ConnectionError.
+
+Next Scrum event: Sprint 27 Planning

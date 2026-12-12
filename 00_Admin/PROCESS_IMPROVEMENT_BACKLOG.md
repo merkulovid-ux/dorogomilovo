@@ -61,3 +61,5 @@ PROCESS-069A done implementation: автоматический допуск `Too
 | `PROCESS-091` | `graphics_perf` | `active_rule` (Sprint 20 Retro) | `Tech Artist` | Профиль `Intel UHD Graphics 0x4628`: без GPU-вокселизации APV (`conservative rasterization` не поддерживается); использовать запечённые Light/Reflection Probes + лёгкие RenderGraph/URP шейдеры + `FPS Quality Governor`. |
 
 | `DEF-23-02` | `qa_gate` | `in_progress` | Tech Artist → QA | Перед интеграцией света требовать ненулевые грани корпуса, стекла и лампы в FBX и на каждом Unity LOD; отдельно сопоставить внешний вид в Player. Sprint 23 Retro. |
+
+| [PROCESS-092](https://github.com/merkulovid-ux/dorogomilovo/issues/178) | process | todo | 3D, Unity, QA | До детализации проверить оси C/F и зафиксировать проверку каждого ID отдельно. Перед выпуском повторить кадры в сохранённой сцене. Считать переделки и долю воспроизведённых видов. [Retro](../SPRINT_26_RETROSPECTIVE.md) |
