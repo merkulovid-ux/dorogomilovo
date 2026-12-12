@@ -1919,6 +1919,16 @@ namespace Dorogomilovo.Editor
             var axis=new Vector3(-53.57f,0,-91.37f).normalized;
             var river=new Vector3(axis.z,0,-axis.x);
             var position=side.bounds.center + axis*1.35f + river*2.7f;
+            var cube=CaptureReflection(position,Dir28);
+            AssetDatabase.CreateAsset(cube,folder+"/river.asset");
+            glass.SetTexture("_Environment",cube);
+            EditorUtility.SetDirty(glass);
+            shop.sharedMaterials=materials;
+            side.sharedMaterial=glass;
+        }
+
+        static Cubemap CaptureReflection(Vector3 position,string output)
+        {
             var cube=new Cubemap(256,TextureFormat.RGBA32,true);
             var camera=new GameObject("Corner capture").AddComponent<Camera>();
             camera.transform.position=position;
@@ -1941,7 +1951,7 @@ namespace Dorogomilovo.Editor
                 RenderTexture.active=rt;
                 tex.ReadPixels(new Rect(0,0,256,256),0,0);
                 tex.Apply();
-                File.WriteAllBytes(Dir28+"env"+i+".png",tex.EncodeToPNG());
+                File.WriteAllBytes(output+"env"+i+".png",tex.EncodeToPNG());
                 var pixels=tex.GetPixels();
                 for(int y=0;y<128;y++)
                     for(int x=0;x<256;x++){
@@ -1956,11 +1966,41 @@ namespace Dorogomilovo.Editor
             UnityEngine.Object.DestroyImmediate(tex);
             cube.Apply(true,false);
             UnityEngine.Object.DestroyImmediate(camera.gameObject);
-            AssetDatabase.CreateAsset(cube,folder+"/river.asset");
+            return cube;
+        }
+
+        const string GalleryScene29="Assets/Game/Scenes/Sprint29GalleryB.unity";
+        public static void Glass29()
+        {
+            const string dir="Evidence/Sprint29/GalleryB/";
+            const string folder="Assets/Game/Scenes/Gallery29B";
+            if(File.Exists(GalleryScene29)||Directory.Exists(folder))throw new IOException("Preserve gallery");
+            Directory.CreateDirectory(dir);
+            AssetDatabase.CreateFolder("Assets/Game/Scenes","Gallery29B");
+            var scene=EditorSceneManager.OpenScene(YardScene29,OpenSceneMode.Single);
+            var doors=GameObject.Find("S27 REF066FDoors").GetComponent<Renderer>();
+            var materials=doors.sharedMaterials;
+            int slot=Array.FindIndex(materials,m=>m.name=="m45");
+            if(slot<0)throw new InvalidDataException("Glass slot");
+            var cameraPosition=new Vector3(16.748f,25.9f,14.116f)+new Vector3(.863f,0,-.506f)*1.6f;
+            bool previous=ShaderUtil.allowAsyncCompilation;
+            Cubemap cube;
+            try
+            {
+                ShaderUtil.allowAsyncCompilation=false;
+                cube=CaptureReflection(cameraPosition,dir);
+            }
+            finally { ShaderUtil.allowAsyncCompilation=previous; }
+            AssetDatabase.CreateAsset(cube,folder+"/yard.asset");
+            var glass=new Material(Shader.Find("Dorogomilovo/CornerGlass28"));
+            glass.SetColor("_BaseColor",new Color(.72f,.78f,.84f,1));
             glass.SetTexture("_Environment",cube);
-            EditorUtility.SetDirty(glass);
-            shop.sharedMaterials=materials;
-            side.sharedMaterial=glass;
+            AssetDatabase.CreateAsset(glass,folder+"/doors.mat");
+            materials[slot]=glass;
+            doors.sharedMaterials=materials;
+            if(!EditorSceneManager.SaveScene(scene,GalleryScene29,true))throw new IOException(GalleryScene29);
+            InspectSavedDistrict(GalleryScene29,dir);
+            Debug.Log("GLASS29_OK");
         }
 
         // Trial dimensions, metres. Keep authored positions and three independently testable LODs.

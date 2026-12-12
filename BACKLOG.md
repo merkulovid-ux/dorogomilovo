@@ -2,7 +2,7 @@
 
 [Пересмотр фото](References/PhotoAudit20261110/index.html)
 
-Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `REF-066F`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
+Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `REF-066H`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
 
 ## H4-001 — Закрыть текущую правку материалов балконов
 
@@ -2075,7 +2075,9 @@
 
 ## REF-066F — Детали двух ярусов пожарной галереи по видео REF-066
 
-Статус: in_progress. Уточнение карты: examples_recorded.
+Статус: needs_review. Уточнение карты: examples_recorded.
+
+🟢 **REF-066F-E29b** [Сравнение](SPRINT_29.md) · Editor, оба яруса получили локальное отражение двора. 🔴 **REF-066F-Q29b** Проверить оттенок в Player и сохранность проёмов.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Сохранить двери обоих ярусов при коррекции стекла
 - 🔵 **REF-066F-R29** Сохранить двери обоих ярусов при коррекции стекла.
@@ -2176,7 +2178,7 @@
 
 ## REF-066H — Витрины и примыкания речного первого этажа по видео REF-066
 
-Статус: needs_review. Уточнение карты: examples_recorded.
+Статус: in_progress. Уточнение карты: examples_recorded.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Проверить вечернюю витрину с улицы
 - 🔵 **REF-066H-R29** Проверить вечернюю витрину с улицы.
