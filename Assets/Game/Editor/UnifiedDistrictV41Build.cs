@@ -18,7 +18,8 @@ namespace Dorogomilovo.Editor
         const string ManifestPath = ArtDir + "manifest.json";
         const string MatDir = "Assets/Game/Generated/UnifiedV41Materials/";
         public const string ScenePath = "Assets/Game/Scenes/DistrictUnifiedV41.unity";
-        const string PlayerPath = "Builds/DistrictUnifiedV41/Berezhki.exe";
+        static string PlayerPath => Environment.GetCommandLineArgs().Contains("-light025-candidate")
+            ? "Builds/Light025/Berezhki.exe" : "Builds/DistrictUnifiedV41/Berezhki.exe";
 
         [MenuItem("Dorogomilovo/Build Unified V41 District Scene")]
         public static void RunMenu() => Run();
@@ -355,6 +356,26 @@ namespace Dorogomilovo.Editor
                 {
                     renderer.gameObject.SetActive(false);
                     continue;
+                }
+                // The district FBX may collapse the glass and bulb into the metal slot.
+                if (renderer.name == "CC0 :: StreetLamp Courtyard 01" &&
+                    !renderer.sharedMaterials.Any(m => m && m.name == "street_lamp_01_glass"))
+                {
+                    var source = AssetDatabase.LoadAssetAtPath<GameObject>(ArtDir + "CourtyardLamp01.fbx");
+                    if (!source) throw new InvalidDataException("Missing separate CourtyardLamp01.fbx export");
+                    var filter = source.GetComponentInChildren<MeshFilter>();
+                    var parts = filter.GetComponent<MeshRenderer>().sharedMaterials;
+                    if (filter.sharedMesh.subMeshCount != 3 || parts.Length != 3 ||
+                        !parts.Any(m => m && m.name == "street_lamp_01_glass") ||
+                        !parts.Any(m => m && m.name == "street_lamp_01_bulb"))
+                        throw new InvalidDataException("Invalid courtyard lamp material slots");
+                    var prior = renderer.bounds;
+                    renderer.GetComponent<MeshFilter>().sharedMesh = filter.sharedMesh;
+                    renderer.sharedMaterials = parts;
+                    renderer.transform.position += prior.center - renderer.bounds.center;
+                    if (Vector3.Distance(prior.size, renderer.bounds.size) > .15f)
+                        throw new InvalidDataException($"Lamp size mismatch {prior.size} vs {renderer.bounds.size}");
+                    Debug.Log($"LIGHT025_LAMP_MESH old={prior} new={renderer.bounds}");
                 }
                 renderer.sharedMaterials = renderer.sharedMaterials.Select(m =>
                 {
@@ -1611,11 +1632,35 @@ namespace Dorogomilovo.Editor
             EditorUtility.UnloadUnusedAssetsImmediate();
 
             if (!buildPlayer) return;
-            Directory.CreateDirectory(Path.GetDirectoryName(PlayerPath));
+            BuildSavedPlayer(PlayerPath);
+        }
+
+        public static void BuildLightRoute()
+        {
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Game/Art/Lighting/ReconstructionReviewURP.asset");
+            if (!pipeline) throw new InvalidDataException("Missing district review pipeline");
+            var graphics = GraphicsSettings.defaultRenderPipeline;
+            var quality = QualitySettings.renderPipeline;
+            try
+            {
+                GraphicsSettings.defaultRenderPipeline = pipeline;
+                QualitySettings.renderPipeline = pipeline;
+                BuildSavedPlayer("Builds/Light025Threshold/Berezhki.exe");
+            }
+            finally
+            {
+                GraphicsSettings.defaultRenderPipeline = graphics;
+                QualitySettings.renderPipeline = quality;
+            }
+        }
+
+        static void BuildSavedPlayer(string output)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = new[] { ScenePath },
-                locationPathName = PlayerPath,
+                locationPathName = output,
                 target = BuildTarget.StandaloneWindows64,
                 options = BuildOptions.None
             });

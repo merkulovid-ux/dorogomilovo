@@ -23,6 +23,7 @@ namespace Dorogomilovo
         public ReflectionProbe[] reflectionProbes;
         public GameObject eveningLightsRoot;
         public Material courtyardLampEveningGlass;
+        Material entry5Diffuser;
         public Volume postProcessVolume;
         public SeasonController seasonController;
         public bool startInEvening;
@@ -97,6 +98,7 @@ namespace Dorogomilovo
             Shader.SetGlobalFloat(NightWeightShaderId, 0f);
             RestoreEmissiveMaterials();
             ApplyCourtyardGlass(false);
+            if (entry5Diffuser) Destroy(entry5Diffuser);
         }
 
         public void SetDayBaseline(
@@ -153,6 +155,23 @@ namespace Dorogomilovo
                 {
                     light.intensity = 4f;
                     light.range = 6f;
+                    // The generic pool sits at 0.04 m, below the E5 landing (0.1459 m).
+                    // Keep the daytime scene intact and reuse the authored soft mask.
+                    if (Application.isPlaying && !eveningLightsRoot.transform.Find("E5 Threshold"))
+                    {
+                        foreach (var source in FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                        {
+                            if (source.name != "EntranceLightPool_2" || !source.sharedMaterial) continue;
+                            var pool = Instantiate(source, eveningLightsRoot.transform);
+                            pool.name = "E5 Threshold";
+                            var center = renderer.bounds.center + new Vector3(1.05f, 0f, -.61f);
+                            center.y = .154f;
+                            pool.transform.position = center;
+                            pool.transform.rotation = Quaternion.Euler(90f, -60f, 0f);
+                            pool.transform.localScale = new Vector3(3.6f, 2.55f, 1f);
+                            break;
+                        }
+                    }
                 }
                 return;
             }
@@ -172,6 +191,17 @@ namespace Dorogomilovo
                 var mats = Application.isPlaying ? r.materials : r.sharedMaterials;
                 if (mats == null) continue;
                 bool isCourtyardLamp = courtyardLamp && r.transform.IsChildOf(courtyardLamp.transform);
+                if (Application.isPlaying && courtyardLampEveningGlass &&
+                    r.name == "V41 :: Entry5 lamp frosted face.001" && mats.Length == 1)
+                {
+                    if (!entry5Diffuser)
+                    {
+                        entry5Diffuser = new Material(courtyardLampEveningGlass) { name = "E5 lit diffuser" };
+                        entry5Diffuser.SetColor("_BaseColor", new Color(2.4f, 1.95f, 1.35f));
+                    }
+                    courtyardGlass.Add((r, mats, new[] { entry5Diffuser }));
+                    continue;
+                }
                 if (isCourtyardLamp && courtyardLampEveningGlass)
                 {
                     int slot = Array.FindIndex(mats, IsCourtyardLampGlass);

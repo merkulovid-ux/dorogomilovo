@@ -1,6 +1,12 @@
 # Handoff для Google Gemini · Дорогомилово, Бережковская набережная, 4
 
-## Sprint 24 закрыт · 12.12.2026
+## Sprint 25 закрыт · 12.12.2026
+
+Прочти SPRINT_25_REVIEW.md и SPRINT_25_RETROSPECTIVE.md. 2/2 SP реализации, выпуск и приёмка ожидаются. Кандидат Builds/Light025Threshold/Berezhki.exe. Проверка в Evidence/Sprint25/Light025/run5, 29 хешей verified.sha256. Для воспроизведения сохранить локально Assets/Game/Art/UnifiedV41/CourtyardLamp01.fbx из Evidence/Sprint23/DEF-23-02/UnityFixtureSource/Lamp.fbx. В общем FBX утрачен отдельный слот стекла. Не публиковать бинарники. Полная сборка UnifiedDistrictV41Build.Run с -light025-candidate. BuildLightRoute использует уже сохранённую сцену. Не перезаписывать рабочий Player. Перед запуском сверить процессы и место на диске.
+
+Проверить текущий спринт и активную строку BACKLOG.md. Ближайший эксперимент — непрерывность света при движении между контрольными точками. После изменения поверхности повторить probe.py и проверить маску на 0,154 м. Для кромки подхода пока нет чистого ночного фото. Видеосводка в 00_Admin/REF066_VIDEO_REVIEW_20261212.md. Более старые инструкции ниже исторические.
+
+## Архив · Sprint 24 закрыт · 12.12.2026
 
 WIP 0. Перенос 5 SP, приёмка pending, выпуск удержан. Открой SPRINT_24_REVIEW.md, SPRINT_24_RETROSPECTIVE.md и 00_Admin/GPT63_ASTRA.md. Следующее событие — Planning 25. Прогноз 2 SP. До выбора объёма отдели проверку E5 от обхода всех входов.
 

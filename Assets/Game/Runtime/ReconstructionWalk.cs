@@ -159,6 +159,7 @@ namespace Dorogomilovo
         GUIStyle panelStyle;
 
         bool qaSmokeActive;
+        bool lightRouteActive;
         bool logHooked;
         int smokeLogErrors;
         int smokeLogExceptions;
@@ -182,7 +183,14 @@ namespace Dorogomilovo
                 Teleport(courtyardSpawn);
 
             var args = Environment.GetCommandLineArgs();
-            if (ParseCliValue(args, "-qa-fence-dir=") is string fenceDirectory)
+            if (ParseCliValue(args, "-qa-light-dir=") is string lightDirectory)
+            {
+                qaSmokeActive = true;
+                Application.runInBackground = true;
+                lightRouteActive = true;
+                StartCoroutine(CaptureLightRoute(lightDirectory));
+            }
+            else if (ParseCliValue(args, "-qa-fence-dir=") is string fenceDirectory)
             {
                 qaSmokeActive = true;
                 Application.runInBackground = true;
@@ -201,6 +209,90 @@ namespace Dorogomilovo
             {
                 StartCoroutine(Smoke());
             }
+        }
+
+        IEnumerator CaptureLightRoute(string directory)
+        {
+            Directory.CreateDirectory(directory);
+            yield return new WaitForSecondsRealtime(1f);
+            var night = FindFirstObjectByType<SeasonNightGlowController>();
+            var lamp = GameObject.Find("CC0 :: StreetLamp Courtyard 01");
+            var door = GameObject.Find("House4 entrance 04 \u2014 Door");
+            if (!night || !night.courtyardLampEveningGlass || !lamp || !door || !lamp.TryGetComponent<LODGroup>(out var group))
+            {
+                Debug.LogError($"LIGHT025_MISSING night={night} lamp={lamp} control={door}");
+                Application.Quit(2);
+                yield break;
+            }
+            FindFirstObjectByType<SeasonController>()?.ApplySeason(SeasonKind.Winter);
+            night.ApplyEveningState(false);
+            var slots = new List<(Renderer renderer, int index, Material day)>();
+            foreach (var level in group.GetLODs())
+            foreach (var renderer in level.renderers)
+            {
+                var mats = renderer.sharedMaterials;
+                int index = Array.FindIndex(mats, m => m && m.name.StartsWith("street_lamp_01_glass", StringComparison.Ordinal));
+                if (index >= 0) slots.Add((renderer, index, mats[index]));
+            }
+            var control = door.GetComponent<Renderer>().bounds.center;
+            var pole = new Vector3(33.05f, 2.75f, 24.73f);
+            var entry = new Vector3(21.3f, 2.1f, 21.8f);
+            var route = new[] {
+                ("approach", new Vector3(29f,1.64f,17f), entry),
+                ("canopy", new Vector3(23f,1.64f,20.8f), entry),
+                ("control", new Vector3(control.x+7f,1.64f,control.z-4f), control),
+                ("near", new Vector3(28f,1.64f,27f), pole),
+                ("far", new Vector3(38f,1.64f,40f), pole)
+            };
+            view.fieldOfView = 52f;
+            var rt = new RenderTexture(1280,720,24);
+            var tex = new Texture2D(1280,720,TextureFormat.RGB24,false);
+            bool ok = slots.Count == 3;
+            for (int step=0; step<3; step++)
+            {
+                night.ApplyEveningState(step==1);
+                foreach (var (label, eye, target) in route)
+                {
+                    view.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(target-eye));
+                    yield return new WaitForSecondsRealtime(.6f);
+                    yield return new WaitForEndOfFrame();
+                    var previous = RenderTexture.active;
+                    var oldTarget = view.targetTexture;
+                    view.targetTexture = rt;
+                    if (step == 1 && (label == "approach" || label == "control"))
+                    {
+                        var pool = GameObject.Find("E5 Threshold")?.GetComponent<MeshRenderer>();
+                        if (pool)
+                        {
+                            pool.enabled = false;
+                            view.Render();
+                            view.Render();
+                            RenderTexture.active = rt;
+                            tex.ReadPixels(new Rect(0,0,1280,720),0,0);
+                            File.WriteAllBytes(Path.Combine(directory, $"without-pool-{label}.png"), tex.EncodeToPNG());
+                            pool.enabled = true;
+                        }
+                        else ok = false;
+                    }
+                    view.Render();
+                    view.Render();
+                    RenderTexture.active = rt;
+                    tex.ReadPixels(new Rect(0,0,1280,720),0,0);
+                    view.targetTexture = oldTarget;
+                    RenderTexture.active = previous;
+                    File.WriteAllBytes(Path.Combine(directory, $"{step}-{label}.png"), tex.EncodeToPNG());
+                    foreach (var slot in slots)
+                    {
+                        ok &= slot.renderer.sharedMaterials[slot.index] == (step==1 ? night.courtyardLampEveningGlass : slot.day);
+                        if (slot.renderer.isVisible) Debug.Log($"LIGHT025_VISIBLE {step} {label} {slot.renderer.name}");
+                    }
+                }
+            }
+            Destroy(tex);
+            rt.Release();
+            Destroy(rt);
+            Debug.Log($"LIGHT025_MATERIAL_CHECK ok={ok} slots={slots.Count}");
+            Application.Quit(ok ? 0 : 2);
         }
 
         IEnumerator CaptureFenceReview(string directory)
@@ -312,6 +404,7 @@ namespace Dorogomilovo
 
         void Update()
         {
+            if (lightRouteActive) return;
             if (qaSmokeActive)
             {
                 if (toastTimer > 0f) toastTimer -= Time.deltaTime;

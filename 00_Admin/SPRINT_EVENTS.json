@@ -4,7 +4,7 @@
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
   "current_sprint": 25,
   "sprints": {
-    "25": {"status": "active", "phase": "development", "capacity_sp": 2, "capacity_basis": "S24 forecast", "committed": [{"sprint_id": "S25-01", "backlog_id": "LIGHT-025", "sp": 2}], "stretch": [], "start_date": "2026-12-12", "end_date": "2026-12-26", "timezone": "Europe/Moscow", "implementation_done_sp": 0, "human_acceptance": "pending"},
+    "25": {"status": "closed", "phase": "awaiting_next_planning", "capacity_sp": 2, "capacity_basis": "S24 forecast", "committed": [{"sprint_id": "S25-01", "backlog_id": "LIGHT-025", "sp": 2}], "stretch": [], "start_date": "2026-12-12", "end_date": "2026-12-26", "timezone": "Europe/Moscow", "implementation_done_sp": 2, "human_acceptance": "pending", "carryover_sp": 0},
     "1": {
       "status": "closed_with_carryover",
       "capacity_sp": 8,
@@ -2038,6 +2038,9 @@
       "result": "2.67 SP rolling, 2 SP recommended"
     },
     {"sprint": 25, "kind": "refinement", "status": "completed", "execution": "local_evidence_review", "at": "2026-12-12T00:18:57.974180+03:00", "artifact": "00_Admin/PBR_BEFORE_SPRINT_25.md", "result": "Split integrated route from district sweep"},
-    {"sprint": 25, "kind": "planning", "status": "completed", "execution": "local_evidence_review", "at": "2026-12-12T00:18:57.974471+03:00", "artifact": "SPRINT_25.md", "result": "LIGHT-025 2 SP"}
+    {"sprint": 25, "kind": "planning", "status": "completed", "execution": "local_evidence_review", "at": "2026-12-12T00:18:57.974471+03:00", "artifact": "SPRINT_25.md", "result": "LIGHT-025 2 SP"},
+    {"sprint": 25, "kind": "review", "status": "completed", "execution": "actual_evidence_review", "at": "2026-12-12T00:50:04.416813+03:00", "artifact": "SPRINT_25_REVIEW.md", "result": "2/2 implemented, four-role panel, user acceptance pending"},
+    {"sprint": 25, "kind": "retrospective", "status": "completed", "execution": "actual_evidence_review", "at": "2026-12-12T00:50:04.421403+03:00", "artifact": "SPRINT_25_RETROSPECTIVE.md", "result": "Measure supporting surface first and compare within one Player"},
+    {"sprint": 25, "kind": "forecast", "status": "completed", "execution": "actual_evidence_review", "at": "2026-12-12T00:50:04.425282+03:00", "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md", "result": "0.67 SP rolling, one 1 SP experiment"}
   ]
 }
