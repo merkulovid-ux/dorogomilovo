@@ -2,7 +2,7 @@
 
 [Пересмотр фото](References/PhotoAudit20261110/index.html)
 
-Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `PROCESS-094`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
+Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `LIGHT-026`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
 
 ## H4-001 — Закрыть текущую правку материалов балконов
 
@@ -2556,7 +2556,9 @@
 
 ## LIGHT-026 — Непрерывность вечернего света от дальнего вида до фонаря
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: in_progress. Уточнение карты: examples_recorded.
+
+🔴 **LIGHT-026-Q29b** [Удержание](SPRINT_29.md) исключило одиночный пропуск последнего снимка. Восстановится ли вклад при ForceLOD(2)?
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Изолировать потерю света на возврате
 - 🔵 **LIGHT-026-R29** Изолировать потерю света на возврате.
@@ -2719,7 +2721,9 @@
 
 ## PROCESS-094 — Сохранять сбои маршрута и сравнивать повторные кадры при неподвижной камере
 
-Статус: in_progress. Уточнение карты: examples_recorded.
+Статус: done. Уточнение карты: examples_recorded.
+
+🟢 **PROCESS-094-E29b** [Контроль](SPRINT_29.md) сохраняет провалы отдельно. На 74 м 9 из 9 начальных кадров дают 10 пикселей, 9 из 9 конечных дают 0. [Критерии](00_Admin/SPRINT_29_CRITERIA.md) сохранены. Дефект остаётся в #176.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Сохранить сбой и сопоставить критерии
 - 🔵 **PROCESS-094-R29** Сохранить сбой и сопоставить критерии.

@@ -333,14 +333,20 @@ namespace Dorogomilovo
                 using (var csv = new StreamWriter(Path.Combine(directory,"route.csv")))
                 {
                     csv.WriteLine("frame,distance,lod");
-                    for (int frame=0; frame<=292; frame++)
+                    int hold = Array.IndexOf(Environment.GetCommandLineArgs(), "-hold29") >= 0 ? 8 : 0;
+                    for (int frame=-hold; frame<=292+hold; frame++)
                     {
-                        float distance = 1f + Mathf.Abs(frame-146)*0.5f;
+                        if(frame==293 && Array.IndexOf(Environment.GetCommandLineArgs(), "-force29")>=0)
+                        {
+                            group.ForceLOD(2);
+                            Debug.Log("LIGHT029_FORCE_LOD2");
+                        }
+                        float distance = 1f + Mathf.Abs(Mathf.Clamp(frame,0,292)-146)*0.5f;
                         var pos = aim + axis*distance;
                         pos.y = 1.64f;
                         view.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(aim-pos));
                         yield return new WaitForEndOfFrame();
-                        if(frame==0 || frame>=291)
+                        if(frame<=0 || frame>=291)
                             Debug.Log($"LIGHT026_END {frame} position={view.transform.position} aim={view.WorldToScreenPoint(aim)} bias={QualitySettings.lodBias} fov={view.fieldOfView}");
                         // Probe each LOD separately without changing which mesh Unity selects.
                         // A visible glass slot is the one whose day substitution changes the crop.
@@ -358,7 +364,7 @@ namespace Dorogomilovo
                             crop.ReadPixels(new Rect(576,296,128,128),0,0);
                             File.WriteAllBytes(Path.Combine(directory,$"{frame:D3}-{pass}.png"),crop.EncodeToPNG());
                         }
-                        csv.WriteLine(FormattableString.Invariant($"{frame},{distance},probe"));
+                        if(frame>=0 && frame<=292) csv.WriteLine(FormattableString.Invariant($"{frame},{distance},probe"));
                         RenderTexture.active=old;
                     }
                 }

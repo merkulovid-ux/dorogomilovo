@@ -2161,6 +2161,15 @@ namespace Dorogomilovo.Editor
             Debug.Log("S28_SAVED "+folder);
         }
 
+        public static void Player29Probe()
+        {
+            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                scenes=new[]{Scene28},locationPathName="Builds/Sprint29Probe/Berezhki.exe",
+                target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
+            if(report.summary.result!=BuildResult.Succeeded)throw new IOException(report.summary.result.ToString());
+            Debug.Log("S29_PROBE_BUILT "+report.summary.totalSize);
+        }
+
         public static void Player28()
         {
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {

@@ -417,5 +417,5 @@ Next Scrum event: Sprint 26 Development
 
 Далее #182 и #176. Сравнить along26 и alongB26 с отдельным прогоном удержания в первой и последней точке 74 м. Сохранить каждый сбой. Не считать причиной LOD без изоляции. Проверить пеший маршрут, исходные требования VIS-011 и восстановление сцены из копии.
 
-Sprint 29 active · PROCESS-094 → LIGHT-026. WIP 1. См. SPRINT_29.md.
+Sprint 29 active · LIGHT-026. WIP 1. См. SPRINT_29.md.
 Next Scrum event: Sprint 29 Review
