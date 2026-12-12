@@ -1970,6 +1970,38 @@ namespace Dorogomilovo.Editor
         }
 
         const string GalleryScene29="Assets/Game/Scenes/Sprint29GalleryB.unity";
+        const string ShopScene29="Assets/Game/Scenes/Sprint29Shop.unity";
+        public static void ShopReview29()
+        {
+            const string dir="Evidence/Sprint29/ShopReview/";
+            Directory.CreateDirectory(dir);
+            InspectSavedDistrict(ShopScene29,dir);
+            Debug.Log("SHOP29_REVIEW_OK");
+        }
+
+        public static void Shop29()
+        {
+            const string dir="Evidence/Sprint29/Shop/";
+            const string matPath="Assets/Game/Scenes/Shop29.mat";
+            if(File.Exists(ShopScene29)||File.Exists(matPath))throw new IOException(ShopScene29);
+            Directory.CreateDirectory(dir);
+            var scene=EditorSceneManager.OpenScene(GalleryScene29,OpenSceneMode.Single);
+            var side=GameObject.Find("S27 REF066HReturn").GetComponent<MeshRenderer>();
+            var shop=GameObject.Find("H4010E :: River Storefront Gallery, Frieze & Baxter").GetComponent<MeshRenderer>();
+            var mats=shop.sharedMaterials;
+            int slot=Array.IndexOf(mats,side.sharedMaterial);
+            if(slot<0 || !mats[slot].HasProperty("_DisplayGlow"))throw new InvalidDataException("Glass slot");
+            var glass=new Material(mats[slot]);
+            glass.SetFloat("_DisplayGlow",1f);
+            AssetDatabase.CreateAsset(glass,matPath);
+            mats[slot]=glass;
+            shop.sharedMaterials=mats;
+            side.sharedMaterial=glass;
+            if(!EditorSceneManager.SaveScene(scene,ShopScene29,true))throw new IOException(ShopScene29);
+            InspectSavedDistrict(ShopScene29,dir);
+            Debug.Log("SHOP29_OK");
+        }
+
         public static void Glass29()
         {
             const string dir="Evidence/Sprint29/GalleryB/";
@@ -2198,12 +2230,27 @@ namespace Dorogomilovo.Editor
             if(booth.isActiveAndEnabled)throw new InvalidDataException("Booth active by day");
             night.ApplyEveningState(true);
             if(!booth.isActiveAndEnabled)throw new InvalidDataException("Booth inactive at night");
-            foreach(var shot in src.views.Where(x=>x.name=="A" || x.name=="A_road" || x.name=="C"))
+            foreach(var shot in src.views.Where(x=>x.name=="A" || x.name=="A_road" || x.name=="C" || (scenePath==ShopScene29 && (x.name=="H_side" || x.name=="H" || x.name=="F_face"))))
             {
                 cam.transform.position=Map(shot.eye);
                 cam.transform.LookAt(Map(shot.aim));
                 cam.fieldOfView=shot.fov;
                 VolumeManager.instance.Update(cam.transform,1<<cam.gameObject.layer);
+                if(scenePath==ShopScene29 && (shot.name.StartsWith("H") || shot.name=="F_face"))
+                {
+                    var r=GameObject.Find("S27 REF066HReturn").GetComponent<Renderer>();
+                    var front=GameObject.Find("H4010E :: River Storefront Gallery, Frieze & Baxter").GetComponent<Renderer>();
+                    var block=new MaterialPropertyBlock();
+                    block.SetFloat("_DisplayGlow",0f);
+                    int slot=Array.IndexOf(front.sharedMaterials,r.sharedMaterial);
+                    ReconstructionMaterialReview.Capture(cam,output+"u_"+shot.name+"_night.png",900,720);
+                    r.SetPropertyBlock(block);
+                    front.SetPropertyBlock(block,slot);
+                    ReconstructionMaterialReview.Capture(cam,output+"u_"+shot.name+"_off.png",900,720);
+                    r.SetPropertyBlock(null);
+                    front.SetPropertyBlock(null,slot);
+                    continue;
+                }
                 foreach(bool active in new[]{true,false}){
                     booth.enabled=active;
                     ReconstructionMaterialReview.Capture(cam,output+"u_"+shot.name+(active?"_night":"_off")+".png",900,720);

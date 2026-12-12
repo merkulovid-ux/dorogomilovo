@@ -2,7 +2,7 @@
 
 [Пересмотр фото](References/PhotoAudit20261110/index.html)
 
-Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `REF-066H`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
+Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `REF-066D`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
 
 ## H4-001 — Закрыть текущую правку материалов балконов
 
@@ -1972,7 +1972,7 @@
 
 ## REF-066D — Гаражи, граница собачьей площадки и ориентиры спортплощадки по видео REF-066
 
-Статус: needs_review. Уточнение карты: examples_recorded.
+Статус: in_progress. Уточнение карты: examples_recorded.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Проверить стык рядов у площадки
 - 🔵 **REF-066D-R29** Проверить стык рядов у площадки.
@@ -2178,7 +2178,9 @@
 
 ## REF-066H — Витрины и примыкания речного первого этажа по видео REF-066
 
-Статус: in_progress. Уточнение карты: examples_recorded.
+Статус: needs_review. Уточнение карты: examples_recorded.
+
+🟢 **REF-066H-E29b** [Сравнение](SPRINT_29.md) · Editor, свет витрины и отражение в двух видах, галерея без изменений. 🔴 **REF-066H-Q29b** Сверить яркость и отражения в Player.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Проверить вечернюю витрину с улицы
 - 🔵 **REF-066H-R29** Проверить вечернюю витрину с улицы.
