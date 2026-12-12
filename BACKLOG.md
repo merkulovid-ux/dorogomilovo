@@ -2,7 +2,7 @@
 
 [Пересмотр фото](References/PhotoAudit20261110/index.html)
 
-Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `UNITY-001`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
+Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `REF-066F`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
 
 ## H4-001 — Закрыть текущую правку материалов балконов
 
@@ -305,7 +305,9 @@
 
 ## UNITY-001 — Подготовить актуальный дом и двор для Unity
 
-Статус: in_progress. Уточнение карты: needs_examples.
+Статус: needs_review. Уточнение карты: needs_examples.
+
+[Проверка UNITY-001](00_Admin/UNITY_028_AUDIT.md) · Выбрана Sprint27District, 15 корней и оба маршрута света проверены. Открытие в интерактивном редакторе и новый Player остаются на проверке.
 
 🟡 [Инвентаризация](00_Admin/UNITY_028_AUDIT.md)
 - 🔵 **UNITY-001-A28** Сравнивать именно сохранённые сцены.
@@ -2037,7 +2039,7 @@
 
 ## REF-066F — Детали двух ярусов пожарной галереи по видео REF-066
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: in_progress. Уточнение карты: examples_recorded.
 
 🟡 [PBR 28](00_Admin/PBR_BEFORE_SPRINT_28.md) · Галерея
 - 🔵 **REF-066F-R28** Заменить старые части проёмов.
@@ -2587,7 +2589,9 @@
 
 ## PROCESS-093 — Сверять детали по фрагментам и сохранять эталон отдельно от кандидата
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: needs_review. Уточнение карты: examples_recorded.
+
+[Контроли](00_Admin/UNITY_028_AUDIT.md) · Обе ошибки обнаружены до новой сборки. 75 локальных путей вне индекса, восстановление из чистого клона не подтверждено.
 
 🟡 [PBR 28](00_Admin/PBR_BEFORE_SPRINT_28.md) · Контроль фрагментов
 - 🔵 **PROCESS-093-R28** Закрепить исходные кадры до изменений.

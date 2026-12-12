@@ -1,4 +1,4 @@
-> 12.12.2026 · Sprint 28 активен. План 10 задач, WIP 1 — UNITY-001. См. SPRINT_28.md и 00_Admin/UNITY_028_AUDIT.md. Проверить расхождение точек запуска до смены настроек. Ниже история.
+> 12.12.2026 · Sprint 28 активен. План 10 задач, WIP 1 — REF-066F. См. SPRINT_28.md и 00_Admin/UNITY_028_AUDIT.md. Локально выбрана Sprint27District, тесты света и обе отрицательные проверки выполнены. Подробности и откат в аудите. Ниже история.
 
 > 12.12.2026 · Sprint 27 закрыт. Следующее событие Sprint 28 Planning. WIP 0. [Gemini handoff](../00_Admin/GEMINI_HANDOFF.md). Sprint27District, 24 вида Player, 2 done, 4 needs_review, 4 todo. Приёмка ожидается. Ниже история.
 

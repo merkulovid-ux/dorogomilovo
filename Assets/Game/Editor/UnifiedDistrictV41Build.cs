@@ -1786,6 +1786,50 @@ namespace Dorogomilovo.Editor
             Debug.Log("S27_SAVED "+src.meshes.Length+" "+folder);
         }
 
+        [MenuItem("Dorogomilovo/Open verified district and use for local builds")]
+        public static void SelectDistrict27()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+                throw new InvalidOperationException("Wait for edit mode.");
+            for (int i=0; i<UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
+                if (UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)
+                    throw new InvalidOperationException("Save open scenes first.");
+            if (!AssetDatabase.LoadAssetAtPath<SceneAsset>(Scene27))
+                throw new FileNotFoundException(Scene27);
+            var setup=EditorSceneManager.GetSceneManagerSetup();
+            var original=EditorBuildSettings.scenes;
+            try
+            {
+                var scene=EditorSceneManager.OpenScene(Scene27,OpenSceneMode.Single);
+                var roots=scene.GetRootGameObjects().Where(x=>x.name.StartsWith("S27 ",StringComparison.Ordinal)).ToArray();
+                if (roots.Length!=15 || !roots.Any(x=>x.name=="S27 REF066FDoors") ||
+                    !roots.Any(x=>x.name=="S27 REF066EHouse") || !roots.Any(x=>x.name=="S27 REF066HReturn"))
+                    throw new InvalidDataException("Incomplete S27 district");
+                foreach (var go in roots)
+                {
+                    var mesh=go.GetComponent<MeshFilter>().sharedMesh;
+                    var mats=go.GetComponent<MeshRenderer>().sharedMaterials;
+                    if(!go.activeInHierarchy || !mesh || mesh.subMeshCount!=mats.Length ||
+                       mats.Any(m=>!m || !m.shader || m.shader.name=="Hidden/InternalErrorShader"))
+                        throw new InvalidDataException(go.name);
+                }
+                var list=original.Where(x=>x.path!=Scene27)
+                    .Select(x=>new EditorBuildSettingsScene(x.path,false)).ToList();
+                list.Insert(0,new EditorBuildSettingsScene(Scene27,true));
+                EditorBuildSettings.scenes=list.ToArray();
+                if(EditorBuildSettings.scenes.Single(x=>x.enabled).path!=scene.path)
+                    throw new InvalidDataException("Wrong build scene");
+                Debug.Log("S28_SELECTED "+scene.path+" roots="+roots.Length);
+            }
+            catch
+            {
+                EditorBuildSettings.scenes=original;
+                if(setup.Length>0 && setup.All(x=>!string.IsNullOrEmpty(x.path)))
+                    EditorSceneManager.RestoreSceneManagerSetup(setup);
+                throw;
+            }
+        }
+
         public static void Player27()
         {
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
