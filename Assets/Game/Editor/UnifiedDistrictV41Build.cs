@@ -1787,20 +1787,23 @@ namespace Dorogomilovo.Editor
         }
 
         [MenuItem("Dorogomilovo/Open verified district and use for local builds")]
-        public static void SelectDistrict27()
+        public static void SelectDistrict28() => SelectLocalDistrict(Scene28);
+        public static void SelectDistrict27() => SelectLocalDistrict(Scene27);
+
+        static void SelectLocalDistrict(string district)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
                 throw new InvalidOperationException("Wait for edit mode.");
             for (int i=0; i<UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
                 if (UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)
                     throw new InvalidOperationException("Save open scenes first.");
-            if (!AssetDatabase.LoadAssetAtPath<SceneAsset>(Scene27))
-                throw new FileNotFoundException(Scene27);
+            if (!AssetDatabase.LoadAssetAtPath<SceneAsset>(district))
+                throw new FileNotFoundException(district);
             var setup=EditorSceneManager.GetSceneManagerSetup();
             var original=EditorBuildSettings.scenes;
             try
             {
-                var scene=EditorSceneManager.OpenScene(Scene27,OpenSceneMode.Single);
+                var scene=EditorSceneManager.OpenScene(district,OpenSceneMode.Single);
                 var roots=scene.GetRootGameObjects().Where(x=>x.name.StartsWith("S27 ",StringComparison.Ordinal)).ToArray();
                 if (roots.Length!=15 || !roots.Any(x=>x.name=="S27 REF066FDoors") ||
                     !roots.Any(x=>x.name=="S27 REF066EHouse") || !roots.Any(x=>x.name=="S27 REF066HReturn"))
@@ -1813,9 +1816,16 @@ namespace Dorogomilovo.Editor
                        mats.Any(m=>!m || !m.shader || m.shader.name=="Hidden/InternalErrorShader"))
                         throw new InvalidDataException(go.name);
                 }
-                var list=original.Where(x=>x.path!=Scene27)
+                if(district==Scene28){
+                    var night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
+                    if(!night.eveningLightsRoot.transform.Find("EveningLight — Booth canopy") ||
+                       scene.GetRootGameObjects().Count(r=>r.name.StartsWith("CC0 :: StreetLamp Courtyard ") && r.activeSelf)!=5 ||
+                       GameObject.Find("S27 REF066HReturn").GetComponent<Renderer>().sharedMaterial.shader.name!="Dorogomilovo/CornerGlass28")
+                        throw new InvalidDataException("S28 lighting or glazing missing");
+                }
+                var list=original.Where(x=>x.path!=district)
                     .Select(x=>new EditorBuildSettingsScene(x.path,false)).ToList();
-                list.Insert(0,new EditorBuildSettingsScene(Scene27,true));
+                list.Insert(0,new EditorBuildSettingsScene(district,true));
                 EditorBuildSettings.scenes=list.ToArray();
                 if(EditorBuildSettings.scenes.Single(x=>x.enabled).path!=scene.path)
                     throw new InvalidDataException("Wrong build scene");

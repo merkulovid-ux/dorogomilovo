@@ -409,16 +409,12 @@ Next Scrum event: Sprint 26 Planning
 Sprint 26. 10 задач. QA-025 в работе.
 Next Scrum event: Sprint 26 Development
 
-## Sprint 27 закрыт · 12.12.2026
+## Sprint 28 закрыт · 12.12.2026
 
-GitHub Issues и Project №5 — основной бэклог. Вначале node --test Tools/test_github_project_sync.mjs и node Tools/pull_github_backlog.mjs --check, python Tools/sprint_process.py check --next 28. WIP 0. Далее Planning 28, десять задач без SP, WIP 1. Две выполнены, четыре на проверке, четыре перенесены. См. SPRINT_27_REVIEW.md, SPRINT_27_RETROSPECTIVE.md и #181. Владелец не принимал. Бесплатный OmniRoute не ответил, Antigravity не использовать.
+1 done PROCESS-093, 5 needs_review (REF-066F,H,D,C и DEF-23-02), 4 todo (LIGHT-026, UNITY-001, PROCESS-092, VIS-011). WIP 0. Приёмка ожидается. См. SPRINT_28_REVIEW.md и SPRINT_28_RETROSPECTIVE.md.
 
-На ПК отдельный кандидат Evidence/Sprint27/Visual/District27.blend, Assets/Game/Scenes/Sprint27District.unity, Assets/Game/Generated/Sprint27 и Builds/Sprint27/Berezhki.exe. Не заменить V41. Сначала python Tools/check_sprint27.py, проверить manifest.sha256, p.jpg и журнал. 24 зимних вида, отдельная камера без управления. Разница Editor/Player не подтверждает сходство с видео. Не выпускать без прохождения, света, аудио и проверки коллизий. Бинарные файлы остаются локально.
+Открывать Assets/Game/Scenes/Sprint28District.unity, запускать Builds/Sprint28/Berezhki.exe. Проверить Evidence/Sprint28/manifest.sha256 и Visual/p.jpg (24 дневных и 8 вечерних). Сохранены двери галереи, отражения угла, пять опор, провода и привязки света. Проверить тёмные двери, свет у шестого и за витриной. Сцена и зависимости локальные, сохранить до любых чисток. Не пересобирать поверх эталона.
 
-Для повторения работать в копии проекта с локальными ассетами. Проверить процессы до запуска. В Blender 5.2 открыть ArtSource/Blender/District/DorogomilovoUnified.blend в фоне с -P Tools/build_sprint26_visual.py -- --s27. Tools/sprint27_axes.py выполнить на исходнике и кандидате. В Evidence/Sprint27/Visual сохранить в views.json только поле views из preview.json как объект. В Unity 6000.0.73f1 -batchmode -quit -force-d3d11 последовательно в отдельных процессах -executeMethod Dorogomilovo.Editor.UnifiedDistrictV41Build.Save27, затем CapturePbr20WinterViewsOnly с -s27, затем Player27 с тем же префиксом. Логи save, reload, build в Visual. В Player -batchmode -force-d3d11 -qa27-dir=<абсолютный путь Visual> -logFile <Visual>/player.log. Исходный Get-FileHash V41 в original.json в Sprint27. Новый прогон хранить отдельно от эталона.
+Далее #182 и #176. Сравнить along26 и alongB26 с отдельным прогоном удержания в первой и последней точке 74 м. Сохранить каждый сбой. Не считать причиной LOD без изоляции. Проверить пеший маршрут, исходные требования VIS-011 и восстановление сцены из копии.
 
-Сначала заменить блок F целиком, убрать старый подоконник и двойную стойку, проверить лестницу и верхний балкон. Не тиражировать высоту и оси. H проверить пробу отражений. D показать стык без перекрытий. Вернуться к C, ночному контролю A и разным бетонным опорам #107. Сохранить исходные материалы и все старые версии.
-
-Next Scrum event: Sprint 28 Daily
-
-12.12.2026 · Sprint 28 активен. План 10 задач, WIP 1 — LIGHT-026. См. SPRINT_28.md и 00_Admin/UNITY_028_AUDIT.md. Кандидат Sprint28District. Проверка дальней видимости новых опор в Player, см. SPRINT_28.md. Подробности и откат в аудите. Ниже история.
+Next Scrum event: Sprint 29 Planning

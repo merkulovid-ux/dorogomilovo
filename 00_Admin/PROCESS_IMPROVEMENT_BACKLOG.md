@@ -64,3 +64,4 @@ PROCESS-069A done implementation: автоматический допуск `Too
 
 | [PROCESS-092](https://github.com/merkulovid-ux/dorogomilovo/issues/178) | process | todo | 3D, Unity, QA | До детализации проверить оси C/F и зафиксировать проверку каждого ID отдельно. Перед выпуском повторить кадры в сохранённой сцене. Считать переделки и долю воспроизведённых видов. [Retro](../SPRINT_26_RETROSPECTIVE.md) |
 | [PROCESS-093](https://github.com/merkulovid-ux/dorogomilovo/issues/181) | process | todo | QA, архитектор | Сверять детали по фрагментам и сохранять эталон отдельно от кандидата. Две отрицательные проверки, ревизия индекса. [Retro](../SPRINT_27_RETROSPECTIVE.md) |
+| [PROCESS-094](https://github.com/merkulovid-ux/dorogomilovo/issues/182) | process | todo | QA, архитектор | Сохранять сбои маршрута и сравнивать повторные кадры при неподвижной камере. Контроль возврата и полноты критериев. [Retro](../SPRINT_28_RETROSPECTIVE.md) |

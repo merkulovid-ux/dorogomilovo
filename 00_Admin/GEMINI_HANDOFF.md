@@ -1,6 +1,14 @@
 # Handoff для Google Gemini · Дорогомилово, Бережковская набережная, 4
 
 
+## Sprint 28 закрыт · 12.12.2026
+
+1 done PROCESS-093, 5 needs_review (REF-066F,H,D,C и DEF-23-02), 4 todo (LIGHT-026, UNITY-001, PROCESS-092, VIS-011). WIP 0. Приёмка ожидается. См. SPRINT_28_REVIEW.md и SPRINT_28_RETROSPECTIVE.md.
+
+Открывать Assets/Game/Scenes/Sprint28District.unity, запускать Builds/Sprint28/Berezhki.exe. Проверить Evidence/Sprint28/manifest.sha256 и Visual/p.jpg (24 дневных и 8 вечерних). Сохранены двери галереи, отражения угла, пять опор, провода и привязки света. Проверить тёмные двери, свет у шестого и за витриной. Сцена и зависимости локальные, сохранить до любых чисток. Не пересобирать поверх эталона.
+
+Далее #182 и #176. Сравнить along26 и alongB26 с отдельным прогоном удержания в первой и последней точке 74 м. Сохранить каждый сбой. Не считать причиной LOD без изоляции. Проверить пеший маршрут, исходные требования VIS-011 и восстановление сцены из копии.
+
 ## Sprint 27 закрыт · 12.12.2026
 
 GitHub Issues и Project №5 — основной бэклог. Вначале node --test Tools/test_github_project_sync.mjs и node Tools/pull_github_backlog.mjs --check, python Tools/sprint_process.py check --next 28. WIP 0. Далее Planning 28, десять задач без SP, WIP 1. Две выполнены, четыре на проверке, четыре перенесены. См. SPRINT_27_REVIEW.md, SPRINT_27_RETROSPECTIVE.md и #181. Владелец не принимал. Бесплатный OmniRoute не ответил, Antigravity не использовать.

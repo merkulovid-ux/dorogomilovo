@@ -1,4 +1,4 @@
-> 12.12.2026 · Sprint 28 активен. План 10 задач, WIP 1 — LIGHT-026. См. SPRINT_28.md и 00_Admin/UNITY_028_AUDIT.md. Кандидат Sprint28District. Проверка дальней видимости новых опор в Player, см. SPRINT_28.md. Подробности и откат в аудите. Ниже история.
+> 12.12.2026 · Sprint 28 закрыт. Следующее событие Sprint 29 Planning. WIP 0. [Gemini handoff](../00_Admin/GEMINI_HANDOFF.md). Sprint28District, 24 вида Player, 1 done, 5 needs_review, 4 todo. Приёмка ожидается. Ниже история.
 
 > 12.12.2026 · Sprint 27 закрыт. Следующее событие Sprint 28 Planning. WIP 0. [Gemini handoff](../00_Admin/GEMINI_HANDOFF.md). Sprint27District, 24 вида Player, 2 done, 4 needs_review, 4 todo. Приёмка ожидается. Ниже история.
 
