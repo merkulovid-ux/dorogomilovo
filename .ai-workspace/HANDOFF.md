@@ -1,3 +1,4 @@
+> 12.12.2026 · [Sprint 29](../SPRINT_29.md) active · PROCESS-094. Сохранить Sprint28District как эталон.
 > 12.12.2026 · Sprint 28 закрыт. Следующее событие Sprint 29 Planning. WIP 0. [Gemini handoff](../00_Admin/GEMINI_HANDOFF.md). Sprint28District, 24 вида Player, 1 done, 5 needs_review, 4 todo. Приёмка ожидается. Ниже история.
 
 > 12.12.2026 · Sprint 27 закрыт. Следующее событие Sprint 28 Planning. WIP 0. [Gemini handoff](../00_Admin/GEMINI_HANDOFF.md). Sprint27District, 24 вида Player, 2 done, 4 needs_review, 4 todo. Приёмка ожидается. Ниже история.
