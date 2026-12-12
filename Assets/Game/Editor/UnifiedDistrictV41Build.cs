@@ -1787,6 +1787,8 @@ namespace Dorogomilovo.Editor
         }
 
         [MenuItem("Dorogomilovo/Open verified district and use for local builds")]
+        public static void SelectCurrentDistrict() => SelectLocalDistrict(EntryScene29);
+
         public static void SelectDistrict28() => SelectLocalDistrict(Scene28);
         public static void SelectDistrict27() => SelectLocalDistrict(Scene27);
 
@@ -1816,7 +1818,7 @@ namespace Dorogomilovo.Editor
                        mats.Any(m=>!m || !m.shader || m.shader.name=="Hidden/InternalErrorShader"))
                         throw new InvalidDataException(go.name);
                 }
-                if(district==Scene28){
+                if(district==Scene28 || district==EntryScene29){
                     var night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
                     if(!night.eveningLightsRoot.transform.Find("EveningLight — Booth canopy") ||
                        scene.GetRootGameObjects().Count(r=>r.name.StartsWith("CC0 :: StreetLamp Courtyard ") && r.activeSelf)!=5 ||
@@ -2210,6 +2212,58 @@ namespace Dorogomilovo.Editor
                 if(GameObject.Find("CC0 :: StreetLamp Courtyard 0"+i).transform.Find("Utility28 LOD2").GetComponent<MeshFilter>().sharedMesh!=AssetDatabase.LoadAssetAtPath<Mesh>(asset))
                     throw new InvalidDataException("Lens persistence");
             Player29Candidate();
+        }
+
+        const string EntryScene29="Assets/Game/Scenes/Sprint29EntryC.unity";
+        public static void SaveEntry29()
+        {
+            if(File.Exists(EntryScene29))throw new IOException(EntryScene29);
+            var scene=EditorSceneManager.OpenScene(Scene29,OpenSceneMode.Single);
+            var night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
+            var season=UnityEngine.Object.FindFirstObjectByType<SeasonController>();
+            // The door marked 6 in C uses the E01 instance, not E06.
+            var lens=GameObject.Find("E01 :: Entry5 lamp frosted face.001").GetComponent<Renderer>();
+            var source=season.entranceLightPoolsRoot.transform.Find("EntranceLightPool_1");
+            var pool=UnityEngine.Object.Instantiate(source,night.eveningLightsRoot.transform);
+            pool.name="E6 Threshold";
+            var outward=new Vector3(91.37f,0,-53.57f).normalized;
+            var center=lens.bounds.center+outward*1.12f;
+            center.y=.154f;
+            pool.position=center;
+            // Small local bounce under the canopy, separate from the lit glass.
+            var bounce=new GameObject("E6 Canopy bounce").AddComponent<Light>();
+            bounce.transform.SetParent(night.eveningLightsRoot.transform,false);
+            bounce.transform.position=lens.bounds.center+outward*1.1f-Vector3.up*.83f;
+            bounce.type=LightType.Point;
+            bounce.shadows=LightShadows.None;
+            bounce.color=new Color(1f,.88f,.72f);
+            bounce.range=4.2f;
+            bounce.intensity=2.2f;
+            pool.rotation=Quaternion.LookRotation(Vector3.down,outward);
+            pool.localScale=new Vector3(3.2f,2.2f,1f);
+            pool.gameObject.SetActive(true);
+            Debug.Log($"ENTRY29 pool={center} source={source.position} lens={lens.bounds.center}");
+            foreach(var r in UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+                if(r.bounds.Contains(new Vector3(center.x,.14f,center.z)))
+                    Debug.Log($"ENTRY29 ground {r.name} {r.bounds.max.y}");
+            if(!EditorSceneManager.SaveScene(scene,EntryScene29,true))throw new IOException(EntryScene29);
+            EditorSceneManager.OpenScene(EntryScene29,OpenSceneMode.Single);
+            BuildEntry29();
+        }
+
+        [MenuItem("Dorogomilovo/Build current Windows game")]
+        public static void BuildEntry29()
+        {
+            SelectCurrentDistrict();
+            var night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
+            if(!night.eveningLightsRoot.transform.Find("E6 Threshold") ||
+               !night.eveningLightsRoot.transform.Find("E6 Canopy bounce"))
+                throw new InvalidDataException("Missing E6 lighting");
+            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                scenes=new[]{EntryScene29},locationPathName="Builds/Berezhki/Berezhki.exe",
+                target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
+            if(report.summary.result!=BuildResult.Succeeded)throw new IOException(report.summary.result.ToString());
+            Debug.Log("S29_ENTRY_BUILT "+report.summary.totalSize);
         }
 
         public static void Player29Candidate()

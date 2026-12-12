@@ -1,3 +1,4 @@
+> Единственная игровая сборка — Builds/Berezhki/Berezhki.exe. Обновлять её после QA, не оставлять другие Player в проекте. Сохранять исходные сцены, проверки и хеши. Текущая сцена Sprint29EntryC, метод BuildEntry29. Старые пути exe архивные.
 ## Закрытие Sprint 7 · 02.12.2026
 
 Sprint 7 (`30.11.2026 – 02.12.2026`, `8 SP`) официально завершён: проведены `SPRINT_7_REVIEW.md` (с симулированной панелью 4 персон и реальным фидбэком пользователя по `Berezhki.exe`), `SPRINT_7_RETROSPECTIVE.md` (внедрены `VISUAL_REFERENCE_ATLAS.md`, `THIN_COLLIDER_AUDIT`, `WALKABILITY_AUDIT_PASS`, реальная нумерация подъездов 1→6), пересчёт прогноза `00_Admin/ESTIMATION_AND_FORECASTING.md` (`FORECAST_UPDATED_AFTER_SPRINT_7`) и межспринтовый PBR `00_Admin/PBR_BEFORE_SPRINT_8_2026-12-02.md`.
@@ -417,5 +418,5 @@ Next Scrum event: Sprint 26 Development
 
 Далее #182 и #176. Сравнить along26 и alongB26 с отдельным прогоном удержания в первой и последней точке 74 м. Сохранить каждый сбой. Не считать причиной LOD без изоляции. Проверить пеший маршрут, исходные требования VIS-011 и восстановление сцены из копии.
 
-Sprint 29 active · DEF-23-02 · Sprint29Walk. WIP 1. См. SPRINT_29.md.
+Sprint 29 active · YARD-028 · Sprint29EntryC. WIP 1. См. SPRINT_29.md.
 Next Scrum event: Sprint 29 Review

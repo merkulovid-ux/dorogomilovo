@@ -236,7 +236,8 @@ namespace Dorogomilovo
         {
             yield return new WaitForSecondsRealtime(1);
             var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-            if(scene.name!=(sprint29?"Sprint29District":sprint28?"Sprint28District":"Sprint27District") || !GameObject.Find("S27 REF066FDoors")){
+            bool entry29=sprint29 && Array.IndexOf(Environment.GetCommandLineArgs(),"-entry29")>=0;
+            if(scene.name!=(entry29?"Sprint29EntryC":sprint29?"Sprint29District":sprint28?"Sprint28District":"Sprint27District") || !GameObject.Find("S27 REF066FDoors")){
                 Debug.LogError("S27 Wrong scene"); Application.Quit(2); yield break;
             }
             var route=JsonUtility.FromJson<Route27>(File.ReadAllText(Path.Combine(directory,"views.json")));
@@ -275,6 +276,32 @@ namespace Dorogomilovo
                     lamp.enabled=false;
                     CaptureShot(shot.name+"_off");
                     lamp.enabled=true;
+                }
+                if(entry29)
+                {
+                    var pool=night.eveningLightsRoot.transform.Find("E6 Threshold").gameObject;
+                    var outward=new Vector3(91.37f,0,-53.57f).normalized;
+                    foreach(var id in new[]{"E6","E5"})
+                    {
+                        var lens=GameObject.Find((id=="E6"?"E01":"V41")+" :: Entry5 lamp frosted face.001").GetComponent<Renderer>();
+                        var mask=id=="E6"?pool:night.eveningLightsRoot.transform.Find("E5 Threshold").gameObject;
+                        foreach(var metres in new[]{6f,1.8f})
+                        {
+                            var eye=lens.bounds.center+outward*metres;
+                            eye.y=1.77f;
+                            cam.transform.position=eye;
+                            cam.transform.LookAt(new Vector3(lens.bounds.center.x,1.32f,lens.bounds.center.z));
+                            cam.fieldOfView=metres>2?54:95;
+                            yield return null;
+                            var key=id+(metres>2?"_approach":"_near");
+                            CaptureShot(key);
+                            mask.SetActive(false);
+                            CaptureShot(key+"_bare");
+                            mask.SetActive(true);
+                        }
+                    }
+                    night.ApplyEveningState(false);
+                    if(pool.activeInHierarchy)throw new InvalidDataException("Day entry spill");
                 }
                 night.ApplyEveningState(false);
             }
