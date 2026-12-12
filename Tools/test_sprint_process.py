@@ -23,6 +23,29 @@ class SprintGateTests(unittest.TestCase):
     def write(self, path, value):
         (self.root / path).write_text(json.dumps(value), encoding="utf-8")
 
+    def test_counted_sprint(self):
+        rows = [dict(sprint_id=f"S26-{i:02}", backlog_id=f"T-{i}") for i in range(1, 11)]
+        sprint = dict(capacity_tasks=10, committed=rows)
+        data = dict(current_sprint=26, sprints={"26": sprint}, events=[])
+        def check():
+            self.write("00_Admin/SPRINT_EVENTS.json", data)
+            return current_errors(self.root)
+        (self.root / "BACKLOG.md").write_text("Активная задача: `none`.\n" + "".join(
+            f"## T-{i} — test\nСтатус: todo.\n" for i in range(1, 11)), encoding="utf-8")
+        (self.root / "SPRINT_26.md").write_text("".join(
+            f"| {r['sprint_id']} | {r['backlog_id']} | QA | check | todo |\n" for r in rows), encoding="utf-8")
+        self.assertEqual(check(), [])
+        sprint["committed"] = rows[:-1]
+        self.assertTrue(check())
+        sprint["committed"] = rows + [rows[0]]
+        self.assertTrue(check())
+        sprint["committed"] = rows
+        sprint["capacity_sp"] = 10
+        self.assertTrue(check())
+        del sprint["capacity_sp"]
+        data["events"].append(dict(sprint=26, kind="review", status="completed", artifact="SPRINT_1.md"))
+        self.assertTrue(any("Example Mapping" in e for e in check()))
+
     def test_complete_lifecycle_allows_planning(self):
         self.assertEqual(sequence_errors(self.root, 2), [])
 

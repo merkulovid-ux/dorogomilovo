@@ -79,9 +79,17 @@ def current_errors(root):
     ids = [row["backlog_id"] for row in scope]
     if len(ids) != len(set(ids)):
         errors.append("Duplicate committed backlog IDs")
-    if sum(row["sp"] for row in scope) > sprint["capacity_sp"]:
+    counted = int(events["current_sprint"]) >= 26
+    if counted:
+        if len(scope) != 10 or sprint.get("capacity_tasks") != 10 or sprint.get("stretch"):
+            errors.append("Expected exactly ten tasks without stretch")
+        if len({r["sprint_id"] for r in scope}) != len(scope):
+            errors.append("Duplicate sprint row IDs")
+        if "capacity_sp" in sprint or any("sp" in row for row in scope):
+            errors.append("Story points are historical only")
+    elif sum(row["sp"] for row in scope) > sprint["capacity_sp"]:
         errors.append("Commitment exceeds capacity")
-    estimates = read_json(root, "00_Admin/BACKLOG_ESTIMATES.json")["estimates"]
+    estimates = {} if counted else read_json(root, "00_Admin/BACKLOG_ESTIMATES.json")["estimates"]
     by_id = {t["id"]: t for t in tasks}
     plan = (root / f"SPRINT_{events['current_sprint']}.md").read_text(encoding="utf-8")
     for row in scope:
@@ -89,14 +97,24 @@ def current_errors(root):
         if not task:
             errors.append(f"Unknown task {row['backlog_id']}")
             continue
-        if estimates.get(task["id"], {}).get("sp") != row["sp"]:
+        if not counted and estimates.get(task["id"], {}).get("sp") != row["sp"]:
             errors.append(f"Estimate mismatch: {task['id']}")
         table_rows = [[cell.strip().strip("`") for cell in line.strip().strip("|").split("|")]
                       for line in plan.splitlines() if line.startswith("|")]
         matches = [cells for cells in table_rows if cells[0] == row["sprint_id"]]
         if len(matches) != 1 or len(matches[0]) != 5 or matches[0][1] != task["id"] or matches[0][-1] != task["status"]:
             errors.append(f"Sprint row/status mismatch: {task['id']}")
+    if counted:
+        plan_ids = re.findall(r"^\|\s*`?(S[0-9]+-[0-9]+)`?\s*\|", plan, re.MULTILINE)
+        if sorted(plan_ids) != sorted(r["sprint_id"] for r in scope):
+            errors.append("Sprint plan and committed rows differ")
     for event in events.get("events", []):
+        if (event.get("sprint", 0) >= 26 and event.get("status") == "completed"
+                and event.get("kind") in ("refinement", "review", "retrospective")):
+            artifact = event.get("artifact")
+            if not artifact or not any(f"]({artifact})" in block and all(c in block for c in "🟡🔵🟢🔴")
+                                       for block in task_blocks[2::2]):
+                errors.append(f"Missing event link in Example Mapping: {artifact}")
         if event.get("status") == "completed" and event.get("artifact") and not (root / event["artifact"]).is_file():
             errors.append(f"Missing completed-event artifact: {event['artifact']}")
     return errors

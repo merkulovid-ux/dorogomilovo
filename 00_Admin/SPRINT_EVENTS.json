@@ -2,8 +2,9 @@
   "schema_version": 1,
   "bootstrap_first_sprint": true,
   "bootstrap_reason": "First formal Game sprint; no invented Sprint0, imported velocity or prior-event receipts. User explicitly requested process adoption and launch.",
-  "current_sprint": 25,
+  "current_sprint": 26,
   "sprints": {
+    "26": {"status": "active", "phase": "development", "capacity_tasks": 10, "committed": [{"sprint_id": "S26-01", "backlog_id": "QA-025"}, {"sprint_id": "S26-02", "backlog_id": "LIGHT-026"}, {"sprint_id": "S26-03", "backlog_id": "REF-066A"}, {"sprint_id": "S26-04", "backlog_id": "REF-066B"}, {"sprint_id": "S26-05", "backlog_id": "REF-066C"}, {"sprint_id": "S26-06", "backlog_id": "REF-066D"}, {"sprint_id": "S26-07", "backlog_id": "REF-066E"}, {"sprint_id": "S26-08", "backlog_id": "REF-066F"}, {"sprint_id": "S26-09", "backlog_id": "REF-066G"}, {"sprint_id": "S26-10", "backlog_id": "REF-066H"}], "stretch": [], "start_date": "2026-12-12", "timezone": "Europe/Moscow", "implementation_done_tasks": 1, "human_acceptance": "pending"},
     "25": {"status": "closed", "phase": "awaiting_next_planning", "capacity_sp": 2, "capacity_basis": "S24 forecast", "committed": [{"sprint_id": "S25-01", "backlog_id": "LIGHT-025", "sp": 2}], "stretch": [], "start_date": "2026-12-12", "end_date": "2026-12-26", "timezone": "Europe/Moscow", "implementation_done_sp": 2, "human_acceptance": "pending", "carryover_sp": 0},
     "1": {
       "status": "closed_with_carryover",
@@ -2041,6 +2042,8 @@
     {"sprint": 25, "kind": "planning", "status": "completed", "execution": "local_evidence_review", "at": "2026-12-12T00:18:57.974471+03:00", "artifact": "SPRINT_25.md", "result": "LIGHT-025 2 SP"},
     {"sprint": 25, "kind": "review", "status": "completed", "execution": "actual_evidence_review", "at": "2026-12-12T00:50:04.416813+03:00", "artifact": "SPRINT_25_REVIEW.md", "result": "2/2 implemented, four-role panel, user acceptance pending"},
     {"sprint": 25, "kind": "retrospective", "status": "completed", "execution": "actual_evidence_review", "at": "2026-12-12T00:50:04.421403+03:00", "artifact": "SPRINT_25_RETROSPECTIVE.md", "result": "Measure supporting surface first and compare within one Player"},
-    {"sprint": 25, "kind": "forecast", "status": "completed", "execution": "actual_evidence_review", "at": "2026-12-12T00:50:04.425282+03:00", "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md", "result": "0.67 SP rolling, one 1 SP experiment"}
+    {"sprint": 25, "kind": "forecast", "status": "completed", "execution": "actual_evidence_review", "at": "2026-12-12T00:50:04.425282+03:00", "artifact": "00_Admin/ESTIMATION_AND_FORECASTING.md", "result": "0.67 SP rolling, one 1 SP experiment"},
+    {"sprint": 26, "kind": "refinement", "status": "completed", "execution": "actual_evidence_review", "at": "2026-12-12T05:52:14.656834+03:00", "artifact": "00_Admin/PBR_BEFORE_SPRINT_26.md", "result": "Ten cards mapped to scenarios, risks and evidence"},
+    {"sprint": 26, "kind": "planning", "status": "completed", "execution": "actual_evidence_review", "at": "2026-12-12T05:52:14.662646+03:00", "artifact": "SPRINT_26.md", "result": "Ten tasks, WIP one, QA-025 first"}
   ]
 }

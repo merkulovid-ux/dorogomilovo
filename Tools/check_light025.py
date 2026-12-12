@@ -35,7 +35,28 @@ def inspect(root):
         if night < 1 or restored >= night:
             errors.append(f"{label} day/evening/day not distinguished")
         report[label] = dict(sha256=hashes, evening_delta=night, return_delta=restored)
-    (root / "checks.json").write_text(json.dumps(dict(errors=errors, views=report), indent=2))
+    if "--pool" in sys.argv:
+        for label in ("approach", "control"):
+            pair = root / f"without-pool-{label}.png"
+            if not pair.is_file():
+                errors.append(f"{label} missing reference")
+                continue
+            with Image.open(pair) as off, Image.open(root / f"1-{label}.png") as on:
+                if off.size != (1280, 720) or on.size != off.size:
+                    errors.append(f"{label} recalibrate camera ROI")
+                    continue
+                a, b = [np.asarray(im.convert("RGB"), dtype=np.float32) for im in (on, off)]
+            if b.std() < 1:
+                errors.append(f"{label} empty reference")
+            delta = a[520:575, 550:730] - b[520:575, 550:730]
+            mean = delta.mean(axis=(0, 1))
+            report[label]["pool_rgb"] = mean.tolist()
+            if label == "approach" and not (mean[0] > 2 and mean[0] > mean[1] > mean[2]):
+                errors.append("missing warm threshold")
+            if label == "control" and np.abs(delta).mean() > 0.5:
+                errors.append("control changed")
+    result = "pool-checks.json" if "--pool" in sys.argv else "checks.json"
+    (root / result).write_text(json.dumps(dict(errors=errors, views=report), indent=2))
     print("Capture integrity errors:", len(errors), errors[:3])
     return int(bool(errors))
 

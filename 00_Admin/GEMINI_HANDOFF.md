@@ -1,5 +1,10 @@
 # Handoff для Google Gemini · Дорогомилово, Бережковская набережная, 4
 
+
+## Sprint 26 · 12.12.2026 · 1/10
+
+QA-025 завершена, см. 00_Admin/QA025_RESULT.md. В работе LIGHT-026. Проверить естественные переходы в движении на базе run5. Статические точки недостаточны. 10 задач без SP, WIP 1. После PBR, Review и Retro вносить все решения в BACKLOG.md через Example Mapping со ссылками.
+
 ## Sprint 25 закрыт · 12.12.2026
 
 Прочти SPRINT_25_REVIEW.md и SPRINT_25_RETROSPECTIVE.md. 2/2 SP реализации, выпуск и приёмка ожидаются. Кандидат Builds/Light025Threshold/Berezhki.exe. Проверка в Evidence/Sprint25/Light025/run5, 29 хешей verified.sha256. Для воспроизведения сохранить локально Assets/Game/Art/UnifiedV41/CourtyardLamp01.fbx из Evidence/Sprint23/DEF-23-02/UnityFixtureSource/Lamp.fbx. В общем FBX утрачен отдельный слот стекла. Не публиковать бинарники. Полная сборка UnifiedDistrictV41Build.Run с -light025-candidate. BuildLightRoute использует уже сохранённую сцену. Не перезаписывать рабочий Player. Перед запуском сверить процессы и место на диске.

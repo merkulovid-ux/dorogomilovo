@@ -515,7 +515,7 @@ export async function runSync() {
       continue;
     }
 
-    const sp = backlogEstimates.get(card.id) ?? null;
+    const sp = (sprintByBacklogId.get(card.id) ?? 0) >= 26 ? null : backlogEstimates.get(card.id) ?? null;
     const sprintNum = sprintByBacklogId.get(card.id) ?? null;
     const inSprint = sprintNum != null;
     const targetPriority = derivePriority(card, targetStatus, sprintNum, currentSprint, sp);

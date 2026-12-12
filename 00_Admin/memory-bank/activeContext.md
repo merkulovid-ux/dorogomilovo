@@ -405,3 +405,12 @@ Next Scrum event: Sprint 25 Development
 
 Sprint 25 закрыт. 2/2 SP реализации. WIP 0.
 Next Scrum event: Sprint 26 Planning
+
+Sprint 26. 10 задач. QA-025 в работе.
+Next Scrum event: Sprint 26 Development
+
+## Sprint 26 · 12.12.2026 · 1/10
+
+QA-025 завершена, см. 00_Admin/QA025_RESULT.md. В работе LIGHT-026. Проверить естественные переходы в движении на базе run5. Статические точки недостаточны. 10 задач без SP, WIP 1. После PBR, Review и Retro вносить все решения в BACKLOG.md через Example Mapping со ссылками.
+
+Next Scrum event: Sprint 26 Development
