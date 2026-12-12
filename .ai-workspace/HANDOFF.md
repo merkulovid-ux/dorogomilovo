@@ -1,4 +1,4 @@
-> 12.12.2026 · Sprint 26 закрыт. Следующее событие Sprint 27 Planning. WIP 0. GitHub Issues и Project №5, локальное зеркало BACKLOG.md. Состояние и воспроизведение в [Gemini handoff](../00_Admin/GEMINI_HANDOFF.md). Кандидат в Evidence/Sprint26/Visual/District26.blend. Изменения A–H показаны в предпросмотре, в Player не выпускались. Ниже история.
+> 12.12.2026 · Sprint 27 закрыт. Следующее событие Sprint 28 Planning. WIP 0. [Gemini handoff](../00_Admin/GEMINI_HANDOFF.md). Sprint27District, 24 вида Player, 2 done, 4 needs_review, 4 todo. Приёмка ожидается. Ниже история.
 
 ## Передача работы Codex · 02.12.2026 (Sprint 7 закрыт, Sprint 8 НА ПАУЗЕ)
 

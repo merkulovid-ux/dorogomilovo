@@ -183,6 +183,12 @@ namespace Dorogomilovo
                 Teleport(courtyardSpawn);
 
             var args = Environment.GetCommandLineArgs();
+            if (ParseCliValue(args, "-qa27-dir=") is string directory27)
+            {
+                qaSmokeActive = lightRouteActive = Application.runInBackground = true;
+                StartCoroutine(Capture27(directory27));
+                return;
+            }
             if (ParseCliValue(args, "-qa-light-dir=") is string lightDirectory)
             {
                 qaSmokeActive = true;
@@ -209,6 +215,49 @@ namespace Dorogomilovo
             {
                 StartCoroutine(Smoke());
             }
+        }
+
+        [Serializable] class Route27 { public Shot27[] views; }
+        [Serializable] class Shot27 { public string name; public float[] eye, aim; public float fov; }
+
+        IEnumerator Capture27(string directory)
+        {
+            yield return new WaitForSecondsRealtime(1);
+            var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if(scene.name!="Sprint27District" || !GameObject.Find("S27 REF066FDoors")){
+                Debug.LogError("S27 Wrong scene"); Application.Quit(2); yield break;
+            }
+            var route=JsonUtility.FromJson<Route27>(File.ReadAllText(Path.Combine(directory,"views.json")));
+            FindFirstObjectByType<SeasonController>().ApplySeason(SeasonKind.Winter);
+            FindFirstObjectByType<SeasonNightGlowController>().ApplyEveningState(false);
+            Vector3 Map(float[] a)=>new Vector3(-a[0],a[2],-a[1]);
+            var cam=new GameObject("QA27").AddComponent<Camera>();
+            cam.enabled=false;
+            cam.nearClipPlane=.08f;
+            cam.farClipPlane=2000;
+            cam.GetUniversalAdditionalCameraData().renderPostProcessing=true;
+            var rt=RenderTexture.GetTemporary(900,720,24);
+            var tex=new Texture2D(900,720,TextureFormat.RGB24,false);
+            cam.targetTexture=rt;
+            foreach(var shot in route.views){
+                cam.transform.position=Map(shot.eye);
+                cam.transform.LookAt(Map(shot.aim));
+                cam.fieldOfView=shot.fov;
+                yield return null;
+                var prev=RenderTexture.active;
+                cam.Render();
+                cam.Render();
+                RenderTexture.active=rt;
+                tex.ReadPixels(new Rect(0,0,900,720),0,0);
+                tex.Apply();
+                RenderTexture.active=prev;
+                File.WriteAllBytes(Path.Combine(directory,"p_"+shot.name+".png"),tex.EncodeToPNG());
+            }
+            cam.targetTexture=null;
+            RenderTexture.ReleaseTemporary(rt);
+            Destroy(tex);
+            Debug.Log($"S27_PLAYER_OK {scene.name} {route.views.Length} {SystemInfo.graphicsDeviceType}");
+            Application.Quit(0);
         }
 
         IEnumerator CaptureLightRoute(string directory)

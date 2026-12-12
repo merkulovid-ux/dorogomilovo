@@ -6,7 +6,8 @@ from math import sin,cos,pi
 root=Path.cwd()
 sys.path.insert(0,str(root/'Tools'))
 import courtyard_frame as cf
-out=root/'Evidence/Sprint26/Visual'
+s27='--s27' in sys.argv
+out=root/'Evidence/Sprint27/Visual' if s27 else root/'Evidence/Sprint26/Visual'
 out.mkdir(parents=True,exist_ok=True)
 scene=bpy.context.scene
 assert scene.name=='01 District unified',scene.name
@@ -189,11 +190,12 @@ chain([(50.775+.075*cos(j*pi/12),.29,1.81+.083*sin(j*pi/12)) for j in range(13)]
 for z in (.90,.95):
     chain([(33.78+.285*cos(t*pi/32),28.41+.228*sin(t*pi/32),z) for t in range(6,59)],.031,'556331')
 line((33.78,28.41,.851),(33.78,28.41,.909),.217,'d6cdb9',n=24)
-for i in range(10):
-    t=(i-4.5)/4.5
-    box(33.78,28.41+t*.185,.536+.095*t*t,.46,.045,.02,'73513c')
-box(34.069,28.41,.195,.025,.225,.227,'201c17')
-for i in range(2):box(34.085,28.41+(-1)**i*.14,.192,.041,.046,.255,'48562e')
+if not s27:
+    for i in range(10):
+        t=(i-4.5)/4.5
+        box(33.78,28.41+t*.185,.536+.095*t*t,.46,.045,.02,'73513c')
+    box(34.069,28.41,.195,.025,.225,.227,'201c17')
+    for i in range(2):box(34.085,28.41+(-1)**i*.14,.192,.041,.046,.255,'48562e')
 view('E',(42.43,26.26,1.6),(42.7,29.45,1.18),46)
 view('E_cat',(35.66,27.78,1.05),(33.78,28.47,.65),47)
 view('E_box',(49.52,25.9,1.61),(50.66,29.5,1.05),45)
@@ -250,10 +252,12 @@ for i in range(11):box(115.95-i*1.5,-15.41,3.273,.014,1.24,.015,metal)
 for z in (.25,2.7,3.22):box(116.27,-13.80,z,.069,2.16,.061,dark)
 for y in (-13.72,-14.85):box(116.27,y,1.75,.063,.071,3.02,dark)
 box(85.15,-15.04,1.72,.15,.13,.24,dark)
-for j in range(5):
+for j in range(0 if s27 else 5):
     box(114.9-2.2*j,-15.52,3.271,.86,.29,.012,'94958e')
 view('H',(119.8,-19.73,1.61),(115.38,-14.73,1.72),48)
 finish()
+if s27:
+    exec(compile((root/'Tools/sprint27_geometry.py').read_text('utf8'),'sprint27_geometry.py','exec'))
 # Independent candidate, export world-space triangles only for preview.
 def rgb(m):
     if 'Balcony Cold Glass' in m.name:return [.14,.205,.26]
@@ -271,7 +275,7 @@ for o in meshes:
     data.append(dict(name=o.name,xyz=[round(a,6) for v in m.vertices for a in o.matrix_world@v.co],
         parts=[dict(rgb=rgb(m.materials[i]),mat=m.materials[i].name,tri=ix) for i,ix in chunks.items()]))
 (out/'preview.json').write_text(json.dumps(dict(meshes=data,views=views)),encoding='utf8')
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'District26.blend'),copy=True,compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(out/('District27.blend' if s27 else 'District26.blend')),copy=True,compress=True)
 for o in meshes:
     for m in o.data.materials:
         if m:m.diffuse_color=rgb(m)+[1]
@@ -291,6 +295,7 @@ scene.collection.objects.link(cam)
 scene.camera=cam
 cam.data.sensor_fit='VERTICAL'
 for v in views:
+    if s27 and '--only' in sys.argv and v['name'][0]!=sys.argv[-1]:continue
     cam.data.angle_y=math.radians(v['fov'])
     cam.location=v['eye']
     cam.rotation_euler=(Vector(v['aim'])-cam.location).to_track_quat('-Z','Y').to_euler()

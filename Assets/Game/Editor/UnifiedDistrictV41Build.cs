@@ -1676,11 +1676,12 @@ namespace Dorogomilovo.Editor
         [Serializable] class S26View { public string name; public float[] eye, aim; public float fov; }
         [Serializable] class S26Preview { public S26Mesh[] meshes; public S26View[] views; }
 
-        // Preview only. Do not write to the saved scene or its shared materials.
-        static void Capture26(Camera cam, SeasonNightGlowController night)
+        const string Dir27="Evidence/Sprint27/Visual/";
+        const string Scene27="Assets/Game/Scenes/Sprint27District.unity";
+        static void MountDistrict(S26Preview src,string folder=null)
         {
-            const string dir = "Evidence/Sprint26/Visual/";
-            var src = JsonUtility.FromJson<S26Preview>(File.ReadAllText(dir+"preview.json"));
+            bool persist=folder!=null;
+            int index=0;
             Vector3 Map(float[] a,int i=0) => new Vector3(-a[i],a[i+2],-a[i+1]);
             var cache = new System.Collections.Generic.Dictionary<string,Material>();
             foreach (var item in src.meshes)
@@ -1691,7 +1692,7 @@ namespace Dorogomilovo.Editor
                     if (!existing) throw new InvalidDataException(item.name);
                     existing.SetActive(false);
                 }
-                var go = new GameObject("S26 " + item.name);
+                var go = new GameObject((persist ? "S27 " : "S26 ") + item.name);
                 var mesh = new Mesh { indexFormat=IndexFormat.UInt32 };
                 mesh.vertices=Enumerable.Range(0,item.xyz.Length/3).Select(i=>Map(item.xyz,3*i)).ToArray();
                 mesh.subMeshCount=item.parts.Length;
@@ -1710,13 +1711,104 @@ namespace Dorogomilovo.Editor
                             mat.EnableKeyword("_EMISSION");
                             mat.SetColor("_EmissionColor",new Color(2,3,4));
                         }
+                        if(persist)
+                        {
+                            if(part.mat.Contains("Balcony Cold Glass") || part.mat=="S26_456072")
+                            {
+                                mat.SetFloat("_Surface",1);
+                                mat.SetFloat("_SrcBlend",(float)BlendMode.SrcAlpha);
+                                mat.SetFloat("_DstBlend",(float)BlendMode.OneMinusSrcAlpha);
+                                mat.SetFloat("_ZWrite",0);
+                                mat.SetOverrideTag("RenderType","Transparent");
+                                mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                                mat.SetShaderPassEnabled("ShadowCaster",false);
+                                mat.renderQueue=(int)RenderQueue.Transparent;
+                                var col=mat.color;
+                                col.a=.44f;
+                                mat.color=col;
+                                mat.SetFloat("_Smoothness",.68f);
+                            }
+                            AssetDatabase.CreateAsset(mat,folder+"/m"+cache.Count+".mat");
+                        }
                         cache.Add(part.mat,mat);
                     }
                     mats[i]=mat;
                 }
                 mesh.RecalculateNormals();
+                if(persist) AssetDatabase.CreateAsset(mesh,folder+"/mesh"+(index++)+".asset");
                 go.AddComponent<MeshFilter>().sharedMesh=mesh;
                 go.AddComponent<MeshRenderer>().sharedMaterials=mats;
+            }
+        }
+
+        // Remove a single closed box from the imported copy. All UV and material slots survive.
+        static void CutBox(string name, Vector3 low, Vector3 high,string file)
+        {
+            var filter=GameObject.Find(name).GetComponent<MeshFilter>();
+            var mesh=UnityEngine.Object.Instantiate(filter.sharedMesh);
+            var along=new Vector2(53.57f,91.37f).normalized;
+            var outside=new Vector2(-along.y,along.x);
+            var inside=mesh.vertices.Select(v=>{
+                var w=filter.transform.TransformPoint(v);
+                var xy=new Vector2(31.85f-w.x,40.27f-w.z);
+                var q=new Vector3(Vector2.Dot(xy,along),Vector2.Dot(xy,outside),w.y);
+                return Mathf.Min(Mathf.Abs(q.x-low.x),Mathf.Abs(q.x-high.x))<.005f &&
+                    Mathf.Min(Mathf.Abs(q.y-low.y),Mathf.Abs(q.y-high.y))<.005f &&
+                    Mathf.Min(Mathf.Abs(q.z-low.z),Mathf.Abs(q.z-high.z))<.005f;
+            }).ToArray();
+            int removed=0;
+            for(int i=0;i<mesh.subMeshCount;i++){
+                var tri=mesh.GetTriangles(i);
+                var keep=new System.Collections.Generic.List<int>();
+                for(int j=0;j<tri.Length;j+=3){
+                    if(inside[tri[j]] && inside[tri[j+1]] && inside[tri[j+2]]) removed++;
+                    else {keep.Add(tri[j]);keep.Add(tri[j+1]);keep.Add(tri[j+2]);}
+                }
+                mesh.SetTriangles(keep,i);
+            }
+            Debug.Log("S27_CUT "+name+" "+removed);
+            if(removed!=12) throw new InvalidDataException(name);
+            AssetDatabase.CreateAsset(mesh,file);
+            filter.sharedMesh=mesh;
+        }
+
+        public static void Save27()
+        {
+            var scene=EditorSceneManager.OpenScene(ScenePath,OpenSceneMode.Single);
+            var src=JsonUtility.FromJson<S26Preview>(File.ReadAllText(Dir27+"preview.json"));
+            var folder=AssetDatabase.GenerateUniqueAssetPath("Assets/Game/Generated/Sprint27");
+            AssetDatabase.CreateFolder("Assets/Game/Generated",Path.GetFileName(folder));
+            MountDistrict(src,folder);
+            CutBox("H4010E :: River Storefront Gallery, Frieze & Baxter",new Vector3(116.05f,-14.88f,.24f),new Vector3(116.25f,-12.68f,3.28f),folder+"/return.asset");
+            CutBox("YARD029 :: Green Garage A07 & Cat House",new Vector3(33.50f,28.16f,.04f),new Vector3(34.06f,28.66f,.36f),folder+"/house.asset");
+            AssetDatabase.SaveAssets();
+            if(!EditorSceneManager.SaveScene(scene,Scene27,true)) throw new IOException(Scene27);
+            Debug.Log("S27_SAVED "+src.meshes.Length+" "+folder);
+        }
+
+        public static void Player27()
+        {
+            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                scenes=new[]{Scene27},locationPathName="Builds/Sprint27/Berezhki.exe",
+                target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
+            if(report.summary.result!=BuildResult.Succeeded)throw new IOException(report.summary.result.ToString());
+            Debug.Log("S27_BUILT "+report.summary.totalSize);
+        }
+
+        static void Capture26(Camera cam, SeasonNightGlowController night,bool saved=false)
+        {
+            string dir=saved ? Dir27 : "Evidence/Sprint26/Visual/";
+            var src=JsonUtility.FromJson<S26Preview>(File.ReadAllText(dir+"preview.json"));
+            Vector3 Map(float[] a,int i=0) => new Vector3(-a[i],a[i+2],-a[i+1]);
+            if(!saved) MountDistrict(src);
+            else foreach(var item in src.meshes)
+            {
+                var obj=GameObject.Find("S27 "+item.name);
+                var mesh=obj.GetComponent<MeshFilter>().sharedMesh;
+                var verts=mesh.vertices;
+                if(!AssetDatabase.Contains(mesh)||verts.Length*3!=item.xyz.Length||
+                    verts.Where((v,i)=>Vector3.Distance(obj.transform.TransformPoint(v),Map(item.xyz,3*i))>.0001f).Any())
+                    throw new InvalidDataException(item.name);
             }
             var lamp=new GameObject("QA26 booth").AddComponent<Light>();
             lamp.type=LightType.Spot;
@@ -1743,6 +1835,18 @@ namespace Dorogomilovo.Editor
                     ReconstructionMaterialReview.Capture(cam,dir+"u_"+key+".png",900,720);
                 }
                 Save(shot.name);
+                if(saved && shot.name=="G")
+                {
+                    var r=GameObject.Find("S27 "+src.meshes.Single(x=>x.name.StartsWith("H4010D :: Courtyard Balconies")).name).GetComponent<MeshRenderer>();
+                    var old=r.sharedMaterials;
+                    var test=r.materials;
+                    foreach(var m in test.Where(m=>m.renderQueue==3000)){
+                        var col=m.color; col.a=1; m.color=col;
+                    }
+                    Save("G_opaque");
+                    r.sharedMaterials=old;
+                }
+                if(saved) continue;
                 if(shot.name=="A" || shot.name=="A_road")
                 {
                     night.ApplyEveningState(true);
@@ -1753,7 +1857,7 @@ namespace Dorogomilovo.Editor
                     night.ApplyEveningState(false);
                 }
             }
-            Debug.Log("S26_PREVIEW_OK " + src.views.Length);
+            Debug.Log((saved?"S27_REOPENED ":"S26_PREVIEW_OK ") + src.views.Length);
         }
 
         [MenuItem("Dorogomilovo/Capture PBR-20 Winter QA Views Only")]
@@ -1762,7 +1866,8 @@ namespace Dorogomilovo.Editor
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
                 throw new InvalidOperationException("CapturePbr20WinterViewsOnly requires a real GPU (run WITHOUT -nographics)!");
 
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            bool saved27=Environment.GetCommandLineArgs().Contains("-s27");
+            EditorSceneManager.OpenScene(saved27?Scene27:ScenePath, OpenSceneMode.Single);
             var seasonCtrl = UnityEngine.Object.FindFirstObjectByType<SeasonController>();
             var nightCtrl = UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
             if (seasonCtrl == null || nightCtrl == null)
@@ -1793,9 +1898,9 @@ namespace Dorogomilovo.Editor
             var qaCamData = qaCam.GetUniversalAdditionalCameraData();
             if (qaCamData != null) qaCamData.renderPostProcessing = true;
 
-            if (Environment.GetCommandLineArgs().Contains("-s26-preview"))
+            if (saved27 || Environment.GetCommandLineArgs().Contains("-s26-preview"))
             {
-                Capture26(qaCam,nightCtrl);
+                Capture26(qaCam,nightCtrl,saved27);
                 return;
             }
 

@@ -409,10 +409,14 @@ Next Scrum event: Sprint 26 Planning
 Sprint 26. 10 задач. QA-025 в работе.
 Next Scrum event: Sprint 26 Development
 
-## Sprint 26 закрыт · 12.12.2026
+## Sprint 27 закрыт · 12.12.2026
 
-GitHub Issues и Project №5 — основной бэклог. Вначале node --test Tools/test_github_project_sync.mjs и node Tools/pull_github_backlog.mjs --check. Нет активной задачи. 1 done, 4 needs_review, 5 частично реализованных D–H в todo. Приёмка ожидается. Не считать предпросмотр новой сборкой. См. SPRINT_26_REVIEW.md и SPRINT_26_RETROSPECTIVE.md. Следующее событие Planning 27, 10 задач, WIP 1.
+GitHub Issues и Project №5 — основной бэклог. Вначале node --test Tools/test_github_project_sync.mjs и node Tools/pull_github_backlog.mjs --check, python Tools/sprint_process.py check --next 28. WIP 0. Далее Planning 28, десять задач без SP, WIP 1. Две выполнены, четыре на проверке, четыре перенесены. См. SPRINT_27_REVIEW.md, SPRINT_27_RETROSPECTIVE.md и #181. Владелец не принимал. Бесплатный OmniRoute не ответил, Antigravity не использовать.
 
-Кандидат в Evidence/Sprint26/Visual/District26.blend. Не заменять исходник и не запускать повторно активный процесс. Рядом preview.json, b.jpg, u.jpg, refA–H, manifest.sha256, reopen.log, unity5.log. Проверить python Tools/check_sprint26_visual.py. Условия воспроизведения в обзоре. Не использовать упрощённые материалы Capture26 для выпуска. Для игры перенести проверенные части через штатный экспорт с сохранением стекла фонаря из описания Sprint 25 и повторить маршрут без подмен. До этого устранить пересечение на F, сверить положение выходов, затем стекло и отражения G/H, торец D, корпус E. У входов высокие бетонные опоры, типы по #107. Проверить PROCESS-092. Никаких внешних моделей кроме разрешённого бесплатного OmniRoute, сейчас ConnectionError.
+На ПК отдельный кандидат Evidence/Sprint27/Visual/District27.blend, Assets/Game/Scenes/Sprint27District.unity, Assets/Game/Generated/Sprint27 и Builds/Sprint27/Berezhki.exe. Не заменить V41. Сначала python Tools/check_sprint27.py, проверить manifest.sha256, p.jpg и журнал. 24 зимних вида, отдельная камера без управления. Разница Editor/Player не подтверждает сходство с видео. Не выпускать без прохождения, света, аудио и проверки коллизий. Бинарные файлы остаются локально.
 
-Next Scrum event: Sprint 27 Planning
+Для повторения работать в копии проекта с локальными ассетами. Проверить процессы до запуска. В Blender 5.2 открыть ArtSource/Blender/District/DorogomilovoUnified.blend в фоне с -P Tools/build_sprint26_visual.py -- --s27. Tools/sprint27_axes.py выполнить на исходнике и кандидате. В Evidence/Sprint27/Visual сохранить в views.json только поле views из preview.json как объект. В Unity 6000.0.73f1 -batchmode -quit -force-d3d11 последовательно в отдельных процессах -executeMethod Dorogomilovo.Editor.UnifiedDistrictV41Build.Save27, затем CapturePbr20WinterViewsOnly с -s27, затем Player27 с тем же префиксом. Логи save, reload, build в Visual. В Player -batchmode -force-d3d11 -qa27-dir=<абсолютный путь Visual> -logFile <Visual>/player.log. Исходный Get-FileHash V41 в original.json в Sprint27. Новый прогон хранить отдельно от эталона.
+
+Сначала заменить блок F целиком, убрать старый подоконник и двойную стойку, проверить лестницу и верхний балкон. Не тиражировать высоту и оси. H проверить пробу отражений. D показать стык без перекрытий. Вернуться к C, ночному контролю A и разным бетонным опорам #107. Сохранить исходные материалы и все старые версии.
+
+Next Scrum event: Sprint 28 Planning
