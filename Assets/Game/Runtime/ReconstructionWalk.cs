@@ -234,6 +234,57 @@ namespace Dorogomilovo
                 int index = Array.FindIndex(mats, m => m && m.name.StartsWith("street_lamp_01_glass", StringComparison.Ordinal));
                 if (index >= 0) slots.Add((renderer, index, mats[index]));
             }
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-light026") >= 0)
+            {
+                if (slots.Count == 0) { Application.Quit(2); yield break; }
+                var levels = group.GetLODs();
+                var first = slots[0];
+                var mesh = first.renderer.GetComponent<MeshFilter>().sharedMesh;
+                var aim = first.renderer.transform.TransformPoint(mesh.GetSubMesh(first.index).bounds.center);
+                Debug.Log($"LIGHT026 aim={aim} levels={levels.Length} FOV={view.fieldOfView} bias={QualitySettings.lodBias}");
+                night.ApplyEveningState(true);
+                var target = new RenderTexture(1280,720,24);
+                var crop = new Texture2D(128,128,TextureFormat.RGB24,false);
+                var axis = new Vector3(5,0,15).normalized;
+                view.targetTexture = target;
+                var old = RenderTexture.active;
+                using (var csv = new StreamWriter(Path.Combine(directory,"route.csv")))
+                {
+                    csv.WriteLine("frame,distance,lod");
+                    for (int frame=0; frame<=292; frame++)
+                    {
+                        float distance = 1f + Mathf.Abs(frame-146)*0.5f;
+                        var pos = aim + axis*distance;
+                        pos.y = 1.64f;
+                        view.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(aim-pos));
+                        yield return new WaitForEndOfFrame();
+                        // Probe each LOD separately without changing which mesh Unity selects.
+                        // A visible glass slot is the one whose day substitution changes the crop.
+                        for (int pass=0; pass<=levels.Length; pass++)
+                        {
+                            foreach(var slot in slots)
+                            {
+                                var mats=slot.renderer.sharedMaterials;
+                                bool probe=pass>0 && Array.IndexOf(levels[pass-1].renderers,slot.renderer)>=0;
+                                mats[slot.index]=probe ? slot.day : night.courtyardLampEveningGlass;
+                                slot.renderer.sharedMaterials=mats;
+                            }
+                            view.Render();
+                            RenderTexture.active=target;
+                            crop.ReadPixels(new Rect(576,296,128,128),0,0);
+                            File.WriteAllBytes(Path.Combine(directory,$"{frame:D3}-{pass}.png"),crop.EncodeToPNG());
+                        }
+                        csv.WriteLine(FormattableString.Invariant($"{frame},{distance},probe"));
+                        RenderTexture.active=old;
+                    }
+                }
+                view.targetTexture=null;
+                target.Release();
+                Destroy(target); Destroy(crop);
+                Debug.Log("LIGHT026_COMPLETE");
+                Application.Quit(0);
+                yield break;
+            }
             var control = door.GetComponent<Renderer>().bounds.center;
             var pole = new Vector3(33.05f, 2.75f, 24.73f);
             var entry = new Vector3(21.3f, 2.1f, 21.8f);

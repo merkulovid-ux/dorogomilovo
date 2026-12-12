@@ -80,6 +80,14 @@ namespace Dorogomilovo
 
         void Start()
         {
+            // LIGHT-026: retain the cheapest mesh through the 74 m courtyard sightline.
+            var lamp = GameObject.Find("CC0 :: StreetLamp Courtyard 01");
+            if (lamp && lamp.TryGetComponent<LODGroup>(out var group) && group.lodCount == 3)
+            {
+                var levels = group.GetLODs();
+                levels[2].screenRelativeTransitionHeight = Mathf.Min(0.012f, levels[2].screenRelativeTransitionHeight);
+                group.SetLODs(levels);
+            }
             CaptureInitialState();
             bool cliEvening = Array.IndexOf(Environment.GetCommandLineArgs(), "-time=evening") >= 0;
             ApplyEveningState(startInEvening || cliEvening);

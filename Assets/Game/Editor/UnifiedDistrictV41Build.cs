@@ -1645,7 +1645,7 @@ namespace Dorogomilovo.Editor
             {
                 GraphicsSettings.defaultRenderPipeline = pipeline;
                 QualitySettings.renderPipeline = pipeline;
-                BuildSavedPlayer("Builds/Light025Threshold/Berezhki.exe");
+                BuildSavedPlayer(Array.IndexOf(Environment.GetCommandLineArgs(), "-light026") >= 0 ? "Builds/Light026/Berezhki.exe" : "Builds/Light025Threshold/Berezhki.exe");
             }
             finally
             {
