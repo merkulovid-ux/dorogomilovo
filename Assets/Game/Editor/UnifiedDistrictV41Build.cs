@@ -2497,8 +2497,9 @@ namespace Dorogomilovo.Editor
                !night.eveningLightsRoot.transform.Find("E6 Canopy bounce"))
                 throw new InvalidDataException("Missing E6 lighting");
             var deps=AssetDatabase.GetDependencies(BenchScene29);
-            foreach(var asset in new[]{"Q07Seats.asset","Bench29.asset","Bench29_E01.asset","Bench29_E02.asset","Bench29_E03.asset","Bench29_E04.asset","Bench29_E06.asset","Shop29.mat","Drive29Neutral.mat","Garage29/doors0.asset","Garage29/doors1.asset"})
+            foreach(var asset in new[]{"Bench29.asset","Bench29_E01.asset","Bench29_E02.asset","Bench29_E03.asset","Bench29_E04.asset","Bench29_E06.asset","Shop29.mat","Drive29Neutral.mat","Garage29/doors0.asset","Garage29/doors1.asset"})
                 if(!deps.Contains("Assets/Game/Scenes/"+asset)) throw new InvalidDataException(asset);
+            if(!deps.Contains("Assets/Game/Art/Entry30/Q07Seats30.asset"))throw new InvalidDataException("S30 arms");
             Debug.Log("S29_DEPENDENCIES "+deps.Length+" "+BenchScene29);
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes=new[]{BenchScene29},locationPathName="Builds/Berezhki/Berezhki.exe",

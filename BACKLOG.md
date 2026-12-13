@@ -2,7 +2,7 @@
 
 [Пересмотр фото](References/PhotoAudit20261110/index.html)
 
-Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `H4-007`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
+Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `REF-066F`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
 
 ## H4-001 — Закрыть текущую правку материалов балконов
 
@@ -807,7 +807,9 @@
 
 ## H4-007 — Устранить замечания по Berezhki.exe: кладка бортика Q07 у лавки и обновление подъездов 1–4, 6
 
-Статус: in_progress. Уточнение карты: examples_recorded.
+Статус: done. Уточнение карты: examples_recorded.
+
+- 🟢 H4-007-QA30. [Пять скамеек и шесть бортиков](00_Admin/H4_007_S30.md). Проверены повороты и профиль, исправлен E6 по видео 210725, 00:12–00:14. Предыдущий Player отклонён, Seats2 прошёл.
 
 🟡 [PBR 30](00_Admin/PBR_BEFORE_SPRINT_30.md) · Устранить замечания по Berezhki.exe: кладка бортика Q07 у лавки и обновление подъездов 1–4, 6
 - 🔵 **H4-007-R30** Сохранить поворот Q07 к лавочке
@@ -2154,7 +2156,7 @@
 
 ## REF-066F — Детали двух ярусов пожарной галереи по видео REF-066
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: in_progress. Уточнение карты: examples_recorded.
 
 🟡 [PBR 30](00_Admin/PBR_BEFORE_SPRINT_30.md) · Детали двух ярусов пожарной галереи по видео REF-066
 - 🔵 **REF-066F-R30** Проверить оба уровня галерей и нишу

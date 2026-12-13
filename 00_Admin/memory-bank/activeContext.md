@@ -1,6 +1,6 @@
 > Единственная игровая сборка — Builds/Berezhki/Berezhki.exe. Обновлять её после QA, не оставлять другие Player в проекте. Сохранять исходные сцены, проверки и хеши. Текущая сцена Sprint29Seats, метод BuildEntry29. Старые пути exe архивные.
 
-Sprint 30 active · H4-007 · WIP 1. 10 задач. Сцена Sprint30Yard из Sprint29Seats. Съёмка Evidence/Sprint30/Area2 и Area2Walk. Уточнить Q07 по gallery18 и 21. Остаток #107, см. 00_Admin/YARD_028_S30.md. До обзора обязательны самостоятельная QA, исправление дефектов и Tools/sprint_process.py pre-review. См. SPRINT_30.md и 00_Admin/SPRINT_30_CRITERIA.md.
+Sprint 30 active · REF-066F · WIP 1. 10 задач. Сцена Sprint30Yard из Sprint29Seats. Съёмка Evidence/Sprint30/Seats2. Q07 проверены. Далее галерея REF-066F. Остаток #107, см. 00_Admin/YARD_028_S30.md. До обзора обязательны самостоятельная QA, исправление дефектов и Tools/sprint_process.py pre-review. См. SPRINT_30.md и 00_Admin/SPRINT_30_CRITERIA.md.
 
 Next Scrum event: Sprint 30 Review
 
