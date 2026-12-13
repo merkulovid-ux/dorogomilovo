@@ -7,6 +7,25 @@ import numpy as np
 from PIL import Image
 
 root = Path('Evidence/Sprint29') / ('AtlasControl' if '--control' in sys.argv else 'AtlasLinear')
+def require_stable(folder, reference="base"):
+    for name in ("near","flank","inside"):
+        with Image.open(folder/f"{reference}_{name}.png") as first, Image.open(folder/f"restore_{name}.png") as last:
+            a = np.asarray(first.convert("RGB"))
+            b = np.asarray(last.convert("RGB"))
+            if a.shape != (720,960,3) or a.std()<=5 or not np.array_equal(a,b):
+                raise ValueError(f"Unstable reference {name}")
+
+
+if "--test-warmup" in sys.argv:
+    require_stable(root)
+    try:
+        require_stable(root, "warm")
+    except ValueError as exc:
+        print("Stable A/A accepted, cold rejected:", exc)
+        raise SystemExit(0)
+    raise RuntimeError("Cold frame accepted")
+
+require_stable(root)
 report = {}
 for mode_a,mode_b in [('base','restore'),('base','atlas'),('plain','flat'),('warm','base')]:
   for view in ('near','flank','inside'):

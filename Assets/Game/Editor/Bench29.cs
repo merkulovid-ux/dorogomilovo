@@ -67,19 +67,12 @@ namespace Dorogomilovo.Editor
         }
 
         [Serializable] class SupportData { public Vector3[] vertices; public int[] indices; }
-        public static void Supports()
+        static MeshRenderer[] Register(SupportData data)
         {
-            const string dir="Evidence/Sprint29/Arms/";
-            const string path="Assets/Game/Scenes/Sprint29Seats.unity";
-            const string asset="Assets/Game/Scenes/Q07Seats.asset";
-            EditorSceneManager.OpenScene(AllScene);
-            var data=JsonUtility.FromJson<SupportData>(File.ReadAllText(dir+"supports.json"));
+            if(data.vertices.Length!=2400)throw new InvalidDataException("Expected 12 supports");
+            var owners=new MeshRenderer[12];
             var targets=UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)
                 .Where(r=>r.name.Contains("Metal") && r.GetComponent<MeshFilter>() && r.GetComponent<MeshFilter>().sharedMesh).ToArray();
-            var along=new Vector3(-53.57f,0,-91.37f).normalized;
-            var outward=new Vector3(91.37f,0,-53.57f).normalized;
-            var shift=.145f*outward;
-            MeshRenderer metal=null;
             for(int i=0;i<12;i++){
                 var point=data.vertices[i*200];
                 var match=targets.Where(r=>r.bounds.SqrDistance(point)<.05f)
@@ -87,11 +80,47 @@ namespace Dorogomilovo.Editor
                     .OrderBy(x=>x.gap).First();
                 Debug.Log($"ARM_DISTANCE {i} {point} {match.r.name} {match.gap}");
                 if(match.gap>.055f || data.vertices.Length!=2400)throw new InvalidDataException("Alignment mismatch");
-                if(i==0)metal=match.r;
+                owners[i]=match.r;
+                if(i%2==1 && (owners[i]!=owners[i-1] ||
+                    Mathf.Abs(Vector3.Distance(point,data.vertices[(i-1)*200])-1.3f)>.003f))
+                    throw new InvalidDataException("Mismatched pair");
+            }
+            if(owners.Distinct().Count()!=6)throw new InvalidDataException("Duplicate bench");
+            return owners;
+        }
+
+        public static void TestRegistration30()
+        {
+            EditorSceneManager.OpenScene(AllScene);
+            var data=JsonUtility.FromJson<SupportData>(File.ReadAllText("Evidence/Sprint29/Arms/supports.json"));
+            Register(data);
+            Array.Copy(data.vertices,600,data.vertices,200,200);
+            try { Register(data); }
+            catch(InvalidDataException ex) when(ex.Message=="Mismatched pair"){
+                Debug.Log("S30_PAIR_OK six verified, swapped pair rejected");
+                return;
+            }
+            throw new InvalidDataException("Bad pair accepted");
+        }
+
+        public static void Supports()
+        {
+            const string dir="Evidence/Sprint29/Arms/";
+            const string path="Assets/Game/Scenes/Sprint29Seats.unity";
+            const string asset="Assets/Game/Scenes/Q07Seats.asset";
+            EditorSceneManager.OpenScene(AllScene);
+            var data=JsonUtility.FromJson<SupportData>(File.ReadAllText(dir+"supports.json"));
+            var along=new Vector3(-53.57f,0,-91.37f).normalized;
+            var outward=new Vector3(91.37f,0,-53.57f).normalized;
+            var shift=.145f*outward;
+            var owners=Register(data);
+            var metal=owners[0];
+            for(int i=0;i<12;i++){
+                var point=data.vertices[i*200];
                 if(i%2==1){
                     var center=(point+data.vertices[(i-1)*200])*.5f;
-                    var wood=GameObject.Find(match.r.name.Replace("Metal.003","Bark.002")).GetComponent<MeshRenderer>();
-                    foreach(var part in new[]{wood,match.r}){
+                    var wood=GameObject.Find(owners[i].name.Replace("Metal.003","Bark.002")).GetComponent<MeshRenderer>();
+                    foreach(var part in new[]{wood,owners[i]}){
                         var filter=part.GetComponent<MeshFilter>();
                         var old=filter.sharedMesh;
                         var copy=UnityEngine.Object.Instantiate(old);
