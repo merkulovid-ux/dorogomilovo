@@ -1787,7 +1787,7 @@ namespace Dorogomilovo.Editor
         }
 
         [MenuItem("Dorogomilovo/Open verified district and use for local builds")]
-        public static void SelectCurrentDistrict() => SelectLocalDistrict(GarageScene29);
+        public static void SelectCurrentDistrict() => SelectLocalDistrict(BenchScene29);
 
         public static void SelectDistrict28() => SelectLocalDistrict(Scene28);
         public static void SelectDistrict27() => SelectLocalDistrict(Scene27);
@@ -1818,7 +1818,7 @@ namespace Dorogomilovo.Editor
                        mats.Any(m=>!m || !m.shader || m.shader.name=="Hidden/InternalErrorShader"))
                         throw new InvalidDataException(go.name);
                 }
-                if(district==Scene28 || district==EntryScene29 || district==GarageScene29){
+                if(district==Scene28 || district==EntryScene29 || district==GarageScene29 || district==BenchScene29){
                     var night=UnityEngine.Object.FindFirstObjectByType<SeasonNightGlowController>();
                     if(!night.eveningLightsRoot.transform.Find("EveningLight — Booth canopy") ||
                        scene.GetRootGameObjects().Count(r=>r.name.StartsWith("CC0 :: StreetLamp Courtyard ") && r.activeSelf)!=5 ||
@@ -1971,6 +1971,7 @@ namespace Dorogomilovo.Editor
 
         const string GalleryScene29="Assets/Game/Scenes/Sprint29GalleryB.unity";
         const string ShopScene29="Assets/Game/Scenes/Sprint29Shop.unity";
+        const string BenchScene29="Assets/Game/Scenes/Sprint29Bench.unity";
         const string GarageScene29="Assets/Game/Scenes/Sprint29Garage.unity";
         public static void AlignGarage29()
         {
@@ -2495,12 +2496,12 @@ namespace Dorogomilovo.Editor
             if(!night.eveningLightsRoot.transform.Find("E6 Threshold") ||
                !night.eveningLightsRoot.transform.Find("E6 Canopy bounce"))
                 throw new InvalidDataException("Missing E6 lighting");
-            var deps=AssetDatabase.GetDependencies(GarageScene29);
-            foreach(var asset in new[]{"Shop29.mat","Drive29Neutral.mat","Garage29/doors0.asset","Garage29/doors1.asset"})
+            var deps=AssetDatabase.GetDependencies(BenchScene29);
+            foreach(var asset in new[]{"Bench29.asset","Shop29.mat","Drive29Neutral.mat","Garage29/doors0.asset","Garage29/doors1.asset"})
                 if(!deps.Contains("Assets/Game/Scenes/"+asset)) throw new InvalidDataException(asset);
-            Debug.Log("S29_DEPENDENCIES "+deps.Length+" "+GarageScene29);
+            Debug.Log("S29_DEPENDENCIES "+deps.Length+" "+BenchScene29);
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-                scenes=new[]{GarageScene29},locationPathName="Builds/Berezhki/Berezhki.exe",
+                scenes=new[]{BenchScene29},locationPathName="Builds/Berezhki/Berezhki.exe",
                 target=BuildTarget.StandaloneWindows64,options=BuildOptions.None});
             if(report.summary.result!=BuildResult.Succeeded)throw new IOException(report.summary.result.ToString());
             Debug.Log("S29_ENTRY_BUILT "+report.summary.totalSize);

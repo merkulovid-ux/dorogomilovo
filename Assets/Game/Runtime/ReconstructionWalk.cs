@@ -237,7 +237,7 @@ namespace Dorogomilovo
             yield return new WaitForSecondsRealtime(1);
             var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
             bool entry29=sprint29 && Array.IndexOf(Environment.GetCommandLineArgs(),"-entry29")>=0;
-            if(scene.name!=(entry29?"Sprint29Garage":sprint29?"Sprint29District":sprint28?"Sprint28District":"Sprint27District") || !GameObject.Find("S27 REF066FDoors")){
+            if(scene.name!=(entry29?"Sprint29Bench":sprint29?"Sprint29District":sprint28?"Sprint28District":"Sprint27District") || !GameObject.Find("S27 REF066FDoors")){
                 Debug.LogError("S27 Wrong scene"); Application.Quit(2); yield break;
             }
             var route=JsonUtility.FromJson<Route27>(File.ReadAllText(Path.Combine(directory,"views.json")));
@@ -258,6 +258,17 @@ namespace Dorogomilovo
                 cam.fieldOfView=shot.fov;
                 yield return null;
                 CaptureShot(shot.name);
+            }
+            if(entry29){
+                var border=GameObject.Find("V41 :: Q07 lawn border (photo estimate)").GetComponent<Renderer>();
+                var along=new Vector3(-53.57f,0,-91.37f).normalized;
+                var outward=new Vector3(91.37f,0,-53.57f).normalized;
+                var center=border.bounds.center;
+                cam.transform.position=center-along*1.7f+outward*1.65f+Vector3.up*.92f;
+                cam.transform.LookAt(center-along*.2f+Vector3.up*.23f);
+                cam.fieldOfView=49;
+                yield return null;
+                CaptureShot("Q07");
             }
             if(sprint28){
                 var night=FindFirstObjectByType<SeasonNightGlowController>();

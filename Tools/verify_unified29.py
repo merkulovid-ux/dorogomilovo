@@ -5,15 +5,15 @@ from pathlib import Path
 from PIL import Image, ImageStat
 
 d = Path("Evidence/Sprint29")
-visual = d/"final"
-walk = d/"FinalWalk"
+visual = d/"BenchPlayer"
+walk = d/"BenchWalk"
 exe = Path("Builds/Berezhki/Berezhki.exe")
 level = exe.parent/"Berezhki_Data/level0"
-scene = Path("Assets/Game/Scenes/Sprint29Garage.unity")
+scene = Path("Assets/Game/Scenes/Sprint29Bench.unity")
 assert [f for f in Path("Builds").rglob("*.exe") if not f.name.startswith("UnityCrashHandler")] == [exe]
 assert level.stat().st_mtime >= scene.stat().st_mtime
-for path, marker in [(d/"Visual/finalbuild.log","S29_ENTRY_BUILT"),
-                     (visual/"player.log","S29_PLAYER_OK Sprint29Garage 24 Direct3D11"),
+for path, marker in [(d/"Visual/benchbuild.log","S29_ENTRY_BUILT"),
+                     (visual/"player.log","S29_PLAYER_OK Sprint29Bench 24 Direct3D11"),
                      (walk/"player.log","WALK29_COMPLETE")]:
     text = path.read_text("utf8",errors="replace")
     assert marker in text and not any(token in text for token in ("Exception:","Shader error","error CS")), path
@@ -21,7 +21,7 @@ for path, marker in [(d/"Visual/finalbuild.log","S29_ENTRY_BUILT"),
         assert path.stat().st_mtime >= level.stat().st_mtime
         assert int(path.with_name("exit.txt").read_text("utf-8-sig"))==0
 frames = sorted(visual.glob("p_*.png"))
-assert len(frames)==40 and {p.name for p in frames}=={p.name for p in (d/"unified").glob("p_*.png")}
+assert len(frames)==41 and {p.name for p in frames}==({p.name for p in (d/"unified").glob("p_*.png")} | {"p_Q07.png"})
 for path in frames:
     with Image.open(path) as im:
         assert ImageStat.Stat(im.convert("L")).stddev[0]>2,path
@@ -34,4 +34,4 @@ if manifest.exists():
     assert json.loads(manifest.read_text())==checksums, "Evidence drift"
 else:
     manifest.write_text(json.dumps(checksums,indent=2))
-print("Sprint29Garage | 40 views | 2 walks |",checksums[level.as_posix()])
+print("Sprint29Bench | 41 views | 2 walks |",checksums[level.as_posix()])

@@ -1,5 +1,5 @@
-> Единственная игровая сборка — Builds/Berezhki/Berezhki.exe. Обновлять её после QA, не оставлять другие Player в проекте. Сохранять исходные сцены, проверки и хеши. Текущая сцена Sprint29Garage, метод BuildEntry29. Старые пути exe архивные.
-> 12.12.2026 · [Sprint 29](../SPRINT_29.md) active · UNITY-001 · Editor и Player Sprint29Garage. Сохранить Sprint28District как эталон.
+> Единственная игровая сборка — Builds/Berezhki/Berezhki.exe. Обновлять её после QA, не оставлять другие Player в проекте. Сохранять исходные сцены, проверки и хеши. Текущая сцена Sprint29Bench, метод BuildEntry29. Старые пути exe архивные.
+> 12.12.2026 · [Sprint 29](../SPRINT_29.md) active · H4-007 needs_review · Editor и Player Sprint29Bench. Сохранить Sprint28District как эталон.
 
 GitHub Issues и Project №5 первичны. Локальные BACKLOG.md и SPRINT_29.md сверять перед переходом. WIP ≤ 1. Blender FastDistrict — только предпросмотр. Исходные сцены и Sprint28District сохранить.
 

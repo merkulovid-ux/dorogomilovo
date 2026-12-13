@@ -2,7 +2,7 @@
 
 [Пересмотр фото](References/PhotoAudit20261110/index.html)
 
-Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `UNITY-001`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
+Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `none`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
 
 ## H4-001 — Закрыть текущую правку материалов балконов
 
@@ -305,7 +305,9 @@
 
 ## UNITY-001 — Подготовить актуальный дом и двор для Unity
 
-Статус: in_progress. Уточнение карты: needs_examples.
+Статус: needs_review. Уточнение карты: needs_examples.
+
+- 🟢 UNITY-001-E29B. Player Sprint29Garage, Tools/verify_unified29.py, 40 кадров, 2 × 90,3 м. Проверить LOD, память и визуальные различия. Приёмка открыта.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Проверить комплектность отдельной сборки
 - 🔵 **UNITY-001-R29** Проверить комплектность отдельной сборки.
@@ -790,7 +792,14 @@
 
 ## H4-007 — Устранить замечания по Berezhki.exe: кладка бортика Q07 у лавки и обновление подъездов 1–4, 6
 
-Статус: done. Уточнение карты: examples_recorded.
+Статус: needs_review. Уточнение карты: examples_recorded.
+
+- 🟢 H4-007-E29B. По gallery18.webp и gallery21.webp короткое плечо Q07 повёрнуто к лавке E5. Габариты модели 1,11 × 0,68 × 0,19 м сохранены, натурных замеров нет. Остальные входы не менялись. Tools/bench29.py для Gallery28 → Evidence/Sprint29/BenchFixed/Q07.blend. Bench29.Fix → Sprint29Bench. Кадр Player Evidence/Sprint29/BenchPlayer/p_Q07.png. Проверка 41 кадра и двух проходов по 90,3 м.
+- 🔴 H4-007-Q29B. В кадре верх бортика однотонный, левый подлокотник без опоры. Проверить верхнюю раскладку и дуги подлокотников по фото 18. Визуальная приёмка открыта.
+
+- 🔵 H4-007-R29. Повторно проверить Q07 именно у подъезда 5 в Sprint29Garage.
+- 🟢 H4-007-E29. С фото 18 и 21 сравнить положение длинной и короткой стороны относительно лавки и белых панелей, рисунок швов на торце и возврате.
+- 🔴 H4-007-Q29. Ошибка в плане, развёртке или в обоих? См. Evidence/Sprint4CombinedStudy/Q07-lawn-source-comparison.png.
 
 [GitHub #59](https://github.com/merkulovid-ux/dorogomilovo/issues/59)
 
