@@ -2,7 +2,7 @@
 
 [Пересмотр фото](References/PhotoAudit20261110/index.html)
 
-Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `LIGHT-026`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
+Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `DEF-23-02`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
 
 ## H4-001 — Закрыть текущую правку материалов балконов
 
@@ -2382,7 +2382,7 @@
 
 ## DEF-23-02 — Восстановить вечернее освещение входов и фонарей двора
 
-Статус: todo. Уточнение карты: examples_recorded.
+Статус: in_progress. Уточнение карты: examples_recorded.
 
 🟡 [PBR 30](00_Admin/PBR_BEFORE_SPRINT_30.md) · Восстановить вечернее освещение входов и фонарей двора
 - 🔵 **DEF-23-02-R30** Разделить свет порога, плафона и стекла
@@ -2697,7 +2697,9 @@
 
 ## LIGHT-026 — Непрерывность вечернего света от дальнего вида до фонаря
 
-Статус: in_progress. Уточнение карты: examples_recorded.
+Статус: done. Уточнение карты: examples_recorded.
+
+- 🟢 LIGHT-026-QA30. Player Look, 2 × 90,3 м. 8 переходов LOD2→1→0 и 2 старта под LOD0. Минимум пика яркости 124/255, пропаданий в выборке нет. Поворот к воде проверяется в UNITY-001.
 
 🟡 [PBR 30](00_Admin/PBR_BEFORE_SPRINT_30.md) · Непрерывность вечернего света от дальнего вида до фонаря
 - 🔵 **LIGHT-026-R30** Фиксировать LOD и яркость у пяти фонарей без ForceLOD

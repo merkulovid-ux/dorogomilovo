@@ -341,6 +341,17 @@ namespace Dorogomilovo
             var poles=new Transform[5];
             for(int i=0;i<5;i++)
                 poles[i]=GameObject.Find("CC0 :: StreetLamp Courtyard 0"+(i+1)).transform;
+            var levels=new LOD[5][];
+            var observed=new int[5];
+            for(int j=0;j<5;j++){
+                levels[j]=poles[j].GetComponent<LODGroup>().GetLODs();
+                for(int l=0;l<levels[j].Length;l++)
+                    foreach(var r in levels[j][l].renderers){
+                        if(!r)continue;
+                        var probe=r.gameObject.AddComponent<LampProbe30>();
+                        probe.Bind(view,observed,j,l);
+                    }
+            }
             var axis=(poles[0].position-poles[4].position).normalized;
             var side=new Vector3(-axis.z,0,axis.x);
             var offset=float.Parse(ParseCliValue(Environment.GetCommandLineArgs(),"-offset29=") ?? "3.5",
@@ -355,7 +366,7 @@ namespace Dorogomilovo
             var pipeline=GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             using(var log=new StreamWriter(Path.Combine(directory,"walk.csv")))
             {
-                log.WriteLine("leg,frame,progress,lateral,eyeY,grounded,flags,scale,lamp,x,y,depth,peak");
+                log.WriteLine("leg,frame,progress,lateral,eyeY,grounded,flags,scale,lamp,x,y,depth,peak,distance,lodMask,visibleMask,luma");
                 float vertical=0;
                 for(int leg=0;leg<2;leg++)
                 {
@@ -366,6 +377,10 @@ namespace Dorogomilovo
                     int stalled=0;
                     for(int i=0;i<1600;i++)
                     {
+                        // The starting luminaire is overhead and outside the forward walk frame.
+                        if(i==0 && Array.IndexOf(Environment.GetCommandLineArgs(), "-look30")>=0)
+                            view.transform.LookAt(poles[leg==0?4:0].TransformPoint(0,7.2375f,1.62f));
+                        if(i==10)view.transform.localRotation=Quaternion.Euler(-6f,0,0);
                         const float dt=.05f; // fixed 20 Hz walk samples
                         vertical=motor.isGrounded?-2f:vertical+Physics.gravity.y*dt;
                         var before=transform.position;
@@ -374,6 +389,7 @@ namespace Dorogomilovo
                         var progress=Vector3.Dot(transform.position-start,forward);
                         var lateral=Vector3.Dot(transform.position-origin,side);
                         var old=RenderTexture.active;
+                        Array.Clear(observed,0,observed.Length);
                         view.Render();
                         RenderTexture.active=target;
                         image.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0);
@@ -382,14 +398,19 @@ namespace Dorogomilovo
                         for(int j=0;j<5;j++)
                         {
                             var q=view.WorldToScreenPoint(poles[j].TransformPoint(0,7.2375f,1.62f));
-                            int x=Mathf.RoundToInt(q.x),y=Mathf.RoundToInt(q.y),peak=-1;
+                            int x=Mathf.RoundToInt(q.x),y=Mathf.RoundToInt(q.y),peak=-1,luma=-1,visible=0;
+                            var distance=Vector3.Distance(view.transform.position,poles[j].TransformPoint(0,7.2375f,1.62f));
+                            for(int l=0;l<levels[j].Length;l++)
+                                foreach(var r in levels[j][l].renderers)
+                                    if(r && r.enabled && r.isVisible)visible|=1<<l;
                             if(q.z>0 && x>=6 && y>=6 && x<Screen.width-6 && y<Screen.height-6)
                                 for(int u=-5;u<=5;u++)for(int v=-5;v<=5;v++)
                                 {
                                     var c=pixels[(y+v)*Screen.width+x+u];
                                     peak=Mathf.Max(peak,c.r-c.b);
+                                    luma=Mathf.Max(luma,(54*c.r+183*c.g+19*c.b+128)>>8);
                                 }
-                            log.WriteLine(FormattableString.Invariant($"{leg},{i},{progress},{lateral},{view.transform.position.y},{motor.isGrounded},{(int)flags},{pipeline.renderScale},{j+1},{x},{y},{q.z},{peak}"));
+                            log.WriteLine(FormattableString.Invariant($"{leg},{i},{progress},{lateral},{view.transform.position.y},{motor.isGrounded},{(int)flags},{pipeline.renderScale},{j+1},{x},{y},{q.z},{peak},{distance},{observed[j]},{visible},{luma}"));
                         }
                         stalled=i>10 && Vector3.Dot(transform.position-before,forward)<.001f?stalled+1:0;
                         if(i%30==0 || progress>=length || stalled>=15)
