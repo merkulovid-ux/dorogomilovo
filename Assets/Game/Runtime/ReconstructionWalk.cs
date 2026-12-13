@@ -272,14 +272,19 @@ namespace Dorogomilovo
                 var post=GameObject.Find("S30 Park lamp").transform.position;
                 var d=new Vector3(91.37f,0,-53.57f).normalized;
                 var s=new Vector3(-53.57f,0,-91.37f).normalized;
-                cam.transform.position=post-d*9.8f+s*2.3f+Vector3.up*1.58f;
+                cam.transform.position=post-d*10.1f+s*2.3f+Vector3.up*1.58f;
                 cam.transform.LookAt(post+s*2.3f+Vector3.up*1.64f);
                 cam.fieldOfView=36;
             }
             if(park30){ParkView();yield return null;CaptureShot("Park30_day");AreaViews("_day");}
             foreach(var shot in route.views){
                 cam.transform.position=Map(shot.eye);
-                cam.transform.LookAt(Map(shot.aim));
+                if(park30 && shot.name=="B_bench"){
+                    var lamp=GameObject.Find("S30 Park lamp").transform.position;
+                    var dir=new Vector3(91.37f,0,-53.57f).normalized;
+                    cam.transform.position=lamp-dir*6.8f+Vector3.up*1.58f;
+                    cam.transform.LookAt(lamp-dir*1.4f+Vector3.up*.89f);
+                }else cam.transform.LookAt(Map(shot.aim));
                 cam.fieldOfView=shot.fov;
                 yield return null;
                 CaptureShot(shot.name);

@@ -50,7 +50,7 @@ public static class Park30 {
         var post=new GameObject("S30 Park lamp");
         var along=new Vector3(-53.57f,0,-91.37f).normalized;
         var depth=new Vector3(91.37f,0,-53.57f).normalized;
-        post.transform.position=new Vector3(31.85f,.046f,40.27f)-along*6.92f+depth*32.94f;
+        post.transform.position=new Vector3(31.85f,.046f,40.27f)-along*7.12f+depth*30.12f;
         post.AddComponent<MeshFilter>().sharedMesh=mesh;
         post.AddComponent<MeshRenderer>().sharedMaterials=new[]{iron,glass};
         var night=Object.FindFirstObjectByType<SeasonNightGlowController>();
