@@ -252,6 +252,16 @@ namespace Dorogomilovo
             var rt=RenderTexture.GetTemporary(900,720,24);
             var tex=new Texture2D(900,720,TextureFormat.RGB24,false);
             cam.targetTexture=rt;
+            bool park30=entry29 && Array.IndexOf(Environment.GetCommandLineArgs(),"-isolate30")>=0;
+            void ParkView(){
+                var post=GameObject.Find("S30 Park lamp").transform.position;
+                var d=new Vector3(91.37f,0,-53.57f).normalized;
+                var s=new Vector3(-53.57f,0,-91.37f).normalized;
+                cam.transform.position=post-d*9.8f+s*2.3f+Vector3.up*1.58f;
+                cam.transform.LookAt(post+s*2.3f+Vector3.up*1.64f);
+                cam.fieldOfView=36;
+            }
+            if(park30){ParkView();yield return null;CaptureShot("Park30_day");}
             foreach(var shot in route.views){
                 cam.transform.position=Map(shot.eye);
                 cam.transform.LookAt(Map(shot.aim));
@@ -294,6 +304,15 @@ namespace Dorogomilovo
                 night.ApplyEveningState(true);
                 yield return null;
                 if(!lamp.isActiveAndEnabled)throw new InvalidDataException("Night booth light");
+                if(park30){
+                    ParkView();
+                    yield return null;
+                    CaptureShot("Park30_night");
+                    var bulb=GameObject.Find("EveningLight Park30").GetComponent<Light>();
+                    bulb.enabled=false;
+                    CaptureShot("Park30_off");
+                    bulb.enabled=true;
+                }
                 foreach(var shot in route.views){
                     if(shot.name!="A" && shot.name!="A_road" && shot.name!="C" && shot.name!="H_side")continue;
                     cam.transform.position=Map(shot.eye);

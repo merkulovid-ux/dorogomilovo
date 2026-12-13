@@ -80,6 +80,7 @@ public static class Detail30 {
         }
         if(root.transform.childCount!=19 || root.GetComponentsInChildren<Collider>().Length!=0)
             throw new System.IO.InvalidDataException("Entry fittings");
+        Park30.Install(Mat("ParkIron",new Color(.115f,.12f,.119f)),Mat("street_lamp_01_glass_park",new Color(.87f,.85f,.78f)));
         UnityEditor.AssetDatabase.SaveAssets();
         if(!EditorSceneManager.SaveScene(scene,target))throw new System.IO.IOException(target);
         UnifiedDistrictV41Build.BuildEntry29();
