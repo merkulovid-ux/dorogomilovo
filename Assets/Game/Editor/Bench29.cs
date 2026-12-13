@@ -8,6 +8,64 @@ namespace Dorogomilovo.Editor
 {
     public static class Bench29
     {
+        const string AllScene="Assets/Game/Scenes/Sprint29Benches.unity";
+        public static void All()
+        {
+            EditorSceneManager.OpenScene("Assets/Game/Scenes/Sprint29Bench.unity");
+            if(File.Exists(AllScene))throw new IOException(AllScene);
+            var axis=new Vector3(-53.57f,0,-91.37f).normalized;
+            var depth=new Vector3(91.37f,0,-53.57f).normalized;
+            MeshFilter[] Borders()=>UnityEngine.Object.FindObjectsByType<MeshFilter>(FindObjectsSortMode.None)
+                .Where(o=>o.name.EndsWith(" :: Q07 lawn border (photo estimate)")).ToArray();
+            Vector3[] Points(MeshFilter o)=>o.sharedMesh.vertices.Select(v=>o.transform.TransformPoint(v)).ToArray();
+            Vector3 Anchor(MeshFilter o,bool fixedShape)
+            {
+                var pts=Points(o);
+                var s=pts.Select(v=>Vector3.Dot(v,axis)).ToArray();
+                var d=pts.Select(v=>Vector3.Dot(v,depth)).ToArray();
+                float back=d.Min();
+                var stem=pts.Where(v=>Vector3.Dot(v,depth)<back+.01f).Select(v=>Vector3.Dot(v,axis)).ToArray();
+                var center=(stem.Min()+stem.Max())*.5f;
+                if(Mathf.Abs(stem.Max()-stem.Min()-.18f)>.002f || Mathf.Abs(d.Max()-back-1.11f)>.002f ||
+                    Mathf.Abs((fixedShape?center-s.Min():s.Max()-center)-.59f)>.002f)
+                    throw new InvalidDataException(o.name+" unexpected orientation");
+                return axis*center+depth*back+Vector3.up*pts.Min(v=>v.y);
+            }
+            var all=Borders();
+            if(all.Length!=6)throw new InvalidDataException("Expected 6 Q07");
+            var reference=all.Single(o=>o.name.StartsWith("V41"));
+            var anchors=all.ToDictionary(o=>o.name,o=>Anchor(o,o==reference));
+            foreach(var o in all.Where(o=>o!=reference))
+            {
+                var old=o.sharedMesh;
+                var delta=anchors[o.name]-anchors[reference.name];
+                var vertices=Points(reference).Select(v=>o.transform.InverseTransformPoint(v+delta)).ToArray();
+                if(o.transform.localToWorldMatrix.determinant*reference.transform.localToWorldMatrix.determinant<=0)
+                    throw new InvalidDataException(o.name+" mirrored transform");
+                var m=UnityEngine.Object.Instantiate(reference.sharedMesh);
+                m.vertices=vertices;
+                m.RecalculateBounds();
+                m.RecalculateNormals();
+                m.RecalculateTangents();
+                var path="Assets/Game/Scenes/Bench29_"+o.name.Substring(0,3)+".asset";
+                if(File.Exists(path))throw new IOException(path);
+                AssetDatabase.CreateAsset(m,path);
+                o.sharedMesh=m;
+                foreach(var collider in o.GetComponents<MeshCollider>())
+                    if(collider.sharedMesh==old)collider.sharedMesh=m;
+            }
+            if(!EditorSceneManager.SaveScene(reference.gameObject.scene,AllScene,true))throw new IOException(AllScene);
+            EditorSceneManager.OpenScene(AllScene);
+            var saved=Borders();
+            if(saved.Length!=6)throw new InvalidDataException("Lost Q07");
+            foreach(var o in saved){
+                var err=Vector3.Distance(anchors[o.name],Anchor(o,true));
+                if(err>.001f)throw new InvalidDataException(o.name+" stem moved");
+                Debug.Log($"Q07_FIXED {o.name} stem_error={err}");
+            }
+            UnifiedDistrictV41Build.BuildEntry29();
+        }
+
         public static void Check()=>Capture(false);
         public static void Fix()=>Capture(true);
         static void Capture(bool fix)
