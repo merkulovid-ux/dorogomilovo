@@ -253,6 +253,21 @@ namespace Dorogomilovo
             var tex=new Texture2D(900,720,TextureFormat.RGB24,false);
             cam.targetTexture=rt;
             bool park30=entry29 && Array.IndexOf(Environment.GetCommandLineArgs(),"-isolate30")>=0;
+            void AreaViews(string state){
+                var d=new Vector3(91.37f,0,-53.57f).normalized;
+                var s=new Vector3(-53.57f,0,-91.37f).normalized;
+                void View(string key,Vector3 offset,float height,float fov){
+                    var target=GameObject.Find("S30 "+key).transform.position;
+                    cam.transform.position=target+offset+Vector3.up*(1.63f-target.y);
+                    cam.transform.LookAt(target+Vector3.up*height);
+                    cam.fieldOfView=fov;
+                    CaptureShot(key+state);
+                }
+                View("Podium30",-s*4-d*8,2.1f,45);
+                View("Cabinets30",s*.5f-d*6,.76f,34);
+                foreach(string key in new[]{"River30A","River30B","River30C"})
+                    View(key,s*13-d*6,5.3f,57);
+            }
             void ParkView(){
                 var post=GameObject.Find("S30 Park lamp").transform.position;
                 var d=new Vector3(91.37f,0,-53.57f).normalized;
@@ -261,7 +276,7 @@ namespace Dorogomilovo
                 cam.transform.LookAt(post+s*2.3f+Vector3.up*1.64f);
                 cam.fieldOfView=36;
             }
-            if(park30){ParkView();yield return null;CaptureShot("Park30_day");}
+            if(park30){ParkView();yield return null;CaptureShot("Park30_day");AreaViews("_day");}
             foreach(var shot in route.views){
                 cam.transform.position=Map(shot.eye);
                 cam.transform.LookAt(Map(shot.aim));
@@ -311,7 +326,7 @@ namespace Dorogomilovo
                     var bulb=GameObject.Find("EveningLight Park30").GetComponent<Light>();
                     bulb.enabled=false;
                     CaptureShot("Park30_off");
-                    bulb.enabled=true;
+                    bulb.enabled=true;AreaViews("_night");
                 }
                 foreach(var shot in route.views){
                     if(shot.name!="A" && shot.name!="A_road" && shot.name!="C" && shot.name!="H_side")continue;
