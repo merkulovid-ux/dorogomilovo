@@ -161,7 +161,7 @@ namespace Dorogomilovo
                 entranceLight.position = renderer.bounds.center - Vector3.up * 0.12f;
                 if (entranceLight.TryGetComponent<Light>(out var light))
                 {
-                    light.intensity = gameObject.scene.name == "Sprint29Seats" ? .75f : 4f;
+                    light.intensity = (gameObject.scene.name == "Sprint29Seats" || gameObject.scene.name == "Sprint30Yard") ? .75f : 4f;
                     light.range = 6f;
                     // The generic pool sits at 0.04 m, below the E5 landing (0.1459 m).
                     // Keep the daytime scene intact and reuse the authored soft mask.
@@ -202,7 +202,7 @@ namespace Dorogomilovo
                     (r.name.StartsWith("Utility28 LOD", StringComparison.Ordinal) && r.transform.parent &&
                      r.transform.parent.name.StartsWith("CC0 :: StreetLamp Courtyard ", StringComparison.Ordinal));
                 if (Application.isPlaying && courtyardLampEveningGlass &&
-                    (r.name == "V41 :: Entry5 lamp frosted face.001" || (gameObject.scene.name == "Sprint29Seats" && r.name.EndsWith(" :: Entry5 lamp frosted face.001", StringComparison.Ordinal))) && mats.Length == 1)
+                    (r.name == "V41 :: Entry5 lamp frosted face.001" || ((gameObject.scene.name == "Sprint29Seats" || gameObject.scene.name == "Sprint30Yard") && r.name.EndsWith(" :: Entry5 lamp frosted face.001", StringComparison.Ordinal))) && mats.Length == 1)
                 {
                     if (!entry5Diffuser)
                     {

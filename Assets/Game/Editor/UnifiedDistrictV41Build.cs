@@ -1971,7 +1971,7 @@ namespace Dorogomilovo.Editor
 
         const string GalleryScene29="Assets/Game/Scenes/Sprint29GalleryB.unity";
         const string ShopScene29="Assets/Game/Scenes/Sprint29Shop.unity";
-        const string BenchScene29="Assets/Game/Scenes/Sprint29Seats.unity";
+        const string BenchScene29="Assets/Game/Scenes/Sprint30Yard.unity";
         const string GarageScene29="Assets/Game/Scenes/Sprint29Garage.unity";
         public static void AlignGarage29()
         {

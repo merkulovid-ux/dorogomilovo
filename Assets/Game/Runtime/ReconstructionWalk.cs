@@ -237,7 +237,7 @@ namespace Dorogomilovo
             yield return new WaitForSecondsRealtime(1);
             var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
             bool entry29=sprint29 && Array.IndexOf(Environment.GetCommandLineArgs(),"-entry29")>=0;
-            if(scene.name!=(entry29?"Sprint29Seats":sprint29?"Sprint29District":sprint28?"Sprint28District":"Sprint27District") || !GameObject.Find("S27 REF066FDoors")){
+            if(scene.name!=(entry29?"Sprint30Yard":sprint29?"Sprint29District":sprint28?"Sprint28District":"Sprint27District") || !GameObject.Find("S27 REF066FDoors")){
                 Debug.LogError("S27 Wrong scene"); Application.Quit(2); yield break;
             }
             var route=JsonUtility.FromJson<Route27>(File.ReadAllText(Path.Combine(directory,"views.json")));
@@ -270,6 +270,21 @@ namespace Dorogomilovo
                 cam.fieldOfView=49;
                 yield return null;
                 CaptureShot(code=="V41"?"Q07":"Q07_"+code);
+                if(Array.IndexOf(Environment.GetCommandLineArgs(),"-isolate30")>=0){
+                    var aim=GameObject.Find(code+" :: Entry5 lamp frosted face.001").GetComponent<Renderer>().bounds.center;
+                    aim.y=1.57f;
+                    cam.transform.position=aim+outward*2.85f+along*.84f;
+                    cam.transform.LookAt(aim+along*.84f);
+                    cam.fieldOfView=45;
+                    yield return null;
+                    CaptureShot("Board_"+code);
+                    if(code=="E01"){
+                        cam.transform.position=aim+outward*7f-along*2.8f;
+                        cam.transform.LookAt(aim-along*2.8f+Vector3.up*1.35f);
+                        yield return null;
+                        CaptureShot("Street_E01");
+                    }
+                }
                 }
             }
             if(sprint28){
