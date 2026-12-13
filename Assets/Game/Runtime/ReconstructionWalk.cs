@@ -294,10 +294,22 @@ namespace Dorogomilovo
                 {
                     var pool=night.eveningLightsRoot.transform.Find("E6 Threshold").gameObject;
                     var outward=new Vector3(91.37f,0,-53.57f).normalized;
-                    foreach(var id in new[]{"E6","E5"})
+                    bool isolate=Array.IndexOf(Environment.GetCommandLineArgs(),"-isolate30")>=0;
+                    var codes=new[]{"E01","V41","E03","E04","E02","E06"};
+                    for(int i=0;i<(isolate?6:2);i++)
                     {
-                        var lens=GameObject.Find((id=="E6"?"E01":"V41")+" :: Entry5 lamp frosted face.001").GetComponent<Renderer>();
-                        var mask=id=="E6"?pool:night.eveningLightsRoot.transform.Find("E5 Threshold").gameObject;
+                        string id="E"+(6-i);
+                        var lens=GameObject.Find(codes[i]+" :: Entry5 lamp frosted face.001").GetComponent<Renderer>();
+                        var mask=night.eveningLightsRoot.transform.Find(id+" Threshold")?.gameObject;
+                        var nearby=new List<Light>();
+                        foreach(var light in FindObjectsByType<Light>(FindObjectsSortMode.None))
+                            if(light.type!=LightType.Directional && light.isActiveAndEnabled &&
+                                Vector3.Distance(light.transform.position,lens.bounds.center)<2.5f)
+                            {
+                                Debug.Log($"ENTRY30 {id} {light.name} {light.intensity} {light.range} {lens.sharedMaterial.name}");
+                                nearby.Add(light);
+                            }
+                        if(isolate && nearby.Count==0)throw new InvalidDataException("No local light "+id);
                         foreach(var metres in new[]{6f,1.8f})
                         {
                             var eye=lens.bounds.center+outward*metres;
@@ -308,9 +320,20 @@ namespace Dorogomilovo
                             yield return null;
                             var key=id+(metres>2?"_approach":"_near");
                             CaptureShot(key);
-                            mask.SetActive(false);
-                            CaptureShot(key+"_bare");
-                            mask.SetActive(true);
+                            if(mask){
+                                mask.SetActive(false);
+                                CaptureShot(key+"_bare");
+                                mask.SetActive(true);
+                            }
+                            if(isolate){
+                                foreach(var light in nearby)light.enabled=false;
+                                CaptureShot(key+"_unlit");
+                                foreach(var light in nearby)light.enabled=true;
+                                lens.enabled=false;
+                                CaptureShot(key+"_noLens");
+                                lens.enabled=true;
+                                CaptureShot(key+"_restore");
+                            }
                         }
                     }
                     night.ApplyEveningState(false);

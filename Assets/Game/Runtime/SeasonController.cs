@@ -454,7 +454,7 @@ namespace Dorogomilovo
                 if (enable)
                 {
                     var lights = entranceWarmLightsRoot.GetComponentsInChildren<Light>(true);
-                    float intensity = isEvening ? 8.8f : 3.2f;
+                    float intensity = isEvening ? (gameObject.scene.name == "Sprint29Seats" ? 2.6f : 8.8f) : 3.2f;
                     float range = isEvening ? 9.0f : 5.5f;
                     foreach (var l in lights)
                     {
