@@ -12,9 +12,9 @@ public static class ParkBench30 {
         var m=Object.Instantiate(f.sharedMesh);
         var vs=m.vertices;
         var pick=new bool[vs.Length];
-        float theta=18*Mathf.Deg2Rad;
-        var axis=s*Mathf.Cos(theta)+d*Mathf.Sin(theta);
-        var depth=d*Mathf.Cos(theta)-s*Mathf.Sin(theta);
+        var axis=d;
+        var depth=-s;
+        if(Mathf.Abs(Vector3.Dot(axis,s))>.00001f)throw new IOException("Facade axis");
         var center=o-s*6.66f+d*28.67f;
         int n=0,bin=0;
         for(int i=0;i<vs.Length;i++){
@@ -33,7 +33,7 @@ public static class ParkBench30 {
             if(pick[t[i]])moved++;
         }
         Debug.Log($"PARK_BENCH30 {n} verts bin={bin} faces={moved} center={center}");
-        if(bin<12||moved<100||moved>240)throw new IOException("Check component count");
+        if(bin<12||moved!=164||n!=100)throw new IOException("Check component count");
         var rot=Quaternion.FromToRotation(s,axis);
         var ns=m.normals;var ts=m.tangents;
         Vector3 Rotate(Vector3 a)=>f.transform.InverseTransformDirection(rot*f.transform.TransformDirection(a));

@@ -413,6 +413,86 @@ namespace Dorogomilovo
             Application.Quit(0);
         }
 
+        IEnumerator Tour30(string directory)
+        {
+            Vector3 s=new Vector3(-53.57f,0,-91.37f).normalized,d=new Vector3(91.37f,0,-53.57f).normalized;
+            Vector3 P(float x,float y)=>new Vector3(31.85f,0,40.27f)+x*s+y*d;
+            var routes=new[]{
+                ("yard",new[]{P(10,5.4f),P(100,5.4f),P(120,5.4f),P(120,-19),P(97,-19)}),
+                ("park",new[]{P(4,10.65f),P(1,10.65f),P(-2,20),P(-4.9f,26),P(-5.3f,29)}),
+                ("bench",new[]{P(-2,24),P(-4.9f,27),P(-5.5f,29)}),
+                ("garage",new[]{P(25,6),P(25,16),P(32,23),P(40,26)}),
+                ("north",new[]{P(120,-14),P(120,8),P(123,25),P(130,32)}),
+                ("river",new[]{P(106,-19),P(60,-19),P(5,-19),P(-4,-19),P(-4,5)}),
+                ("quay",new[]{P(18,-38),P(99,-38)}),
+                ("gate",new[]{P(-7,5.4f),P(10,5.4f),P(20,5.4f)})};
+            bool open30=Array.IndexOf(Environment.GetCommandLineArgs(),"-open30")>=0;
+            if(open30)routes=new[]{
+                ("wicket",new[]{P(4,10.65f),P(1,10.65f),P(-2,20),P(-4.9f,26),P(-5.3f,29)}),
+                ("south",new[]{P(5,-19),P(-14,-19),P(-14,5),P(12,5)}),
+                ("glass1",new[]{P(-6,-19),P(-6,-12)}),
+                ("glass2",new[]{P(4,-19),P(4,-12)}),
+                ("glass3",new[]{P(48,-19),P(48,-12)}),
+                ("glass4",new[]{P(94,-19),P(94,-12)}),
+                ("guard",new[]{P(119,-19),P(119,8),P(106,8)}),
+                ("seat",new[]{P(-3,28.67f),P(-8,28.67f)})};
+            var prev=view.targetTexture;
+            var rt=new RenderTexture(960,600,24);
+            view.targetTexture=rt;
+            var tex=new Texture2D(960,600,TextureFormat.RGB24,false);
+            using(var log=new StreamWriter(Path.Combine(directory,"tour.csv"))){
+                log.WriteLine("route,leg,frame,x,z,y,grounded,flags,remaining");
+                foreach(var (name,pts) in routes){
+                    Teleport(pts[0]+Vector3.up*.45f,pts[1]);
+                    float vy=0;bool stop=false;
+                    for(int j=1;j<pts.Length&&!stop;j++){
+                        int stuck=0;
+                        for(int i=0;i<1000;i++){
+                            if(name=="wicket" && j==1 && i==9){
+                                UpdateGateInteraction();
+                                if(nearestGate){
+                                    Debug.Log("TOUR30_TOGGLE "+nearestGate.name);
+                                    nearestGate.Toggle();
+                                    yield return new WaitForSecondsRealtime(3);
+                                }else Debug.Log("TOUR30_NO_INTERACTION");
+                            }
+                            var before=transform.position;
+                            var delta=Vector3.ProjectOnPlane(pts[j]-before,Vector3.up);
+                            if(delta.magnitude<.15f)break;
+                            var dir=delta.normalized;
+                            transform.rotation=Quaternion.LookRotation(dir);
+                            view.transform.localRotation=Quaternion.Euler(-3,0,0);
+                            vy=motor.isGrounded?-2:vy+Physics.gravity.y*.05f;
+                            var flags=motor.Move((dir*(i<8?0:4.5f)+Vector3.up*vy)*.05f);
+                            yield return null;
+                            var pos=transform.position;
+                            var remain=Vector3.ProjectOnPlane(pts[j]-pos,Vector3.up).magnitude;
+                            log.WriteLine(FormattableString.Invariant($"{name},{j},{i},{pos.x},{pos.z},{pos.y},{motor.isGrounded},{(int)flags},{remain}"));
+                            stuck=i>=8 && delta.magnitude-remain<.01f?stuck+1:0;
+                            stop=stuck>=10||i==999||pos.y< -2;
+                            if(i==8||i%40==39||stop||remain<.15f){
+                                void Shot(string suffix){
+                                    var old=RenderTexture.active;
+                                    view.Render();RenderTexture.active=rt;
+                                    tex.ReadPixels(new Rect(0,0,960,600),0,0);tex.Apply();RenderTexture.active=old;
+                                    File.WriteAllBytes(Path.Combine(directory,$"{name}_{j}_{i:D3}_{suffix}.jpg"),tex.EncodeToJPG(93));
+                                }
+                                Shot("ahead");
+                                if(stop||remain<.15f||i%80==39){
+                                    view.transform.localRotation=Quaternion.Euler(0,-80,0);Shot("left");
+                                    view.transform.localRotation=Quaternion.Euler(0,80,0);Shot("right");
+                                }
+                            }
+                            if(stop)break;
+                        }
+                    }
+                    log.Flush();
+                }
+            }
+            view.targetTexture=prev;rt.Release();Destroy(rt);Destroy(tex);
+            Debug.Log("TOUR30_COMPLETE");Application.Quit(0);
+        }
+
         IEnumerator Walk29(string directory)
         {
             var poles=new Transform[5];
@@ -522,6 +602,11 @@ namespace Dorogomilovo
                 yield break;
             }
             FindFirstObjectByType<SeasonController>()?.ApplySeason(SeasonKind.Winter);
+            if(Array.IndexOf(Environment.GetCommandLineArgs(),"-tour30")>=0){
+                night.ApplyEveningState(false);
+                yield return Tour30(directory);
+                yield break;
+            }
             if(Array.IndexOf(Environment.GetCommandLineArgs(),"-walk29")>=0)
             {
                 night.ApplyEveningState(true);
