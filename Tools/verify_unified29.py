@@ -5,15 +5,15 @@ from pathlib import Path
 from PIL import Image, ImageStat
 
 d = Path("Evidence/Sprint29")
-visual = d/"AllPlayer"
-walk = d/"AllWalk"
+visual = d/"SeatPlayer"
+walk = d/"SeatWalk"
 exe = Path("Builds/Berezhki/Berezhki.exe")
 level = exe.parent/"Berezhki_Data/level0"
-scene = Path("Assets/Game/Scenes/Sprint29Benches.unity")
+scene = Path("Assets/Game/Scenes/Sprint29Seats.unity")
 assert [f for f in Path("Builds").rglob("*.exe") if not f.name.startswith("UnityCrashHandler")] == [exe]
 assert level.stat().st_mtime >= scene.stat().st_mtime
-for path, marker in [(d/"Visual/benchesbuild.log","S29_ENTRY_BUILT"),
-                     (visual/"player.log","S29_PLAYER_OK Sprint29Benches 24 Direct3D11"),
+for path, marker in [(d/"Visual/seatbuild.log","S29_ENTRY_BUILT"),
+                     (visual/"player.log","S29_PLAYER_OK Sprint29Seats 24 Direct3D11"),
                      (walk/"player.log","WALK29_COMPLETE")]:
     text = path.read_text("utf8",errors="replace")
     assert marker in text and not any(token in text for token in ("Exception:","Shader error","error CS")), path
@@ -34,4 +34,4 @@ if manifest.exists():
     assert json.loads(manifest.read_text())==checksums, "Evidence drift"
 else:
     manifest.write_text(json.dumps(checksums,indent=2))
-print("Sprint29Benches | 46 views | 2 walks |",checksums[level.as_posix()])
+print("Sprint29Seats | 46 views | 2 walks |",checksums[level.as_posix()])

@@ -66,6 +66,83 @@ namespace Dorogomilovo.Editor
             UnifiedDistrictV41Build.BuildEntry29();
         }
 
+        [Serializable] class SupportData { public Vector3[] vertices; public int[] indices; }
+        public static void Supports()
+        {
+            const string dir="Evidence/Sprint29/Arms/";
+            const string path="Assets/Game/Scenes/Sprint29Seats.unity";
+            const string asset="Assets/Game/Scenes/Q07Seats.asset";
+            EditorSceneManager.OpenScene(AllScene);
+            var data=JsonUtility.FromJson<SupportData>(File.ReadAllText(dir+"supports.json"));
+            var targets=UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)
+                .Where(r=>r.name.Contains("Metal") && r.GetComponent<MeshFilter>() && r.GetComponent<MeshFilter>().sharedMesh).ToArray();
+            var along=new Vector3(-53.57f,0,-91.37f).normalized;
+            var outward=new Vector3(91.37f,0,-53.57f).normalized;
+            var shift=.145f*outward;
+            MeshRenderer metal=null;
+            for(int i=0;i<12;i++){
+                var point=data.vertices[i*200];
+                var match=targets.Where(r=>r.bounds.SqrDistance(point)<.05f)
+                    .Select(r=>new {r,gap=r.GetComponent<MeshFilter>().sharedMesh.vertices.Select(v=>r.transform.TransformPoint(v)).Min(v=>Vector3.Distance(v,point))})
+                    .OrderBy(x=>x.gap).First();
+                Debug.Log($"ARM_DISTANCE {i} {point} {match.r.name} {match.gap}");
+                if(match.gap>.055f || data.vertices.Length!=2400)throw new InvalidDataException("Alignment mismatch");
+                if(i==0)metal=match.r;
+                if(i%2==1){
+                    var center=(point+data.vertices[(i-1)*200])*.5f;
+                    var wood=GameObject.Find(match.r.name.Replace("Metal.003","Bark.002")).GetComponent<MeshRenderer>();
+                    foreach(var part in new[]{wood,match.r}){
+                        var filter=part.GetComponent<MeshFilter>();
+                        var old=filter.sharedMesh;
+                        var copy=UnityEngine.Object.Instantiate(old);
+                        var vs=copy.vertices;
+                        var selected=vs.Select(v=>{
+                            var world=part.transform.TransformPoint(v);
+                            float depth=Vector3.Dot(world-center,outward);
+                            return Mathf.Abs(Vector3.Dot(world-center,along))<.86f && depth>-.61f && depth<.03f && world.y>.13f && world.y<1.12f;
+                        }).ToArray();
+                        var tri=copy.triangles;
+                        int count=0;
+                        for(int j=0;j<tri.Length;j+=3){
+                            if(selected[tri[j]]!=selected[tri[j+1]] || selected[tri[j]]!=selected[tri[j+2]])
+                                throw new InvalidDataException("Partial triangle "+part.name);
+                            if(selected[tri[j]])count++;
+                        }
+                        Debug.Log($"ARM_MOVED {part.name} {count}/{tri.Length/3}");
+                        if(count==0)throw new InvalidDataException(part.name);
+                        for(int j=0;j<vs.Length;j++)if(selected[j])vs[j]+=part.transform.InverseTransformVector(shift);
+                        copy.vertices=vs;
+                        copy.RecalculateBounds();
+                        var file="Assets/Game/Scenes/Seat"+i+(part==wood?"Wood":"Metal")+".asset";
+                        if(File.Exists(file))throw new IOException(file);
+                        AssetDatabase.CreateAsset(copy,file);
+                        filter.sharedMesh=copy;
+                        foreach(var col in part.GetComponents<MeshCollider>())if(col.sharedMesh==old)col.sharedMesh=copy;
+                    }
+                }
+            }
+            data.vertices=data.vertices.Select(v=>v+shift).ToArray();
+            var mesh=new Mesh {vertices=data.vertices,triangles=data.indices};
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            var go=new GameObject("Q07 :: Bench supports");
+            go.AddComponent<MeshFilter>().sharedMesh=mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterial=metal.sharedMaterial;
+            var cam=new GameObject("Bench QA").AddComponent<Camera>();
+            cam.fieldOfView=49;
+            cam.nearClipPlane=.04f;
+            for(int i=0;i<6;i++){
+                var c=(data.vertices[i*400]+data.vertices[i*400+200])*.5f;
+                cam.transform.position=c+outward*1.95f+along*.7f+Vector3.up*.45f;
+                cam.transform.LookAt(c-Vector3.up*.12f);
+                if(i==0) ReconstructionMaterialReview.Capture(cam,dir+"warm.png",900,720);
+                ReconstructionMaterialReview.Capture(cam,dir+"moved"+i+".png",900,720);
+            }
+            UnityEngine.Object.DestroyImmediate(cam.gameObject);
+            if(File.Exists(path)||File.Exists(asset))throw new IOException(path);
+            AssetDatabase.CreateAsset(mesh,asset);
+            if(!EditorSceneManager.SaveScene(go.scene,path,true))throw new IOException(path);
+        }
         public static void Check()=>Capture(false);
         public static void Fix()=>Capture(true);
         static void Capture(bool fix)

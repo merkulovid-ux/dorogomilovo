@@ -1971,7 +1971,7 @@ namespace Dorogomilovo.Editor
 
         const string GalleryScene29="Assets/Game/Scenes/Sprint29GalleryB.unity";
         const string ShopScene29="Assets/Game/Scenes/Sprint29Shop.unity";
-        const string BenchScene29="Assets/Game/Scenes/Sprint29Benches.unity";
+        const string BenchScene29="Assets/Game/Scenes/Sprint29Seats.unity";
         const string GarageScene29="Assets/Game/Scenes/Sprint29Garage.unity";
         public static void AlignGarage29()
         {
@@ -2497,7 +2497,7 @@ namespace Dorogomilovo.Editor
                !night.eveningLightsRoot.transform.Find("E6 Canopy bounce"))
                 throw new InvalidDataException("Missing E6 lighting");
             var deps=AssetDatabase.GetDependencies(BenchScene29);
-            foreach(var asset in new[]{"Bench29.asset","Bench29_E01.asset","Bench29_E02.asset","Bench29_E03.asset","Bench29_E04.asset","Bench29_E06.asset","Shop29.mat","Drive29Neutral.mat","Garage29/doors0.asset","Garage29/doors1.asset"})
+            foreach(var asset in new[]{"Q07Seats.asset","Bench29.asset","Bench29_E01.asset","Bench29_E02.asset","Bench29_E03.asset","Bench29_E04.asset","Bench29_E06.asset","Shop29.mat","Drive29Neutral.mat","Garage29/doors0.asset","Garage29/doors1.asset"})
                 if(!deps.Contains("Assets/Game/Scenes/"+asset)) throw new InvalidDataException(asset);
             Debug.Log("S29_DEPENDENCIES "+deps.Length+" "+BenchScene29);
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
