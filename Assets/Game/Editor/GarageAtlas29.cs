@@ -12,7 +12,7 @@ namespace Dorogomilovo.Editor
     // Disposable editor experiment. Never save the modified scene.
     public static class GarageAtlas29
     {
-        const string Dir = "Evidence/Sprint29/Atlas/";
+        const string Dir = "Evidence/Sprint29/AtlasLinear/";
         const string Source = "Assets/Game/Scenes/Sprint29Garage.unity";
 
         public static void Compare()
@@ -42,7 +42,19 @@ namespace Dorogomilovo.Editor
                 Shot(prefix+"near",At(34,45,1.64f),At(31,45,1.4f));
                 Shot(prefix+"inside",At(37,49,1.64f),At(36,58,1.6f));
             }
+            ShaderUtil.allowAsyncCompilation=false;
+            Views("warm_");
             Views("base_");
+            var lights=Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
+            var shadows=lights.Select(l=>l.shadows).ToArray();
+            void Shadows(bool on)
+            {
+                for(int i=0;i<lights.Length;i++)
+                    lights[i].shadows=on ? shadows[i] : LightShadows.None;
+            }
+            Shadows(false);
+            Views("plain_");
+            Shadows(true);
             var parts = new CombineInstance[2];
             var color = new Texture2D(8,4,TextureFormat.RGBA32,false,true);
             var metal = new Texture2D(8,4,TextureFormat.RGBA32,false,true);
@@ -61,7 +73,8 @@ namespace Dorogomilovo.Editor
                 parts[i] = new CombineInstance {mesh=mesh, transform=r.localToWorldMatrix};
                 for(int y=0;y<4;y++) for(int x=i*4;x<i*4+4;x++)
                 {
-                    color.SetPixel(x,y,m.GetColor("_BaseColor"));
+                    var tint=m.GetColor("_BaseColor");
+                    color.SetPixel(x,y,QualitySettings.activeColorSpace==ColorSpace.Linear ? tint.linear : tint);
                     metal.SetPixel(x,y,new Color(m.GetFloat("_Metallic"),0,0,m.GetFloat("_Smoothness")));
                 }
                 r.enabled=false;
@@ -82,6 +95,14 @@ namespace Dorogomilovo.Editor
             go.AddComponent<MeshRenderer>().sharedMaterial=mat;
             log.WriteLine($"triangles={triangles} textureBytes={color.GetRawTextureData().Length+metal.GetRawTextureData().Length} memory={Profiler.GetRuntimeMemorySizeLong(color)+Profiler.GetRuntimeMemorySizeLong(metal)}");
             Views("atlas_");
+            Shadows(false);
+            Views("flat_");
+            Shadows(true);
+            go.SetActive(false);
+            foreach(var r in pair)r.enabled=true;
+            Views("restore_");
+            foreach(var r in pair)
+                log.WriteLine($"{r.name} shadow={r.shadowCastingMode} layer={r.gameObject.layer} mask={r.renderingLayerMask} probes={r.lightProbeUsage} lightmap={r.lightmapIndex} transform={r.localToWorldMatrix.determinant}");
             EditorSceneManager.OpenScene(Source);
         }
     }

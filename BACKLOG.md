@@ -2,7 +2,7 @@
 
 [Пересмотр фото](References/PhotoAudit20261110/index.html)
 
-Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `VIS-011`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
+Основной бэклог — [GitHub Issues](https://github.com/merkulovid-ux/dorogomilovo/issues) и [Project №5](https://github.com/users/merkulovid-ux/projects/5). Этот Markdown — локальное зеркало. Активная задача: `UNITY-001`. WIP≤1. Жёлтый: история; синий: правило; зелёный: конкретный пример; красный: вопрос. Цвет примера не означает выполненную реализацию. История старого бэклога сохранена в Evidence/ExampleMapping/before/BACKLOG.md.
 
 ## H4-001 — Закрыть текущую правку материалов балконов
 
@@ -305,7 +305,7 @@
 
 ## UNITY-001 — Подготовить актуальный дом и двор для Unity
 
-Статус: todo. Уточнение карты: needs_examples.
+Статус: in_progress. Уточнение карты: needs_examples.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Проверить комплектность отдельной сборки
 - 🔵 **UNITY-001-R29** Проверить комплектность отдельной сборки.
@@ -2364,7 +2364,11 @@
 
 ## VIS-011 — Сравнить материалы гаражей, фасадов и остекления на контрольных ракурсах
 
-Статус: in_progress. Уточнение карты: examples_recorded.
+Статус: needs_review. Уточнение карты: examples_recorded.
+
+- 🔵 VIS-011-R29B. До проверки в Player оставить два материала. Прогревать каждый ракурс и контролировать возврат исходника.
+- 🟢 VIS-011-E29B. Tools/atlas29.py и GarageAtlas29.Compare, Sprint29Garage. Два материала → один, 1092 треугольника, два RGBA32 8×4, 256 байт пикселей и 2304 байта по Profiler. При записи линейного цвета максимум расхождения 65 → 1 из 255 на трёх планах, контроль возврата 0. Evidence/Sprint29/AtlasLinear/compare.json.
+- 🔴 VIS-011-Q29B. В Editor drawCalls=0 недостоверно. Остались Player, Normal/AO, отдельная микрофактура, дневное и вечернее стекло балконов DEF-23-06. Не переносить эксперимент в релиз.
 
 🟡 [PBR 29](00_Admin/PBR_BEFORE_SPRINT_29.md) · Сравнить материалы и стоимость
 - 🔵 **VIS-011-R29** Сравнить материалы и стоимость.
