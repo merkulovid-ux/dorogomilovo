@@ -1,6 +1,7 @@
 > Единственная игровая сборка — Builds/Berezhki/Berezhki.exe. Обновлять её после QA, не оставлять другие Player в проекте. Сохранять исходные сцены, проверки и хеши. Текущая сцена Sprint29Seats, метод BuildEntry29. Старые пути exe архивные.
-> 12.12.2026 · [Sprint 29](../SPRINT_29.md) active · H4-007 needs_review · Editor и Player Sprint29Seats. Сохранить Sprint28District как эталон.
 
-GitHub Issues и Project №5 первичны. Локальные BACKLOG.md и SPRINT_29.md сверять перед переходом. WIP ≤ 1. Blender FastDistrict — только предпросмотр. Исходные сцены и Sprint28District сохранить.
+Sprint 29 закрыт 13.12.2026 · WIP 0. Sprint29Seats, 46 кадров, 2 прохода по 90,3 м. 2 done, 7 needs_review, VIS-011 todo. Приёмка открыта. См. SPRINT_29_REVIEW.md и SPRINT_29_RETROSPECTIVE.md. К Planning 30 — PROCESS-095 #183 и маршрут до воды, 10 задач, прогноз 6–7. Сохранить исходные материалы гаражей. Проверки Tools/verify_unified29.py, Evidence/Sprint29/SeatPlayer и SeatWalk. Отдельная библиотека Arms/Seats.blend. Не заменять проект черновиком DistrictFast.
+
+Next Scrum event: Sprint 30 Planning
 
 [Полная история до 13.12.2026](CURRENT_STATE.history-20261213.md) · SHA256 84ca3e71f4d55ec1d3f35caccb125abe91cb8d9de95fa7783a4bd6e172a2b72f
