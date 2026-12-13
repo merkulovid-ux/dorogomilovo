@@ -126,5 +126,48 @@ class SprintGateTests(unittest.TestCase):
         self.assertTrue(any("row/status" in error for error in current_errors(self.root)))
 
 
+class BeforeReviewTests(unittest.TestCase):
+    def setUp(self):
+        import hashlib
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        d = self.root / "00_Admin"
+        d.mkdir()
+        (d/"SPRINT_EVENTS.json").write_text(json.dumps({"sprints":{"30":{"committed":[{"backlog_id":"A"}]}}}))
+        (self.root/"proof").write_bytes(b"ok")
+        self.qa = {"sprint":30,"at":"2025-01-01T10:00:00+00:00","checks":[
+            {"id":"A","result":"pass","observed":"matched","evidence":{"proof":hashlib.sha256(b"ok").hexdigest()}}]}
+
+    def check(self, at=None):
+        from sprint_process import qa_errors
+        (self.root/"00_Admin/SPRINT_30_QA.json").write_text(json.dumps(self.qa))
+        return qa_errors(self.root,30,at)
+
+    def test_before(self):
+        self.assertEqual(self.check("2025-01-01T10:01:00+00:00"),[])
+
+    def test_late(self):
+        self.assertTrue(self.check("2025-01-01T09:00:00+00:00"))
+
+    def test_missing(self):
+        self.qa["checks"]=[]
+        self.assertTrue(self.check())
+
+    def test_stale(self):
+        (self.root/"proof").write_bytes(b"new")
+        self.assertTrue(self.check())
+
+    def test_unchecked(self):
+        self.qa["checks"][0]["result"]="needs_review"
+        self.assertTrue(self.check())
+
+    def test_rework(self):
+        self.qa["checks"][0]["result"]="rework"
+        self.assertTrue(self.check())
+        self.qa["checks"][0]["followup"]="Repeat under fixed exposure"
+        self.assertEqual(self.check(),[])
+
+
 if __name__ == "__main__":
     unittest.main()

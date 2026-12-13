@@ -48,6 +48,8 @@ def sequence_errors(root, next_sprint):
                 ordered.append(timestamp.astimezone(timezone.utc))
             except (TypeError, ValueError):
                 errors.append(f"Invalid timestamp for {kind}")
+    if previous >= 30 and len(ordered) == 3:
+        errors.extend(qa_errors(root, previous, ordered[0].isoformat()))
     if len(ordered) == 3 and ordered != sorted(ordered):
         errors.append("Review/Retro/Forecast receipts are out of order")
     return errors
@@ -120,9 +122,43 @@ def current_errors(root):
     return errors
 
 
+def qa_errors(root, n, review_at=None):
+    """Check all commitments and evidence before a review, and reject late receipts."""
+    import hashlib
+    ledger = read_json(root, "00_Admin/SPRINT_EVENTS.json")
+    scope = ledger["sprints"][str(n)]["committed"]
+    keys = [r["backlog_id"] for r in scope]
+    qa = read_json(root, f"00_Admin/SPRINT_{n}_QA.json")
+    checks = qa["checks"]
+    if qa["sprint"] != n or sorted(keys) != sorted(r["id"] for r in checks):
+        return ["Incomplete or duplicate QA scope"]
+    errors = []
+    stamp = datetime.fromisoformat(qa["at"])
+    if stamp.tzinfo is None or stamp > datetime.now(timezone.utc):
+        return ["Invalid QA timestamp"]
+    if review_at and stamp >= datetime.fromisoformat(review_at):
+        errors.append("QA must precede Sprint Review")
+    for row in checks:
+        k = row["id"]
+        result = row.get("result")
+        if result not in ("pass", "rework", "not_delivered") or not str(row.get("observed") or "").strip():
+            errors.append(f"{k}: missing QA verdict")
+        if result != "pass" and not str(row.get("followup") or "").strip():
+            errors.append(f"{k}: missing disposition")
+        if not row.get("evidence"):
+            errors.append(f"{k}: missing evidence")
+        for name, digest in row.get("evidence", {}).items():
+            path = (root/name).resolve()
+            if not path.is_relative_to(root.resolve()) or not path.is_file() or not path.stat().st_size:
+                errors.append(f"{k}: missing artifact {name}")
+            elif hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                errors.append(f"{k}: stale artifact {name}")
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("check", "current"))
+    parser.add_argument("command", choices=("check", "current", "pre-review"))
     parser.add_argument("--next", type=int, dest="next_sprint")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
@@ -133,6 +169,14 @@ def main():
             errors = sequence_errors(args.root, args.next_sprint)
         else:
             errors = current_errors(args.root)
+            if args.command == "pre-review":
+                ledger = read_json(args.root, "00_Admin/SPRINT_EVENTS.json")
+                n = ledger["current_sprint"]
+                if ledger["sprints"][str(n)]["status"] != "active":
+                    errors.append("Pre-review requires active sprint")
+                if re.search(r"(?m)^\|.*\|\s*in[_-]progress\s*\|\s*$", (args.root / f"SPRINT_{n}.md").read_text(encoding="utf-8")):
+                    errors.append("Finish active work before review")
+                errors.extend(qa_errors(args.root, n))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         errors = [f"Invalid/missing process input: {exc}"]
     print(json.dumps({"check": args.command, "next": args.next_sprint, "status": "failed" if errors else "passed", "errors": errors}, ensure_ascii=False, indent=2))

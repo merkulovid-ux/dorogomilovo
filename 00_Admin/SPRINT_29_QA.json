@@ -1,0 +1,123 @@
+{
+  "sprint": 29,
+  "at": "2026-12-13T11:59:23.125313+03:00",
+  "phase": "post_review_correction",
+  "checks": [
+    {
+      "id": "PROCESS-094",
+      "result": "pass",
+      "observed": "Сохранены контрольный провал 10 → 0 и повтор 10 → 18 на 85%.",
+      "followup": "",
+      "evidence": {
+        "Evidence/Sprint29/SeatWalk/result.json": "6b06d75019e8252b87385f50ba1249e0a4ae2a97854e3aab4522951da80e8666"
+      }
+    },
+    {
+      "id": "LIGHT-026",
+      "result": "rework",
+      "observed": "Две серии по 526 кадров, у пяти опор нет провалов по индикатору. В walk.csv есть depth и peak, отсутствует индекс LOD.",
+      "followup": "Записать фактический LOD в обе стороны без ForceLOD, отдельно проверить ориентир выхода к воде.",
+      "evidence": {
+        "Evidence/Sprint29/SeatWalk/walk.csv": "e54e06c2ea01c19f5831615034a83010517b3cba82dfd9a63ff73b2c04d5b27d",
+        "Evidence/Sprint29/SeatWalk/sheet.jpg": "70b29e9b0b920262ba49dba0576b751f197eb3927650ff31423952a3935accd0"
+      }
+    },
+    {
+      "id": "PROCESS-092",
+      "result": "pass",
+      "observed": "Два прохода по 90,3 м, боковых столкновений и потери контакта нет.",
+      "followup": "",
+      "evidence": {
+        "Evidence/Sprint29/SeatWalk/result.json": "6b06d75019e8252b87385f50ba1249e0a4ae2a97854e3aab4522951da80e8666",
+        "Evidence/Sprint29/SeatWalk/player.log": "9b7dc3366dbdb0d976d53771fc8c11f48b20c3fd942017e65f8b773d6d8ae2f8"
+      }
+    },
+    {
+      "id": "DEF-23-02",
+      "result": "rework",
+      "observed": "При отключении пятна разница более 4 уровней хотя бы в одном канале на 22114 и 49671 пикселях E5, 15939 и 45466 пикселях E6. E6 заметно темнее E5.",
+      "followup": "Повторить у остальных четырёх входов. Разделить вклад плафона, фрамуги и дверного стекла, проверить дальние фонари.",
+      "evidence": {
+        "Evidence/Sprint29/SeatPlayer/p_E5_near.png": "3be7940e1d8e102dd586dca5eaf27cc673f99359977db61c235ac98bdec074f6",
+        "Evidence/Sprint29/SeatPlayer/p_E5_near_bare.png": "8047236ebc557feb9d3061a3eadcf5a7176f78bf35bd4bec58f41dc7d7c8ef08",
+        "Evidence/Sprint29/SeatPlayer/p_E5_approach.png": "d04bbd8e766eaf1b6b2b70bcd1b2cd8cd996241710bdfcc5111081fe1a74f1d9",
+        "Evidence/Sprint29/SeatPlayer/p_E5_approach_bare.png": "f185c19987694e514fb699200e2a8bd24d817da5c1fd5706214257582974d79c",
+        "Evidence/Sprint29/SeatPlayer/p_E6_near.png": "0cfd8612b99b0c37ebe011b625068fa1e1dc1a6ccadb555d896c0d983fdc5c93",
+        "Evidence/Sprint29/SeatPlayer/p_E6_near_bare.png": "2791314317b14520d42bde62100f951092bcf3cdffe9bf55b341653c9504c364",
+        "Evidence/Sprint29/SeatPlayer/p_E6_approach.png": "5d801af19fc41bc8f16f36a5adc1edf0239658a5aeebd0a658f461b2dfea5f86",
+        "Evidence/Sprint29/SeatPlayer/p_E6_approach_bare.png": "1f8e6597a79c7c43facf3fd214cf0b58be19f24bc386b1c006a63011f452c7d2"
+      }
+    },
+    {
+      "id": "H4-007",
+      "result": "rework",
+      "observed": "Поворот во всех шести видах направлен к лавке. Зазор до ножек 83 мм. На Q07 верх однотонен, опоры прямые, на фото 18 изогнутые.",
+      "followup": "Сверить торцы и верх по фото 18/21, уточнить E6 по видео 210725 00:12, проверить пары дуг до записи.",
+      "evidence": {
+        "Evidence/Sprint29/Arms/clearance.json": "a1f8b21cc270c6be6d0220fb27c2b708874ae59b66eacb45e10bc42efb9b16a6",
+        "Evidence/Sprint29/SeatPlayer/compare.jpg": "e52b7b91c9344c58232b84631359d2eacea52f5c4c053d629e8c27e9797f8217",
+        "Evidence/Sprint29/SeatPlayer/p_Q07.png": "88628c0140686bcaec6291d654fe54a6c8329250f7f6db3b455ee1f64bcaf0c0",
+        "Evidence/Sprint29/SeatPlayer/p_Q07_E01.png": "2075709cb5f06449af04a34945dfde2962e5b6578cf3bb3267522147077e86d3",
+        "Evidence/Sprint29/SeatPlayer/p_Q07_E02.png": "6ce753e11d05e311b2a70c96157954bbc86c77557789b8dc8d56d1ce5de00b9e",
+        "Evidence/Sprint29/SeatPlayer/p_Q07_E03.png": "46112c2cef04c9fcca2a18d1d34720964bb80d2b5c0c7e3c71be281f278384e3",
+        "Evidence/Sprint29/SeatPlayer/p_Q07_E04.png": "33fbbdc800b109da482ce0d85f8a28a877556477a6d38990d5406f7812a93239",
+        "Evidence/Sprint29/SeatPlayer/p_Q07_E06.png": "4c0fcc6769371599a4d9b06a089d8293f3e5fdf017287533e39b8363fb1c58e2"
+      }
+    },
+    {
+      "id": "REF-066F",
+      "result": "rework",
+      "observed": "F_close показывает поперечный настил, возврат перил, F_face — два яруса. Среднее отличие от Sprint28 на F_face 5,454 из 255. Ниша техуровня не различима.",
+      "followup": "Проверить отдельным планом нишу, наклонный элемент, высоту проёмов и опоры по видео.",
+      "evidence": {
+        "Evidence/Sprint29/SeatPlayer/p_F_face.png": "dd40da979c70e43b78abdfe3bd6bec3277428075d5f0da1bb8fd6a5680b601c7",
+        "Evidence/Sprint29/SeatPlayer/p_F_close.png": "aa9f9d5653993df18221e2c5e776369fecddf84c0d2ba1d7901665197ce790db"
+      }
+    },
+    {
+      "id": "REF-066H",
+      "result": "rework",
+      "observed": "H и H_side показывают фрамужную полосу и стойки. Вечернее отражение есть, изменение H_side_night относительно Sprint28 14,972 из 255.",
+      "followup": "Сверить ближним планом коробку, стыки подшивки и боковой перегиб трубы по 182941.",
+      "evidence": {
+        "Evidence/Sprint29/SeatPlayer/p_H.png": "f8fb50e4143c9a265751851a454cd64c8a48339199416d62105562dd9612bf6c",
+        "Evidence/Sprint29/SeatPlayer/p_H_side_night.png": "770de3662fca8a886327fd743012b96281a66278453eeb4af5424d10f3ecdd61",
+        "Evidence/Sprint29/SeatPlayer/p_H_side.png": "a6cdc71df81e7266970fe0cf0620aec7d4e055e851228af59763b7a468343657"
+      }
+    },
+    {
+      "id": "REF-066D",
+      "result": "rework",
+      "observed": "D и D_reverse показывают мурал с двух сторон. У D_end видны две пары створок без читаемых петель. План не подтверждает цвет стоек и камни у посадок.",
+      "followup": "Снять торец, стойки, щит и камни крупно, сверить высоту отбойника по исходным кадрам.",
+      "evidence": {
+        "Evidence/Sprint29/SeatPlayer/p_D.png": "e81d60ecbdc6cbc6aa0c05b90bba18cf579bf3b642e5fd619389ba3ab218f9d6",
+        "Evidence/Sprint29/SeatPlayer/p_D_reverse.png": "c9b19ac566203df743e91c3a64c0e91603f84008c1412194ab01a1cba6ab48ee",
+        "Evidence/Sprint29/SeatPlayer/p_D_end.png": "b8f90e7f9e155831e94ad6599d89dae4cfd5be293537cf7ae47b00b34c33d104",
+        "Evidence/Sprint29/SeatPlayer/p_D_plan.png": "e56345ae9419b69198ef319bbcf601e7970ba9e8bf3959b4c9b1d60fce69cd39"
+      }
+    },
+    {
+      "id": "VIS-011",
+      "result": "rework",
+      "observed": "Максимальная ошибка цвета атласа после прогрева 1/255. Счётчики вызовов Editor нулевые.",
+      "followup": "Проверить стоимость в Player, Normal/AO, отдельную микрофактуру и балконное стекло.",
+      "evidence": {
+        "Evidence/Sprint29/AtlasLinear/metrics.txt": "9f1bdbd289109a3fa39a7c28041c054ffda65788410f1037edea92ecc75ccfdb",
+        "Evidence/Sprint29/AtlasLinear/compare.json": "17e87cd27deb7500bd1268294945916d33e3e8270162716847d00a7a68ff8426"
+      }
+    },
+    {
+      "id": "UNITY-001",
+      "result": "rework",
+      "observed": "Финальный Sprint29Seats, 46 кадров, контрольные ракурсы совпадают с Sprint28. Проход без боковых столкновений.",
+      "followup": "Измерить память и LOD, пройти до воды и обратно с записью переходов. Проверить после следующей сборки.",
+      "evidence": {
+        "Evidence/Sprint29/SeatPlayer/verified.json": "564d6c22323c1d18ceef2173ddd532aa7523336b12d78aad40b62b3ca301db3e",
+        "Evidence/Sprint29/SeatPlayer/player.log": "3468f78e3607c2af55680fae2e2c4b0222f1274fadc8f18a46ac056b9db70890",
+        "Evidence/Sprint29/SeatPlayer/views.json": "5b2769395f7121f5bc020c4ccedb94519e659808a79bc6794f7b8ec409a1267e",
+        "Evidence/Sprint29/SeatWalk/sheet.jpg": "70b29e9b0b920262ba49dba0576b751f197eb3927650ff31423952a3935accd0"
+      }
+    }
+  ]
+}
