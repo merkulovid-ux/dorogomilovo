@@ -139,6 +139,40 @@ class BeforeReviewTests(unittest.TestCase):
         self.qa = {"sprint":30,"at":"2025-01-01T10:00:00+00:00","checks":[
             {"id":"A","result":"pass","observed":"matched","evidence":{"proof":hashlib.sha256(b"ok").hexdigest()}}]}
 
+        import player_tour_gate as tour
+        self.folder=self.root/"Evidence/Sprint30/Tour"
+        for name in tour.BUILD:
+            path=self.root/"Builds/Berezhki"/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes(b"fixture")
+        for i,group in enumerate(tour.ROUTES):
+            path=self.folder/str(i)
+            path.mkdir(parents=True)
+            (path/"tour.csv").write_text("route\n"+"\n".join(sorted(group)))
+            (path/"result.json").write_text(json.dumps(dict.fromkeys(group)))
+            (path/"player.log").write_text("TOUR30_COMPLETE")
+            (path/"exit.txt").write_text("0")
+            (path/"overview.jpg").write_bytes(b"fixture")
+            for name in group:
+                for angle in ("ahead","left","right"):
+                    (path/f"{name}_1_020_{angle}.jpg").write_bytes(b"fixture")
+        receipt=self.folder/"receipt.json"
+        receipt.write_text(json.dumps(dict(sprint=30,build=tour.fingerprint(self.root),files=tour.evidence(self.folder),at="2025-01-01T09:00:00+00:00")))
+        self.qa["tour"]=dict(folder="Evidence/Sprint30/Tour",sha256=tour.digest(receipt),observed="fixture",followup="fixture")
+
+    def test_missing_tour(self):
+        del self.qa["tour"]
+        self.assertTrue(self.check())
+
+    def test_missing_side_view(self):
+        (self.folder/"0/yard_1_020_left.jpg").unlink()
+        self.assertTrue(self.check())
+
+    def test_changed_player(self):
+        (self.root/"Builds/Berezhki/Berezhki_Data/level0").write_bytes(b"changed")
+        self.assertTrue(self.check())
+        self.assertEqual(self.check("2025-01-01T10:01:00+00:00"),[])
+
     def check(self, at=None):
         from sprint_process import qa_errors
         (self.root/"00_Admin/SPRINT_30_QA.json").write_text(json.dumps(self.qa))

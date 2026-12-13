@@ -138,6 +138,9 @@ def qa_errors(root, n, review_at=None):
         return ["Invalid QA timestamp"]
     if review_at and stamp >= datetime.fromisoformat(review_at):
         errors.append("QA must precede Sprint Review")
+    if n>=30:
+        from player_tour_gate import validate
+        errors.extend(validate(root,n,qa,review_at is None))
     for row in checks:
         k = row["id"]
         result = row.get("result")
