@@ -290,6 +290,17 @@ namespace Dorogomilovo
                 Gallery("upper",25.07f,2.52f,25.24f,27.18f,26.8f,43);
                 Gallery("lower",25.07f,2.52f,22f,27.18f,23.55f,43);
                 Gallery("wide",35,28,12,35,23,42);
+                void Store(string key,float x,float depth,float aim,float h,float fov){
+                    var origin=new Vector3(31.85f,0,40.27f);
+                    cam.transform.position=origin+s*x+d*depth+Vector3.up*1.63f;
+                    cam.transform.LookAt(origin+s*aim-d*15+Vector3.up*h);
+                    cam.fieldOfView=fov;
+                    CaptureShot("H30_"+key);
+                }
+                Store("portal",86,-21,83,1.8f,43);
+                Store("pipe",86.25f,-17,85.16f,2.77f,35);
+                Store("soffit",93,-17.2f,87,2.71f,43);
+                Store("corner",119,-18,116,.55f,34);
             }
             if(park30){ParkView();yield return null;CaptureShot("Park30_day");AreaViews("_day");}
             foreach(var shot in route.views){

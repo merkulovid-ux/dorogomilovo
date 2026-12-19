@@ -85,6 +85,7 @@ public static class Detail30 {
         Seat30.Install();
         ParkBench30.Install();
         Gallery30.Install();
+        Store30.Install(Mat("PortalIron",new Color(.115f,.12f,.125f)));
         UnityEditor.AssetDatabase.SaveAssets();
         if(!EditorSceneManager.SaveScene(scene,target))throw new System.IO.IOException(target);
         UnifiedDistrictV41Build.BuildEntry29();
