@@ -276,6 +276,21 @@ namespace Dorogomilovo
                 cam.transform.LookAt(post+s*2.3f+Vector3.up*1.64f);
                 cam.fieldOfView=36;
             }
+            if(park30){
+                var s=new Vector3(-53.57f,0,-91.37f).normalized;
+                var d=new Vector3(91.37f,0,-53.57f).normalized;
+                void Gallery(string key,float x,float depth,float y,float a,float z,float fov){
+                    var origin=new Vector3(31.85f,0,40.27f);
+                    cam.transform.position=origin+s*x+d*depth+Vector3.up*y;
+                    cam.transform.LookAt(origin+s*a+Vector3.up*z);
+                    cam.fieldOfView=fov;
+                    CaptureShot("F30_"+key);
+                }
+                Gallery("niche",40.42f,3.4f,31.3f,42.37f,32.1f,38);
+                Gallery("upper",25.07f,2.52f,25.24f,27.18f,26.8f,43);
+                Gallery("lower",25.07f,2.52f,22f,27.18f,23.55f,43);
+                Gallery("wide",35,28,12,35,23,42);
+            }
             if(park30){ParkView();yield return null;CaptureShot("Park30_day");AreaViews("_day");}
             foreach(var shot in route.views){
                 cam.transform.position=Map(shot.eye);
