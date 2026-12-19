@@ -1,8 +1,8 @@
-По указанию пользователя работаем в Blender. Сборку Unity, экспорт и Player отложить до смены режима. Сохранить критерии игрового обхода до Review. Текущий файл Evidence/Sprint30/Native/District30.blend, SHA256 24c1ba81b94914ba321216b814e6c0aff0d6e73dd3474f0ddd241e2dfdeb8e79. Основа Gallery28.blend. Изменения Unity 29–30 и отдельные Seats и Q07All ещё не объединены с этой копией. StoreA начат до переключения, сборка завершилась, Player не запускался.
+По указанию пользователя работаем в Blender. Сборку Unity, экспорт и Player отложить до смены режима. Сохранить критерии игрового обхода до Review. Текущий файл Evidence/Sprint30/Garage/District30Garage.blend, SHA256 71fa9234891d1b9ffdc39f1e80f8ff6c1032cf0725a1db5aef9b815c1b81be7f. Основа Gallery28.blend через District30Store.blend. Продолжить REF-066D с ограды, щита и камней. См. 00_Admin/REF066D_S30.md. Изменения Unity 29–30 и отдельные Seats и Q07All ещё не объединены с этой копией. StoreA начат до переключения, сборка завершилась, Player не запускался.
 
 > Единственная игровая сборка — Builds/Berezhki/Berezhki.exe. Обновлять её после QA, не оставлять другие Player в проекте. Сохранять исходные сцены, проверки и хеши. Текущая сцена Sprint30Yard, метод BuildEntry29. Старые пути exe архивные.
 
-Sprint 30 active · REF-066H · WIP 1. 10 задач. Сцена Sprint30Yard из Sprint29Seats. Обход 00_Admin/PLAYER_TOUR_S30.md. Скамья 90°. Дефекты коллизий #134 и #20. Q07 проверены. Оси и разрывы галерей #160 открыты. См. 00_Admin/REF066F_S30.md. Остаток #107, см. 00_Admin/YARD_028_S30.md. До обзора обязательны самостоятельная QA, исправление дефектов и Tools/sprint_process.py pre-review. См. SPRINT_30.md и 00_Admin/SPRINT_30_CRITERIA.md.
+Sprint 30 active · REF-066D · WIP 1. 10 задач. Сцена Sprint30Yard из Sprint29Seats. Обход 00_Admin/PLAYER_TOUR_S30.md. Скамья 90°. Дефекты коллизий #134 и #20. Q07 проверены. Оси и разрывы галерей #160 открыты. См. 00_Admin/REF066F_S30.md. Остаток #107, см. 00_Admin/YARD_028_S30.md. До обзора обязательны самостоятельная QA, исправление дефектов и Tools/sprint_process.py pre-review. См. SPRINT_30.md и 00_Admin/SPRINT_30_CRITERIA.md.
 
 Next Scrum event: Sprint 30 Review
 
